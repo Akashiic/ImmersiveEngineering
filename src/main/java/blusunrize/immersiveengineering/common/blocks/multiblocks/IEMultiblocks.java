@@ -5,27 +5,38 @@ import java.util.List;
 
 import blusunrize.immersiveengineering.api.MultiblockHandler;
 import blusunrize.immersiveengineering.common.IEContent;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBottlingMachine;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBucketWheel;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityDieselGenerator;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityExcavator;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityLightningRod;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalPress;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySheetmetalTank;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySilo;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.BlockMachine;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Cell;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MultiblockTemplate;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.AdvBlastFurnaceShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.ArcFurnaceShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.AssemblerShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.AutoWorkbenchShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.BottlingMachineShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.BucketWheelShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.CrusherShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.DieselGeneratorShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.ExcavatorShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.FermenterShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.LightningRodShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.MetalPressShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.RefineryShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.SiloTankShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.SqueezerShapes;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityAlloySmelter;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnace;
@@ -69,6 +80,23 @@ public class IEMultiblocks
 	public static final MultiblockTemplate DIESEL_GENERATOR = add(new MultiblockTemplate("IE:DieselGenerator", "diesel_generator", new Cell(1, 1, 2), new Cell(1, 1, 4), new Cell(3, 3, 5), 12, TileEntityDieselGenerator::new)
 			.shapes(new DieselGeneratorShapes()).achievement(() -> IEAchievements.mbDieselGen));
 
+	public static final MultiblockTemplate ARC_FURNACE = add(new MultiblockTemplate("IE:ArcFurnace", "arcfurnace", new Cell(2, 1, 2), new Cell(2, 0, 4), new Cell(5, 5, 5), 12, TileEntityArcFurnace::new)
+			.shapes(new ArcFurnaceShapes()).achievement(() -> IEAchievements.mbArcFurnace));
+	public static final MultiblockTemplate BUCKET_WHEEL = add(new MultiblockTemplate("IE:BucketWheel", "bucket_wheel", new Cell(3, 3, 0), new Cell(3, 3, 0), new Cell(7, 7, 1), 12, TileEntityBucketWheel::new)
+			.notMirrored().shapes(new BucketWheelShapes()));
+	public static final MultiblockTemplate EXCAVATOR = add(new ExcavatorMultiblock()
+			.shapes(new ExcavatorShapes()).achievement(() -> IEAchievements.mbExcavator));
+	/** Both of them, only for the manual */
+	public static final MultiblockTemplate EXCAVATOR_DEMO = new ExcavatorMultiblock.WithWheel();
+
+	private static final String SHEETMETAL = "c:sheetmetals";
+	public static final MultiblockTemplate SHEETMETAL_TANK = add(new MultiblockTemplate("IE:SheetmetalTank", "sheetmetal_tank", new Cell(1, 0, 1), new Cell(1, 1, 2), new Cell(3, 5, 3), 12, TileEntitySheetmetalTank::new)
+			.notMirrored().allowAnyOf(SHEETMETAL).shapes(new SiloTankShapes(4, false)));
+	public static final MultiblockTemplate SILO = add(new MultiblockTemplate("IE:Silo", "silo", new Cell(1, 0, 1), new Cell(1, 1, 2), new Cell(3, 7, 3), 10, TileEntitySilo::new)
+			.notMirrored().allowAnyOf(SHEETMETAL).shapes(new SiloTankShapes(6, true)).achievement(() -> IEAchievements.mbSilo));
+	public static final MultiblockTemplate LIGHTNING_ROD = add(new MultiblockTemplate("IE:LightningRod", "lightning_rod", new Cell(1, 1, 1), new Cell(1, 1, 2), new Cell(3, 3, 3), 12, TileEntityLightningRod::new)
+			.notMirrored().shapes(new LightningRodShapes()));
+
 	private static MultiblockTemplate add(MultiblockTemplate template)
 	{
 		ALL.add(template);
@@ -104,6 +132,18 @@ public class IEMultiblocks
 		IEContent.registerTile(TileEntityRefinery.class);
 		BlockMachine.metal("diesel_generator", DIESEL_GENERATOR);
 		IEContent.registerTile(TileEntityDieselGenerator.class);
+		BlockMachine.metal("arc_furnace", ARC_FURNACE);
+		IEContent.registerTile(TileEntityArcFurnace.class);
+		BlockMachine.metal("bucket_wheel", BUCKET_WHEEL);
+		IEContent.registerTile(TileEntityBucketWheel.class);
+		BlockMachine.metal("excavator", EXCAVATOR);
+		IEContent.registerTile(TileEntityExcavator.class);
+		BlockMachine.metal("tank", SHEETMETAL_TANK);
+		IEContent.registerTile(TileEntitySheetmetalTank.class);
+		BlockMachine.metal("silo", SILO);
+		IEContent.registerTile(TileEntitySilo.class);
+		BlockMachine.metal("lightning_rod", LIGHTNING_ROD);
+		IEContent.registerTile(TileEntityLightningRod.class);
 	}
 	public static void register()
 	{

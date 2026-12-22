@@ -185,7 +185,7 @@ manual	turrets	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canôn
 manual	warning_signs	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
 manual	windows	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
 sound	alert	MISSING	-	S	one-shot vol 1 (EventHandler:144); exige caixa vestível (easter egg Snake)
-sound	arc_furnace	MISSING	-	S	loop vol 0.375 (ArcFurnaceLogic:171); host existe
+sound	arc_furnace	PRESENT	-	S	Tocado pela máquina como no canônico.
 sound	assembler	PRESENT	-	S	
 sound	birthday_party	PARTIAL	birthdayParty	S	one-shot; canônico vol 1, pitch 1.2/(rand*0.2+0.9), do servidor (RevolvershotEntity:152); nosso vol 1.5 pitch 1. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
 sound	bottling	PRESENT	-	S	
@@ -216,8 +216,8 @@ sound	metal_press_smash	PRESENT	-	S
 sound	mill_creaking	MISSING	-	S	loop vol 0.5 (WindmillBlockEntity:86, WatermillBlockEntity:104), ogg de 75 s: usar stream; hosts existem
 sound	mixer	MISSING	-	S	loop vol 0.075 (MixerLogic:199); exige misturador (só MixerRecipe existe)
 sound	note_block_resonanz	MISSING	-	S	one-shot vol 3, pitch da nota (EventHandler:411), via NoteBlockEvent.Play; exige bloco de engenharia ressonante
-sound	ore_conveyor	MISSING	-	S	loop vol 0.125 (ExcavatorLogic:122); host existe
-sound	ore_dump	MISSING	-	S	one-shot ao despejar minério (ExcavatorLogic:200); host existe
+sound	ore_conveyor	PRESENT	-	S	Tocado pela máquina como no canônico.
+sound	ore_dump	PRESENT	-	S	Tocado pela máquina como no canônico.
 sound	preheater	MISSING	-	S	loop vol 0.5 por bloco (BlastFurnacePreheaterBlockEntity:83); host existe
 sound	process_1	PRESENT	-	S	
 sound	process_1_lift	PRESENT	-	S	

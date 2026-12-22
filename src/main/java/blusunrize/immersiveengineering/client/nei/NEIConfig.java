@@ -1,15 +1,14 @@
 package blusunrize.immersiveengineering.client.nei;
 
-import blusunrize.immersiveengineering.ImmersiveEngineering;
-import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
-import blusunrize.immersiveengineering.client.gui.GuiAssembler;
-import blusunrize.immersiveengineering.common.IEContent;
 import codechicken.nei.api.API;
 import codechicken.nei.api.IConfigureNEI;
 import codechicken.nei.recipe.ICraftingHandler;
 import codechicken.nei.recipe.IUsageHandler;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.client.gui.GuiAssembler;
+import blusunrize.immersiveengineering.common.IEContent;
 
 public class NEIConfig implements IConfigureNEI
 {
@@ -36,12 +35,8 @@ public class NEIConfig implements IConfigureNEI
 		
 		registerDualHandler(new NEICrusherHandler());
 		
-		for(String s : ArcFurnaceRecipe.specialRecipeTypes)
-		{
-			NEIArcFurnaceHandler handler = NEIArcFurnaceHandler.createSubHandler(s);
-			registerDualHandler(handler);
-		}
 		registerDualHandler(new NEIArcFurnaceHandler());
+		registerDualHandler(new NEIArcFurnaceHandler.Recycling());
 
 
 		API.hideItem(new ItemStack(IEContent.blockFakeLight,1,OreDictionary.WILDCARD_VALUE));

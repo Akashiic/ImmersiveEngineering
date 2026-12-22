@@ -19,15 +19,11 @@ public class GeneralComputerHelper {
 					new ManualPages.Text(ManualHelper.getManual(), "computer.general2"),
 					new ManualPages.Text(ManualHelper.getManual(), "computer.general3"),
 					new ManualPages.Text(ManualHelper.getManual(), "computer.general4"));
-			ManualHelper.getManual().addEntry("computer.arcfurnace", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.arcFurnace0"),
-					new ManualPages.Text(ManualHelper.getManual(), "computer.arcFurnace1"),
-					new ManualPages.Text(ManualHelper.getManual(), "computer.arcFurnace2"));
 			ManualHelper.getManual().addEntry("computer.sampleDrill", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.sampleDrill0"),
 					new ManualPages.Text(ManualHelper.getManual(), "computer.sampleDrill1"));
 			ManualHelper.getManual().addEntry("computer.crusher", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.crusher0"),
 					new ManualPages.Text(ManualHelper.getManual(), "computer.crusher1"));
 			ManualHelper.getManual().addEntry("computer.energymeter", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.energymeter0"));
-			ManualHelper.getManual().addEntry("computer.excavator", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.excavator0"));
 			ManualHelper.getManual().addEntry("computer.floodlight", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.floodlight0"),
 					new ManualPages.Text(ManualHelper.getManual(), "computer.floodlight1"));
 			ManualHelper.getManual().addEntry("computer.capacitor", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.capacitor0"));

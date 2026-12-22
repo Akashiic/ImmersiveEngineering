@@ -124,36 +124,36 @@ recipe	arcfurnace/ore_tin	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	arcfurnace/ore_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	arcfurnace/ore_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	arcfurnace/ore_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	arcfurnace/raw_block_aluminum	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_ardite	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_cobalt	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_copper	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_gold	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_iron	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_lead	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_nickel	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_osmium	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_platinum	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_silver	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_tin	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_tungsten	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_uranium	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_zinc	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_aluminum	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_ardite	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_cobalt	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_copper	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_gold	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_iron	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_lead	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_nickel	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_osmium	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_platinum	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_silver	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_tin	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_tungsten	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_uranium	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_ore_zinc	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_block_aluminum	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_ardite	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_cobalt	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_copper	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_gold	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_iron	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_lead	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_nickel	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_osmium	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_platinum	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_silver	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_tin	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_tungsten	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_uranium	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_zinc	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_aluminum	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_ardite	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_cobalt	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_copper	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_gold	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_iron	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_lead	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_nickel	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_osmium	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_platinum	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_silver	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_tin	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_tungsten	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_uranium	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_zinc	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
 recipe	arcfurnace/steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blastfurnace/fuel_charcoal	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blastfurnace/fuel_charcoal_block	PRESENT	canon/recipes	S	loaded from the canonical file

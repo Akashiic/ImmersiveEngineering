@@ -1,228 +1,174 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
 
-import net.minecraft.block.Block;
-import net.minecraft.entity.effect.EntityLightningBolt;
-import net.minecraft.entity.item.EntityItem;
-import net.minecraft.item.ItemStack;
+import cofh.api.energy.EnergyStorage;
+import cofh.api.energy.IEnergyReceiver;
+import cofh.api.energy.IEnergyStorage;
+import io.netty.buffer.Unpooled;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.network.play.server.S2CPacketSpawnGlobalEntity;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.util.MathHelper;
 import net.minecraftforge.common.util.ForgeDirection;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
-import cofh.api.energy.EnergyStorage;
-import cofh.api.energy.IEnergyProvider;
-import cofh.api.energy.IEnergyReceiver;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Cell;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Face;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MultiblockTemplate;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Orientation;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
+import blusunrize.immersiveengineering.common.util.IELogger;
 
-public class TileEntityLightningRod extends TileEntityMultiblockPart implements IEnergyProvider
+public class TileEntityLightningRod extends TileEntityMachine
 {
-	public EnergyStorage energyStorage = new EnergyStorage(Config.getInt("lightning_output"));
+	private static final Face[] SIDES = {Face.FRONT, Face.LEFT, Face.BACK, Face.RIGHT};
 
-	public static boolean _Immovable()
-	{
-		return true;
-	}
-
-	ArrayList<ChunkCoordinates> fenceNet = null;
-	int height;
+	public final EnergyStorage energyStorage = new EnergyStorage(Config.getInt("lightning_output"));
+	/** All connected fences, null if they have to be counted */
+	private List<ChunkCoordinates> fences;
+	/** Of the fences right above the machine */
+	private int height;
 
 	@Override
-	public void updateEntity()
+	public MultiblockTemplate getTemplate()
 	{
-		if(!worldObj.isRemote && formed && pos==4)
-		{
-			if(energyStorage.getEnergyStored()>0)
-			{
-				TileEntity tileEntity;
-				for(ForgeDirection fd : new ForgeDirection[]{ForgeDirection.NORTH,ForgeDirection.SOUTH,ForgeDirection.EAST,ForgeDirection.WEST})
-				{
-					tileEntity = worldObj.getTileEntity(xCoord+fd.offsetX*2, yCoord, zCoord+fd.offsetZ*2);
-					if(tileEntity instanceof IEnergyReceiver)
-					{
-						IEnergyReceiver ier = (IEnergyReceiver) tileEntity;
-						int accepted = ier.receiveEnergy(fd.getOpposite(), energyStorage.getEnergyStored(), true);
-						int extracted = energyStorage.extractEnergy(accepted, false);
-						ier.receiveEnergy(fd.getOpposite(), extracted, false);
-					}
-				}
-			}
+		return IEMultiblocks.LIGHTNING_ROD;
+	}
 
-			if(worldObj.getTotalWorldTime()%256==((xCoord^zCoord)&255))
-				fenceNet = null;
-			if(fenceNet==null)
-				fenceNet = this.getFenceNet();
-			if(fenceNet!=null && worldObj.getTotalWorldTime()%128==((xCoord^zCoord)&127) && ( worldObj.isThundering() || (worldObj.isRaining()&&worldObj.rand.nextInt(10)==0) ))
+	@Override
+	protected void tickServer()
+	{
+		if(energyStorage.getEnergyStored()>0)
+			for(Face side : SIDES)
 			{
-				int i = this.height + this.fenceNet.size();
-				if(worldObj.rand.nextInt(4096*worldObj.getHeight())<i*(yCoord+i))
-				{
-					this.energyStorage.setEnergyStored(Config.getInt("lightning_output"));
-					ChunkCoordinates cc = fenceNet.get(worldObj.rand.nextInt(fenceNet.size()));
-					EntityLightningBolt entityLightningBolt = new EntityLightningBolt(worldObj, cc.posX,cc.posY,cc.posZ);
-					worldObj.addWeatherEffect(entityLightningBolt);
-					worldObj.spawnEntityInWorld(entityLightningBolt);
-				}
+				TileEntity tile = getTile(new Cell(1+side.step.x*2, 1, 1+side.step.z*2));
+				ForgeDirection from = ForgeDirection.getOrientation(getOrientation().toWorld(side.opposite()));
+				if(tile instanceof IEnergyReceiver&&((IEnergyReceiver)tile).canConnectEnergy(from))
+					energyStorage.modifyEnergyStored(-((IEnergyReceiver)tile).receiveEnergy(from, energyStorage.getEnergyStored(), false));
+			}
+		if(fences==null||isTurn(256))
+			countFences();
+		if(!fences.isEmpty()&&isTurn(128)&&(worldObj.isThundering()||worldObj.isRaining()&&worldObj.rand.nextInt(10)==0))
+		{
+			int size = height+fences.size();
+			if(worldObj.rand.nextInt(4096*worldObj.getHeight())<size*(yCoord-1+size))
+			{
+				energyStorage.setEnergyStored(energyStorage.getMaxEnergyStored());
+				markDirty();
+				strike(fences.get(worldObj.rand.nextInt(fences.size())));
+			}
+		}
+	}
+	/** Lightning that hurts nobody and sets nothing on fire */
+	private void strike(ChunkCoordinates place)
+	{
+		double x = place.posX+.5, y = place.posY, z = place.posZ+.5;
+		try
+		{
+			PacketBuffer data = new PacketBuffer(Unpooled.buffer());
+			data.writeVarIntToBuffer(-1);
+			data.writeByte(1);
+			data.writeInt(MathHelper.floor_double(x*32));
+			data.writeInt(MathHelper.floor_double(y*32));
+			data.writeInt(MathHelper.floor_double(z*32));
+			S2CPacketSpawnGlobalEntity packet = new S2CPacketSpawnGlobalEntity();
+			packet.readPacketData(data);
+			MinecraftServer.getServer().getConfigurationManager().sendToAllNear(x, y, z, 512, worldObj.provider.dimensionId, packet);
+		} catch(IOException e)
+		{
+			IELogger.error("Couldn't show a lightning: "+e);
+		}
+		worldObj.playSoundEffect(x, y, z, "ambient.weather.thunder", 10000, .8f+worldObj.rand.nextFloat()*.2f);
+		worldObj.playSoundEffect(x, y, z, "random.explode", 2, .5f+worldObj.rand.nextFloat()*.2f);
+	}
+
+	private boolean isFence(int x, int y, int z)
+	{
+		return worldObj.getBlock(x, y, z)==IEContent.blockMetalDecoration&&worldObj.getBlockMetadata(x, y, z)==BlockMetalDecoration.META_fence;
+	}
+	/** There has to be a straight pole of fences with nothing above it; all fences that touch its top belong to it */
+	private void countFences()
+	{
+		fences = new ArrayList<ChunkCoordinates>();
+		height = 0;
+		int y = yCoord+2;
+		while(isFence(xCoord, y+height, zCoord))
+			height++;
+		if(height==0)
+			return;
+		for(int i=y+height; i<worldObj.getHeight()-1; i++)
+			if(!worldObj.isAirBlock(xCoord, i, zCoord))
+				return;
+		LinkedList<ChunkCoordinates> open = new LinkedList<ChunkCoordinates>();
+		Set<ChunkCoordinates> known = new HashSet<ChunkCoordinates>();
+		open.add(new ChunkCoordinates(xCoord, y+height-1, zCoord));
+		while(!open.isEmpty()&&fences.size()<256)
+		{
+			ChunkCoordinates next = open.removeFirst();
+			if(!known.add(next)||!isFence(next.posX, next.posY, next.posZ))
+				continue;
+			fences.add(next);
+			for(int side=1; side<6; side++)
+			{
+				Cell step = Orientation.stepOf(side);
+				open.add(new ChunkCoordinates(next.posX+step.x, next.posY+step.y, next.posZ+step.z));
 			}
 		}
 	}
 
-	ArrayList<ChunkCoordinates> getFenceNet()
+	@Override
+	protected IEnergyStorage getEnergyPort(Cell cell, Face side)
 	{
-		this.height = 0;
-		boolean broken = false;
-		for(int i=yCoord+1; i<worldObj.getHeight()-1; i++)
+		return cell.y==1&&(cell.x+cell.z)%2==1?new OutputOnly(energyStorage): null;
+	}
+	private static class OutputOnly implements IEnergyStorage
+	{
+		private final EnergyStorage storage;
+
+		private OutputOnly(EnergyStorage storage)
 		{
-			if(!broken && worldObj.getBlock(xCoord, i, zCoord).equals(IEContent.blockMetalDecoration) && worldObj.getBlockMetadata(xCoord, i, zCoord)==0)
-				this.height++;
-			else if(!worldObj.isAirBlock(xCoord, i, zCoord))
-				return null;
-			else
-			{
-				if(!broken)
-					broken=true;
-			}
+			this.storage = storage;
 		}
-
-		ArrayList<ChunkCoordinates> openList = new ArrayList();
-		ArrayList<ChunkCoordinates> closedList = new ArrayList();
-		openList.add(new ChunkCoordinates(xCoord,yCoord+this.height,zCoord));
-		while(!openList.isEmpty() && closedList.size()<256)
+		@Override
+		public int receiveEnergy(int maxReceive, boolean simulate)
 		{
-			ChunkCoordinates next = openList.get(0);
-			if(!closedList.contains(next) && worldObj.getBlock(next.posX,next.posY,next.posZ).equals(IEContent.blockMetalDecoration) && worldObj.getBlockMetadata(next.posX,next.posY,next.posZ)==0)
-			{
-				closedList.add(next);
-				openList.add(new ChunkCoordinates(next.posX+1,next.posY,next.posZ));
-				openList.add(new ChunkCoordinates(next.posX-1,next.posY,next.posZ));
-				openList.add(new ChunkCoordinates(next.posX,next.posY,next.posZ+1));
-				openList.add(new ChunkCoordinates(next.posX,next.posY,next.posZ-1));
-				openList.add(new ChunkCoordinates(next.posX,next.posY+1,next.posZ));
-			}
-			openList.remove(0);
+			return 0;
 		}
-		return closedList;
+		@Override
+		public int extractEnergy(int maxExtract, boolean simulate)
+		{
+			return storage.extractEnergy(maxExtract, simulate);
+		}
+		@Override
+		public int getEnergyStored()
+		{
+			return storage.getEnergyStored();
+		}
+		@Override
+		public int getMaxEnergyStored()
+		{
+			return storage.getMaxEnergyStored();
+		}
 	}
 
 	@Override
-	public TileEntityLightningRod master()
+	protected void save(NBTTagCompound nbt)
 	{
-		if(offset[0]==0&&offset[1]==0&&offset[2]==0)
-			return null;
-		TileEntity te = worldObj.getTileEntity(xCoord-offset[0], yCoord-offset[1], zCoord-offset[2]);
-		return te instanceof TileEntityLightningRod?(TileEntityLightningRod)te : null;
-	}
-
-	@Override
-	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
-	{
-		super.readCustomNBT(nbt, descPacket);
-		energyStorage.readFromNBT(nbt);
-	}
-	@Override
-	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
-	{
-		super.writeCustomNBT(nbt, descPacket);
 		energyStorage.writeToNBT(nbt);
 	}
-
 	@Override
-	public boolean receiveClientEvent(int id, int arg)
+	protected void load(NBTTagCompound nbt)
 	{
-		if(id==0)
-		{
-			this.formed = arg==1;
-			this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-			return true;
-		}
-		return false;
-	}
-
-	@Override
-	public boolean canConnectEnergy(ForgeDirection from)
-	{
-		ForgeDirection fd = pos==1?ForgeDirection.SOUTH: pos==7?ForgeDirection.NORTH: pos==3?ForgeDirection.EAST: ForgeDirection.WEST;
-		return from==fd.getOpposite();
-	}
-
-	@Override
-	public int extractEnergy(ForgeDirection from, int maxExtract, boolean simulate)
-	{
-		TileEntityLightningRod master = master();
-		if(master!=null)
-			return master.energyStorage.extractEnergy(maxExtract, simulate);
-		return energyStorage.extractEnergy(maxExtract, simulate);
-	}
-
-	@Override
-	public int getEnergyStored(ForgeDirection from)
-	{
-		TileEntityLightningRod master = master();
-		if(master!=null)
-			return master.getEnergyStored(from);
-		return energyStorage.getEnergyStored();
-	}
-
-	@Override
-	public int getMaxEnergyStored(ForgeDirection from)
-	{
-		TileEntityLightningRod master = master();
-		if(master!=null)
-			return master.getMaxEnergyStored(from);
-		return energyStorage.getMaxEnergyStored();
-	}
-
-	@Override
-	public ItemStack getOriginalBlock()
-	{
-		return new ItemStack(IEContent.blockMetalMultiblocks,1,BlockMetalMultiblocks.META_lightningRod);
-	}
-	@Override
-	public float[] getBlockBounds()
-	{
-		return new float[]{0,0,0,1,1,1};
-	}
-
-	@Override
-	public void invalidate()
-	{
-		super.invalidate();
-
-		if(formed && !worldObj.isRemote)
-		{
-			TileEntityLightningRod master = master();
-			if(master==null)
-				master = this;
-			for(int l=-1;l<=1;l++)
-				for(int w=-1;w<=1;w++)
-				{
-					int xx = master.xCoord+w;
-					int yy = master.yCoord;
-					int zz = master.zCoord+l;
-
-					ItemStack s = null;
-					TileEntity te = worldObj.getTileEntity(xx, yy, zz);
-					if(te instanceof TileEntityLightningRod)
-					{
-						s = ((TileEntityLightningRod)te).getOriginalBlock();
-						((TileEntityLightningRod)te).formed=false;
-					}
-					if(xx==xCoord && yy==yCoord && zz==zCoord)
-						s = this.getOriginalBlock();
-					if(s!=null && Block.getBlockFromItem(s.getItem())!=null)
-					{
-						if(xx==xCoord && yy==yCoord && zz==zCoord)
-							worldObj.spawnEntityInWorld(new EntityItem(worldObj, xCoord+.5,yCoord+.5,zCoord+.5, s));
-						else
-						{
-							if(Block.getBlockFromItem(s.getItem())==IEContent.blockMetalMultiblocks)
-								worldObj.setBlockToAir(xx,yy,zz);
-							worldObj.setBlock(xx,yy,zz, Block.getBlockFromItem(s.getItem()), s.getItemDamage(), 0x3);
-							worldObj.addBlockEvent(xx, yy, zz, IEContent.blockMetalMultiblocks, 0, 0);
-						}
-					}
-				}
-		}
+		energyStorage.readFromNBT(nbt);
 	}
 }

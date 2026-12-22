@@ -114,7 +114,6 @@ public class Config
 		setBoolean("buildVillage", config.get("general", "Enable Village House", true, "Set this to false to prevent the engineer's village house from being generated").getBoolean());
 
         //adding option to disable autoreplacement for Graphit Electrodes
-        setBoolean("autoReplGElectrodes", config.get("general", "Replace Graphite Electrodes automaticly", false, "Set this to true to have the ability to create any automation for replacing Graphite Electrodes (Possible Inputs: On the Top of the Graphite Electrodes and on the left/right side of the Slag output.").getBoolean());
 
 		Calendar calendar = Calendar.getInstance();
 		setBoolean("christmas", calendar.get(2)+1==12);
@@ -150,11 +149,9 @@ public class Config
 
 		setInt("heater_consumption", config.get("machines", "Heater: RF per Heat", 8, "The RF per tick consumed to add one heat to a furnace. Creates up to 4 heat in the startup time and then 1 heat per tick to keep it running").getInt());
 		setInt("heater_speedupConsumption", config.get("machines", "Heater: Speedup", 24, "The RF per tick consumed to double the speed of the furnace. Only happens if furnace is at maximum heat.").getInt());
-		setInt("crusher_consumption", config.get("machines", "Crusher: Consumed", 120, "The RF per tick consumed by the Crusher. Will also directly influence the speed.").getInt());
 
 		setInt("excavator_consumption", config.get("machines", "Excavator: Consumed", 4096, "The RF per tick the Excavator will consume to dig").getInt());
 		setDouble("excavator_speed", config.get("machines", "Excavator: Speed", 1d, "The speed of the Excavator. Basically translates to how many degrees per tick it will turn.").getDouble());
-		setDouble("excavator_chance", config.get("machines", "Excavator: Chance", .05d, "The chance that the Excavator will not dig up an ore with the currently downward-facing bucket.").getDouble());
 		setBoolean("excavator_particles", config.get("machines", "Excavator: Particles", true, "Set this to false to disable the ridiculous amounts of particles the Excavator spawns").getBoolean());
 		setInt("excavator_depletion", config.get("machines", "Excavator: Mineral Depletion", 38400, "The maximum amount of yield one can get out of a chunk with the excavator. Set a number smaller than zero to make it infinite").getInt());
 		setInt("excavator_depletion_days", getInt("excavator_depletion")*45/24000);
@@ -174,7 +171,6 @@ public class Config
 		setBoolean("pump_infiniteWater", config.get("machines", "Fluid Pump: Infinite Water", true, "Set this to false to disable the fluid pump being able to draw infinite water from sources").getBoolean());
 		setBoolean("pump_placeCobble", config.get("machines", "Fluid Pump: Cobble", true, "If this is set to true (default) the pump will replace fluids it picks up with cobblestone in order to reduce lag caused by flowing fluids.").getBoolean());
 		setInt("assembler_consumption", config.get("machines", "Assembler: Consumed", 80, "The RF the Assembler will consume to craft an item from a recipe").getInt());
-		setInt("bottlingMachine_consumption", config.get("machines", "Bottling: Consumed", 8, "The RF the Bottling Machine will consume per tick, when filling items").getInt());
 		setInt("charger_consumption", config.get("machines", "ChargingStation: Charge", 256, "The RF per tick the Charging Station can insert into an item. It goes faster while more than this is being supplied").getInt());
 		setInt("preheater_consumption", config.get("machines", "BlastFurnacePreheater: Charge", 32, "The RF per tick the Blast Furnace Preheater will consume to speed up the Blast Furnace").getInt());
 		setInt("gardenCloche_consumption", config.get("machines", "Garden Cloche: Consumed", 8, "The RF per tick consumed by the Garden Cloche while growing plants").getInt());

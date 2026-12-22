@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.TreeSet;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonElement;
@@ -70,6 +71,20 @@ public class CanonNames
 	{
 		String name = items.get(canonicalName);
 		return name==null?null: stack(name);
+	}
+
+	/** @return one of each item whose canonical name matches */
+	public List<ItemStack> itemsLike(String regex)
+	{
+		List<ItemStack> found = new ArrayList<ItemStack>();
+		for(String name : new TreeSet<String>(items.keySet()))
+			if(name.matches(regex))
+			{
+				ItemStack stack = item(name);
+				if(stack!=null)
+					found.add(stack);
+			}
+		return found;
 	}
 
 	/** @return the canonical name of one of our items, or null */

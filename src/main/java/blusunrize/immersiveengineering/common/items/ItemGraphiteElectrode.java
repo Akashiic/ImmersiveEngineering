@@ -75,8 +75,11 @@ public class ItemGraphiteElectrode extends ItemIEBase
 	{
 		ItemNBTHelper.setInt(stack, "graphDmg", damage);
 	}
-	public void damage(ItemStack s, int dmg)
+	/** @return whether it is used up */
+	public boolean damage(ItemStack stack, int damage)
 	{
-		ItemNBTHelper.setInt(s, "graphDmg", dmg+ItemNBTHelper.getInt(s, "graphDmg"));
+		int total = ItemNBTHelper.getInt(stack, "graphDmg")+damage;
+		ItemNBTHelper.setInt(stack, "graphDmg", total);
+		return total>=electrodeMaxDamage;
 	}
 }

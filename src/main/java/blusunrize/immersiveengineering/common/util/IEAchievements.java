@@ -16,7 +16,6 @@ import net.minecraftforge.common.AchievementPage;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import blusunrize.immersiveengineering.common.items.ItemDrill;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
@@ -75,11 +74,11 @@ public class IEAchievements
 		placeFloodlight = new AchievementIE("placeFloodlight", -2, 4, new ItemStack(IEContent.blockMetalDevice2,1,4), openManual).setPlacement();
 		
 		mbImprovedBlastFurnace = new AchievementIE("mbImprovedBlastFurnace", 6, -4, new ItemStack(IEMultiblocks.ADVANCED_BLAST_FURNACE.getBlock()), makeSteel).setSpecial();
-		mbSilo = new AchievementIE("mbSilo", 6, -3, new ItemStack(IEContent.blockMetalMultiblocks,1,BlockMetalMultiblocks.META_silo), craftHammer).setSpecial();
+		mbSilo = new AchievementIE("mbSilo", 6, -3, new ItemStack(IEMultiblocks.SILO.getBlock()), craftHammer).setSpecial();
 		mbCrusher = new AchievementIE("mbCrusher", 6, -2, new ItemStack(IEMultiblocks.CRUSHER.getBlock()), craftHammer).setSpecial();
 		mbDieselGen = new AchievementIE("mbDieselGen", 6, -1, new ItemStack(IEMultiblocks.DIESEL_GENERATOR.getBlock()), craftHammer).setSpecial();
-		mbExcavator = new AchievementIE("mbExcavator", 6, 0, new ItemStack(IEContent.blockMetalMultiblocks,1,BlockMetalMultiblocks.META_excavator), craftHammer).setSpecial();
-		mbArcFurnace = new AchievementIE("mbArcFurnace", 6, 1, new ItemStack(IEContent.blockMetalMultiblocks,1,BlockMetalMultiblocks.META_arcFurnace), craftHammer).setSpecial();
+		mbExcavator = new AchievementIE("mbExcavator", 6, 0, new ItemStack(IEMultiblocks.EXCAVATOR.getBlock()), craftHammer).setSpecial();
+		mbArcFurnace = new AchievementIE("mbArcFurnace", 6, 1, new ItemStack(IEMultiblocks.ARC_FURNACE.getBlock()), craftHammer).setSpecial();
 		
 		craftWorkbench = new AchievementIE("craftWorkbench", 2, -4, new ItemStack(IEContent.blockWoodenDevice,1,5), makeSteel).setNormalCrafting();
 		

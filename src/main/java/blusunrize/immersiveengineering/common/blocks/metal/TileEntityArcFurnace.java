@@ -1,785 +1,418 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
+import java.util.List;
+import java.util.Random;
+import java.util.function.Function;
 
-import blusunrize.immersiveengineering.ImmersiveEngineering;
-import blusunrize.immersiveengineering.api.ApiUtils;
-import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockArcFurnace;
-import blusunrize.immersiveengineering.common.items.ItemGraphiteElectrode;
-import blusunrize.immersiveengineering.common.util.Utils;
-import cofh.api.energy.EnergyStorage;
-import cofh.api.energy.IEnergyReceiver;
-import cpw.mods.fml.common.FMLCommonHandler;
+import cofh.api.energy.IEnergyStorage;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.block.Block;
-import net.minecraft.entity.item.EntityItem;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.AxisAlignedBB;
-import net.minecraftforge.common.util.ForgeDirection;
-import net.minecraftforge.oredict.OreDictionary;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.Vec3;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
+import blusunrize.immersiveengineering.api.crafting.MultiblockRecipe;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.AveragingEnergyStorage;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Cell;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Face;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.ItemPort;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MultiblockTemplate;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.RedstoneControl;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.SlotInventory;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.process.MachineProcess;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.process.MachineProcessor;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.process.ProcessContext;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.process.ProcessInMachine;
+import blusunrize.immersiveengineering.common.gui.ContainerArcFurnace;
+import blusunrize.immersiveengineering.common.items.ItemGraphiteElectrode;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.Utils;
 
-public class TileEntityArcFurnace extends TileEntityMultiblockPart implements IEnergyReceiver, ISidedInventory
+public class TileEntityArcFurnace extends TileEntityMachine implements ProcessContext<ArcFurnaceRecipe>
 {
-	public int facing = 3;
-	public EnergyStorage energyStorage = new EnergyStorage(64000);
-	public ItemStack[] inventory = new ItemStack[26];
-	public int[] process = new int[12];
-	public int[] processMax = new int[12];
-	public boolean active = false;
-	public boolean[] electrodes = new boolean[3];
-	@SideOnly(Side.CLIENT)
+	public static final int INPUTS = 12;
+	public static final int FIRST_ADDITIVE = 12;
+	public static final int ADDITIVES = 4;
+	public static final int FIRST_OUTPUT = 16;
+	public static final int SLAG = 22;
+	public static final int FIRST_ELECTRODE = 23;
+	private static final int[] OUTPUTS = {16, 17, 18, 19, 20, 21};
+	private static final Cell REDSTONE = new Cell(0, 1, 4);
+	private static final Cell ELECTRODES_COMPARATOR = new Cell(2, 4, 2);
+	private static final Cell INPUT_HOLE = new Cell(1, 3, 2);
+	private static final Cell ADDITIVE_HOLE = new Cell(3, 3, 2);
+	private static final Cell MAIN_OUTPUT = new Cell(2, 0, 4);
+	private static final Cell SLAG_OUTPUT = new Cell(2, 0, 0);
+	private static final Cell[] COMPARATORS = {REDSTONE, ELECTRODES_COMPARATOR};
+	private static final double[][] ELECTRODE_TIPS = {{2.5, 3.9, 2.75}, {2.125, 3.9, 2.25}, {2.875, 3.9, 2.25}};
+
+	public final AveragingEnergyStorage energyStorage = new AveragingEnergyStorage(64000);
+	public final SlotInventory inventory = new SlotInventory(this, 26);
+	public final MachineProcessor<ArcFurnaceRecipe, Process> processor = new MachineProcessor<ArcFurnaceRecipe, Process>(
+			this, 12, 0, 12, Process::new, id -> MultiblockRecipe.findById(ArcFurnaceRecipe.recipeList, id)).onQueueChange(this::sync);
+	public final RedstoneControl redstone = new RedstoneControl(this, REDSTONE);
+	private final ItemPort inputPort = new InputPort(inventory);
+	private final ItemPort additivePort = ItemPort.Slots.input(inventory, FIRST_ADDITIVE, ADDITIVES);
+	private final ItemPort outputPort = ItemPort.Slots.output(inventory, FIRST_OUTPUT, OUTPUTS.length);
+	private final ItemPort slagPort = ItemPort.Slots.output(inventory, SLAG, 1);
+	public boolean active;
+	/** One bit for each */
+	public int electrodes;
+	private int queueSize;
+	/** For how many ticks something still runs out */
 	public int pouringMetal;
-	public boolean computerControlled;
-	public boolean computerOn;
-    public boolean autoReplGElectrodes = Config.getBoolean("autoReplGElectrodes");
+	/** For the GUI: slot and height of the bar, in turns */
+	public int[] progress = {};
+	/** For the GUI: how far each of the processes is, in thousandths */
+	public int[] progressInDetail = {};
 
-	@Override
-	public TileEntityArcFurnace master()
+	/** Remembers what the random parts of its outputs are */
+	public static class Process extends ProcessInMachine<ArcFurnaceRecipe>
 	{
-		if(offset[0]==0&&offset[1]==0&&offset[2]==0)
-			return null;
-		TileEntity te = worldObj.getTileEntity(xCoord-offset[0], yCoord-offset[1], zCoord-offset[2]);
-		return te instanceof TileEntityArcFurnace?(TileEntityArcFurnace)te : null;
-	}
+		private final long seed;
 
-	@Override
-	public ItemStack getOriginalBlock()
-	{
-		if(pos<0)
-			return null;
-		ItemStack s = MultiblockArcFurnace.instance.getStructureManual()[pos/25][pos%5][pos%25/5];
-		return s!=null?s.copy():null;
-	}
-
-	@Override
-	public void updateEntity()
-	{
-		if(!formed || pos!=62)
-			return;
-
-		if(worldObj.isRemote)
+		public Process(ArcFurnaceRecipe recipe, long seed, int... inputSlots)
 		{
-			if(pouringMetal>0)
-				pouringMetal--;
-			if(active)
-				for(int i=0; i<4; i++)
-				{
-					if(worldObj.rand.nextInt(6)==0)
-						ImmersiveEngineering.proxy.spawnSparkFX(worldObj, xCoord+.5+(facing==4?-.25:facing==5?.25:0),yCoord+2,zCoord+.5+(facing==2?-.25:facing==3?.25:0), worldObj.rand.nextFloat()*.05-.025, .025, worldObj.rand.nextFloat()*.05-.025);
-					if(worldObj.rand.nextInt(6)==0)
-						ImmersiveEngineering.proxy.spawnSparkFX(worldObj, xCoord+.5+(facing==4?.25:facing==5?-.25:.25),yCoord+2,zCoord+.5+(facing==2?.25:facing==3?-.25:-.25), worldObj.rand.nextFloat()*.05-.025, .025, worldObj.rand.nextFloat()*.05-.025);
-					if(worldObj.rand.nextInt(6)==0)
-						ImmersiveEngineering.proxy.spawnSparkFX(worldObj, xCoord+.5+(facing==4?.25:facing==5?-.25:-.25),yCoord+2,zCoord+.5+(facing==2?.25:facing==3?-.25:.25), worldObj.rand.nextFloat()*.05-.025, .025, worldObj.rand.nextFloat()*.05-.025);
-				}
-			return;
+			super(recipe, inputSlots);
+			this.seed = seed;
 		}
-		boolean update = false;
-		//this is ignored if update is false
-		boolean updateClient = true;
+		public Process(Function<String, ArcFurnaceRecipe> recipes, NBTTagCompound nbt)
+		{
+			super(recipes, nbt);
+			this.seed = nbt.getLong("seed");
+		}
+		@Override
+		public void save(NBTTagCompound nbt)
+		{
+			super.save(nbt);
+			nbt.setLong("seed", seed);
+		}
+		@Override
+		protected List<ItemStack> getItemOutputs(ProcessContext<ArcFurnaceRecipe> context)
+		{
+			ItemStack[] stacks = context.getInventory().stacks;
+			ItemStack[] additives = new ItemStack[ADDITIVES];
+			for(int i=0; i<ADDITIVES; i++)
+				additives[i] = stacks[FIRST_ADDITIVE+i];
+			return recipe.generateActualOutput(stacks[inputSlots[0]], additives, seed);
+		}
+	}
+	/** Spreads items over all slots first, so that more of them melt at once */
+	private static class InputPort extends ItemPort.Slots
+	{
+		private InputPort(SlotInventory inventory)
+		{
+			super(inventory, 0, INPUTS, true, false);
+		}
+		private int findSlot(ItemStack stack)
+		{
+			int best = -1;
+			for(int i=0; i<size(); i++)
+			{
+				ItemStack here = get(i);
+				if(here==null)
+					return i;
+				if(areSame(here, stack)&&here.stackSize<here.getMaxStackSize()&&(best<0||here.stackSize<get(best).stackSize))
+					best = i;
+			}
+			return best;
+		}
+		@Override
+		public ItemStack insert(int slot, ItemStack stack, boolean simulate)
+		{
+			return stack==null||slot!=findSlot(stack)?stack: super.insert(slot, stack, simulate);
+		}
+		@Override
+		public ItemStack insert(ItemStack stack, boolean simulate)
+		{
+			if(stack==null)
+				return null;
+			if(simulate)
+				return super.insert(stack, true);
+			int slot;
+			while(stack!=null&&(slot = findSlot(stack))>=0)
+				stack = super.insert(slot, stack, false);
+			return stack;
+		}
+	}
 
-		boolean hasElectrodes = true;
+	@Override
+	public MultiblockTemplate getTemplate()
+	{
+		return IEMultiblocks.ARC_FURNACE;
+	}
+
+	@Override
+	protected void tickServer()
+	{
+		if(pouringMetal>0)
+			pouringMetal--;
+		boolean canWork = redstone.isEnabled();
+		boolean ticked = processor.tick(this, canWork);
+		int electrodesNow = 0;
+		for(int i=0; i<3; i++)
+			if(inventory.stacks[FIRST_ELECTRODE+i]!=null)
+				electrodesNow |= 1<<i;
+		if(ticked!=active||electrodesNow!=electrodes)
+		{
+			active = ticked;
+			electrodes = electrodesNow;
+			sync();
+		}
+		if(!canWork||energyStorage.getEnergyStored()<=0)
+			return;
+		if(ticked)
+			for(int i=FIRST_ELECTRODE; i<FIRST_ELECTRODE+3; i++)
+				if(inventory.stacks[i]!=null&&inventory.stacks[i].getItem() instanceof ItemGraphiteElectrode&&((ItemGraphiteElectrode)inventory.stacks[i].getItem()).damage(inventory.stacks[i], 1))
+					inventory.stacks[i] = null;
+		if(processor.getQueueSize()<processor.getMaxQueueSize())
+			startProcesses();
+		if(isTurn(8))
+			putOut();
+		if(ticked&&worldObj.rand.nextInt(10)==0)
+		{
+			Vec3 place = toWorld(1.5, 1.5, 1.5);
+			worldObj.playSoundEffect(place.xCoord, place.yCoord, place.zCoord, "ambient.weather.thunder", .6f+worldObj.rand.nextFloat()*.4f, 1);
+		}
+	}
+	private void startProcesses()
+	{
+		int[] used = new int[FIRST_ADDITIVE+ADDITIVES];
+		for(Process process : processor.getQueue())
+		{
+			int[] amounts = process.getInputAmounts();
+			if(amounts!=null)
+				for(int i=0; i<process.inputSlots.length; i++)
+					used[process.inputSlots[i]] += amounts[i];
+		}
+		ItemStack[] additives = new ItemStack[ADDITIVES];
+		for(int i=0; i<ADDITIVES; i++)
+			if(inventory.stacks[FIRST_ADDITIVE+i]!=null&&inventory.stacks[FIRST_ADDITIVE+i].stackSize>used[FIRST_ADDITIVE+i])
+			{
+				additives[i] = inventory.stacks[FIRST_ADDITIVE+i].copy();
+				additives[i].stackSize -= used[FIRST_ADDITIVE+i];
+			}
+		for(int slot=0; slot<INPUTS; slot++)
+		{
+			if(used[slot]>0||inventory.stacks[slot]==null)
+				continue;
+			ArcFurnaceRecipe recipe = ArcFurnaceRecipe.findRecipe(inventory.stacks[slot], additives);
+			if(recipe==null)
+				continue;
+			Process process = new Process(recipe, worldObj.rand.nextLong(), slot, FIRST_ADDITIVE, FIRST_ADDITIVE+1, FIRST_ADDITIVE+2, FIRST_ADDITIVE+3);
+			if(processor.add(process, false, false))
+			{
+				int[] taken = recipe.getConsumedAdditives(additives, true);
+				process.inputAmounts(recipe.getItemInputs().get(0).inputSize, taken[0], taken[1], taken[2], taken[3]);
+			}
+		}
+	}
+	private void putOut()
+	{
+		for(int slot : OUTPUTS)
+			putOut(slot, 1, new Cell(2, 0, 5), Face.FRONT);
+		putOut(SLAG, 16, new Cell(2, 0, -1), Face.BACK);
+	}
+	private void putOut(int slot, int amount, Cell target, Face side)
+	{
+		ItemStack stack = inventory.stacks[slot];
+		if(stack==null||!(getTile(target) instanceof IInventory))
+			return;
+		int out = Math.min(stack.stackSize, amount);
+		ItemStack rest = insertInto(Utils.copyStackWithAmount(stack, out), target, side);
+		inventory.decrStackSize(slot, out-(rest==null?0: rest.stackSize));
+		if(inventory.stacks[slot]!=null&&inventory.stacks[slot].stackSize<=0)
+			inventory.stacks[slot] = null;
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	protected void tickClient()
+	{
+		if(pouringMetal>0)
+			pouringMetal--;
+		ImmersiveEngineering.proxy.handleMachineSound("arc_furnace", this, active, .375f, 2.5, 3, 2.5);
+		if(!active)
+			return;
+		Random random = worldObj.rand;
+		for(int i=0; i<Math.max(1, queueSize*.51); i++)
+		{
+			if(random.nextInt(6)==0)
+				for(double[] tip : ELECTRODE_TIPS)
+				{
+					Vec3 place = toWorld(tip[0], tip[1], tip[2]);
+					for(int j=1; j<3; j++)
+						ImmersiveEngineering.proxy.spawnSparkFX(worldObj, place.xCoord, place.yCoord, place.zCoord, spread(.025), .025*j, spread(.025));
+				}
+			Vec3 place = toWorld(2.5, 3.9, 2.5);
+			ImmersiveEngineering.proxy.spawnChimneySmoke(worldObj, place.xCoord, place.yCoord, place.zCoord, spread(.009375), .0625, spread(.009375));
+		}
+	}
+	private double spread(double max)
+	{
+		return (worldObj.rand.nextDouble()*2-1)*max;
+	}
+
+	//Processes
+
+	@Override
+	public AveragingEnergyStorage getEnergy()
+	{
+		return energyStorage;
+	}
+	@Override
+	public SlotInventory getInventory()
+	{
+		return inventory;
+	}
+	@Override
+	public int[] getOutputSlots()
+	{
+		return OUTPUTS;
+	}
+	@Override
+	public boolean additionalCanProcessCheck(MachineProcess<ArcFurnaceRecipe> process)
+	{
+		for(int i=0; i<3; i++)
+			if(inventory.stacks[FIRST_ELECTRODE+i]==null)
+				return false;
+		ItemStack slag = process.recipe.slag;
+		ItemStack here = inventory.stacks[SLAG];
+		return slag==null||here==null||ItemPort.areSame(slag, here)&&slag.stackSize+here.stackSize<=64;
+	}
+	@Override
+	public void onProcessFinish(MachineProcess<ArcFurnaceRecipe> process)
+	{
+		pouringMetal = 40;
+		ItemStack slag = process.recipe.slag;
+		if(slag==null)
+			return;
+		slag = slag.copy();
+		if(inventory.stacks[SLAG]!=null)
+			slag.stackSize += inventory.stacks[SLAG].stackSize;
+		inventory.stacks[SLAG] = slag;
+	}
+
+	//What is at which block
+
+	@Override
+	protected IEnergyStorage getEnergyPort(Cell cell, Face side)
+	{
+		return cell.isBetween(1, 1, 0, 3, 1, 0)&&(side==null||side==Face.FRONT)?energyStorage: null;
+	}
+	@Override
+	protected ItemPort getItemPort(Cell cell, Face side)
+	{
+		if(cell.equals(INPUT_HOLE))
+			return inputPort;
+		if(cell.equals(ADDITIVE_HOLE))
+			return additivePort;
+		if(cell.equals(MAIN_OUTPUT)&&side==Face.BACK)
+			return outputPort;
+		return cell.equals(SLAG_OUTPUT)&&side==Face.FRONT?slagPort: null;
+	}
+	@Override
+	protected RedstoneControl getRedstoneControl()
+	{
+		return redstone;
+	}
+	@Override
+	protected Cell[] getComparatorCells()
+	{
+		return COMPARATORS;
+	}
+	@Override
+	protected int getComparatorValue(Cell cell)
+	{
+		if(cell.equals(REDSTONE))
+			return inventory.getComparatorValue(0, INPUTS);
+		double least = 1;
 		for(int i=0; i<3; i++)
 		{
-			boolean b = this.getStackInSlot(23+i)!=null;
-			if(electrodes[i]!=b)
-				update = true;
-			electrodes[i] = b;
-			if(!electrodes[i])
-			{
-				hasElectrodes = false;
-				if(active)
-				{
-					active = false;
-					update = true;
-				}
-			}
+			ItemStack electrode = inventory.stacks[FIRST_ELECTRODE+i];
+			least = Math.min(least, electrode==null?0: 1-electrode.getItem().getDurabilityForDisplay(electrode));
 		}
-		boolean enabled;
-		if (computerControlled)
-			enabled = computerOn;
-		else
-			enabled = !worldObj.isBlockIndirectlyGettingPowered(xCoord+(facing==4?-2:facing==5?2:facing==(mirrored?2:3)?-2:2), yCoord-1, zCoord+(facing==2?-2:facing==3?2:facing==(mirrored?5:4)?-2:2));
-		if(!enabled)
-		{
-			if(active)
-			{
-				active = false;
-				update = true;
-			}
-		}
-		else
-		{
-			if(hasElectrodes)
-			{
-				ItemStack[] additives = new ItemStack[4];
-				for(int i=0; i<4; i++)
-					additives[i] = (inventory[12+i]!=null?inventory[12+i].copy():null);
-				boolean damageElectrodes = false;
-				boolean allEmpty = true;
-				for(int i=0; i<12; i++)
-				{
-					ArcFurnaceRecipe recipe = ArcFurnaceRecipe.findRecipe(this.getStackInSlot(i), additives);
-					if(recipe!=null)
-					{
-						int inputSize = ApiUtils.getInputSize(recipe.input);
-						if (this.getStackInSlot(i).stackSize<inputSize)
-							continue;
-						int[] outputSlots = null;
-						ItemStack[] outUpToNow = new ItemStack[6];
-						ItemStack[] outputs = recipe.getOutputs(this.getStackInSlot(i),additives);
-						if(outputs!=null && outputs.length>0)
-						{
-							boolean spaceForOutput = true;
-							outputSlots = new int[outputs.length];
-							for(int iOut=0; iOut<outputs.length; iOut++)
-							{
-								outputSlots[iOut] = -1;
-								ItemStack out = outputs[iOut];
-								boolean b0 = false;
-								for(int j=16; j<22; j++)
-								{
-									int outSize = out.stackSize;
-									int maxSize = out.getMaxStackSize(); 
-									if (inventory[j]!=null)
-									{
-										outSize+=inventory[j].stackSize;
-										maxSize = Math.min(maxSize, inventory[j].getMaxStackSize());
-									}
-									if (outUpToNow[j-16]!=null)
-									{
-										outSize+=outUpToNow[j-16].stackSize;
-										maxSize = Math.min(maxSize, outUpToNow[j-16].getMaxStackSize());
-									}
-									boolean matches = true;
-									if (inventory[j]!=null&&!OreDictionary.itemMatches(inventory[j],out,false))
-										matches = false;
-									else if (outUpToNow[j-16]!=null&&!OreDictionary.itemMatches(outUpToNow[j-16],out,false))
-										matches = false;
-									if(matches && outSize<=maxSize)
-									{
-										b0 = true;
-										outputSlots[iOut] = j;
-										if (outUpToNow[j-16]==null)
-											outUpToNow[j-16] = out.copy();
-										else
-											outUpToNow[j-16].stackSize+=out.stackSize;
-										break;
-									}
-								}
-								if(!b0)
-								{
-									spaceForOutput = false;
-									break;
-								}
-							}
-							if(!spaceForOutput)
-								continue;
-						}
-						else
-							continue;
-						if(recipe.slag!=null && !(inventory[22]==null || (OreDictionary.itemMatches(inventory[22],recipe.slag,false) && inventory[22].stackSize+recipe.slag.stackSize<=inventory[22].getMaxStackSize()) ))
-							continue;
-
-
-
-						if(processMax[i]!=recipe.time)
-						{
-							processMax[i]=recipe.time;
-							process[i]=0;
-							update = true;
-						}
-						else
-						{
-							int energy = recipe.energyPerTick;
-							if(this.energyStorage.extractEnergy(energy, true)>=energy)
-							{
-								this.energyStorage.extractEnergy(energy, false);
-								process[i]++;
-								damageElectrodes=true;
-								if(!active)
-									active = true;
-								if (process[i]<processMax[i])
-									allEmpty = false;
-							}
-							if(process[i]>=processMax[i])
-							{
-								this.decrStackSize(i, inputSize);
-								for(Object add : recipe.additives)
-								{
-									int takenAdd = 	ApiUtils.getInputSize(add);
-									for(int j=12; j<16; j++)
-										if(this.getStackInSlot(j)!=null && ApiUtils.stackMatchesObject(this.getStackInSlot(j), add))
-										{
-											int t = Math.min(takenAdd, this.getStackInSlot(j).stackSize);
-											this.decrStackSize(j, t);
-											takenAdd -= t;
-											if(takenAdd<=0)
-												break;
-										}
-								}
-
-								processMax[i]=0;
-								process[i]=0;
-								for(int iOut=0; iOut<outputs.length; iOut++)
-									if(outputs[iOut]!=null && outputSlots[iOut]!=-1)
-									{
-										int outputSlot = outputSlots[iOut];
-										synchronized (inventory) {
-											if (inventory[outputSlot] != null)
-												inventory[outputSlot].stackSize += outputs[iOut].stackSize;
-											else if (inventory[outputSlot] == null)
-												inventory[outputSlot] = outputs[iOut].copy();
-										}
-										worldObj.addBlockEvent(xCoord,yCoord,zCoord, this.getBlockType(), 0,40);
-									}
-								if(recipe.slag!=null)
-								{
-									synchronized (inventory) {
-										if (inventory[22] != null)
-											inventory[22].stackSize += recipe.slag.stackSize;
-										else if (inventory[22] == null)
-											inventory[22] = recipe.slag.copy();
-									}
-								}
-								for(int i2=0; i2<4; i2++)
-									additives[i2] = (inventory[12+i2]!=null?inventory[12+i2].copy():null);
-								recipe = ArcFurnaceRecipe.findRecipe(inventory[i], additives);
-								if (recipe!=null) {
-									allEmpty = false;
-									processMax[i] = recipe.time;
-								}
-							}
-							update = true;
-							updateClient = false;
-						}
-
-					}
-					else if(process[i]>0)
-						process[i]=0;
-				}
-				if (allEmpty&&active)
-				{
-					active = false;
-					update = true;
-					updateClient = true;
-				}
-				if(damageElectrodes)
-				{
-					for(int i=23; i<26; i++)
-					{
-						ItemStack electrode = getStackInSlot(i);
-						if (electrode.getItem() instanceof ItemGraphiteElectrode)
-						{
-							ItemGraphiteElectrode elec = (ItemGraphiteElectrode) electrode.getItem();
-							elec.damage(electrode, 1);
-							if (elec.getDurabilityForDisplay(electrode)>=1)
-							{
-								this.setInventorySlotContents(i, null);
-								updateClient = true;
-								update = true;
-							}
-						}
-					}
-				}
-				else if(active)
-				{
-					active = false;
-					update = true;
-				}
-			}
-
-			if(worldObj.getTotalWorldTime()%8==0)
-			{
-				TileEntity inventoryFront = this.worldObj.getTileEntity(xCoord+(facing==4?-3:facing==5?3:0),yCoord-2,zCoord+(facing==2?-3:facing==3?3:0));
-				for(int j=16; j<22; j++)
-					if(this.getStackInSlot(j)!=null)
-					{
-						ItemStack stack = Utils.copyStackWithAmount(this.getStackInSlot(j),1);
-						if((inventoryFront instanceof ISidedInventory && ((ISidedInventory)inventoryFront).getAccessibleSlotsFromSide(ForgeDirection.OPPOSITES[facing]).length>0)
-								||(inventoryFront instanceof IInventory && ((IInventory)inventoryFront).getSizeInventory()>0))
-							stack = Utils.insertStackIntoInventory((IInventory)inventoryFront, stack, ForgeDirection.OPPOSITES[facing]);
-						if(stack==null)
-						{
-							this.decrStackSize(j, 1);
-							break;
-						}
-					}
-				TileEntity inventoryBack = this.worldObj.getTileEntity(xCoord+(facing==4?3:facing==5?-3:0),yCoord-2,zCoord+(facing==2?3:facing==3?-3:0));
-				if(this.getStackInSlot(22)!=null)
-				{
-					ItemStack stack = Utils.copyStackWithAmount(this.getStackInSlot(22),1);
-					if((inventoryBack instanceof ISidedInventory && ((ISidedInventory)inventoryBack).getAccessibleSlotsFromSide(ForgeDirection.OPPOSITES[facing]).length>0)
-							||(inventoryBack instanceof IInventory && ((IInventory)inventoryBack).getSizeInventory()>0))
-						stack = Utils.insertStackIntoInventory((IInventory)inventoryBack, stack, facing);
-					if(stack==null)
-						this.decrStackSize(22,1);
-				}
-			}
-		}
-
-		if(update)
-		{
-			this.markDirty();
-			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-			if (updateClient)
-				worldObj.addBlockEvent(xCoord, yCoord, zCoord, getBlockType(), -1, -1);
-		}
-	}
-
-	@Override
-	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
-	{
-		super.readCustomNBT(nbt, descPacket);
-		facing = nbt.getInteger("facing");
-		energyStorage.readFromNBT(nbt);
-		process = nbt.getIntArray("process");
-		if(process==null || process.length<12)
-			process = new int[12];
-		processMax = nbt.getIntArray("processMax");
-		if(processMax==null || processMax.length<12)
-			processMax = new int[12];
-		active = nbt.getBoolean("active");
-		for(int i=0; i<electrodes.length; i++)
-			electrodes[i] = nbt.getBoolean("electrodes"+i);
-
-		if(!descPacket)
-			inventory = Utils.readInventory(nbt.getTagList("inventory", 10), 26);
+		return MathHelper.ceiling_double_int(Math.max(least, 0)*15);
 	}
 	@Override
-	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	protected int getGuiId()
 	{
-		super.writeCustomNBT(nbt, descPacket);
-		nbt.setInteger("facing", facing);
-		energyStorage.writeToNBT(nbt);
-		nbt.setIntArray("process", process);
-		nbt.setIntArray("processMax", processMax);
+		return Lib.GUIID_ArcFurnace;
+	}
+	@Override
+	public Container createContainer(InventoryPlayer player)
+	{
+		return new ContainerArcFurnace(player, this);
+	}
+	@Override
+	protected void addDrops(List<ItemStack> drops)
+	{
+		inventory.addDrops(drops);
+	}
+
+	//Saving
+
+	@Override
+	protected void save(NBTTagCompound nbt)
+	{
+		nbt.setTag("energy", energyStorage.save());
+		nbt.setTag("inventory", inventory.save());
+		nbt.setTag("processor", processor.save());
+		redstone.save(nbt);
+	}
+	@Override
+	protected void load(NBTTagCompound nbt)
+	{
+		energyStorage.load(nbt.getCompoundTag("energy"));
+		inventory.load(nbt.getTagList("inventory", 10));
+		processor.load(nbt.getTagList("processor", 10));
+		redstone.load(nbt);
+	}
+	@Override
+	protected void writeSync(NBTTagCompound nbt)
+	{
+		nbt.setByte("electrodes", (byte)electrodes);
 		nbt.setBoolean("active", active);
-		for(int i=0; i<electrodes.length; i++)
-			nbt.setBoolean("electrodes"+i, electrodes[i]);
-
-		if(!descPacket)
-			nbt.setTag("inventory", Utils.writeInventory(inventory));
+		nbt.setInteger("pouringMetal", pouringMetal);
+		nbt.setInteger("queueSize", processor.getQueueSize());
 	}
-
 	@Override
-	public boolean receiveClientEvent(int id, int arg)
+	protected void readSync(NBTTagCompound nbt)
 	{
-		if ((id==-1||id==255)&&worldObj.isRemote)
+		electrodes = nbt.getByte("electrodes");
+		active = nbt.getBoolean("active");
+		pouringMetal = nbt.getInteger("pouringMetal");
+		queueSize = nbt.getInteger("queueSize");
+	}
+	@Override
+	public void writeGui(NBTTagCompound nbt)
+	{
+		nbt.setInteger("energy", energyStorage.getEnergyStored());
+		int[] bars = new int[processor.getQueueSize()*2];
+		int[] details = new int[processor.getQueueSize()];
+		for(int i=0; i<details.length; i++)
 		{
-			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-			return true;
+			Process process = processor.getQueue().get(i);
+			float done = process.processTick/(float)process.maxTicks;
+			bars[i*2] = process.inputSlots[0];
+			bars[i*2+1] = (int)Math.max(1, done*16);
+			details[i] = (int)(done*1000);
 		}
-		if(id==0 && FMLCommonHandler.instance().getEffectiveSide()==Side.CLIENT)
-			if(this.pouringMetal<=0)
-				this.pouringMetal=arg;
-		return true;
-	}
-
-	@SideOnly(Side.CLIENT)
-	private AxisAlignedBB renderAABB;
-	@Override
-	@SideOnly(Side.CLIENT)
-	public AxisAlignedBB getRenderBoundingBox()
-	{
-		if(renderAABB==null)
-			if(pos==62)
-				renderAABB = AxisAlignedBB.getBoundingBox(xCoord-2, yCoord-2, zCoord-2, xCoord+3, yCoord+3, zCoord+3);
-			else
-				renderAABB = AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord, yCoord, zCoord);
-		return renderAABB;
+		nbt.setIntArray("progress", bars);
+		nbt.setIntArray("details", details);
 	}
 	@Override
-	@SideOnly(Side.CLIENT)
-	public double getMaxRenderDistanceSquared()
+	public void readGui(NBTTagCompound nbt)
 	{
-		return super.getMaxRenderDistanceSquared()*Config.getDouble("increasedTileRenderdistance");
-	}
-	@Override
-	public float[] getBlockBounds()
-	{
-		int fl = facing;
-		int fw = facing;
-		if(mirrored)
-			fw = ForgeDirection.OPPOSITES[fw];
-
-		if(pos<25)
-		{
-			if(pos==1||pos==3)
-				return new float[]{fl==4?.4375f:0,0,fl==2?.4375f:0, fl==5?.5625f:1,.5f,fl==3?.5625f:1};
-			else if(pos!=0 && pos!=2 && pos<20 && (pos>9?(pos%5!=0&&pos%5!=4):true))
-				return new float[]{0,0,0,1,.5f,1};
-		}
-		else if(pos==25)
-			return new float[]{fl==5?.5f:0,0,fl==3?.5f:0, fl==4?.5f:1,1,fl==2?.5f:1};
-		else if (pos==40||pos==44)
-		{
-			if (pos==44)
-				fl+=(fl%2==0?1:-1);
-			return new float[]{fl==3?.125f:(fl==2?.625f:0),.125f,fl==4?.125f:(fl==5?.625f:0), fl==2?.875f:(fl==3?.375f:1),0.375F,fl==5?.875f:(fl==4?.375f:1)};
-		}
-		else if(pos<50)
-		{
-			if(pos%5==0)
-				return new float[]{fw==3?.125f:0,0,fw==4?.125f:0, fw==2?.875f:1,pos%25/5==3?.5f:1,fw==5?.875f:1};
-			else if(pos%5==4)
-				return new float[]{fw==2?.125f:0,0,fw==5?.125f:0, fw==3?.875f:1,pos%25/5==3?.5f:1,fw==4?.875f:1};
-			else if (pos==43)
-				return new float[]{fl==4||fl==3?0:.125f, 0.5f,fl==2||fl==4?0:.125f, fl==5||fl==2?1:.875f,1,fl==3||fl==5?1:.875f};
-			else if (pos==41)
-				return new float[]{fl==3||fl==4?0:.125f, 0.5f,fl==2||fl==5?0:.125f, fl==2||fl==5?1:.875f,1,fl==4||fl==3?1:.875f};
-			else if (pos>48||pos<46)
-				return new float[]{0,.5f,0 ,1,1,1};
-		}
-		else if(pos<75)
-		{
-			if(pos==51)
-				return new float[]{fw==3?.5f:0,0,fw==4?.5f:0, fw==2?.5f:1,1,fw==5?.5f:1};
-			else if(pos==53)
-				return new float[]{fw==2?.5f:0,0,fw==5?.5f:0, fw==3?.5f:1,1,fw==4?.5f:1};
-			else if(pos==60)
-				return new float[]{fw==3?.125f:0,0,fw==4?.125f:0, fw==2?.875f:1,1,fw==5?.875f:1};
-			else if(pos==64)
-				return new float[]{fw==2?.375f:0,0,fw==5?.375f:0, fw==3?.625f:1,1,fw==4?.625f:1};
-			else if(pos==70)
-				return new float[]{fw==3?.5f:0,0,fw==4?.5f:0, fw==2?.5f:1,1,fw==5?.5f:1};
-			else if(pos==74)
-				return new float[]{fw==2?.5f:0,0,fw==5?.5f:0, fw==3?.5f:1,1,fw==4?.5f:1};
-			else
-				return new float[]{0,0,0,1,1,1};
-		}
-		else if(pos==112)
-			return new float[]{fl==4?.0625f:0,0,fl==2?.0625f:0, fl==5?.9375f:1,1,fl==3?.9375f:1};
-		else if(pos==117)
-			return new float[]{0,.6875f,0,1,1,1};
-		else if(pos%25/5==4)
-		{
-			if(pos%5==1)
-				return new float[]{fw==3?.5f:0,0,fw==4?.5f:0, fw==2?.5f:1,1,fw==5?.5f:1};
-			else if(pos%5==2)
-				return new float[]{fl==5?.25f:0,0,fl==3?.25f:0, fl==4?.75f:1,1,fl==2?.75f:1};
-			else if(pos%5==3)
-				return new float[]{fw==2?.5f:0,0,fw==5?.5f:0, fw==3?.5f:1,1,fw==4?.5f:1};
-		}
-		return new float[]{0,0,0,1,1,1};
-	}
-
-	@Override
-	public void invalidate()
-	{
-		super.invalidate();
-
-		if(formed && !worldObj.isRemote)
-		{
-			int f = facing;
-			TileEntity master = master();
-			if(master==null)
-				master = this;
-
-			int startX = master.xCoord;
-			int startY = master.yCoord;
-			int startZ = master.zCoord;
-
-			for(int h=-2;h<=2;h++)
-				for(int l=-2;l<=2;l++)
-					for(int w=-2;w<=2;w++)
-					{
-						int xx = (f==4?l: f==5?-l: f==2?-w : w);
-						int yy = h;
-						int zz = (f==2?l: f==3?-l: f==5?-w : w);
-
-						ItemStack s = null;
-						TileEntity te = worldObj.getTileEntity(startX+xx,startY+yy,startZ+zz);
-						if(te instanceof TileEntityArcFurnace)
-						{
-							s = ((TileEntityArcFurnace)te).getOriginalBlock();
-							((TileEntityArcFurnace)te).formed=false;
-						}
-						if(startX+xx==xCoord && startY+yy==yCoord && startZ+zz==zCoord)
-							s = this.getOriginalBlock();
-						if(s!=null && Block.getBlockFromItem(s.getItem())!=null)
-						{
-							if(startX+xx==xCoord && startY+yy==yCoord && startZ+zz==zCoord)
-								worldObj.spawnEntityInWorld(new EntityItem(worldObj, xCoord+.5,yCoord+.5,zCoord+.5, s));
-							else
-							{
-								if(s.getItem() == Items.cauldron)
-									worldObj.setBlock(startX+xx,startY+yy,startZ+zz, Blocks.cauldron);
-								else
-								{
-									if(Block.getBlockFromItem(s.getItem())==IEContent.blockMetalMultiblocks)
-										worldObj.setBlockToAir(startX+xx,startY+yy,startZ+zz);
-									worldObj.setBlock(startX+xx,startY+yy,startZ+zz, Block.getBlockFromItem(s.getItem()), s.getItemDamage(), 0x3);
-								}
-							}
-						}
-					}
-		}
-	}
-
-	@Override
-	public int getSizeInventory()
-	{
-		if(!formed)
-			return 0;
-		return inventory.length;
-	}
-	@Override
-	public ItemStack getStackInSlot(int slot)
-	{
-		if(!formed)
-			return null;
-		TileEntityArcFurnace master = master();
-		if(master!=null)
-			return master.getStackInSlot(slot);
-		if(slot<inventory.length)
-			return inventory[slot];
-		return null;
-	}
-	@Override
-	public ItemStack decrStackSize(int slot, int amount)
-	{
-		if(!formed)
-			return null;
-		TileEntityArcFurnace master = master();
-		if(master!=null)
-			return master.decrStackSize(slot,amount);
-		ItemStack stack = getStackInSlot(slot);
-		if(stack != null)
-			if(stack.stackSize <= amount)
-				setInventorySlotContents(slot, null);
-			else
-			{
-				stack = stack.splitStack(amount);
-				if(stack.stackSize == 0)
-					setInventorySlotContents(slot, null);
-			}
-		this.markDirty();
-		return stack;
-	}
-	@Override
-	public ItemStack getStackInSlotOnClosing(int slot)
-	{
-		if(!formed)
-			return null;
-		TileEntityArcFurnace master = master();
-		if(master!=null)
-			return master.getStackInSlotOnClosing(slot);
-		ItemStack stack = getStackInSlot(slot);
-		if (stack != null)
-			setInventorySlotContents(slot, null);
-		return stack;
-	}
-	@Override
-	public void setInventorySlotContents(int slot, ItemStack stack)
-	{
-		if(!formed)
-			return;
-		TileEntityArcFurnace master = master();
-		if(master!=null)
-		{
-			master.setInventorySlotContents(slot,stack);
-			return;
-		}
-		inventory[slot] = stack;
-		if (stack != null && stack.stackSize > getInventoryStackLimit())
-			stack.stackSize = getInventoryStackLimit();
-		this.markDirty();
-	}
-	@Override
-	public String getInventoryName()
-	{
-		return "IEArcFurnace";
-	}
-	@Override
-	public boolean hasCustomInventoryName()
-	{
-		return false;
-	}
-	@Override
-	public int getInventoryStackLimit()
-	{
-		return 64;
-	}
-	@Override
-	public boolean isUseableByPlayer(EntityPlayer player)
-	{
-		return worldObj.getTileEntity(xCoord,yCoord,zCoord)!=this?false:formed&&player.getDistanceSq(xCoord+.5D,yCoord+.5D,zCoord+.5D)<=64;
-	}
-	@Override
-	public void openInventory()
-	{
-	}
-	@Override
-	public void closeInventory()
-	{
-	}
-	@Override
-	public boolean isItemValidForSlot(int slot, ItemStack stack)
-	{
-		if(!formed||stack==null)
-			return true;
-		TileEntityArcFurnace master = master();
-		if(master!=null)
-			return master.isItemValidForSlot(slot,stack);
-		return (slot<12&&ArcFurnaceRecipe.isValidRecipeInput(stack))
-				|| (slot>=12&&slot<16 && ArcFurnaceRecipe.isValidRecipeAdditive(stack)
-				|| (slot>22&&IEContent.itemGraphiteElectrode.equals(stack.getItem())));
-	}
-	@Override
-	public int[] getAccessibleSlotsFromSide(int side)
-	{
-		if(!formed)
-			return new int[0];
-		if(((pos==21||pos==23) && side==ForgeDirection.OPPOSITES[facing] && autoReplGElectrodes==true) || (pos==112 && side==1 && autoReplGElectrodes==true)) {
-            final TileEntityArcFurnace master = master();
-            ArrayList<Integer> slotsElec = new ArrayList<>(3);
-            boolean allOccupied = true;
-            for (int i=23; i<=25; i++) {
-                if (master.getStackInSlot(i)==null){
-                    slotsElec.add(i);
-                    allOccupied = false;
-                }
-                if(allOccupied) {
-                    slotsElec.addAll(Arrays.asList(23,24,25));
-                    Collections.sort(slotsElec, new Comparator<Integer>() {
-                        @Override
-                        public int compare(Integer arg0, Integer arg1) {
-                            ItemStack stack0 = master.getStackInSlot(arg0);
-                            ItemStack stack1 = master.getStackInSlot(arg1);
-                            return Integer.compare((stack0!=null?stack0.stackSize:0),(stack1!=null?stack1.stackSize:0));
-                        }
-                    });
-                }
-            }
-
-            return new int[]{23,24,25};
-        }
-		if((pos==86||pos==88) && side==1)//Input hatches on top
-		{
-			final TileEntityArcFurnace master = master();
-			ArrayList<Integer> slotsMain = new ArrayList<>(12);
-			boolean allOccupied = true;
-			for(int i=0; i<=11; i++)
-				if(master.getStackInSlot(i)==null)
-				{
-					slotsMain.add(i);
-					allOccupied = false;
-				}
-			if(allOccupied)
-				slotsMain.addAll(Arrays.asList(0,1,2,3,4,5,6,7,8,9,10,11));
-			Collections.sort(slotsMain, new Comparator<Integer>(){
-				@Override
-				public int compare(Integer arg0, Integer arg1)
-				{
-					ItemStack stack0 = master.getStackInSlot(arg0);
-					ItemStack stack1 = master.getStackInSlot(arg1);
-					return Integer.compare((stack0!=null?stack0.stackSize:0),(stack1!=null?stack1.stackSize:0));
-				}
-			});
-
-			ArrayList<Integer> slotsAdditives = new ArrayList<>(4);
-			allOccupied = true;
-			for(int i=12; i<=15; i++)
-				if(master.getStackInSlot(i)==null)
-				{
-					slotsAdditives.add(i);
-					allOccupied = false;
-				}
-			if(allOccupied)
-				slotsAdditives.addAll(Arrays.asList(12,13,14,15));
-			Collections.sort(slotsAdditives, new Comparator<Integer>(){
-				@Override
-				public int compare(Integer arg0, Integer arg1)
-				{
-					ItemStack stack0 = master.getStackInSlot(arg0);
-					ItemStack stack1 = master.getStackInSlot(arg1);
-					return Integer.compare((stack0!=null?stack0.stackSize:0),(stack1!=null?stack1.stackSize:0));
-				}
-			});
-
-			int[] ret = new int[slotsMain.size()+slotsAdditives.size()];
-			for(int i=0; i<ret.length; i++)
-			{
-				int slot = (i < slotsMain.size()) ? slotsMain.get(i) : slotsAdditives.get(i - slotsMain.size());
-				ret[i] = slot;
-			}
-			return ret;
-		}
-		if(pos==2 && side==facing)//Output at the front
-			return new int[]{16,17,18,19,20,21};
-		if(pos==22 && side==ForgeDirection.OPPOSITES[facing])//Slag at the back
-			return new int[]{22};
-		return new int[0];
-	}
-	@Override
-	public boolean canInsertItem(int slot, ItemStack stack, int side)
-	{
-		if(!formed)
-			return true;
-		TileEntityArcFurnace master = master();
-		if(master!=null)
-			return master.canInsertItem(slot,stack,side);
-
-		return isItemValidForSlot(slot,stack);
-	}
-	@Override
-	public boolean canExtractItem(int slot, ItemStack stack, int side)
-	{
-		if(!formed)
-			return true;
-		TileEntityArcFurnace master = master();
-		if(master!=null)
-			return master.canExtractItem(slot,stack,side);
-		return slot>=16&&slot<=22;
-	}
-
-	@Override
-	public boolean canConnectEnergy(ForgeDirection from)
-	{
-		return formed && pos>=46&&pos<=48 && ForgeDirection.OPPOSITES[from.ordinal()]==facing;
-	}
-	@Override
-	public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate)
-	{
-		TileEntityArcFurnace master = master();
-		if(formed && master!=null && pos>=46&&pos<=48 && ForgeDirection.OPPOSITES[from.ordinal()]==facing)
-		{
-			int rec = master.energyStorage.receiveEnergy(maxReceive, simulate);
-			master.markDirty();
-			if(rec>0)
-				worldObj.markBlockForUpdate(master.xCoord, master.yCoord, master.zCoord);
-			return rec;
-		}
-		return 0;
-	}
-	@Override
-	public int getEnergyStored(ForgeDirection from)
-	{
-		TileEntityArcFurnace master = master();
-		if(master!=null)
-			return master.energyStorage.getEnergyStored();
-		return energyStorage.getEnergyStored();
-	}
-	@Override
-	public int getMaxEnergyStored(ForgeDirection from)
-	{
-		TileEntityArcFurnace master = master();
-		if(master!=null)
-			return master.energyStorage.getMaxEnergyStored();
-		return energyStorage.getMaxEnergyStored();
+		energyStorage.setEnergyStored(nbt.getInteger("energy"));
+		progress = nbt.getIntArray("progress");
+		progressInDetail = nbt.getIntArray("details");
 	}
 }

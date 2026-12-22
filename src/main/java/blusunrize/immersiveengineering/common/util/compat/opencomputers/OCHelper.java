@@ -16,10 +16,8 @@ public class OCHelper extends IECompatModule
 	public void init()
 	{
 		API.driver.add(new CrusherDriver());
-		API.driver.add(new ArcFurnaceDriver());
 		API.driver.add(new SampleDrillDriver());
 		API.driver.add(new FloodlightDriver());
-		API.driver.add(new ExcavatorDriver());
 		API.driver.add(new CapacitorDriver());
 		API.driver.add(new EnergyMeterDriver());
 		

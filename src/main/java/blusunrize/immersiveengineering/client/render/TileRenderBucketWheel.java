@@ -1,105 +1,54 @@
 package blusunrize.immersiveengineering.client.render;
 
 import net.minecraft.block.Block;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
-import net.minecraftforge.client.model.obj.Face;
-import net.minecraftforge.client.model.obj.GroupObject;
-import net.minecraftforge.client.model.obj.TextureCoordinate;
-import net.minecraftforge.client.model.obj.WavefrontObject;
-
 import org.lwjgl.opengl.GL11;
-
-import blusunrize.immersiveengineering.client.ClientUtils;
+import blusunrize.immersiveengineering.client.canon.CanonModels;
+import blusunrize.immersiveengineering.client.canon.CanonQuad;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBucketWheel;
 
-public class TileRenderBucketWheel extends TileEntitySpecialRenderer
+public class TileRenderBucketWheel extends MachineRenderer<TileEntityBucketWheel>
 {
-	static WavefrontObject model = ClientUtils.getModel("immersiveengineering:models/bucketWheel.obj");
+	private static final String MODEL = "dynamic_bucket_wheel";
 
 	@Override
-	public void renderTileEntityAt(TileEntity tile, double x, double y, double z, float f)
+	protected void render(TileEntityBucketWheel wheel, float partialTicks)
 	{
-		TileEntityBucketWheel wheel = (TileEntityBucketWheel)tile;
-		if(!wheel.formed || wheel.pos!=24)
-			return;
-		GL11.glPushMatrix();
-
-		GL11.glTranslatef((float)x+.5f, (float)y+.5f, (float)z+.5f);
-		GL11.glRotatef(wheel.facing==3?180: wheel.facing==5?-90: wheel.facing==4?90: 0, 0,1,0);
-
-		if(wheel.mirrored)
+		float turned = wheel.rotation+(wheel.active?(float)Config.getDouble("excavator_speed")*partialTicks: 0);
+		GL11.glTranslatef(.5f, .5f, .5f);
+		GL11.glRotatef(90, 0, 1, 0);
+		GL11.glRotatef(-turned, 1, 0, 0);
+		if(wheel.reverseRotation)
 		{
-			GL11.glScalef(1,1,-1);
-			GL11.glDisable(GL11.GL_CULL_FACE);
+			GL11.glScalef(1, 1, -1);
+			GL11.glCullFace(GL11.GL_FRONT);
 		}
-
-		float rot =  wheel.rotation+(float)(wheel.active?Config.getDouble("excavator_speed")*f:0);
-		GL11.glRotatef(rot, 0,0,-1);
-		ClientUtils.bindTexture("immersiveengineering:textures/models/bucketWheel.png");
-		model.renderOnly("bucketWheel");
-
-		for(int i=0; i<8; i++)
-		{
-			ItemStack stack = wheel.digStacks[i];
-			//			String ss = ClientUtils.getResourceNameForItemStack(stack);
-			//			if(!ss.isEmpty())
-			if(stack==null || stack.getItem()==null)
-				continue;
-			IIcon ic = null;
-			Block b = Block.getBlockFromItem(stack.getItem());
-			if(b!=null&&b!=Blocks.air)
-				ic = b.getIcon(2, stack.getItemDamage());
-			else
-				ic = stack.getIconIndex();
-			if(ic!=null)
-			{
-				ClientUtils.bindAtlas(stack.getItemSpriteNumber());
-				ClientUtils.tes().startDrawingQuads();
-				for(GroupObject go : model.groupObjects)
-				{
-					if(go.name.equals("dig"+i))
-					{
-						for(Face face : go.faces)
-						{
-							float minU = ic.getMinU();
-							float sizeU = ic.getMaxU() - minU;
-							float minV = ic.getMinV();
-							float sizeV = ic.getMaxV() - minV;
-
-							TextureCoordinate[] oldUVs = new TextureCoordinate[face.textureCoordinates.length];
-							for(int v=0; v<face.vertices.length; ++v)
-							{
-								oldUVs[v] = face.textureCoordinates[v]; 
-								TextureCoordinate textureCoordinate = face.textureCoordinates[v];
-								face.textureCoordinates[v] = new TextureCoordinate(
-										minU + sizeU * textureCoordinate.u,
-										minV + sizeV * textureCoordinate.v
-										);
-							}
-							face.addFaceForRender(ClientUtils.tes(),0);
-							for(int v=0; v<face.vertices.length; ++v)
-								face.textureCoordinates[v] = new TextureCoordinate(oldUVs[v].u,oldUVs[v].v);
-//							face.textureCoordinates = oldUVs;
-						}
-//						go.render();
-					}
-				}
-				ClientUtils.tes().draw();
-			}
-		}
-
-		if(wheel.mirrored)
-		{
-			GL11.glScalef(1,1,-1);
-			GL11.glEnable(GL11.GL_CULL_FACE);
-		}
-
-		GL11.glPopMatrix();
+		else
+			GL11.glRotatef(180, 0, 1, 0);
+		GL11.glTranslatef(-.5f, -.5f, -.5f);
+		draw(MODEL, "bucketWheel");
+		drawContents(wheel.digStacks);
+		GL11.glCullFace(GL11.GL_BACK);
 	}
-
+	private static void drawContents(ItemStack[] stacks)
+	{
+		Tessellator tes = Tessellator.instance;
+		tes.startDrawingQuads();
+		for(int i=0; i<stacks.length; i++)
+			if(stacks[i]!=null)
+				for(CanonQuad[][] part : CanonModels.getParts(MODEL+"{dig"+i+"}"))
+					for(CanonQuad quad : part[0])
+						addQuad(tes, quad, getIcon(stacks[i]));
+		tes.draw();
+	}
+	private static IIcon getIcon(ItemStack stack)
+	{
+		Block block = Block.getBlockFromItem(stack.getItem());
+		IIcon icon = block==Blocks.air?null: block.getIcon(1, stack.getItem().getMetadata(stack.getItemDamage()));
+		return icon==null?Blocks.cobblestone.getIcon(1, 0): icon;
+	}
 }

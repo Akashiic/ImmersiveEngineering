@@ -2,6 +2,7 @@ package blusunrize.immersiveengineering.client.gui;
 
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.InventoryPlayer;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
@@ -37,6 +38,8 @@ public class MachineGuis
 			return new GuiExtractor(player, (TileEntityFermenter)machine, "fermenter");
 		if(machine instanceof TileEntityRefinery)
 			return new GuiRefinery(player, (TileEntityRefinery)machine);
+		if(machine instanceof TileEntityArcFurnace)
+			return new GuiArcFurnace(player, (TileEntityArcFurnace)machine);
 		return null;
 	}
 }

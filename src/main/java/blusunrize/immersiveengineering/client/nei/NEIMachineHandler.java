@@ -209,9 +209,13 @@ public abstract class NEIMachineHandler<R> extends TemplateRecipeHandler
 		ClientUtils.font().drawString(text, x, y, 0x777777, false);
 		GL11.glColor4f(1, 1, 1, 1);
 	}
+	protected static String formatNumber(double number)
+	{
+		return new DecimalFormat("#.##", DecimalFormatSymbols.getInstance(Locale.ENGLISH)).format(number);
+	}
 	protected static String getSeconds(double ticks)
 	{
-		return StatCollector.translateToLocalFormatted("desc.immersiveengineering.info.seconds", new DecimalFormat("#.##", DecimalFormatSymbols.getInstance(Locale.ENGLISH)).format(ticks/20));
+		return StatCollector.translateToLocalFormatted("desc.immersiveengineering.info.seconds", formatNumber(ticks/20));
 	}
 	protected static String formatChance(double chance)
 	{
@@ -282,6 +286,12 @@ public abstract class NEIMachineHandler<R> extends TemplateRecipeHandler
 	public String getGuiTexture()
 	{
 		return "immersiveengineering:textures/gui/blast_furnace.png";
+	}
+	/** NEI has old entries for the names of some of the classes */
+	@Override
+	public String getHandlerId()
+	{
+		return identifier;
 	}
 	@Override
 	public String getOverlayIdentifier()
@@ -360,12 +370,23 @@ public abstract class NEIMachineHandler<R> extends TemplateRecipeHandler
 
 	//The mouse
 
-	/** @return the tank under the mouse, or null */
-	private Tank getTank(GuiRecipe<?> gui, int index)
+	/** @param mouseX from the corner of the picture */
+	protected void addTooltip(R recipe, int mouseX, int mouseY, List<String> tooltip)
+	{
+	}
+	/** @return where it is from the corner of the picture */
+	private Point getMouse(GuiRecipe<?> gui, int index)
 	{
 		Point mouse = GuiDraw.getMousePosition();
 		Point offset = gui.getRecipePosition(index);
-		int x = mouse.x-(gui.width-176)/2-offset.x-getLeft(), y = mouse.y-ReflectionHelper.<Integer, GuiContainer>getPrivateValue(GuiContainer.class, gui, "guiTop", "field_147009_r")-offset.y;
+		return new Point(mouse.x-(gui.width-176)/2-offset.x-getLeft(),
+				mouse.y-ReflectionHelper.<Integer, GuiContainer>getPrivateValue(GuiContainer.class, gui, "guiTop", "field_147009_r")-offset.y);
+	}
+	/** @return the tank under the mouse, or null */
+	private Tank getTank(GuiRecipe<?> gui, int index)
+	{
+		Point mouse = getMouse(gui, index);
+		int x = mouse.x, y = mouse.y;
 		for(Tank tank : getLayout(index).tanks)
 			if(x>=tank.x&&x<tank.x+tank.width&&y>=tank.y&&y<tank.y+tank.height)
 				return tank;
@@ -381,6 +402,8 @@ public abstract class NEIMachineHandler<R> extends TemplateRecipeHandler
 			fluid.amount *= getLayout(index).getBatch();
 			GuiMachine.addFluidTooltip(fluid, 0, tooltip);
 		}
+		Point mouse = getMouse(gui, index);
+		addTooltip(getLayout(index).recipe, mouse.x, mouse.y, tooltip);
 		return super.handleTooltip(gui, tooltip, index);
 	}
 	@Override

@@ -146,7 +146,7 @@ public class CanonRecipes
 		case "alloy":
 			return addAlloy(json);
 		case "arc_furnace":
-			return addArcFurnace(id, json);
+			return addArcFurnace(json);
 		case "blast_furnace":
 			return addBlastFurnace(json);
 		case "blast_furnace_fuel":
@@ -318,7 +318,7 @@ public class CanonRecipes
 		return Outcome.LOADED;
 	}
 
-	private Outcome addArcFurnace(String id, JsonObject json)
+	private Outcome addArcFurnace(JsonObject json)
 	{
 		JsonArray results = json.getAsJsonArray("results");
 		Object input = ingredient(json.get("input"));
@@ -333,10 +333,14 @@ public class CanonRecipes
 				return Outcome.UNAVAILABLE;
 		int time = json.get("time").getAsInt();
 		ArcFurnaceRecipe recipe = ArcFurnaceRecipe.addRecipe(result, input, slag, time, json.get("energy").getAsInt()/time, added);
-		if(id.contains("/alloy_"))
-			recipe.setSpecialRecipeType("Alloying");
-		else if(id.contains("/ore_")||id.contains("/raw_"))
-			recipe.setSpecialRecipeType("Ores");
+		if(json.has("secondaries"))
+			for(JsonElement e : json.getAsJsonArray("secondaries"))
+			{
+				JsonObject secondary = e.getAsJsonObject();
+				ItemStack stack = result(secondary.get("output"));
+				if(stack!=null&&conditionsMet(secondary.get("conditions")))
+					recipe.addSecondaryOutput(stack, secondary.get("chance").getAsFloat());
+			}
 		return Outcome.LOADED;
 	}
 

@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.Map;
 import java.util.TreeMap;
 
+import cpw.mods.fml.common.registry.GameData;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -19,7 +20,6 @@ import blusunrize.immersiveengineering.api.energy.IICProxy;
 import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
 import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
 import blusunrize.immersiveengineering.api.energy.WireType;
-import cpw.mods.fml.common.registry.GameData;
 
 public class ApiUtils
 {
@@ -92,30 +92,20 @@ public class ApiUtils
 	}
 	public static String getMetalComponentType(ItemStack stack, String... componentTypes)
 	{
-		ItemStack comp = copyStackWithAmount(stack, 1);
-		for(String oreName : OreDictionary.getOreNames())//This is super ugly, but I don't want to force the latest forge ._.
-			for(int iType=0; iType<componentTypes.length; iType++)
-				if(oreName.startsWith(componentTypes[iType]))
-				{
-					ArrayList<ItemStack> s = OreDictionary.getOres(oreName);
-					for(ItemStack st : s)
-						if(ItemStack.areItemStacksEqual(comp, st))
-							return componentTypes[iType];
-				}
-		return null;
+		String[] typeAndMetal = getMetalComponentTypeAndMetal(stack, componentTypes);
+		return typeAndMetal==null?null: typeAndMetal[0];
 	}
 	public static String[] getMetalComponentTypeAndMetal(ItemStack stack, String... componentTypes)
 	{
-		ItemStack comp = copyStackWithAmount(stack, 1);
-		for(String oreName : OreDictionary.getOreNames())//This is super ugly, but I don't want to force the latest forge ._.
-			for(int iType=0; iType<componentTypes.length; iType++)
-				if(oreName.startsWith(componentTypes[iType]))
-				{
-					ArrayList<ItemStack> s = OreDictionary.getOres(oreName);
-					for(ItemStack st : s)
-						if(ItemStack.areItemStacksEqual(comp, st))
-							return new String[]{componentTypes[iType], oreName.substring(componentTypes[iType].length())};
-				}
+		if(stack==null||stack.getItem()==null)
+			return null;
+		for(int id : OreDictionary.getOreIDs(stack))
+		{
+			String oreName = OreDictionary.getOreName(id);
+			for(String type : componentTypes)
+				if(oreName.startsWith(type))
+					return new String[]{type, oreName.substring(type.length())};
+		}
 		return null;
 	}
 	public static boolean isIngot(ItemStack stack)

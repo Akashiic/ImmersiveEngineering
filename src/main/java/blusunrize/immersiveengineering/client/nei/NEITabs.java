@@ -19,6 +19,8 @@ public class NEITabs
 		send("ieSqueezer", "squeezer");
 		send("ieFermenter", "fermenter");
 		send("ieRefinery", "refinery");
+		send("ieArcFurnace", "arc_furnace");
+		send("ieArcRecycling", "arc_furnace");
 	}
 	/** @param machines the first one is the picture on the tab */
 	private static void send(String pages, String... machines)

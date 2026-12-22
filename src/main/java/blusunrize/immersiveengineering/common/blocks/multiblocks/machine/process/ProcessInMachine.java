@@ -44,6 +44,11 @@ public class ProcessInMachine<R extends MultiblockRecipe> extends MachineProcess
 		this.inputAmounts = inputAmounts;
 		return this;
 	}
+	/** @return how much of each slot it takes, or null for as much as the recipe says */
+	public int[] getInputAmounts()
+	{
+		return inputAmounts;
+	}
 
 	@Override
 	public void save(NBTTagCompound nbt)

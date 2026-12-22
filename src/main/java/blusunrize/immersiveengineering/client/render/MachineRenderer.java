@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.GLAllocation;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.IIcon;
 import org.lwjgl.opengl.GL11;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.client.canon.CanonModels;
@@ -75,16 +76,18 @@ public abstract class MachineRenderer<T extends TileEntityMachine> extends TileE
 			tes.startDrawingQuads();
 			for(CanonQuad[][] part : CanonModels.getParts(look))
 				for(CanonQuad quad : part[0])
-				{
-					tes.setNormal(quad.normalX, quad.normalY, quad.normalZ);
-					for(int i=0; i<20; i+=5)
-						tes.addVertexWithUV(quad.corners[i], quad.corners[i+1], quad.corners[i+2], quad.icon.getInterpolatedU(quad.corners[i+3]*16), quad.icon.getInterpolatedV(quad.corners[i+4]*16));
-				}
+					addQuad(tes, quad, quad.icon);
 			tes.draw();
 			GL11.glEndList();
 			lists.put(look, list);
 		}
 		GL11.glCallList(list);
+	}
+	protected static void addQuad(Tessellator tes, CanonQuad quad, IIcon icon)
+	{
+		tes.setNormal(quad.normalX, quad.normalY, quad.normalZ);
+		for(int i=0; i<20; i+=5)
+			tes.addVertexWithUV(quad.corners[i], quad.corners[i+1], quad.corners[i+2], icon.getInterpolatedU(quad.corners[i+3]*16), icon.getInterpolatedV(quad.corners[i+4]*16));
 	}
 	/** To be called when the textures change their places */
 	public static void clear()
@@ -97,9 +100,16 @@ public abstract class MachineRenderer<T extends TileEntityMachine> extends TileE
 	/** Draws the whole machine around the origin */
 	public static void renderInManual(MultiblockTemplate template)
 	{
+		renderInManual(template, template.master.x-template.size.x/2f, template.master.y-template.size.y/2f, template.master.z-template.size.z/2f, 0);
+	}
+	/** Draws the whole machine with the corner of its master block at the given place, and turned around the middle of that block */
+	public static void renderInManual(MultiblockTemplate template, float x, float y, float z, float angle)
+	{
 		ClientUtils.bindAtlas(0);
 		GL11.glPushMatrix();
-		GL11.glTranslatef(template.master.x-template.size.x/2f, template.master.y-template.size.y/2f, template.master.z-template.size.z/2f);
+		GL11.glTranslatef(x+.5f, y, z+.5f);
+		GL11.glRotatef(angle, 0, 1, 0);
+		GL11.glTranslatef(-.5f, 0, -.5f);
 		drawLook(template.getBlock().getWholeLook());
 		GL11.glPopMatrix();
 	}

@@ -6,19 +6,15 @@ import com.mojang.authlib.GameProfile;
 import cpw.mods.fml.common.network.IGuiHandler;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
-import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBucketWheel;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorSorter;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
-import blusunrize.immersiveengineering.common.gui.ContainerArcFurnace;
 import blusunrize.immersiveengineering.common.gui.ContainerCrate;
 import blusunrize.immersiveengineering.common.gui.ContainerGardenCloche;
 import blusunrize.immersiveengineering.common.gui.ContainerModWorkbench;
@@ -53,8 +49,6 @@ public class CommonProxy implements IGuiHandler
 		//			return new ContainerDrill(player.inventory, world);
 		if(ID==Lib.GUIID_Workbench && te instanceof TileEntityModWorkbench)
 			return new ContainerModWorkbench(player.inventory, (TileEntityModWorkbench) te);
-		if(ID==Lib.GUIID_ArcFurnace && te instanceof TileEntityArcFurnace)
-			return new ContainerArcFurnace(player.inventory, (TileEntityArcFurnace) te);
 		if(ID==Lib.GUIID_Toolbox && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemToolbox)
 			return new ContainerToolbox(player.inventory, world);
 		if(ID==Lib.GUIID_GardenCloche && te instanceof TileEntityGardenCloche)
@@ -93,9 +87,6 @@ public class CommonProxy implements IGuiHandler
 	}
 	/** The thick smoke of a chimney */
 	public void spawnChimneySmoke(World world, double x, double y, double z, double mx, double my, double mz)
-	{
-	}
-	public void spawnBucketWheelFX(TileEntityBucketWheel tile, ItemStack stack)
 	{
 	}
 	public void spawnSparkFX(World world, double x, double y, double z, double mx, double my, double mz)

@@ -7,32 +7,6 @@ import java.util.Arrays;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonStreamParser;
-
-import blusunrize.immersiveengineering.api.IEApi;
-import blusunrize.immersiveengineering.api.energy.WireType;
-import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.common.CommonProxy;
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.EventHandler;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.IESaveData;
-import blusunrize.immersiveengineering.common.IEVillagerTradeHandler;
-import blusunrize.immersiveengineering.common.crafting.ArcRecyclingThreadHandler;
-import blusunrize.immersiveengineering.common.items.ItemRevolver;
-import blusunrize.immersiveengineering.common.util.IELogger;
-import blusunrize.immersiveengineering.common.util.Lib;
-import blusunrize.immersiveengineering.common.util.commands.CommandHandler;
-import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
-import blusunrize.immersiveengineering.common.util.network.MessageDrill;
-import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
-import blusunrize.immersiveengineering.common.util.network.MessageGuiState;
-import blusunrize.immersiveengineering.common.util.network.MessageMineralListSync;
-import blusunrize.immersiveengineering.common.util.network.MessageRequestBlockUpdate;
-import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
-import blusunrize.immersiveengineering.common.util.network.MessageSpeedloaderSync;
-import blusunrize.immersiveengineering.common.util.network.MessageTileSync;
-import blusunrize.immersiveengineering.common.world.IEWorldGen;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
@@ -53,6 +27,31 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
+import blusunrize.immersiveengineering.api.IEApi;
+import blusunrize.immersiveengineering.api.energy.WireType;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
+import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
+import blusunrize.immersiveengineering.common.CommonProxy;
+import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.EventHandler;
+import blusunrize.immersiveengineering.common.IEContent;
+import blusunrize.immersiveengineering.common.IESaveData;
+import blusunrize.immersiveengineering.common.IEVillagerTradeHandler;
+import blusunrize.immersiveengineering.common.crafting.ArcRecycling;
+import blusunrize.immersiveengineering.common.items.ItemRevolver;
+import blusunrize.immersiveengineering.common.util.IELogger;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.commands.CommandHandler;
+import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
+import blusunrize.immersiveengineering.common.util.network.MessageDrill;
+import blusunrize.immersiveengineering.common.util.network.MessageGuiState;
+import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
+import blusunrize.immersiveengineering.common.util.network.MessageMineralListSync;
+import blusunrize.immersiveengineering.common.util.network.MessageRequestBlockUpdate;
+import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
+import blusunrize.immersiveengineering.common.util.network.MessageSpeedloaderSync;
+import blusunrize.immersiveengineering.common.util.network.MessageTileSync;
+import blusunrize.immersiveengineering.common.world.IEWorldGen;
 
 @Mod(modid=ImmersiveEngineering.MODID,name=ImmersiveEngineering.MODNAME,version = ImmersiveEngineering.VERSION, dependencies="after:Railcraft;before:TConstruct;after:ThermalFoundation;after:Avaritia")
 public class ImmersiveEngineering
@@ -89,8 +88,10 @@ public class ImmersiveEngineering
 		IEApi.prefixToIngotMap.put("block", new Integer[]{9,1});
 		IEApi.prefixToIngotMap.put("plate", new Integer[]{1,1});
 		IEApi.prefixToIngotMap.put("gear", new Integer[]{4,1});
-		IEApi.prefixToIngotMap.put("rod", new Integer[]{2,1});
-		IEApi.prefixToIngotMap.put("fence", new Integer[]{3,2});
+		IEApi.prefixToIngotMap.put("rod", new Integer[]{1,2});
+		IEApi.prefixToIngotMap.put("stick", new Integer[]{1,2});
+		IEApi.prefixToIngotMap.put("wire", new Integer[]{1,2});
+		IEApi.prefixToIngotMap.put("fence", new Integer[]{5,3});
 		IECompatModule.doModulesPreInit();
 	}
 	@Mod.EventHandler
@@ -166,7 +167,7 @@ public class ImmersiveEngineering
 			}
 		}
 		if(Config.getBoolean("arcfurnace_recycle"))
-			ArcRecyclingThreadHandler.doRecipeProfiling();
+			ArcRecycling.updateRecipes();
 	}
 
 	public static CreativeTabs creativeTab = new CreativeTabs(MODID)

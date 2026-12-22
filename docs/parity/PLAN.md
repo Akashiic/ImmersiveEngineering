@@ -54,3 +54,11 @@ Sons e texturas de uma máquina entram na fase da máquina; a fase 10 cobre o qu
 - [x] Vistos e usados no jogo com o pacote de teste; servidor dedicado sobe; ImmersivePetroleum compila.
 - Limites da 1.7.10: texto só de um lado do letreiro; aldeões e zumbis só reconhecem a porta de madeira do jogo.
 - Fica para depois: choque do arame farpado ligado à rede (fase 6), estandartes (fase 8), arte do balão (fase 7), tela de edição do letreiro com a nossa textura (fase 10).
+
+## Fase 4, em detalhe
+
+- [x] Base única para multiblocos em `common/blocks/multiblocks/machine`: estrutura lida dos arquivos canônicos, formas, portas de itens, fluidos e energia, processos, interface, comparador e redstone.
+- [x] Triturador, fornos de pedra, Prensa de Metal, Engarrafadora, Bancada automática, Montadora, Prensa de óleo, Fermentador, Refinaria, Gerador a diesel, Forno a arco, Escavadeira e roda, Tanque, Silo e Para-raios.
+- [x] Páginas do NEI com a disposição do JEI canônico; receitas de reciclagem calculadas dos itens.
+- Limites da 1.7.10: sem estados de bloco, a orientação fica no metadado e o resto no bloco mestre.
+- Fica para depois: ajuste do ImmersivePetroleum (depois das fases que ainda mudam a API), computadores (fase 10), figuras do manual com direção (fase 10).

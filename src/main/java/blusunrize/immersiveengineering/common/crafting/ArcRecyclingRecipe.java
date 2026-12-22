@@ -1,8 +1,7 @@
 package blusunrize.immersiveengineering.common.crafting;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map.Entry;
+import java.util.List;
 
 import net.minecraft.item.ItemStack;
 import blusunrize.immersiveengineering.api.ApiUtils;
@@ -10,49 +9,51 @@ import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
 import blusunrize.immersiveengineering.common.util.Utils;
 
+/** Gives back the metal that something was made of; worn out things give less */
 public class ArcRecyclingRecipe extends ArcFurnaceRecipe
 {
-	HashMap<ItemStack,Double> outputs;
-	public ArcRecyclingRecipe(HashMap<ItemStack,Double> outputs, Object input, int time, int energyPerTick)
+	/** One ingot of each metal */
+	private final List<ItemStack> ingots;
+	private final List<Double> amounts;
+
+	public ArcRecyclingRecipe(List<ItemStack> ingots, List<Double> amounts, ItemStack input, int time, int energyPerTick)
 	{
-		super(null,input,null, time, energyPerTick);
-		this.outputs = outputs;
-		this.setSpecialRecipeType("Recycling");
+		super(getOutputs(ingots, amounts, 1).get(0), input, null, time, energyPerTick);
+		this.ingots = ingots;
+		this.amounts = amounts;
+		setSpecialRecipeType(RECYCLING);
 	}
 
-	public ItemStack[] getOutputs(ItemStack input, ItemStack[] additives)
+	public static List<ItemStack> getOutputs(List<ItemStack> ingots, List<Double> amounts, double factor)
 	{
-		if(outputs==null)
-			return new ItemStack[0];
-		float mod = !input.getItem().isDamageable()?1:(input.getMaxDamage()-input.getItemDamage())/(float)input.getMaxDamage();
-		ArrayList<ItemStack> outs = new ArrayList<ItemStack>();
-		for(Entry<ItemStack,Double> e : outputs.entrySet())
+		List<ItemStack> outputs = new ArrayList<ItemStack>();
+		for(int i=0; i<ingots.size(); i++)
 		{
-			double scaledOut = mod*e.getValue();
-			//Noone likes nuggets anyway >_>
-			if(scaledOut>=1)
-				outs.add(Utils.copyStackWithAmount(e.getKey(),(int)scaledOut));
-			int nuggetOut = (int)((scaledOut-(int)scaledOut)*9);
-			if(nuggetOut>0)
-			{
-				String[] type = ApiUtils.getMetalComponentTypeAndMetal(e.getKey(), "ingot");
-				if(type!=null)
-				{
-					ItemStack nuggets = IEApi.getPreferredOreStack("nugget"+type[1]);
-					outs.add(Utils.copyStackWithAmount(nuggets,(int)nuggetOut));
-				}
-			}
+			double amount = amounts.get(i)*factor;
+			if(amount>=1)
+				outputs.add(Utils.copyStackWithAmount(ingots.get(i), (int)amount));
+			int nuggets = (int)((amount-(int)amount)*9+1e-6);
+			if(nuggets<=0)
+				continue;
+			String[] type = ApiUtils.getMetalComponentTypeAndMetal(ingots.get(i), "ingot");
+			ItemStack nugget = type==null?null: IEApi.getPreferredOreStack("nugget"+type[1]);
+			if(nugget!=null)
+				outputs.add(Utils.copyStackWithAmount(nugget, nuggets));
 		}
-		return outs.toArray(new ItemStack[outs.size()]);
+		return outputs;
 	}
-	public boolean matches(ItemStack input, ItemStack[] additives)
+
+	@Override
+	public List<ItemStack> getItemOutputs()
 	{
-		if (input!=null && this.input instanceof ItemStack)
-		{
-			boolean ignoreMeta = input.isItemStackDamageable();
-			ItemStack inStack = (ItemStack) this.input;
-			return input.getItem().equals(inStack.getItem()) && (ignoreMeta || inStack.getItemDamage()==input.getItemDamage());
-		}
-		return false;
+		return getOutputs(ingots, amounts, 1);
+	}
+	@Override
+	public List<ItemStack> generateActualOutput(ItemStack input, ItemStack[] additives, long seed)
+	{
+		if(input==null)
+			return new ArrayList<ItemStack>();
+		double left = input.isItemStackDamageable()?(input.getMaxDamage()-input.getItemDamage())/(double)input.getMaxDamage(): 1;
+		return getOutputs(ingots, amounts, left);
 	}
 }
