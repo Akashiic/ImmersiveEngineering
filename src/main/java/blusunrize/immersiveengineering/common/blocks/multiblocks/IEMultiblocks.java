@@ -9,7 +9,11 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBottlingMachine;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityDieselGenerator;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalPress;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.BlockMachine;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Cell;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MultiblockTemplate;
@@ -18,7 +22,11 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.Assemble
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.AutoWorkbenchShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.BottlingMachineShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.CrusherShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.DieselGeneratorShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.FermenterShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.MetalPressShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.RefineryShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.SqueezerShapes;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityAlloySmelter;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnace;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnaceAdvanced;
@@ -52,6 +60,15 @@ public class IEMultiblocks
 	public static final MultiblockTemplate ASSEMBLER = add(new MultiblockTemplate("IE:Assembler", "assembler", new Cell(1, 1, 1), new Cell(1, 1, 2), new Cell(3, 3, 3), 13, TileEntityAssembler::new)
 			.notMirrored().shapes(new AssemblerShapes()));
 
+	public static final MultiblockTemplate SQUEEZER = add(new MultiblockTemplate("IE:Squeezer", "squeezer", new Cell(1, 1, 1), new Cell(1, 1, 1), new Cell(3, 3, 3), 12, TileEntitySqueezer::new)
+			.shapes(new SqueezerShapes()));
+	public static final MultiblockTemplate FERMENTER = add(new MultiblockTemplate("IE:Fermenter", "fermenter", new Cell(1, 1, 1), new Cell(1, 1, 1), new Cell(3, 3, 3), 12, TileEntityFermenter::new)
+			.shapes(new FermenterShapes()));
+	public static final MultiblockTemplate REFINERY = add(new MultiblockTemplate("IE:Refinery", "refinery", new Cell(2, 1, 2), new Cell(2, 1, 2), new Cell(5, 3, 3), 13, TileEntityRefinery::new)
+			.shapes(new RefineryShapes()));
+	public static final MultiblockTemplate DIESEL_GENERATOR = add(new MultiblockTemplate("IE:DieselGenerator", "diesel_generator", new Cell(1, 1, 2), new Cell(1, 1, 4), new Cell(3, 3, 5), 12, TileEntityDieselGenerator::new)
+			.shapes(new DieselGeneratorShapes()).achievement(() -> IEAchievements.mbDieselGen));
+
 	private static MultiblockTemplate add(MultiblockTemplate template)
 	{
 		ALL.add(template);
@@ -79,6 +96,14 @@ public class IEMultiblocks
 		IEContent.registerTile(TileEntityAutoWorkbench.class);
 		BlockMachine.metal("assembler", ASSEMBLER);
 		IEContent.registerTile(TileEntityAssembler.class);
+		BlockMachine.metal("squeezer", SQUEEZER);
+		IEContent.registerTile(TileEntitySqueezer.class);
+		BlockMachine.metal("fermenter", FERMENTER);
+		IEContent.registerTile(TileEntityFermenter.class);
+		BlockMachine.metal("refinery", REFINERY);
+		IEContent.registerTile(TileEntityRefinery.class);
+		BlockMachine.metal("diesel_generator", DIESEL_GENERATOR);
+		IEContent.registerTile(TileEntityDieselGenerator.class);
 	}
 	public static void register()
 	{

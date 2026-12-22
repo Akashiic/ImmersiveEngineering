@@ -12,20 +12,18 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.util.IIcon;
-import net.minecraft.util.ResourceLocation;
-
-import blusunrize.immersiveengineering.client.render.MachineRenderer;
-import blusunrize.immersiveengineering.common.blocks.ICanonBlock;
-import blusunrize.immersiveengineering.common.util.IELogger;
-
 import com.google.common.base.Charsets;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.util.IIcon;
+import net.minecraft.util.ResourceLocation;
+import blusunrize.immersiveengineering.client.render.MachineRenderer;
+import blusunrize.immersiveengineering.common.blocks.ICanonBlock;
+import blusunrize.immersiveengineering.common.util.IELogger;
 
 /** Reads the models that tools/parity/bake_models.py made and finds the faces for the looks of {@link ICanonBlock} */
 public class CanonModels
@@ -69,6 +67,12 @@ public class CanonModels
 	}
 
 	/** An icon for particles, and wherever else a block needs one */
+	/** How the item of a block is shown, or null */
+	public static JsonObject getDisplay(String look)
+	{
+		JsonObject state = states.get(look);
+		return state==null?null: state.getAsJsonObject("display");
+	}
 	public static IIcon getIcon(String look)
 	{
 		for(CanonQuad[][] part : getParts(look))

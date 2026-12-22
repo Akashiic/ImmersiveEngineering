@@ -18,7 +18,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
-import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
@@ -73,7 +72,7 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 	public void getSubBlocks(Item item, CreativeTabs tab, List list)
 	{
 		for(int i=0; i<subNames.length; i++)
-			if(i==META_lightningRod || i==META_squeezer || i==META_fermenter)
+			if(i==META_lightningRod)
 				list.add(new ItemStack(item, 1, i));
 	}
 
@@ -87,19 +86,7 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 		icons[0][2] = iconRegister.registerIcon("immersiveengineering:metal_lightningrod_side");
 		icons[0][3] = iconRegister.registerIcon("immersiveengineering:metal_lightningrod_side");
 
-		//2 industrialSqueezer
-		icons[2][0] = iconRegister.registerIcon("immersiveengineering:metal_squeezer");
-		icons[2][1] = iconRegister.registerIcon("immersiveengineering:metal_multiblockTop");
-		icons[2][2] = iconRegister.registerIcon("immersiveengineering:metal_multiblockSqueezer0");
-		icons[2][3] = iconRegister.registerIcon("immersiveengineering:metal_multiblockSqueezer1");
-		//3 fermenter
-		icons[3][0] = iconRegister.registerIcon("immersiveengineering:metal_fermenter");
-		icons[3][1] = iconRegister.registerIcon("immersiveengineering:metal_multiblockTop");
-		icons[3][2] = iconRegister.registerIcon("immersiveengineering:metal_multiblockFermenter0");
-		icons[3][3] = iconRegister.registerIcon("immersiveengineering:metal_multiblockFermenter1");
 		//all others
-		icons[META_dieselGenerator][0] = iconRegister.registerIcon("immersiveengineering:metal_multiblock_dieselGenerator");
-		icons[META_refinery][0] = iconRegister.registerIcon("immersiveengineering:metal_multiblock_refinery");
 		icons[META_crusher][0] = iconRegister.registerIcon("immersiveengineering:metal_multiblock_crusher");
 		icons[META_excavator][0] = iconRegister.registerIcon("immersiveengineering:metal_multiblock_excavator");
 		icons[META_arcFurnace][0] = iconRegister.registerIcon("immersiveengineering:metal_multiblock_arcFurnace");
@@ -120,24 +107,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 	public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side)
 	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(world.getBlockMetadata(x, y, z)==META_squeezer)
-		{
-			if(te instanceof TileEntitySqueezer && ((TileEntitySqueezer)te).formed)
-				return icons[META_squeezer][ side==0||side==1?1 : ((TileEntitySqueezer)te).facing==side?2: 3];
-			return icons[META_squeezer][0];
-		}
-		if(world.getBlockMetadata(x, y, z)==META_fermenter)
-		{
-			if(te instanceof TileEntityFermenter && ((TileEntityFermenter)te).formed)
-				return icons[META_fermenter][ side==0||side==1?1 : ((TileEntityFermenter)te).facing==side?2: 3];
-			return icons[META_fermenter][0];
-		}
-		if(world.getBlockMetadata(x, y, z)==META_refinery)
-		{
-			if(te instanceof TileEntityRefinery && ((TileEntityRefinery)te).formed)
-				return icons[META_refinery][ side==0||side==1?1 : ((TileEntityRefinery)te).facing==side?2: 3];
-			return icons[META_refinery][0];
-		}
 		return super.getIcon(world, x, y, z, side);
 	}
 	@Override
@@ -218,88 +187,7 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ)
 	{
 		TileEntity curr = world.getTileEntity(x, y, z);
-		if(curr instanceof TileEntitySqueezer)
-		{
-			if(!player.isSneaking() && ((TileEntitySqueezer)curr).formed )
-			{
-				TileEntitySqueezer te = ((TileEntitySqueezer)curr).master();
-				if(te==null)
-					te = ((TileEntitySqueezer)curr);
-				if(!world.isRemote)
-					player.openGui(ImmersiveEngineering.instance, Lib.GUIID_Squeezer, world, te.xCoord, te.yCoord, te.zCoord);
-				return true;
-			}
-		}
-		else if(curr instanceof TileEntityFermenter)
-		{
-			if(!player.isSneaking() && ((TileEntityFermenter)curr).formed )
-			{
-				TileEntityFermenter te = ((TileEntityFermenter)curr).master();
-				if(te==null)
-					te = ((TileEntityFermenter)curr);
-				if(!world.isRemote)
-					player.openGui(ImmersiveEngineering.instance, Lib.GUIID_Fermenter, world, te.xCoord, te.yCoord, te.zCoord);
-				return true;
-			}
-		}
-		else if(curr instanceof TileEntityRefinery)
-		{
-			if(!player.isSneaking() && ((TileEntityRefinery)curr).formed )
-			{
-				TileEntityRefinery te = ((TileEntityRefinery)curr).master();
-				if(te==null)
-					te = ((TileEntityRefinery)curr);
-				if(!world.isRemote)
-					player.openGui(ImmersiveEngineering.instance, Lib.GUIID_Refinery, world, te.xCoord, te.yCoord, te.zCoord);
-				return true;
-			}
-		}
-		else if(curr instanceof TileEntityDieselGenerator)
-		{
-			TileEntityDieselGenerator master = ((TileEntityDieselGenerator)curr).master();
-			if(master==null)
-				master = ((TileEntityDieselGenerator)curr);
-			if(((TileEntityDieselGenerator)curr).pos==40 && Utils.isHammer(player.getCurrentEquippedItem()))
-			{
-				master.mirrored = !master.mirrored;
-				master.mirror();
-				int axis;
-				ForgeDirection dir = ForgeDirection.getOrientation(master.facing);
-				if (dir==ForgeDirection.EAST||dir==ForgeDirection.WEST)
-					axis = 2;
-				else
-					axis = 0;
-				ChunkCoordinates gen = new ChunkCoordinates(master.xCoord+(axis==0?1:-dir.offsetX), master.yCoord, master.zCoord+(axis==2?1:-dir.offsetZ));
-				ChunkCoordinates adapter = new ChunkCoordinates(master.xCoord+(axis==0?2:-dir.offsetX), master.yCoord, master.zCoord+(axis==2?2:-dir.offsetZ));
-				Block b = world.getBlock(adapter.posX, adapter.posY, adapter.posZ);
-				if (b!=null)
-					b.onNeighborChange(world, adapter.posX, adapter.posY, adapter.posZ, gen.posX, gen.posY, gen.posZ);
-				gen = new ChunkCoordinates(master.xCoord-(axis==0?1:-dir.offsetX), master.yCoord, master.zCoord-(axis==2?1:dir.offsetZ));
-				adapter = new ChunkCoordinates(master.xCoord-(axis==0?2:-dir.offsetX), master.yCoord, master.zCoord-(axis==2?2:dir.offsetZ));
-				b = world.getBlock(adapter.posX, adapter.posY, adapter.posZ);
-				if (b!=null)
-					b.onNeighborChange(world, adapter.posX, adapter.posY, adapter.posZ, gen.posX, gen.posY, gen.posZ);
-
-				master.markDirty();
-				world.markBlockForUpdate(master.xCoord, master.yCoord, master.zCoord);
-			}
-			else if(!world.isRemote && (((TileEntityDieselGenerator)curr).pos==36 || ((TileEntityDieselGenerator)curr).pos==38))
-			{
-				if(Utils.fillFluidHandlerWithPlayerItem(world, master, player))
-				{
-					master.markDirty();
-					world.markBlockForUpdate(master.xCoord,master.yCoord,master.zCoord);
-					return true;
-				}
-				if(player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof IFluidContainerItem)
-				{
-					master.markDirty();
-					world.markBlockForUpdate(master.xCoord,master.yCoord,master.zCoord);
-					return true;
-				}
-			}
-		}
-		else if(curr instanceof TileEntityArcFurnace)
+		if(curr instanceof TileEntityArcFurnace)
 		{
 			if(!player.isSneaking() && ((TileEntityArcFurnace)curr).formed )
 			{
@@ -348,23 +236,7 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 	public boolean isSideSolid(IBlockAccess world, int x, int y, int z, ForgeDirection side)
 	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityDieselGenerator)
-		{
-			TileEntityDieselGenerator tile = (TileEntityDieselGenerator)te;
-			if(tile.pos==39||tile.pos==40||tile.pos==41)
-				return side == ForgeDirection.UP;
-			else if(tile.pos==36||tile.pos==38)
-				return true;
-			else if((tile.pos==21&&!tile.master().mirrored) || (tile.pos==23&&tile.master().mirrored))
-				return true;
-		}
-		else if(te instanceof TileEntityRefinery)
-		{
-			TileEntityRefinery tile = (TileEntityRefinery)te;
-			if(tile.pos==9 && side.ordinal()==tile.facing)
-				return true;
-		}
-		else if(te instanceof TileEntityExcavator)
+		if(te instanceof TileEntityExcavator)
 		{
 			TileEntityExcavator tile = (TileEntityExcavator)te;
 			if(tile.pos<27)
@@ -385,8 +257,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 			TileEntityMultiblockPart tile = (TileEntityMultiblockPart)te;
 			return tile.pos==4||tile.pos==(tile instanceof TileEntitySilo?58:40)||(tile.pos>=18&&tile.pos<(tile instanceof TileEntitySilo?54:36));
 		}
-		else if (te instanceof TileEntityFermenter||te instanceof TileEntitySqueezer)
-			return true;
 		return super.isSideSolid(world, x, y, z, side);
 	}
 
@@ -394,10 +264,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 	public boolean canConnectRedstone(IBlockAccess world, int x, int y, int z, int side)
 	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityDieselGenerator)
-			return ((TileEntityDieselGenerator)te).pos==21 || ((TileEntityDieselGenerator)te).pos==23;
-		if(te instanceof TileEntityRefinery)
-			return ((TileEntityRefinery)te).pos==9 && side==((TileEntityRefinery)te).facing;
 		if(te instanceof TileEntityExcavator)
 			return ((TileEntityExcavator)te).pos==3 || ((TileEntityExcavator)te).pos==5;
 		if(te instanceof TileEntityArcFurnace)
@@ -461,14 +327,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 		{
 		case META_lightningRod:
 			return new TileEntityLightningRod();
-		case META_dieselGenerator:
-			return new TileEntityDieselGenerator();
-		case META_squeezer:
-			return new TileEntitySqueezer();
-		case META_fermenter:
-			return new TileEntityFermenter();
-		case META_refinery:
-			return new TileEntityRefinery();
 		case META_bucketWheel:
 			return new TileEntityBucketWheel();
 		case META_excavator:

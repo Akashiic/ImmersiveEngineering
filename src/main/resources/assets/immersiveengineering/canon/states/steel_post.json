@@ -1,1 +1,1 @@
-{"item":"item_steel_post","parts":[{"when":[{}],"models":[{"name":"steel_post_split"}]}],"gui":{"right_rotation":[-0.0,0.0,-0.0],"rotation":[19.999994,44.999977,1.8111268e-06],"scale":[0.34375006,0.234375,0.34375003],"translation":[2.0000005,-6.0,-1.9999988]}}
+{"item":"item_steel_post","parts":[{"when":[{}],"models":[{"name":"steel_post_split"}]}],"display":{"gui":{"translation":[2.0,-6.0,-2.0],"rotation":[20.0,45.0,0.0],"scale":[0.3438,0.2344,0.3438]},"ground":0.125,"third_person":0.125,"first_person":0.125}}

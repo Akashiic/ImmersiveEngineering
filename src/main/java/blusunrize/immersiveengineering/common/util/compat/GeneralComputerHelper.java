@@ -26,16 +26,10 @@ public class GeneralComputerHelper {
 					new ManualPages.Text(ManualHelper.getManual(), "computer.sampleDrill1"));
 			ManualHelper.getManual().addEntry("computer.crusher", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.crusher0"),
 					new ManualPages.Text(ManualHelper.getManual(), "computer.crusher1"));
-			ManualHelper.getManual().addEntry("computer.dieselgen", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.dieselgen0"));
 			ManualHelper.getManual().addEntry("computer.energymeter", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.energymeter0"));
 			ManualHelper.getManual().addEntry("computer.excavator", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.excavator0"));
-			ManualHelper.getManual().addEntry("computer.squeezerAndFermenter", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.squeezerAndFermenter0"),
-					new ManualPages.Text(ManualHelper.getManual(), "computer.squeezerAndFermenter1"),
-					new ManualPages.Text(ManualHelper.getManual(), "computer.squeezerAndFermenter2"));
 			ManualHelper.getManual().addEntry("computer.floodlight", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.floodlight0"),
 					new ManualPages.Text(ManualHelper.getManual(), "computer.floodlight1"));
-			ManualHelper.getManual().addEntry("computer.refinery", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.refinery0"),
-					new ManualPages.Text(ManualHelper.getManual(), "computer.refinery1"));
 			ManualHelper.getManual().addEntry("computer.capacitor", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.capacitor0"));
 		}
 	}

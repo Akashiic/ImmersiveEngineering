@@ -1,1 +1,1 @@
-{"item":"concrete_sheet","parts":[{"when":[{}],"models":[{"name":"concrete_sheet"}]}]}
+{"item":"concrete_sheet","parts":[{"when":[{}],"models":[{"name":"concrete_sheet"}]}],"display":{"gui":{"translation":[0.0,0.0,0.0],"rotation":[0.0,0.0,0.0],"scale":[1.0,1.0,1.0]},"ground":1,"third_person":0.375,"first_person":0.4}}

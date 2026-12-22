@@ -459,14 +459,16 @@ public class CanonRecipes
 
 	private Outcome addRefinery(JsonObject json)
 	{
-		if(json.has("catalyst")||!json.has("input1")||json.getAsJsonObject("input1").has("components"))
+		//Potions as fluids come with the mixer
+		if(json.has("input1")&&json.getAsJsonObject("input1").has("components"))
 			return Outcome.NOT_HANDLED;
 		FluidStack first = fluid(json.get("input0"));
-		FluidStack second = fluid(json.get("input1"));
+		FluidStack second = json.has("input1")?fluid(json.get("input1")): null;
 		FluidStack result = fluid(json.get("result"));
-		if(first==null||second==null||result==null)
+		Object catalyst = json.has("catalyst")?ingredient(json.get("catalyst")): null;
+		if(first==null||json.has("input1")&&second==null||json.has("catalyst")&&catalyst==null||result==null)
 			return Outcome.UNAVAILABLE;
-		DieselHandler.addRefineryRecipe(first, second, result);
+		DieselHandler.addRefineryRecipe(first, second, result, catalyst, json.get("energy").getAsInt());
 		return Outcome.LOADED;
 	}
 

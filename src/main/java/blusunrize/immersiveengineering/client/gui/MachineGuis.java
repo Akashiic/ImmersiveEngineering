@@ -4,6 +4,9 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.InventoryPlayer;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityAlloySmelter;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnace;
@@ -28,6 +31,12 @@ public class MachineGuis
 			return new GuiAutoWorkbench(player, (TileEntityAutoWorkbench)machine);
 		if(machine instanceof TileEntityAssembler)
 			return new GuiAssembler(player, (TileEntityAssembler)machine);
+		if(machine instanceof TileEntitySqueezer)
+			return new GuiExtractor(player, (TileEntitySqueezer)machine, "squeezer");
+		if(machine instanceof TileEntityFermenter)
+			return new GuiExtractor(player, (TileEntityFermenter)machine, "fermenter");
+		if(machine instanceof TileEntityRefinery)
+			return new GuiRefinery(player, (TileEntityRefinery)machine);
 		return null;
 	}
 }

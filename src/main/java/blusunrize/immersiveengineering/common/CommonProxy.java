@@ -14,22 +14,16 @@ import net.minecraft.world.World;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBucketWheel;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorSorter;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
 import blusunrize.immersiveengineering.common.gui.ContainerArcFurnace;
 import blusunrize.immersiveengineering.common.gui.ContainerCrate;
-import blusunrize.immersiveengineering.common.gui.ContainerFermenter;
 import blusunrize.immersiveengineering.common.gui.ContainerGardenCloche;
 import blusunrize.immersiveengineering.common.gui.ContainerModWorkbench;
-import blusunrize.immersiveengineering.common.gui.ContainerRefinery;
 import blusunrize.immersiveengineering.common.gui.ContainerRevolver;
 import blusunrize.immersiveengineering.common.gui.ContainerSorter;
-import blusunrize.immersiveengineering.common.gui.ContainerSqueezer;
 import blusunrize.immersiveengineering.common.gui.ContainerToolbox;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
 import blusunrize.immersiveengineering.common.items.ItemToolbox;
@@ -53,14 +47,8 @@ public class CommonProxy implements IGuiHandler
 			return new ContainerRevolver(player.inventory, world);
 		if(ID==Lib.GUIID_WoodenCrate && te instanceof TileEntityWoodenCrate)
 			return new ContainerCrate(player.inventory, (TileEntityWoodenCrate) te);
-		if(ID==Lib.GUIID_Squeezer && te instanceof TileEntitySqueezer)
-			return new ContainerSqueezer(player.inventory, (TileEntitySqueezer) te);
-		if(ID==Lib.GUIID_Fermenter && te instanceof TileEntityFermenter)
-			return new ContainerFermenter(player.inventory, (TileEntityFermenter) te);
 		if(ID==Lib.GUIID_Sorter && te instanceof TileEntityConveyorSorter)
 			return new ContainerSorter(player.inventory, (TileEntityConveyorSorter) te);
-		if(ID==Lib.GUIID_Refinery && te instanceof TileEntityRefinery)
-			return new ContainerRefinery(player.inventory, (TileEntityRefinery) te);
 		//		if(ID==Lib.GUIID_Workbench && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemDrill)
 		//			return new ContainerDrill(player.inventory, world);
 		if(ID==Lib.GUIID_Workbench && te instanceof TileEntityModWorkbench)

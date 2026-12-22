@@ -12,17 +12,11 @@ import org.lwjgl.opengl.GL11;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityDieselGenerator;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityExcavator;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityLightningRod;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockArcFurnace;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBucketWheel;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockDieselGenerator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockExcavatorDemo;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockRefinery;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSheetmetalTank;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSilo;
 
@@ -100,37 +94,6 @@ public class BlockRenderMetalMultiblocks implements ISimpleBlockRenderingHandler
 				tes.addVertexWithUV(1, 0, 0, iSide.getMinU()+w, iSide.getMinV());
 				tes.draw();
 			}
-			else if(metadata==BlockMetalMultiblocks.META_dieselGenerator)
-			{
-				GL11.glTranslatef(1f, 1F, 1.1875f);
-				GL11.glScalef(.3125f, .3125f, .3125f);
-				MultiblockDieselGenerator.instance.renderFormedStructure();
-				GL11.glEnable(32826);
-			}
-			else if(metadata==BlockMetalMultiblocks.META_squeezer)
-			{
-				block.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
-				renderer.setRenderBoundsFromBlock(block);
-				renderer.setOverrideBlockTexture( ((BlockMetalMultiblocks)block).icons[metadata][0]);
-				ClientUtils.drawInventoryBlock(block, metadata, renderer);
-				renderer.clearOverrideBlockTexture();
-			}
-			else if(metadata==BlockMetalMultiblocks.META_fermenter)
-			{
-				block.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
-				renderer.setRenderBoundsFromBlock(block);
-				renderer.setOverrideBlockTexture( ((BlockMetalMultiblocks)block).icons[metadata][0]);
-				ClientUtils.drawInventoryBlock(block, metadata, renderer);
-				renderer.clearOverrideBlockTexture();
-			}
-			else if(metadata==BlockMetalMultiblocks.META_refinery)
-			{
-				GL11.glTranslatef(1.25f, 1.125F, 1.625f);
-				GL11.glScalef(.3125f, .3125f, .3125f);
-				GL11.glRotatef(180, 0, 1, 0);
-				MultiblockRefinery.instance.renderFormedStructure();
-				GL11.glEnable(32826);
-			}
 			else if(metadata==BlockMetalMultiblocks.META_bucketWheel)
 			{
 				GL11.glTranslatef(1.5f, 1.125F, 1.5f);
@@ -207,42 +170,6 @@ public class BlockRenderMetalMultiblocks implements ISimpleBlockRenderingHandler
 				uv[i][3]=iSide.getMinV()+(iSide.getMaxV()-iSide.getMinV())/3f;
 			}
 			return ClientUtils.drawWorldBlock(world, block, x, y, z, uv);
-		}
-		else if(metadata==BlockMetalMultiblocks.META_squeezer)
-		{
-			if(te instanceof TileEntitySqueezer && ((TileEntitySqueezer)te).formed)
-			{
-				if(((TileEntitySqueezer)te).pos==13)
-					renderer.setRenderBounds(-1,-1,-1, 2,2,2);
-				else
-					return false;
-			}
-			else
-				renderer.setRenderBounds(0,0,0, 1,1,1);
-			return renderer.renderStandardBlock(block, x, y, z);
-		}
-		else if(metadata==BlockMetalMultiblocks.META_fermenter)
-		{
-			if(te instanceof TileEntityFermenter && ((TileEntityFermenter)te).formed)
-			{
-				if(((TileEntityFermenter)te).pos==13)
-					renderer.setRenderBounds(-1,-1,-1, 2,2,2);
-				else
-					return false;
-			}
-			else
-				renderer.setRenderBounds(0,0,0, 1,1,1);
-			return renderer.renderStandardBlock(block, x, y, z);
-		}
-		else if(te instanceof TileEntityDieselGenerator && ((TileEntityDieselGenerator)te).pos==31)
-		{
-			ClientUtils.handleStaticTileRenderer(te);
-			return true;
-		}
-		else if(te instanceof TileEntityRefinery && ((TileEntityRefinery)te).pos==17)
-		{
-			ClientUtils.handleStaticTileRenderer(te);
-			return true;
 		}
 		else if(te instanceof TileEntityExcavator && ((TileEntityExcavator)te).pos==4)
 		{

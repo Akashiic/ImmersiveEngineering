@@ -60,6 +60,10 @@ public final class Shape
 	/** Mirrors boxes from front to back and from right to left */
 	public static Shape flipped(boolean flipFront, boolean flipRight, AxisAlignedBB... boxes)
 	{
+		return of(boxes).flipped(flipFront, flipRight);
+	}
+	public Shape flipped(boolean flipFront, boolean flipRight)
+	{
 		Shape shape = empty();
 		for(AxisAlignedBB box : boxes)
 		{

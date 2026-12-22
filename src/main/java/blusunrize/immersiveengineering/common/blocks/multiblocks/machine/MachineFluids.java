@@ -1,11 +1,16 @@
 package blusunrize.immersiveengineering.common.blocks.multiblocks.machine;
 
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTank;
+import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.IFluidContainerItem;
+import net.minecraftforge.fluids.IFluidHandler;
 import net.minecraftforge.fluids.IFluidTank;
 import blusunrize.immersiveengineering.common.util.Utils;
 
@@ -132,5 +137,45 @@ public class MachineFluids
 		}
 		inventory.decrStackSize(slotIn, 1);
 		return true;
+	}
+
+	/** Moves fluid between a tank and what the player holds */
+	public static void interact(EntityPlayer player, FluidTank tank)
+	{
+		IFluidHandler handler = new IFluidHandler()
+		{
+			@Override
+			public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
+			{
+				return tank.fill(resource, doFill);
+			}
+			@Override
+			public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain)
+			{
+				return resource==null||!resource.isFluidEqual(tank.getFluid())?null: tank.drain(resource.amount, doDrain);
+			}
+			@Override
+			public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
+			{
+				return tank.drain(maxDrain, doDrain);
+			}
+			@Override
+			public boolean canFill(ForgeDirection from, Fluid fluid)
+			{
+				return true;
+			}
+			@Override
+			public boolean canDrain(ForgeDirection from, Fluid fluid)
+			{
+				return true;
+			}
+			@Override
+			public FluidTankInfo[] getTankInfo(ForgeDirection from)
+			{
+				return new FluidTankInfo[]{tank.getInfo()};
+			}
+		};
+		if(!Utils.fillFluidHandlerWithPlayerItem(player.worldObj, handler, player))
+			Utils.fillPlayerItemFromFluidHandler(player.worldObj, handler, player, tank.getFluid());
 	}
 }

@@ -1116,8 +1116,8 @@ recipe	mixer_potion_list	MISSING	-	M	needs mixer and potion fluid with NBT
 recipe	potion_bottling_list	MISSING	-	M	needs potion fluid; bottling 250mB into glass bottles
 recipe	potion_bullet_fill	PRESENT	RecipePotionBullets.java	S	phial cartridge + any potion
 recipe	powerpack_attach	MISSING	-	S	needs powerpack item
-recipe	refinery/acetaldehyde	MISSING	-	S	needs acetaldehyde fluid, single-input recipes and plateSilver catalyst; 120
-recipe	refinery/biodiesel	PARTIAL	common/IEContent.java	S	8+8 -> 16mB at 80/t matches, but canon requires a dustSaltpeter catalyst; needs catalyst slot
+recipe	refinery/acetaldehyde	PRESENT	-	S	carregada do JSON do canônico.
+recipe	refinery/biodiesel	PRESENT	common/IEContent.java	S	carregada do JSON do canônico, com catalisador.
 recipe	refinery/high_power_biodiesel	MISSING	-	S	needs high_power_biodiesel and a strength-potion fluid; 95+5 -> 100mB, 80
 recipe	refinery/resin	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	revolver_cycle	PRESENT	RecipeRevolver.java	S	revolver alone -> same revolver, cylinder advanced

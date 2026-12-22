@@ -27,6 +27,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTank;
 import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.IFluidHandler;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
@@ -423,6 +424,22 @@ public abstract class TileEntityMachine extends TileEntityMultiblockPart impleme
 			drop(stack, target, sideOfTarget.opposite());
 	}
 	/** @return what does not fit, or null */
+	/** Fills a container of the inventory, then what is next to the machine */
+	protected boolean output(FluidTank tank, Cell target, Face sideOfTarget, SlotInventory inventory, int slotIn, int slotOut)
+	{
+		if(tank.getFluidAmount()<=0)
+			return false;
+		boolean changed = MachineFluids.fillContainer(tank, inventory, slotIn, slotOut);
+		TileEntity tile = tank.getFluidAmount()<=0?null: getTile(target);
+		if(!(tile instanceof IFluidHandler))
+			return changed;
+		FluidStack out = tank.getFluid().copy();
+		out.amount = Math.min(out.amount, 1000);
+		int accepted = ((IFluidHandler)tile).fill(ForgeDirection.getOrientation(getOrientation().toWorld(sideOfTarget)), out, true);
+		if(accepted>0)
+			tank.drain(accepted, true);
+		return changed||accepted>0;
+	}
 	protected ItemStack insertInto(ItemStack stack, Cell target, Face sideOfTarget)
 	{
 		TileEntity tile = getTile(target);

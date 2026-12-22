@@ -1,1 +1,1 @@
-{"item":"concrete_three_quarter","parts":[{"when":[{}],"models":[{"name":"concrete_three_quarter"}]}],"gui":{"rotation":[30,225,0],"translation":[0,0,0],"scale":[0.625,0.625,0.625]}}
+{"item":"concrete_three_quarter","parts":[{"when":[{}],"models":[{"name":"concrete_three_quarter"}]}],"display":{"gui":{"translation":[0.0,0.0,0.0],"rotation":[30.0,225.0,0.0],"scale":[0.625,0.625,0.625]},"ground":0.25,"third_person":0.375,"first_person":0.4}}

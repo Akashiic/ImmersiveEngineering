@@ -4,7 +4,7 @@
 Usage: tools/parity/bake_models.py <canonical checkout> <assets directory of the vanilla 1.21.1 client, for the shapes that models inherit>
 Writes assets/immersiveengineering/canon/{states,models}/*.json and copies the textures they show.
 
-A state is {"item": model or null, "gui": its display settings, "parts": [{"when": [{property: "a|b"}], "models": [{"name", "x", "y", "uvlock"}]}]}.
+A state is {"item": model or null, "display": how the item is shown in a slot and how big elsewhere, "parts": [{"when": [{property: "a|b"}], "models": [{"name", "x", "y", "uvlock"}]}]}.
 All parts with a matching condition are drawn; of the models of a part, one is chosen by position.
 
 A model is {"textures": [names], "parts": {name: [quad]}}; in a model of several blocks, the names end in "@x,y,z". A quad is [texture index, tint index or -1,
@@ -279,8 +279,12 @@ def state(canon, block, models):
         name = own['parent'] if set(own) <= {'parent', 'display'} and 'parent' in own else f'immersiveengineering:item/{block}'
         out['item'] = short(name)
         models[short(name)] = name
-        if 'gui' in item.get('display', {}):
-            out['gui'] = item['display']['gui']
+        display = item.get('display', {})
+        size = lambda place: round(display.get(place, {}).get('scale', [1])[0], 4)
+        gui = display.get('gui', {})
+        numbers = lambda key, default: [round(number, 4) + 0. for number in gui.get(key, default)]
+        out['display'] = {'gui': {'translation': numbers('translation', [0] * 3), 'rotation': numbers('rotation', [0] * 3), 'scale': numbers('scale', [1] * 3)},
+                          'ground': size('ground'), 'third_person': size('thirdperson_righthand'), 'first_person': size('firstperson_righthand')}
     return out
 
 
