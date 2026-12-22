@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.blocks.multiblocks;
 
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.RadioTowerShapes;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRadioTower;
+import blusunrize.immersiveengineering.common.blocks.connectors.FeedthroughMultiblock;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.ChunkLoaderShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.ShelfShapes;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChunkLoader;
@@ -96,6 +99,8 @@ public class IEMultiblocks
 			.notMirrored().shapes(new ShelfShapes()));
 	public static final MultiblockTemplate CHUNK_LOADER = add(new MultiblockTemplate("IE:ChunkLoader", "chunk_loader", new Cell(1, 2, 1), new Cell(1, 1, 2), new Cell(3, 5, 3), 12, TileEntityChunkLoader::new)
 			.shapes(new ChunkLoaderShapes()));
+	public static final MultiblockTemplate RADIO_TOWER = add(new MultiblockTemplate("IE:RadioTower", "radio_tower", new Cell(2, 8, 2), new Cell(2, 1, 5), new Cell(5, 19, 6), 5, TileEntityRadioTower::new)
+			.shapes(new RadioTowerShapes()));
 	public static final MultiblockTemplate ARC_FURNACE = add(new MultiblockTemplate("IE:ArcFurnace", "arcfurnace", new Cell(2, 1, 2), new Cell(2, 0, 4), new Cell(5, 5, 5), 12, TileEntityArcFurnace::new)
 			.shapes(new ArcFurnaceShapes()).achievement(() -> IEAchievements.mbArcFurnace));
 	public static final MultiblockTemplate BUCKET_WHEEL = add(new MultiblockTemplate("IE:BucketWheel", "bucket_wheel", new Cell(3, 3, 0), new Cell(3, 3, 0), new Cell(7, 7, 1), 12, TileEntityBucketWheel::new)
@@ -154,6 +159,8 @@ public class IEMultiblocks
 		IEContent.registerTile(TileEntityShelf.class);
 		BlockMachine.metal("chunk_loader", CHUNK_LOADER).translucent().showing("base,glass,amethyst");
 		IEContent.registerTile(TileEntityChunkLoader.class);
+		BlockMachine.metal("radio_tower", RADIO_TOWER);
+		IEContent.registerTile(TileEntityRadioTower.class);
 		BlockMachine.metal("diesel_generator", DIESEL_GENERATOR);
 		IEContent.registerTile(TileEntityDieselGenerator.class);
 		BlockMachine.metal("arc_furnace", ARC_FURNACE);
@@ -173,5 +180,6 @@ public class IEMultiblocks
 	{
 		for(MultiblockTemplate template : ALL)
 			MultiblockHandler.registerMultiblock(template);
+		MultiblockHandler.registerMultiblock(new FeedthroughMultiblock());
 	}
 }

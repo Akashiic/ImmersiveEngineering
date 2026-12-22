@@ -3,22 +3,16 @@ package blusunrize.immersiveengineering.common;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import blusunrize.immersiveengineering.api.DimensionBlockPos;
-import blusunrize.immersiveengineering.api.DimensionChunkCoords;
-import blusunrize.immersiveengineering.api.energy.IICProxy;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler.MineralWorldInfo;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
+import blusunrize.immersiveengineering.api.DimensionChunkCoords;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
+import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
+import blusunrize.immersiveengineering.api.tool.ExcavatorHandler.MineralWorldInfo;
 
 public class IESaveData extends WorldSavedData
 {
@@ -34,28 +28,6 @@ public class IESaveData extends WorldSavedData
 	@Override
 	public void readFromNBT(NBTTagCompound nbt)
 	{
-		int[] savedDimensions = nbt.getIntArray("savedDimensions");
-		for(int dim: savedDimensions)
-		{
-			NBTTagList connectionList = nbt.getTagList("connectionList"+dim, 10);
-			ImmersiveNetHandler.INSTANCE.clearAllConnections(dim);
-			for(int i=0; i<connectionList.tagCount(); i++)
-			{
-				NBTTagCompound conTag = connectionList.getCompoundTagAt(i);
-				Connection con = Connection.readFromNBT(conTag);
-				if(con!=null)
-				{
-					ImmersiveNetHandler.INSTANCE.addConnection(dim, con.start, con);
-				}
-			}
-		}
-		NBTTagList l = nbt.getTagList("iicProxies", 10);
-		int max = l.tagCount();
-		for (int i = 0;i<max;i++)
-			ImmersiveNetHandler.INSTANCE.addProxy(IICProxy.readFromNBT(l.getCompoundTagAt(i)));
-		
-		EventHandler.validateConnsNextTick = true;
-
 		NBTTagList mineralList = nbt.getTagList("mineralDepletion", 10);
 		ExcavatorHandler.mineralCache.clear();		
 		for(int i=0; i<mineralList.tagCount(); i++)
@@ -90,22 +62,6 @@ public class IESaveData extends WorldSavedData
 	@Override
 	public void writeToNBT(NBTTagCompound nbt)
 	{
-		Integer[] relDim = ImmersiveNetHandler.INSTANCE.getRelevantDimensions().toArray(new Integer[0]);
-		int[] savedDimensions = new int[relDim.length];
-		for(int ii=0; ii<relDim.length; ii++)
-			savedDimensions[ii] = relDim[ii];
-
-		nbt.setIntArray("savedDimensions", savedDimensions);
-		for(int dim: savedDimensions)
-		{
-			NBTTagList connectionList = new NBTTagList();
-			for(Connection con : ImmersiveNetHandler.INSTANCE.getAllConnections(dim))
-			{
-				connectionList.appendTag(con.writeToNBT());
-			}
-			nbt.setTag("connectionList"+dim, connectionList);
-		}
-
 		NBTTagList mineralList = new NBTTagList();
 		for(Map.Entry<DimensionChunkCoords,MineralWorldInfo> e: ExcavatorHandler.mineralCache.entrySet())
 			if(e.getKey()!=null && e.getValue()!=null)
@@ -133,14 +89,6 @@ public class IESaveData extends WorldSavedData
 			receivedShaderList.appendTag(tag);
 		}
 		nbt.setTag("receivedShaderList", receivedShaderList);
-		
-		NBTTagList iicProxies = new NBTTagList();
-		for (Entry<DimensionBlockPos, IICProxy> prox:ImmersiveNetHandler.INSTANCE.proxies.entrySet())
-		{
-			NBTTagCompound c = prox.getValue().writeToNBT();
-			iicProxies.appendTag(c);
-		}
-		nbt.setTag("iicProxies", iicProxies);
 	}
 
 

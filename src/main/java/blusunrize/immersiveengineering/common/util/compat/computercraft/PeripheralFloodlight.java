@@ -1,6 +1,6 @@
 package blusunrize.immersiveengineering.common.util.compat.computercraft;
 
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFloodlight;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityFloodlight;
 import dan200.computercraft.api.lua.ILuaContext;
 import dan200.computercraft.api.lua.LuaException;
 import dan200.computercraft.api.peripheral.IComputerAccess;
@@ -38,25 +38,25 @@ public class PeripheralFloodlight extends IEPeripheral
 		case 0://turn X
 			if (arguments.length!=1||!(arguments[0] instanceof Boolean))
 				throw new LuaException("Wrong amount of arguments, needs one boolean");
-			if (!te.canComputerTurn())
+			if (!te.canTurn())
 				throw new LuaException("The floodlight can not turn again yet");
 			boolean param = (boolean)arguments[0];
-			te.turnX(param, true);
+			te.turnX(param);
 			return null;
 		case 1://turn Y
 			if (arguments.length!=1||!(arguments[0] instanceof Boolean))
 				throw new LuaException("Wrong amount of arguments, needs one boolean");
-			if (!te.canComputerTurn())
+			if (!te.canTurn())
 				throw new LuaException("The floodlight can not turn again yet");
 			param = (boolean)arguments[0];
-			te.turnY(param, true);
+			te.turnY(param);
 			return null;
 		case 2://can turn
-			return new Object[]{te.canComputerTurn()};
+			return new Object[]{te.canTurn()};
 		case 3://wait
 			synchronized (te)
 			{
-				while (!te.canComputerTurn())
+				while (!te.canTurn())
 					te.wait();
 			}
 			return null;
@@ -66,7 +66,7 @@ public class PeripheralFloodlight extends IEPeripheral
 			te.computerOn = (boolean)arguments[0];
 			return null;
 		case 5: //is active
-			return new Object[]{te.active};
+			return new Object[]{te.isActive()};
 		case 6://stored energy
 			return new Object[]{te.energyStorage};
 		case 7://max energy stored

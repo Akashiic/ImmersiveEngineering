@@ -5,7 +5,6 @@ import java.util.List;
 
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.AdvancedAABB;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler;
 import blusunrize.immersiveengineering.client.render.BlockRenderMetalDevices2;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
@@ -49,29 +48,22 @@ import net.minecraftforge.oredict.OreDictionary;
 @Optional.Interface(iface = "blusunrize.aquatweaks.api.IAquaConnectable", modid = "AquaTweaks")
 public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingboxes, blusunrize.aquatweaks.api.IAquaConnectable
 {
-	public static final int META_breakerSwitch=0;
-	public static final int META_skycrateDispenser=1;
-	public static final int META_energyMeter=2;
-	public static final int META_electricLantern=3;
-	public static final int META_floodlight=4;
 	public static final int META_fluidPipe=5;
 	public static final int META_fluidPump=6;
 	public static final int META_barrel=7;
 	public static final int META_capacitorCreative=8;
-	public static final int META_redstoneBreaker = 9;
 	public static final int META_chargingStation = 10;
 	public static final int META_blastFurnacePreheater = 11;
 	public static final int META_gardenCloche = 12;
 
 	IIcon[] iconPump = new IIcon[7];
-	IIcon iconFloodlightGlass;
 	IIcon[] iconBarrel = new IIcon[4];
 	IIcon[][] iconCap = new IIcon[3][3];
 
 	public BlockMetalDevices2()
 	{
 		super("metalDevice2", Material.iron, 1, ItemBlockMetalDevices2.class,
-				"breakerSwitch","skycrateDispenser","energyMeter","electricLantern","floodlight","fluidPipe", "fluidPump", "barrel", "capacitorCreative", "redstoneBreaker","chargingStation","blastFurnacePreheater","gardenCloche");
+				"","","","","","fluidPipe", "fluidPump", "barrel", "capacitorCreative", "","chargingStation","blastFurnacePreheater","gardenCloche");
 		setStrength(3, 15);
 		this.setMetaLightOpacity(META_barrel, 255);
 	}
@@ -83,33 +75,11 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 	}
 
 	@Override
-	public void getSubBlocks(Item item, CreativeTabs tab, List list)
-	{
-		list.add(new ItemStack(item, 1, 0));
-		list.add(new ItemStack(item, 1, 2));
-		list.add(new ItemStack(item, 1, 3));
-		list.add(new ItemStack(item, 1, 4));
-		list.add(new ItemStack(item, 1, 5));
-		list.add(new ItemStack(item, 1, 6));
-		list.add(new ItemStack(item, 1, 7));
-		list.add(new ItemStack(item, 1, 8));
-		list.add(new ItemStack(item, 1, 9));
-		list.add(new ItemStack(item, 1,10));
-		list.add(new ItemStack(item, 1,11));
-		list.add(new ItemStack(item, 1,12));
-
-		//		for(int i=0; i<subNames.length; i++)
-		//		{
-		//			list.add(new ItemStack(item, 1, i));
-		//		}
-	}
-
-	@Override
 	@SideOnly(Side.CLIENT)
 	public void registerBlockIcons(IIconRegister iconRegister)
 	{
 		for(int i=0; i<this.subNames.length; i++)
-			if(i!=META_fluidPump && i!=META_capacitorCreative)
+			if(isUsed(i) && i!=META_fluidPump && i!=META_capacitorCreative)
 				this.icons[i][0] = iconRegister.registerIcon("immersiveEngineering:metal2_"+this.subNames[i]);
 		//creativeCap
 		for(int i=0;i<3;i++)
@@ -120,7 +90,6 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 			iconCap[2][i]= iconRegister.registerIcon("immersiveengineering:metal2_capacitorCreative_side_"+s);
 		}
 
-		iconFloodlightGlass = iconRegister.registerIcon("immersiveEngineering:metal2_floodlightGlass");
 		iconPump[0] = iconRegister.registerIcon("immersiveEngineering:metal2_pump_side_none");
 		iconPump[1] = iconRegister.registerIcon("immersiveEngineering:metal2_pump_side_in");
 		iconPump[2] = iconRegister.registerIcon("immersiveEngineering:metal2_pump_side_out");
@@ -159,8 +128,6 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 	{
 		if(meta==META_fluidPump)
 			return iconPump[Math.min(side+1,6)];
-		if(meta==META_floodlight && side==1)
-			return iconFloodlightGlass;
 		if(meta==META_barrel && side<2)
 			return iconBarrel[0];
 		if (meta==META_capacitorCreative)
@@ -227,62 +194,7 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 				return true;
 			}
 		}
-		if(!player.isSneaking() && te instanceof TileEntityBreakerSwitch && !(te instanceof TileEntityRedstoneBreaker))
-		{
-			if(!world.isRemote)
-			{
-				if(Utils.isHammer(player.getCurrentEquippedItem()))
-				{
-					((TileEntityBreakerSwitch)te).inverted = !((TileEntityBreakerSwitch)te).inverted;
-					player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_INFO+ (((TileEntityBreakerSwitch)te).inverted?"invertedOn":"invertedOff")));
-					te.markDirty();
-				}
-				else
-				{
-					((TileEntityBreakerSwitch)te).toggle();
-					te.markDirty();
-				}
-				world.notifyBlocksOfNeighborChange(x, y, z, this);
-				for(ForgeDirection fd:  ForgeDirection.VALID_DIRECTIONS)
-					world.notifyBlocksOfNeighborChange(x+fd.offsetX, y+fd.offsetY, z+fd.offsetZ, this);
-
-				world.func_147451_t(x, y, z);
-			}
-			return true;
-		}
-		else if(te instanceof TileEntityEnergyMeter)
-		{
-			if(!world.isRemote)
-			{
-				TileEntityEnergyMeter meter = (TileEntityEnergyMeter)te;
-				int transfer = meter.getAveragePower();
-				if (meter.dummy) {
-					TileEntity tmp = world.getTileEntity(meter.xCoord, meter.yCoord+1, meter.zCoord);
-					if (tmp instanceof TileEntityEnergyMeter)
-						meter = (TileEntityEnergyMeter) tmp;
-				}
-				String transferred = "0";
-				if(transfer>0)
-				{
-					transferred = Utils.formatDouble(transfer, "0.###");
-				}
-				player.addChatComponentMessage(new ChatComponentTranslation(Lib.CHAT_INFO+"energyTransfered",meter.lastPackets.size(),transferred));
-			}
-			return true;
-
-		}
-		else if(Utils.isHammer(player.getCurrentEquippedItem()) && te instanceof TileEntityFloodlight)
-		{
-			if(!world.isRemote)
-			{
-				if(side==((TileEntityFloodlight) te).side || ForgeDirection.OPPOSITES[side]==((TileEntityFloodlight) te).side)
-					((TileEntityFloodlight)te).turnY(player.isSneaking(), false);
-				else
-					((TileEntityFloodlight)te).turnX(!player.isSneaking(), false);
-			}
-			return true;
-		}
-		else if(te instanceof TileEntityFluidPump)
+		if(te instanceof TileEntityFluidPump)
 		{
 			TileEntityFluidPump pump = (TileEntityFluidPump) te;
 			if(!pump.dummy)
@@ -462,28 +374,7 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 	public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z)
 	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityBreakerSwitch && !(te instanceof TileEntityRedstoneBreaker))
-		{
-			int f = ((TileEntityBreakerSwitch)te).facing;
-			int side = ((TileEntityBreakerSwitch)te).sideAttached;
-			if(side==0)
-				this.setBlockBounds(f<4?.25f:f==5?.75f:0, .1875f, f>3?.25f:f==3?.75f:0, f<4?.75f:f==4?.25f:1,.8125f,f>3?.75f:f==2?.25f:1);
-			else if(side==1)
-				this.setBlockBounds(f>=4?.1875f:.25f,0,f<=3?.1875f:.25f, f>=4?.8125f:.75f,.25f,f<=3?.8125f:.75f);
-			else
-				this.setBlockBounds(f>=4?.1875f:.25f,.75f,f<=3?.1875f:.25f, f>=4?.8125f:.75f,1,f<=3?.8125f:.75f);
-		}
-		else if (te instanceof TileEntityEnergyMeter && !((TileEntityEnergyMeter)te).dummy)
-		{
-			this.setBlockBounds(.1875f,0,.1875f, .8125f,.875f,.8125f);
-		}
-		else if (te instanceof TileEntityFloodlight)
-		{
-			TileEntityFloodlight light = ((TileEntityFloodlight)te);
-
-			this.setBlockBounds(light.side/2==2?0:.0625f,light.side/2==0?0:.0625f,light.side/2==1?0:.0625f, light.side/2==2?1:.9375f,light.side/2==0?1:.9375f,light.side/2==1?1:.9375f);
-		}
-		else if (te instanceof TileEntityFluidPipe)
+		if (te instanceof TileEntityFluidPipe)
 			this.setBlockBounds(.25f,.25f,.25f,.75f,.75f,.75f);
 		else if (te instanceof TileEntityFluidPump)
 		{
@@ -491,19 +382,6 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 				this.setBlockBounds(0.1875f, 0, 0.1875f, 0.8125f, 1, 0.8125f);
 			else
 				this.setBlockBounds(0, 0, 0, 1, 1, 1);
-		}
-		else if(world.getBlockMetadata(x, y, z)==META_electricLantern)
-			this.setBlockBounds(.1875f,0,.1875f, .8125f,1,.8125f);
-		else if(te instanceof TileEntityRedstoneBreaker)
-		{
-			int f = ((TileEntityBreakerSwitch)te).facing;
-			int side = ((TileEntityBreakerSwitch)te).sideAttached;
-			if(side==0)
-				this.setBlockBounds(0,.125f,0, 1,.875f,1);
-			else if(side==1)
-				this.setBlockBounds(f>=4?.125f:0,0,f<=3?.125f:0, f>=4?.875f:1,1,f<=3?.875f:1);
-			else
-				this.setBlockBounds(f>=4?.125f:0,0,f<=3?.125f:0, f>=4?.875f:1,1,f<=3?.875f:1);
 		}
 		else if(te instanceof TileEntityGardenCloche)
 			this.setBlockBounds(.0625f,0,.0625f, .9375f,1,.9375f);
@@ -699,14 +577,7 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 	public boolean isSideSolid(IBlockAccess world, int x, int y, int z, ForgeDirection side)
 	{
 		int meta = world.getBlockMetadata(x, y, z);
-		if(meta==META_electricLantern)
-			return side.ordinal()<2;
-		else if(meta==META_floodlight)
-		{
-			TileEntity te = world.getTileEntity(x, y, z);
-			return te instanceof TileEntityFloodlight&&side.getOpposite().ordinal() == ((TileEntityFloodlight)te).side;
-		}
-		else if(meta==META_fluidPipe)
+		if(meta==META_fluidPipe)
 		{
 			TileEntity te = world.getTileEntity(x, y, z);
 			if(te instanceof TileEntityFluidPipe && ((TileEntityFluidPipe)te).scaffoldCovering!=null)
@@ -714,11 +585,6 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 		}
 		else if(meta==META_fluidPump)
 			return true;
-		else if (meta==META_energyMeter)
-		{
-			TileEntity te = world.getTileEntity(x, y, z);
-			return te instanceof TileEntityEnergyMeter&&((TileEntityEnergyMeter)te).dummy;
-		}
 		else if (meta==META_capacitorCreative)
 			return true;
 		return false;
@@ -729,16 +595,6 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 	{
 		switch(meta)
 		{
-		case META_breakerSwitch:
-			return new TileEntityBreakerSwitch();
-		case META_skycrateDispenser:
-			return new TileEntitySkycrateDispenser();
-		case META_energyMeter:
-			return new TileEntityEnergyMeter();
-		case META_electricLantern:
-			return new TileEntityElectricLantern();
-		case META_floodlight:
-			return new TileEntityFloodlight();
 		case META_fluidPipe:
 			return new TileEntityFluidPipe();
 		case META_fluidPump:
@@ -747,8 +603,6 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 			return new TileEntityMetalBarrel();
 		case META_capacitorCreative:
 			return new TileEntityCapacitorCreative();
-		case META_redstoneBreaker:
-			return new TileEntityRedstoneBreaker();
 		case META_chargingStation:
 			return new TileEntityChargingStation();
 		case META_blastFurnacePreheater:
@@ -807,17 +661,6 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 						}
 					}
 			}
-		}
-		if(te instanceof TileEntityEnergyMeter)
-		{
-			if(((TileEntityEnergyMeter) te).dummy)
-				world.setBlockToAir(x, y + 1, z);
-			else
-				world.setBlockToAir(x, y - 1, z);
-		}
-		if(te instanceof TileEntityFloodlight)
-		{
-			((TileEntityFloodlight)te).updateFakeLights(true,false);
 		}
 		if(te instanceof TileEntityFluidPump)
 		{
@@ -957,112 +800,6 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 			}
 		}
 	}
-	@Override
-	public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor)
-	{
-		TileEntity tile = world.getTileEntity(x, y, z);
-		if(!world.isRemote && tile instanceof TileEntityRedstoneBreaker)
-		{
-			boolean RS = !world.isBlockIndirectlyGettingPowered(x,y,z);
-			boolean b = ((TileEntityRedstoneBreaker)tile).active;
-			((TileEntityRedstoneBreaker)tile).active = RS;
-			if(b!=RS)
-			{
-				tile.markDirty();
-				ImmersiveNetHandler.INSTANCE.resetCachedIndirectConnections();
-			}
-		}
-	}
-
-	//	@Override
-	//	public void onNeighborChange(IBlockAccess world, int x, int y, int z, int tileX, int tileY, int tileZ)
-	//	{
-	//		TileEntity tileEntity = world.getTileEntity(x, y, z);
-	//		if (tileEntity instanceof TileEntityFluidPipe_old && !(world.getTileEntity(tileX, tileY, tileZ) instanceof TileEntityFluidPipe_old))
-	//		{
-	//			TileEntityFluidPipe_old fluidPipe = (TileEntityFluidPipe_old) tileEntity;
-	//			boolean connected = false;
-	//			for (PipeConnection connection : fluidPipe.connections)
-	//			{
-	//				connected = connection.to.equals(new ChunkCoordinates(tileX, tileY, tileZ));
-	//				if(connected)
-	//					break;
-	//			}
-	//			TileEntity neighbouringTileEntity = world.getTileEntity(tileX, tileY, tileZ);
-	//
-	//			if (PipeConnection.isTank(neighbouringTileEntity, PipeConnection.toDirection(Utils.toCC(neighbouringTileEntity), Utils.toCC(fluidPipe)).getOpposite()))
-	//			{
-	//				if (!connected)
-	//				{
-	//					fluidPipe.connections.add(new PipeConnection(Utils.toCC(fluidPipe), Utils.toCC(neighbouringTileEntity), PipeConnection.Type.TANK));
-	//					fluidPipe.markDirty();
-	//					if (world instanceof World)
-	//						((World) world).markBlockForUpdate(x, y, z);
-	//				}
-	//			}
-	//			else if (connected)
-	//			{
-	//				for (PipeConnection connection : fluidPipe.connections)
-	//					if (connection.to.equals(new ChunkCoordinates(tileX, tileY, tileZ)))
-	//					{
-	//						fluidPipe.connections.remove(connection);
-	//						break;
-	//					}
-	//				fluidPipe.markDirty();
-	//				if (world instanceof World)
-	//					((World) world).markBlockForUpdate(x, y, z);
-	//			}
-	//		}
-	//	}
-	//
-	//	@Override
-	//	public void onBlockAdded(World world, int x, int y, int z)
-	//	{
-	//		TileEntity tileEntity = world.getTileEntity(x, y, z);
-	//		if (tileEntity instanceof TileEntityFluidPipe_old)
-	//		{
-	//			TileEntityFluidPipe_old fluidPipe = (TileEntityFluidPipe_old) tileEntity;
-	//			for (ForgeDirection direction : ForgeDirection.VALID_DIRECTIONS)
-	//			{
-	//				TileEntity neighbouringTileEntity = world.getTileEntity(x + direction.offsetX, y + direction.offsetY, z + direction.offsetZ);
-	//
-	//				if (neighbouringTileEntity instanceof TileEntityFluidPipe_old)
-	//				{
-	//					((TileEntityFluidPipe_old) neighbouringTileEntity).connections.add(new PipeConnection(Utils.toCC(neighbouringTileEntity), Utils.toCC(fluidPipe), direction.getOpposite(), PipeConnection.Type.PIPE));
-	//					fluidPipe.connections.add(new PipeConnection(Utils.toCC(fluidPipe), Utils.toCC(neighbouringTileEntity), direction, PipeConnection.Type.PIPE));
-	//					fluidPipe.markDirty();
-	//					neighbouringTileEntity.markDirty();
-	//					world.markBlockForUpdate(x + direction.offsetX, y + direction.offsetY, z + direction.offsetZ);
-	//				}
-	//				else if(neighbouringTileEntity instanceof IFluidPipe)
-	//				{
-	//					((IFluidPipe) neighbouringTileEntity).addConnection(new PipeConnection(Utils.toCC(neighbouringTileEntity), Utils.toCC(fluidPipe), direction.getOpposite(), PipeConnection.Type.PIPE));
-	//					fluidPipe.connections.add(new PipeConnection(Utils.toCC(fluidPipe), Utils.toCC(neighbouringTileEntity), direction, PipeConnection.Type.PIPE));
-	//					fluidPipe.markDirty();
-	//					neighbouringTileEntity.markDirty();
-	//					world.markBlockForUpdate(x + direction.offsetX, y + direction.offsetY, z + direction.offsetZ);
-	//				}
-	//				else
-	//				{
-	//					boolean isTank = neighbouringTileEntity instanceof IFluidHandler;
-	//					if(isTank)
-	//					{
-	//						IFluidHandler fluidHandler = (IFluidHandler) neighbouringTileEntity;
-	//						FluidTankInfo[] tankInfo = fluidHandler.getTankInfo(direction.getOpposite());
-	//						isTank = tankInfo!=null&&tankInfo.length > 0;
-	//					}
-	//					if(isTank)
-	//					{
-	//						fluidPipe.connections.add(new PipeConnection(Utils.toCC(fluidPipe), Utils.toCC(neighbouringTileEntity), direction, PipeConnection.Type.TANK));
-	//						fluidPipe.markDirty();
-	//					}
-	//				}
-	//			}
-	//			world.markBlockForUpdate(x, y, z);
-	//			//			world.markBlockRangeForRenderUpdate(x - 1, y - 1, z - 1, x + 1, y + 1, z + 1);
-	//		}
-	//	}
-
 
 	@Override
 	public boolean hasComparatorInputOverride()
@@ -1081,69 +818,22 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 		}
 		else if(te instanceof TileEntityChargingStation)
 			return ((TileEntityChargingStation)te).comparatorOutput;
-		else if (te instanceof TileEntityEnergyMeter)
-			return ((TileEntityEnergyMeter)te).compVal;
 		return 0;
 	}
 
-	@Override
-	public int isProvidingWeakPower(IBlockAccess world, int x, int y, int z, int side)
-	{
-		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityBreakerSwitch && !(te instanceof TileEntityRedstoneBreaker))
-		{
-			TileEntityBreakerSwitch breaker = (TileEntityBreakerSwitch)te;
-			boolean power = (breaker.active&&!breaker.inverted) || (!breaker.active&&breaker.inverted);
-			return power?15:0;
-		}
-		return 0;
-	}
-	@Override
-	public int isProvidingStrongPower(IBlockAccess world, int x, int y, int z, int side)
-	{
-		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityBreakerSwitch && !(te instanceof TileEntityRedstoneBreaker))
-		{
-			TileEntityBreakerSwitch breaker = (TileEntityBreakerSwitch)te;
-			int powerSide = breaker.sideAttached>0?breaker.sideAttached-1:breaker.facing;
-			boolean power = (breaker.active&&!breaker.inverted) || (!breaker.active&&breaker.inverted);
-			return power&&ForgeDirection.OPPOSITES[side]==powerSide?15:0;
-		}
-		return 0;
-	}
-	@Override
-	public boolean canProvidePower()
-	{
-		return true;
-	}
-	@Override
-	public boolean canConnectRedstone(IBlockAccess world, int x, int y, int z, int side)
-	{
-		if(world.getBlockMetadata(x, y, z)==META_breakerSwitch)
-			return super.canConnectRedstone(world, x, y, z, side);
-		return false;
-	}
 
 
-	@Override
-	public int getLightValue(IBlockAccess world, int x, int y, int z)
-	{
-		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityElectricLantern)
-			return ((TileEntityElectricLantern)te).active?15:0;
-		return 0;
-	}
 
 	@Optional.Method(modid = "AquaTweaks")
 	public boolean shouldRenderFluid(IBlockAccess world, int x, int y, int z)
 	{
 		int meta = world.getBlockMetadata(x, y, z);
-		return meta==META_breakerSwitch||meta==META_electricLantern||meta==META_floodlight||meta==META_fluidPipe||meta==META_redstoneBreaker;
+		return meta==META_fluidPipe;
 	}
 	@Optional.Method(modid = "AquaTweaks")
 	public boolean canConnectTo(IBlockAccess world, int x, int y, int z, int side)
 	{
 		int meta = world.getBlockMetadata(x, y, z);
-		return meta==META_breakerSwitch||meta==META_electricLantern||meta==META_floodlight||meta==META_fluidPipe||meta==META_redstoneBreaker;
+		return meta==META_fluidPipe;
 	}
 }

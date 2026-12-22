@@ -6,7 +6,10 @@ import net.minecraft.world.IBlockAccess;
 /**
  * A block that looks like the canonical one, through the states and models that tools/parity/bake_models.py took over.<br>
  * A look is written as <code>block[property=value,...]{part,...}@x,y,z</code>. The parts are the groups of an OBJ model to show; all, if left out.
- * The position chooses one block of a model that is larger than that.
+ * The position chooses one block of a model that is larger than that.<br>
+ * <code>~px,py,pz,x,y,z,pitch,yaw,roll</code> after a look moves the point p of the model to x, y, z and turns the model around it.
+ * <code>^angle</code> after a look with the property "facing" turns the model around the axis to that side.<br>
+ * Looks can be joined by a <code>+</code>.
  */
 public interface ICanonBlock
 {

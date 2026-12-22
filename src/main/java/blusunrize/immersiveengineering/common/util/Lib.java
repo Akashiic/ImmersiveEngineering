@@ -10,9 +10,12 @@ public class Lib
 	public static final String CHAT = "chat.ImmersiveEngineering.";
 	public static final String CHAT_WARN = CHAT+"warning.";
 	public static final String CHAT_INFO = CHAT+"info.";
+	/** The canonical name of the same */
+	public static final String CANON_CHAT_INFO = "chat.immersiveengineering.info.";
 	public static final String CHAT_COMMAND = CHAT+"command.";
 	
 	public static final String DESC = "desc.ImmersiveEngineering.";
+	public static final String CANON_DESC = "desc.immersiveengineering.";
 	public static final String DESC_INFO = DESC+"info.";
 	public static final String GUI_CONFIG = "gui.immersiveengineering.config.";
 	public static final String DESC_FLAVOUR = DESC+"flavour.";
@@ -38,6 +41,7 @@ public class Lib
 	public static final int GUIID_Mixer = 16;
 	public static final int GUIID_Shelf = 17;
 	public static final int GUIID_ChunkLoader = 18;
+	public static final int GUIID_RadioTower = 19;
 	
 	public static final int colour_nixieTubeText = 0xff9900;
 	
@@ -53,6 +57,9 @@ public class Lib
 	public static final String DMG_Sawmill = "ieSawmill";
 	public static String DMG_RazorWire = "ieRazorWire";
 	public static String DMG_RazorShock = "ieRazorShock";
+	public static final String DMG_WireShock = "ieWireShock";
+	public static final String DMG_Tesla = "ieTesla";
+	public static final String DMG_TeslaPrimary = "ieTeslaPrimary";
 	public static String DMG_Acid="ieAcid";
 	public static String DMG_Railgun = "ieRailgun";
 	

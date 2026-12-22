@@ -41,9 +41,9 @@ conteúdo. Cada PR que causa isso avisa na descrição, para que o mundo seja co
 | Et Futurum | Integração opcional (minério de deepslate, raw ore, padrões de estandarte) | Está no pack, mas o IE tem de carregar sem ele |
 | Receitas | Embarcar os JSON canônicos e lê-los no `postInit`; Java só para receitas especiais | São 1.267; registro manual diverge a cada versão |
 | Registro | Acrescentar metas; blocos novos em famílias novas; GUI IDs novos a partir de 32 | Outros mods e receitas do pack apontam para as metas atuais, e mantê-las não custa fidelidade |
-| Redes de fio | Estender o `ImmersiveNetHandler`, mantendo-o como fachada | O ImmersivePetroleum chama `addConnection`, `getConnections` e `WireType` |
+| Redes de fio | Portar a rede do canônico (`api/wires`) e apagar a antiga | Pontos de conexão, redes por tipo e curvas não cabem no `ImmersiveNetHandler`; o ImmersivePetroleum passa à API nova no PR dele |
 | Multiblocos | Trocar a estrutura pela canônica, sem tabela antiga | Decisão acima |
-| Extras só nossos | Ficam, atrás da opção de config "legacy extras" | O canônico não os tem; quem usa pode religar |
+| Extras só nossos | Saem quando atrapalham o canônico (o caixote aéreo e seu dispensador saíram na fase 6); os outros ficam atrás da opção "legacy extras" | O canônico não os tem |
 
 ## Fundações que faltam
 

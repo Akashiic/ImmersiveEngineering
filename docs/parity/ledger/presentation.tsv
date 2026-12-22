@@ -189,7 +189,7 @@ sound	arc_furnace	PRESENT	-	S	Tocado pela máquina como no canônico.
 sound	assembler	PRESENT	-	S	
 sound	birthday_party	PARTIAL	birthdayParty	S	one-shot; canônico vol 1, pitch 1.2/(rand*0.2+0.9), do servidor (RevolvershotEntity:152); nosso vol 1.5 pitch 1. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
 sound	bottling	PRESENT	-	S	
-sound	buzzer	MISSING	-	S	SirenSound.BUZZER (SirenBlockEntity:226); exige bloco sirene
+sound	buzzer	PRESENT	-	S	like canon
 sound	buzzsaw_attack	MISSING	-	S	one-shot ao atacar (MessageNoisyToolAttack), attenuation 24; mesmo runtime de buzzsaw_idle
 sound	buzzsaw_busy	MISSING	-	S	loop enquanto minera, attenuation 24; mesmo runtime de buzzsaw_idle
 sound	buzzsaw_fade	MISSING	-	S	one-shot ao parar de minerar, attenuation 24; mesmo runtime de buzzsaw_idle
@@ -201,7 +201,7 @@ sound	charge_slow	PARTIAL	chargeSlow	S	one-shot 1.5/1.0 igual (RailgunItem:160).
 sound	chute	MISSING	-	S	4 variantes, vol .6+.4r pitch .5+.5r (ChuteBlockEntity:150); exige calha
 sound	crusher	PARTIAL	crusher	S	loop; canônico vol 0.5 por multibloco (CrusherLogic:124); nosso vol 1 e 1 instância por nome de som. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
 sound	diesel_generator	PRESENT	dieselGenerator	S	loop vol 0.5 por máquina.
-sound	dire_switch	MISSING	-	S	one-shot vol 2.5 (BreakerSwitchBlockEntity:186); TileEntityBreakerSwitch existe e está mudo
+sound	dire_switch	PRESENT	-	S	like canon
 sound	drill_attack	MISSING	-	S	one-shot ao atacar (MessageNoisyToolAttack), attenuation 24; mesmo runtime de drill_idle
 sound	drill_busy	MISSING	-	S	loop enquanto minera, attenuation 24; mesmo runtime de drill_idle
 sound	drill_fade	MISSING	-	S	one-shot ao parar de minerar, attenuation 24; mesmo runtime de drill_idle
@@ -210,7 +210,7 @@ sound	drill_idle	MISSING	-	M	loop do motor ligado na mão (NoisyToolSoundGroup),
 sound	electromagnet	MISSING	-	S	one-shot vol .125+.25r no item puxado (ElectromagnetBlockEntity:131, PowerpackItem:318); exige eletroímã/powerpack
 sound	fermenter	PRESENT	-	S	loop vol 0.25 por máquina.
 sound	glider	MISSING	-	S	3 variantes, vol 1 (GliderItem:85); exige planador
-sound	klaxon	MISSING	-	S	SirenSound.KLAXON (SirenBlockEntity:225); exige bloco sirene
+sound	klaxon	PRESENT	-	S	like canon
 sound	metal_press_piston	PRESENT	-	S	
 sound	metal_press_smash	PRESENT	-	S	
 sound	mill_creaking	MISSING	-	S	loop vol 0.5 (WindmillBlockEntity:86, WatermillBlockEntity:104), ogg de 75 s: usar stream; hosts existem
@@ -232,8 +232,8 @@ sound	saw_empty	PRESENT	-	S	like canon
 sound	saw_full	PRESENT	-	S	like canon
 sound	saw_shutdown	PRESENT	-	S	like canon
 sound	saw_startup	NA	-	S	registrado em IESounds mas nenhum código canônico o toca; copiar o ogg só por completude
-sound	siren	MISSING	-	S	SirenSound.SIREN (SirenBlockEntity:224); exige bloco sirene
-sound	skyhook	MISSING	-	S	loop seguindo a entidade, vol min(v,.75), pitch min(.5v,.75) (SkyhookSound); EntitySkylineHook existe
+sound	siren	PRESENT	-	S	like canon
+sound	skyhook	PRESENT	-	S	like canon
 sound	spark	PARTIAL	spark	S	railgun igual (.8+.2r/.5+.5r); faltam gatilhos: powerpack tesla (EventHandler:266) e escudo (IEShieldItem:165). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
 sound	spray	PARTIAL	spray	S	chemthrower .5/.75 igual; falta a torreta química (TurretChemBlockEntity:124). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
 sound	spray_fire	PARTIAL	spray_fire	S	chemthrower .5/1.5 igual; falta torreta (TurretChemBlockEntity:122) e IA de illager. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg

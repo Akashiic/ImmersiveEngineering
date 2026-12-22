@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.api.wires.utils.IElectricDamageSource;
+import blusunrize.immersiveengineering.api.tool.IElectricEquipment.ElectricSource;
+import blusunrize.immersiveengineering.api.tool.IElectricEquipment;
 import com.emoniph.witchery.util.EntityDamageSourceIndirectSilver;
 
 import blusunrize.immersiveengineering.common.entities.EntityRailgunShot;
@@ -81,7 +84,52 @@ public class IEDamageSources
 	}
 	public static DamageSource causeRazorShockDamage()
 	{
-		return new IEDamageSource(Lib.DMG_RazorShock);
+		return new IEDamageSource(Lib.DMG_RazorShock).setDamageBypassesArmor();
+	}
+
+	/** Can be weakened or stopped by what a creature wears */
+	public static class ElectricDamageSource extends IEDamageSource implements IElectricDamageSource
+	{
+		public final ElectricSource source;
+		public float dmg;
+
+		public ElectricDamageSource(String tag, ElectricSource source, float amount)
+		{
+			super(tag);
+			this.source = source;
+			this.dmg = amount;
+			setDamageBypassesArmor();
+		}
+
+		@Override
+		public boolean apply(Entity entity)
+		{
+			if(entity instanceof EntityLivingBase)
+				IElectricEquipment.applyToEntity((EntityLivingBase)entity, this, source);
+			if(dmg>0)
+				entity.attackEntityFrom(this, dmg);
+			return dmg>0;
+		}
+		@Override
+		public float getDamage()
+		{
+			return dmg;
+		}
+	}
+	private static final ElectricSource TESLA_LOW = new ElectricSource(.25f);
+	private static final ElectricSource TESLA_HIGH = new ElectricSource(2);
+
+	public static ElectricDamageSource causeWireDamage(float amount, ElectricSource source)
+	{
+		return new ElectricDamageSource(Lib.DMG_WireShock, source, amount);
+	}
+	public static ElectricDamageSource causeTeslaDamage(float amount, boolean lowPower)
+	{
+		return new ElectricDamageSource(Lib.DMG_Tesla, lowPower?TESLA_LOW: TESLA_HIGH, amount);
+	}
+	public static DamageSource causeTeslaPrimaryDamage()
+	{
+		return new IEDamageSource(Lib.DMG_TeslaPrimary).setDamageBypassesArmor();
 	}
 
 	public static DamageSource causeSawmillDamage()

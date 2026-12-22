@@ -28,7 +28,7 @@ public class ItemBlockMetalDevices extends ItemBlockIEBase
 	@Override
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advInfo)
 	{
-		if(((BlockIEBase)field_150939_a).subNames[stack.getItemDamage()].startsWith("capacitor"))
+		if(((BlockIEBase)field_150939_a).isUsed(stack.getItemDamage()) && ((BlockIEBase)field_150939_a).subNames[stack.getItemDamage()].startsWith("capacitor"))
 		{
 			list.add(StatCollector.translateToLocalFormatted("desc.ImmersiveEngineering.info.energyStored", ItemNBTHelper.getInt(stack, "energyStorage")));
 			if(ItemNBTHelper.hasKey(stack, "sideConfig") && GuiScreen.isShiftKeyDown())
@@ -54,24 +54,8 @@ public class ItemBlockMetalDevices extends ItemBlockIEBase
 	{
 		int playerViewQuarter = MathHelper.floor_double(player.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
 		int f = playerViewQuarter==0 ? 2:playerViewQuarter==1 ? 5:playerViewQuarter==2 ? 3: 4;
-		if(meta==BlockMetalDevices.META_transformer||meta==BlockMetalDevices.META_transformerHV)
-		{
-			int postX = x+(side==4?1: side==5?-1: 0);
-			int postZ = z+(side==2?1: side==3?-1: 0);
-			Block blockPost = world.getBlock(postX, y, postZ);
-			if((meta!=BlockMetalDevices.META_transformer||!(blockPost instanceof IPostBlock && ((IPostBlock) blockPost).canConnectTransformer(world, postX, y, postZ)))&&!world.isAirBlock(x, y+1, z))
-				return false;
-		}
 		if(meta==BlockMetalDevices.META_sampleDrill && (!world.isAirBlock(x,y+1,z)||!world.isAirBlock(x,y+2,z)))
 			return false;
-		if(meta==BlockMetalDevices.META_relayHV&& world.isAirBlock(x,y+1,z))
-			return false;
-		if(meta==BlockMetalDevices.META_connectorLV||meta==BlockMetalDevices.META_connectorMV||meta==BlockMetalDevices.META_connectorHV)
-		{
-			ForgeDirection fd = ForgeDirection.getOrientation(side).getOpposite();
-			if(world.isAirBlock(x+fd.offsetX, y+fd.offsetY, z+fd.offsetZ))
-				return false;
-		}
 		
 		int conveyorFacingPre=-1;
 		int conveyorModePre=-1;
@@ -98,12 +82,7 @@ public class ItemBlockMetalDevices extends ItemBlockIEBase
 		if(!ret)
 			return ret;
 		TileEntity tileEntity = world.getTileEntity(x, y, z);
-		if(tileEntity instanceof TileEntityRelayHV)
-		{
-			if(!world.isAirBlock(x, y+1,z))
-				((TileEntityConnectorLV)tileEntity).facing = ForgeDirection.UP.ordinal();
-		}
-		else if(tileEntity instanceof TileEntityCapacitorLV)
+		if(tileEntity instanceof TileEntityCapacitorLV)
 		{
 			if(ItemNBTHelper.hasKey(stack, "energyStorage"))
 				((TileEntityCapacitorLV)tileEntity).energyStorage.setEnergyStored(ItemNBTHelper.getInt(stack, "energyStorage"));
@@ -111,30 +90,6 @@ public class ItemBlockMetalDevices extends ItemBlockIEBase
 				((TileEntityCapacitorLV)tileEntity).sideConfig = ItemNBTHelper.getIntArray(stack, "sideConfig");
 			else
 				((TileEntityCapacitorLV)tileEntity).sideConfig[f]=1;
-		}
-		else if(tileEntity instanceof TileEntityConnectorLV)
-			((TileEntityConnectorLV)tileEntity).facing = ForgeDirection.getOrientation(side).getOpposite().ordinal();
-		else if(tileEntity instanceof TileEntityTransformer)
-		{
-			int postX = x+(side==4?1: side==5?-1: 0);
-			int postZ = z+(side==2?1: side==3?-1: 0);
-			Block blockPost = world.getBlock(postX, y, postZ);
-			if(meta==4 && blockPost instanceof IPostBlock && ((IPostBlock)blockPost).canConnectTransformer(world, postX, y, postZ) )
-			{
-				((TileEntityTransformer) tileEntity).postAttached = side;
-				((TileEntityTransformer)tileEntity).facing=side;
-			}
-			else
-			{
-				((TileEntityTransformer)tileEntity).facing=f;
-				((TileEntityTransformer)tileEntity).dummy = true;
-				world.setBlock(x,y+1,z, field_150939_a,meta, 0x3);
-				TileEntity tileEntityTransformer = world.getTileEntity(x,y+1,z);
-				if(tileEntityTransformer instanceof TileEntityTransformer)
-				{
-					((TileEntityTransformer)tileEntityTransformer).facing = f;
-				}
-			}
 		}
 		else if(tileEntity instanceof TileEntityDynamo)
 			((TileEntityDynamo)tileEntity).facing=f;

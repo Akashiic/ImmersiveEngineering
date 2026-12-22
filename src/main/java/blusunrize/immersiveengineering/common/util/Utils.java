@@ -54,7 +54,6 @@ import net.minecraftforge.fluids.IFluidHandler;
 import net.minecraftforge.oredict.OreDictionary;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.DirectionalChunkCoords;
-import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
 import blusunrize.immersiveengineering.common.fluids.FluidPotion;
 
 public class Utils
@@ -144,19 +143,6 @@ public class Utils
 			return new DirectionalChunkCoords((ChunkCoordinates)object, direction);
 		if(object instanceof TileEntity)
 			return new DirectionalChunkCoords(((TileEntity)object).xCoord,((TileEntity)object).yCoord,((TileEntity)object).zCoord, direction);
-		return null;
-	}
-
-	public static IImmersiveConnectable toIIC(Object object, World world)
-	{
-		if(object instanceof IImmersiveConnectable)
-			return (IImmersiveConnectable)object;
-		else if(object instanceof ChunkCoordinates && world!=null && world.blockExists(((ChunkCoordinates) object).posX, ((ChunkCoordinates) object).posY, ((ChunkCoordinates) object).posZ))
-		{
-			TileEntity te = world.getTileEntity(((ChunkCoordinates) object).posX, ((ChunkCoordinates) object).posY, ((ChunkCoordinates) object).posZ);
-			if(te instanceof IImmersiveConnectable)
-				return (IImmersiveConnectable) te;
-		}
 		return null;
 	}
 

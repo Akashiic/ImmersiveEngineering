@@ -1,7 +1,7 @@
 
 package blusunrize.immersiveengineering.common.util.compat.opencomputers;
 
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFloodlight;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityFloodlight;
 import li.cil.oc.api.machine.Arguments;
 import li.cil.oc.api.machine.Callback;
 import li.cil.oc.api.machine.Context;
@@ -86,7 +86,7 @@ public class FloodlightDriver extends DriverTileEntity
 		public Object[] turnAroundXZ(Context context, Arguments args)
 		{
 			boolean up = args.checkBoolean(0);
-			getTileEntity().turnX(up, true);
+			getTileEntity().turnX(up);
 			return null;
 		}
 
@@ -94,14 +94,14 @@ public class FloodlightDriver extends DriverTileEntity
 		public Object[] turnAroundY(Context context, Arguments args)
 		{
 			boolean dir = args.checkBoolean(0);
-			getTileEntity().turnY(dir, true);
+			getTileEntity().turnY(dir);
 			return null;
 		}
 
 		@Callback(doc = "function():boolean -- checks whether the floodlight can turn again yet")
 		public Object[] canTurnAroundY(Context context, Arguments args)
 		{
-			return new Object[] {getTileEntity().canComputerTurn()};
+			return new Object[] {getTileEntity().canTurn()};
 		}
 
 		@Callback(doc = "function(on:boolean) -- turns the floodlight on and off")
@@ -114,7 +114,7 @@ public class FloodlightDriver extends DriverTileEntity
 		@Callback(doc = "function():boolean -- checks whether the floodlight is on")
 		public Object[] isActive(Context context, Arguments args)
 		{
-			return new Object[]{getTileEntity().active};
+			return new Object[]{getTileEntity().isActive()};
 		}
 	}
 }

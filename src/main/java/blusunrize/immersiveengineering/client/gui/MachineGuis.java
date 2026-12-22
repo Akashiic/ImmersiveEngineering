@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.client.gui;
 
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRadioTower;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Cell;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChunkLoader;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityShelf;
@@ -48,6 +49,8 @@ public class MachineGuis
 			return new GuiShelf(player, (TileEntityShelf)machine, clicked);
 		if(machine instanceof TileEntityChunkLoader)
 			return new GuiChunkLoader(player, (TileEntityChunkLoader)machine);
+		if(machine instanceof TileEntityRadioTower)
+			return new GuiRadioTower((TileEntityRadioTower)machine);
 		if(machine instanceof TileEntityMixer)
 			return new GuiMixer(player, (TileEntityMixer)machine);
 		return null;

@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.client.render;
 
+import net.minecraftforge.client.ForgeHooksClient;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderBlocks;
@@ -73,9 +74,14 @@ public class BlockRenderCanon implements ISimpleBlockRenderingHandler
 		boolean smooth = Minecraft.isAmbientOcclusionEnabled() && block.getLightValue(world, x, y, z)==0;
 		int ownLight = block.getMixedBrightnessForBlock(world, x, y, z);
 		boolean drawn = false;
+		//Blocks with two passes have parts of glass
+		boolean twoPasses = block.getRenderBlockPass()==1 && block.canRenderInPass(0);
+		boolean glass = ForgeHooksClient.getWorldRenderPass()==1;
 		for(CanonQuad[][] part : CanonModels.getParts(look))
 			for(CanonQuad quad : part[part.length==1?0: BlockIEBase.getVariant(x, y, z, part.length)])
 			{
+				if(twoPasses && glass!="glass".equals(quad.part))
+					continue;
 				if(quad.cullSide>=0 && !block.shouldSideBeRendered(world, x+offset(quad.cullSide, 0), y+offset(quad.cullSide, 1), z+offset(quad.cullSide, 2), quad.cullSide))
 					continue;
 				drawn = true;

@@ -18,6 +18,8 @@ public class CanonQuad
 	public final float normalX, normalY, normalZ;
 	/** How bright this is by its direction */
 	public final float shade;
+	/** Whether the brightness depends on the direction */
+	public final boolean shaded;
 
 	public CanonQuad(float[] corners, IIcon icon, String part, int tint, int cullSide, boolean shaded)
 	{
@@ -25,6 +27,7 @@ public class CanonQuad
 		this.icon = icon;
 		this.part = part;
 		this.tint = tint;
+		this.shaded = shaded;
 		this.cullSide = cullSide;
 		//The diagonals span the face even where two corners are the same
 		float ax = corners[10]-corners[0], ay = corners[11]-corners[1], az = corners[12]-corners[2];

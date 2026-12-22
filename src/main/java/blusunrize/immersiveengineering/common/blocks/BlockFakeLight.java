@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks;
 
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityFloodlight;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +17,6 @@ import net.minecraft.world.World;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.EventHandler;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.ISpawnInterdiction;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFloodlight;
 
 public class BlockFakeLight extends BlockIEBase
 {
@@ -136,7 +136,7 @@ public class BlockFakeLight extends BlockIEBase
 					return;
 				}
 				TileEntity tile = worldObj.getTileEntity(floodlightCoords[0], floodlightCoords[1], floodlightCoords[2]);
-				if( !(tile instanceof TileEntityFloodlight) || !((TileEntityFloodlight)tile).active)
+				if( !(tile instanceof TileEntityFloodlight) || !((TileEntityFloodlight)tile).isActive())
 				{
 					worldObj.setBlockToAir(xCoord, yCoord, zCoord);
 					return;

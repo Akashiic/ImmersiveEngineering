@@ -203,11 +203,17 @@ public abstract class BlockIEBase extends BlockContainer
 	{
 		return meta;
 	}
+	/** Blocks that became blocks of their own leave an empty name */
+	public boolean isUsed(int meta)
+	{
+		return meta<subNames.length && !subNames[meta].isEmpty();
+	}
 	@Override
 	public void getSubBlocks(Item item, CreativeTabs tab, List list)
 	{
 		for(int i=0; i<subNames.length; i++)
-			list.add(new ItemStack(item, 1, i));
+			if(isUsed(i))
+				list.add(new ItemStack(item, 1, i));
 	}
 	@Override
 	public boolean isFlammable(IBlockAccess world, int x, int y, int z, ForgeDirection face)

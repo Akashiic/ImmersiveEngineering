@@ -13,7 +13,6 @@ import org.lwjgl.opengl.GL11;
 
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDecoration;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConnectorStructural;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityStructuralArm;
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 import cpw.mods.fml.client.registry.RenderingRegistry;
@@ -21,7 +20,6 @@ import cpw.mods.fml.client.registry.RenderingRegistry;
 public class BlockRenderMetalDecoration implements ISimpleBlockRenderingHandler
 {
 	public static int renderID = RenderingRegistry.getNextAvailableRenderId();
-	private static final TileEntityConnectorStructural conn = new TileEntityConnectorStructural();
 	@Override
 	public void renderInventoryBlock(Block block, int metadata, int modelId, RenderBlocks renderer)
 	{
@@ -100,12 +98,6 @@ public class BlockRenderMetalDecoration implements ISimpleBlockRenderingHandler
 				tes.addVertexWithUV(1, 0, 1, iSide.getMaxU(), iSide.getMinV());
 				tes.addVertexWithUV(1, 0, 0, iSide.getMinU(), iSide.getMinV());
 				tes.draw();
-			}
-			else if(metadata==BlockMetalDecoration.META_connectorStructural)
-			{
-				Tessellator.instance.startDrawingQuads();
-				ClientUtils.handleStaticTileRenderer(conn);
-				Tessellator.instance.draw();
 			}
 			else
 			{
@@ -383,13 +375,6 @@ public class BlockRenderMetalDecoration implements ISimpleBlockRenderingHandler
 			tes.setBrightness(info[4].brightnessBottomRight);
 			tes.addVertexWithUV(x+1-.0001, y+(inv?1-y10:y10), z+0, iSide.getMaxU(), iSide.getInterpolatedV(y10*16));
 
-			return true;
-		}
-		else if(meta==BlockMetalDecoration.META_connectorStructural)
-		{
-			TileEntityConnectorStructural tile = (TileEntityConnectorStructural)world.getTileEntity(x, y, z);
-			ClientUtils.handleStaticTileRenderer(tile);
-			ClientUtils.renderAttachedConnections(tile);
 			return true;
 		}
 		else

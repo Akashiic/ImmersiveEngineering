@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.api.wires.WireLogger;
 import java.util.Calendar;
 import java.util.HashMap;
 
@@ -10,7 +11,6 @@ import net.minecraftforge.common.config.Property;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.tool.BelljarHandler;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConnectorLV;
 import blusunrize.immersiveengineering.common.items.ItemJerrycan;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.IEPotions;
@@ -69,6 +69,12 @@ public class Config
 				config.getCategory("tools").remove("BulletDamage-Wolfpack");
 				config.getCategory("tools").remove("BulletDamage-WolfpackPart");
 			}
+			if(lastVersion<.74)
+			{
+				IELogger.info("The config on colour and length of IE wires will be reset to the default.");
+				config.getCategory("general").remove("Cable colouration");
+				config.getCategory("general").remove("Cable length");
+			}
 			config.getCategory("general").remove("Show Update News");
 		}
 
@@ -89,15 +95,21 @@ public class Config
 			cableProperty.set(new double[]{.0125,.003,.0008,1,1});
 		setDoubleArray("cableLossRatio", cableProperty.getDoubleList());
 
-		cableProperty = config.get("general", "Cable colouration", new int[]{0xd4804a,0xedad62,0x6f6f6f, 0x967e6d,0x6f6f6f}, "");
-		if(cableProperty.getIntList().length<5)
-			cableProperty.set(new int[]{0xb36c3f,0xeda045,0x6f6f6f, 0x967e6d,0x6f6f6f});
+		int[] colours = {0xb36c3f,0xeda045,0x6f6f6f,0x967e6d,0x6f6f6f,0xff2f2f,0xfaf1de,0x9d857a};
+		cableProperty = config.get("general", "Cable colouration", colours, "The colours of the wires (copper, electrum, HV, Structural Rope & Cable, Redstone, insulated copper, insulated electrum)");
+		if(cableProperty.getIntList().length<8)
+			cableProperty.set(colours);
 		setIntArray("cableColouration", cableProperty.getIntList());
 
-		cableProperty = config.get("general", "Cable length", new int[]{16,16,32,32,32}, "The maximum length cables can have. Copper and Electrum should be similar, Steel is meant for long range transport, Structural Rope & Cables are purely decorational");
-		if(cableProperty.getIntList().length<5)
-			cableProperty.set(new int[]{16,16,32,32,32});
+		int[] lengths = {16,16,32,32,32,32,16,16};
+		cableProperty = config.get("general", "Cable length", lengths, "The maximum length cables can have, in the same order as the colours. Copper and Electrum should be similar, Steel is meant for long range transport, Structural Rope & Cables are purely decorational");
+		if(cableProperty.getIntList().length<8)
+			cableProperty.set(lengths);
 		setIntArray("cableLength", cableProperty.getIntList());
+
+		setBoolean("enableWireDamage", config.get("general", "Wire Damage", true, "If this is enabled, wires connected to power sources will cause damage to entities touching them. This shouldn't cause significant lag but possibly will.").getBoolean());
+		setBoolean("blocksBreakWires", config.get("general", "Blocks Break Wires", true, "If this is enabled, placing a block in a wire will break it (drop the wire coil)").getBoolean());
+		WireLogger.enabled = config.get("general", "Wire Logger", false, "Enable detailed logging for the wire network. This can be useful for developers to track down issues related to wires.").getBoolean();
 
 		setInt("revolverSheetID", config.get("general", "TextureSheet: Revolvers", 94, "The ID of the texture sheet used for revolvers. This should probably never conflict since not many mods do custom sheets.").getInt());
 		IEApi.revolverTextureSheetID = getInt("revolverSheetID");
@@ -108,6 +120,7 @@ public class Config
 		setDouble("increasedTileRenderdistance", config.get("general", "Increased Tile Renderdistance", 1.5, "Increase the distance at which certain TileEntities (specifically windmills) are still visible. This is a modifier, so set it to 1 for default render distance, to 2 for doubled distance and so on.").getDouble());
 		setBoolean("disableHammerCrushing", config.get("general", "Disable Hammer Crushing", false, "Set this to true to completely disable the ore-crushing recipes with the Engineers Hammer").getBoolean());
 		setInt("hammerDurabiliy", config.get("general", "Hammer Durability", 100, "The maximum durability of the Engineer's Hammer. Used up when hammering ingots into plates.").getInt());
+		setInt("cutterDurabiliy", config.get("general", "Wire Cutter Durability", 250, "The maximum durability of the Engineer's Wire Cutters. Used up when cutting plates into wire.").getInt());
 		setStringArray("preferredOres", config.get("general", "Preferred Ores", new String[]{"ImmersiveEngineering","ThermalFoundation"}, "A list of preferred Mod IDs that results of IE processes should stem from, aka which mod you want the copper to come from. This affects the ores dug by the excavator, as well as those crushing recipes that don't have associated IE items. This list is in order of priority.").getStringList());
 		setBoolean("showUpdateNews", config.get("general", "Show Update News", true, "Set this to false to hide the update news in the manual").getBoolean());
 		setStringArray("blacklistBosses", config.get("general", "Shaderbag Blacklist", new String[]{"entitynpc", "entitycustomnpc"}, "A list entity class names that can not drop shader bags. This is necessary because some developers use the IBossDisplayData interface on entities that aren't actually bosses.").getStringList());
@@ -127,7 +140,6 @@ public class Config
 		Property propConnectorInput = config.get("machines", "Wire Connector Input", new int[]{256,1024,4096}, "In- and output rates of LV,MV and HV Wire Conenctors. This is independant of the transferrate of the wires.");
 		if(propConnectorInput.getIntList().length<3)
 			propConnectorInput.set(new int[]{256,1024,4096});
-		TileEntityConnectorLV.connectorInputValues = propConnectorInput.getIntList();
 		setIntArray("wireConnectorInput", propConnectorInput.getIntList());
 
 		setInt("capacitorLV_storage", config.get("machines", "Capacitor LV: RF Storage", 100000, "The maximum amount of RF that can be stored in a low-voltage capacitor").getInt());
@@ -154,6 +166,7 @@ public class Config
 		setInt("resonanz_observer_consumption", Math.max(1, config.get("machines", "Resonanz Observer: Consumption", 128, "The RF the Resonanz Observer will consume per tick to remain active").getInt()));
 		setInt("resonanz_observer_paper_duration", Math.max(1, config.get("machines", "Resonanz Observer: Paper Duration", 60, "The duration in seconds that a single piece of paper will fuel the Resonanz Observer for").getInt()));
 		setInt("resonanz_observer_radius", Math.max(1, config.get("machines", "Resonanz Observer: Radius", 32, "The radius in blocks the Resonanz Observer will cover. The actual loaded chunks may extend beyond this radius.").getInt()));
+		setInt("radio_tower_consumption", Math.max(1, config.get("machines", "Radio Tower: Consumption", 128, "The RF the Radio Tower will consume per tick to remain active").getInt()));
 		setInt("excavator_consumption", config.get("machines", "Excavator: Consumed", 4096, "The RF per tick the Excavator will consume to dig").getInt());
 		setDouble("excavator_speed", config.get("machines", "Excavator: Speed", 1d, "The speed of the Excavator. Basically translates to how many degrees per tick it will turn.").getDouble());
 		setBoolean("excavator_particles", config.get("machines", "Excavator: Particles", true, "Set this to false to disable the ridiculous amounts of particles the Excavator spawns").getBoolean());
@@ -167,6 +180,10 @@ public class Config
 		setBoolean("arcfurnace_electrodeCrafting", config.get("machines", "Arc Furnace: Craftable Blueprint", false, "Set this to true to make the blueprint for graphite electrodes craftable in addition to villager/dungeon loot").getBoolean());
 		setBoolean("arcfurnace_recycle", config.get("machines", "Arc Furnace: Recycling", true, "Set this to false to disable the Arc Furnace's recycling of armors and tools").getBoolean());
 		
+		setInt("lantern_consumption", config.get("machines", "Powered Lantern: RF per tick", 1, "How much RF per tick the powered lantern draws").getInt());
+		setInt("lantern_storage", config.get("machines", "Powered Lantern: Storage", 10, "How much RF the powered lantern can hold (should be greater than the power draw)").getInt());
+		setInt("floodlight_consumption", config.get("machines", "Floodlight: RF per tick", 5, "How much RF per tick the floodlight draws").getInt());
+		setInt("floodlight_storage", config.get("machines", "Floodlight: Storage", 80, "How much RF the floodlight can hold (must be at least 10x the power draw)").getInt());
 		setBoolean("lantern_spawnPrevent", config.get("machines", "Powered Lantern: Spawn Prevention", true, "Set this to false to disable the mob-spawn prevention of the Powered Lantern").getBoolean());
 		setBoolean("floodlight_spawnPrevent", config.get("machines", "Floodlight: Spawn Prevention", true, "Set this to false to disable the mob-spawn prevention of the Floodlight").getBoolean());
 		

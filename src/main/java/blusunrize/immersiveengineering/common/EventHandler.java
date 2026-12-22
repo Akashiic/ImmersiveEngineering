@@ -1,8 +1,5 @@
 package blusunrize.immersiveengineering.common;
 
-import net.minecraft.init.Blocks;
-import net.minecraft.tileentity.TileEntityFlowerPot;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -10,42 +7,13 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
 import java.util.UUID;
-import java.util.function.Consumer;
-import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 
 import WayofTime.alchemicalWizardry.api.event.TeleposeEvent;
-import blusunrize.immersiveengineering.ImmersiveEngineering;
-import blusunrize.immersiveengineering.api.DimensionBlockPos;
-import blusunrize.immersiveengineering.api.energy.IICProxy;
-import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.api.shader.IShaderItem;
-import blusunrize.immersiveengineering.api.shader.ShaderCaseMinecart;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler.MineralMix;
-import blusunrize.immersiveengineering.api.tool.IDrillHead;
-import blusunrize.immersiveengineering.client.models.ModelShaderMinecart;
-import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
-import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.ISpawnInterdiction;
-import blusunrize.immersiveengineering.common.blocks.TileEntityImmersiveConnectable;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMultiblockPart;
-import blusunrize.immersiveengineering.common.entities.EntityPropertiesShaderCart;
-import blusunrize.immersiveengineering.common.items.ItemDrill;
-import blusunrize.immersiveengineering.common.util.IEAchievements;
-import blusunrize.immersiveengineering.common.util.IELogger;
-import blusunrize.immersiveengineering.common.util.IEPotions;
-import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
-import blusunrize.immersiveengineering.common.util.Lib;
-import blusunrize.immersiveengineering.common.util.Utils;
-import blusunrize.immersiveengineering.common.util.compat.computercraft.TileEntityRequest;
-import blusunrize.immersiveengineering.common.util.network.MessageDrill;
-import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
-import blusunrize.immersiveengineering.common.util.network.MessageMineralListSync;
-import blusunrize.immersiveengineering.common.util.network.ServerNetworkTaskQueue;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import cpw.mods.fml.common.eventhandler.Event;
@@ -70,14 +38,13 @@ import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityFlowerPot;
 import net.minecraft.util.MovingObjectPosition;
-import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
-import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.EntityEvent.EntityConstructing;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
@@ -88,14 +55,38 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.oredict.OreDictionary;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.api.shader.IShaderItem;
+import blusunrize.immersiveengineering.api.shader.ShaderCaseMinecart;
+import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
+import blusunrize.immersiveengineering.api.tool.ExcavatorHandler.MineralMix;
+import blusunrize.immersiveengineering.api.tool.IDrillHead;
+import blusunrize.immersiveengineering.client.models.ModelShaderMinecart;
+import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
+import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.ISpawnInterdiction;
+import blusunrize.immersiveengineering.common.blocks.TileEntityImmersiveConnectable;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMultiblockPart;
+import blusunrize.immersiveengineering.common.entities.EntityPropertiesShaderCart;
+import blusunrize.immersiveengineering.common.items.ItemDrill;
+import blusunrize.immersiveengineering.common.util.IEAchievements;
+import blusunrize.immersiveengineering.common.util.IELogger;
+import blusunrize.immersiveengineering.common.util.IEPotions;
+import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.Utils;
+import blusunrize.immersiveengineering.common.util.compat.computercraft.TileEntityRequest;
+import blusunrize.immersiveengineering.common.util.network.MessageDrill;
+import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
+import blusunrize.immersiveengineering.common.util.network.MessageMineralListSync;
+import blusunrize.immersiveengineering.common.util.network.ServerNetworkTaskQueue;
 
 public class EventHandler
 {
 	public static ArrayList<ISpawnInterdiction> interdictionTiles = new ArrayList<ISpawnInterdiction>();
-	public static boolean validateConnsNextTick = false;
 	public static Set<TileEntityRequest> ccRequestedTEs = Collections.newSetFromMap(new ConcurrentHashMap<TileEntityRequest, Boolean>());
 	public static Set<TileEntityRequest> cachedRequestResults = Collections.newSetFromMap(new ConcurrentHashMap<TileEntityRequest, Boolean>());
 	@SubscribeEvent
@@ -199,68 +190,8 @@ public class EventHandler
 	@SubscribeEvent
 	public void onWorldTick(WorldTickEvent event)
 	{
-		if (event.phase==TickEvent.Phase.START && validateConnsNextTick && FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER)
-		{
-			boolean validateConnections = Config.getBoolean("validateConnections");
-			int invalidConnectionsDropped = 0;
-			for (int dim:ImmersiveNetHandler.INSTANCE.getRelevantDimensions())
-			{
-				World world = MinecraftServer.getServer().worldServerForDimension(dim);
-				if (world==null) {
-					ImmersiveNetHandler.INSTANCE.directConnections.remove(dim);
-					continue;
-				}
-				if (validateConnections)
-				{
-					for (Connection con:ImmersiveNetHandler.INSTANCE.getAllConnections(world))
-					{
-						if (!(world.getTileEntity(con.start.posX, con.start.posY,
-								con.start.posZ) instanceof IImmersiveConnectable
-								&& world.getTileEntity(con.end.posX, con.end.posY,
-										con.end.posZ) instanceof IImmersiveConnectable))
-						{
-							ImmersiveNetHandler.INSTANCE.removeConnection(world, con);
-							invalidConnectionsDropped++;
-						}
-					}
-					IELogger.info("removed "+invalidConnectionsDropped+" invalid connections from world");
-				}
-			}
-			if (validateConnections)
-			{
-				int invalidProxies = 0;
-				Set<DimensionBlockPos> toRemove = new HashSet<>();
-				for (Entry<DimensionBlockPos, IICProxy> e:ImmersiveNetHandler.INSTANCE.proxies.entrySet())
-				{
-					DimensionBlockPos p = e.getKey();
-					World w = MinecraftServer.getServer().worldServerForDimension(p.dim);
-					if (w==null)
-					{
-						invalidProxies++;
-						toRemove.add(p);
-						continue;
-					}
-					if (!(w.getTileEntity(p.posX, p.posY, p.posZ) instanceof IImmersiveConnectable))
-					{
-						invalidProxies++;
-						toRemove.add(p);
-					}
-				}
-				IELogger.info("Removed "+invalidProxies+" invalid connector proxies (used to transfer power through unloaded chunks)");
-			}
-			validateConnsNextTick = false;
-		}
 		if(event.phase==TickEvent.Phase.END && FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER)
 		{
-			for(Map.Entry<Connection, Integer> e : ImmersiveNetHandler.INSTANCE.getTransferedRates(event.world.provider.dimensionId).entrySet())
-				if(e.getValue()>e.getKey().cableType.getTransferRate())
-				{
-					if(event.world instanceof WorldServer)
-						for(Vec3 vec : e.getKey().getSubVertices(event.world))
-							((WorldServer)event.world).func_147487_a("flame", vec.xCoord,vec.yCoord,vec.zCoord, 0, 0,.02,0, 1);
-					ImmersiveNetHandler.INSTANCE.removeConnection(event.world, e.getKey());
-				}
-			ImmersiveNetHandler.INSTANCE.getTransferedRates(event.world.provider.dimensionId).clear();
 			// CC tile entity requests
 			Iterator<TileEntityRequest> it;
 			it = cachedRequestResults.iterator();

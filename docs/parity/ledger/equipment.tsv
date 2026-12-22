@@ -32,7 +32,7 @@ damage	sawblade_turret	MISSING	-	S	own death message when the shooter is a turre
 damage	sawmill	PRESENT	-	S	with the sawmill
 damage	tesla	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
 damage	tesla_primary	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
-damage	wire_shock	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
+damage	wire_shock	PRESENT	-	S	electric source by wire level; the Faraday suit follows in phase 8
 effect	concrete_feet	MISSING	-	S	speed -2, no jump, ends when no longer in concrete; given by concrete fluid and chemthrower
 effect	conductive	PARTIAL	IEPotions.conductive	S	same formula, but only for "flux" damage; canon also razor shock and all wire/tesla damage
 effect	flammable	PRESENT	IEPotions.flammable	S	colour 8f3f1f, fire damage x(1.5+amp^2/2) both
@@ -57,7 +57,7 @@ entity	revolver_shot_flare	MISSING	-	S	extends the revolver shot; colour in data
 entity	revolver_shot_homing	PARTIAL	EntityRevolvershotHoming	S	see bullet HomingBullet
 entity	revolver_shot_wolfpack	PARTIAL	EntityWolfpackShot	S	see bullet WolfpackPartBullet
 entity	sawblade	MISSING	-	S	railgun sawblade: 12 damage, pierces 3, 5% wear, can be picked up
-entity	skylineHook	PARTIAL	EntitySkylineHook	M	ours steps along sub-points at fixed speed 2; canon catenary physics with gravity, W/S control, strafing, friction, speed limit, momentum across connectors and a volume based collision test
+entity	skylineHook	PRESENT	EntitySkylineHook	M	catenary physics; motion y/z swap and doubled box offset of canon not copied
 item	acetaldehyde_bucket	PRESENT	fluidContainers:11	S	places and picks up the fluid
 item	armor_faraday_boots	MISSING	-	M	armour 1/3/2/1 and durability 11/16/15/13 (helm/chest/legs/boots), enchantability 0; full set cancels wire/tesla shock below 1.75, above that x1.2 damage and 2 wear; needs ElectricDamageSource
 item	armor_faraday_chestplate	MISSING	-	M	armour 1/3/2/1 and durability 11/16/15/13 (helm/chest/legs/boots), enchantability 0; full set cancels wire/tesla shock below 1.75, above that x1.2 damage and 2 wear; needs ElectricDamageSource
@@ -279,7 +279,7 @@ item	shader_waaagh	MISSING	-	S	one addShader line (overlay 5, rare, bg/primary/s
 item	shader_warbird	PARTIAL	shader "Warbird"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
 item	shield	MISSING	-	M	1024 durability, 2 upgrade slots, 3200 FE with flash/shock; 1.7.10 has no shield: EnumAction.block + LivingAttackEvent cancel from the front 180 degrees
 item	shovel_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
-item	skyhook	PARTIAL	skyhook	M	damage 5, 2 slots both; missing speed-limit toggle, slope/insulation/mace upgrades, air attach; motion: see entity skylineHook
+item	skyhook	PARTIAL	skyhook	M	ride, speed limit, cooldown and sound done; upgrades follow in phase 8
 item	slag	PRESENT	material:13	S	plain ingredient, stack 64
 item	speedloader	PARTIAL	revolver:1	S	8 rounds both; ours is a revolver meta. Keep the meta, canon keeps extra-magazine offset on reload
 item	stick_aluminum	PRESENT	material:16	S	plain ingredient, stack 64
@@ -322,12 +322,12 @@ item	wire_copper	PRESENT	material:27	S	texture, ore dictionary name and use in t
 item	wire_electrum	PRESENT	material:28	S	texture, ore dictionary name and use in the canonical recipes
 item	wire_lead	PRESENT	material:31	S	texture, ore dictionary name and use in the canonical recipes
 item	wire_steel	PRESENT	material:30	S	texture, ore dictionary name and use in the canonical recipes
-item	wirecoil_copper	PARTIAL	coil:0	S	rate, length and loss equal; no wire shock
-item	wirecoil_copper_ins	MISSING	-	S	length 16, does not shock; append coil:6
-item	wirecoil_electrum	PARTIAL	coil:1	S	rate, length and loss equal; no wire shock
-item	wirecoil_electrum_ins	MISSING	-	S	length 16, does not shock; append coil:7
-item	wirecoil_redstone	MISSING	-	M	length 32, carries 16 redstone channels; append coil:5; new WireType, wire network in devices area
-item	wirecoil_steel	PARTIAL	coil:2	S	rate, length and loss equal; no wire shock
+item	wirecoil_copper	PRESENT	coil:0	S	length, loss, rate, shock and burning like canon
+item	wirecoil_copper_ins	PRESENT	-	S	length, loss, rate, shock and burning like canon
+item	wirecoil_electrum	PRESENT	coil:1	S	length, loss, rate, shock and burning like canon
+item	wirecoil_electrum_ins	PRESENT	-	S	length, loss, rate, shock and burning like canon
+item	wirecoil_redstone	PRESENT	-	M	length, loss, rate, shock and burning like canon
+item	wirecoil_steel	PRESENT	coil:2	S	length, loss, rate, shock and burning like canon
 item	wirecoil_structure_rope	PRESENT	coil:3	S	length 32 both
 item	wirecoil_structure_steel	PRESENT	coil:4	S	length 32 both
 item	wirecutter	PARTIAL	tool:1	S	ours never wears; canon durability 250, enchantable, dig ability for wires
@@ -340,7 +340,7 @@ menu	MaintenanceKit	MISSING	-	S	tool slot + its upgrade slots; reuse the workben
 menu	Revolver	PARTIAL	ContainerRevolver / GuiRevolver	S	one cylinder; canon also shows a second revolver held in the other hand (no off-hand in 1.7.10, optional)
 menu	Toolbox	PRESENT	ContainerToolbox / GuiToolbox	S	23 slots, same layout
 mixin	AbstractArrowAccess	ADAPT	-	S	piercing of railgun/sawblade shots; implement in EntityIEProjectile
-mixin	AbstractBlockStateMixin	ADAPT	-	M	gameplay: wires shock entities inside the block. LivingUpdateEvent testing the wire blocks at the bounding box; no mixin
+mixin	AbstractBlockStateMixin	PRESENT	-	M	done on the living update, no mixin
 mixin	AdvancementToastAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
 mixin	BETypeAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	BaseContainerBEAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
@@ -372,7 +372,7 @@ mixin	PotionBrewingAccess	PRESENT	-	S	PotionRecipes asks PotionHelper for every 
 mixin	PotionMixAccess	NA	-	S	declared but unused in canon code
 mixin	RenderTypeAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
 mixin	ServerPlayNetHandlerAccess	ADAPT	-	S	skyhook/glider must not be kicked for flying: access transformer on NetHandlerPlayServer.floatingTickCount
-mixin	ServerWorldMixin	ADAPT	-	M	gameplay: placing a block cuts the wire. IWorldAccess.markBlockForUpdate listener or PlaceEvent; no mixin
+mixin	ServerWorldMixin	PRESENT	-	M	done on the block update listener, no mixin
 mixin	ShapedPatternAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	ShapedRecipeAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	SimpleModelAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer

@@ -1,10 +1,14 @@
 package blusunrize.immersiveengineering.common.blocks.shaped;
 
-import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
+import blusunrize.immersiveengineering.api.wires.localhandlers.EnergyTransferHandler.EnergyConnector;
+import blusunrize.immersiveengineering.api.wires.localhandlers.EnergyTransferHandler;
+import blusunrize.immersiveengineering.api.wires.WireType;
+import blusunrize.immersiveengineering.api.wires.ConnectionPoint;
+import net.minecraft.util.ResourceLocation;
+import java.util.Collections;
+import java.util.Collection;
 import blusunrize.immersiveengineering.common.blocks.TileEntityImmersiveConnectable;
 import blusunrize.immersiveengineering.common.util.IEDamageSources;
-import blusunrize.immersiveengineering.common.util.Utils;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.AxisAlignedBB;
@@ -13,7 +17,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class TileEntityRazorWire extends TileEntityImmersiveConnectable
+public class TileEntityRazorWire extends TileEntityImmersiveConnectable implements EnergyConnector
 {
 	private int getFacing()
 	{
@@ -56,23 +60,37 @@ public class TileEntityRazorWire extends TileEntityImmersiveConnectable
 	}
 
 	@Override
-	protected boolean canTakeLV()
+	public boolean canConnectCable(WireType cableType, ConnectionPoint target, ChunkCoordinates offset)
+	{
+		return WireType.LV_CATEGORY.equals(cableType.getCategory()) && isFree(0);
+	}
+	@Override
+	public Collection<ResourceLocation> getRequestedHandlers()
+	{
+		return Collections.singleton(EnergyTransferHandler.ID);
+	}
+	@Override
+	public boolean isSource(ConnectionPoint point)
+	{
+		return false;
+	}
+	@Override
+	public boolean isSink(ConnectionPoint point)
 	{
 		return true;
 	}
 	@Override
-	public boolean isEnergyOutput()
+	public int getRequestedEnergy()
 	{
-		return true;
+		return 64;
 	}
 	/** Shocks everything that is in this wire and in as many beside it as the energy reaches */
 	@Override
-	public int outputEnergy(int amount, boolean simulate, int energyType)
+	public void insertEnergy(int amount)
 	{
-		int accepted = Math.min(64, amount);
-		if(simulate || accepted<=0)
-			return accepted;
-		int reach = accepted/8;
+		if(amount<=0)
+			return;
+		int reach = amount/8;
 		boolean alongX = getFacing()<4;
 		int before = 0, after = 0;
 		while(before<reach && isWire(alongX, -before-1))
@@ -82,7 +100,6 @@ public class TileEntityRazorWire extends TileEntityImmersiveConnectable
 		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(xCoord-(alongX?before: 0), yCoord, zCoord-(alongX?0: before), xCoord+1+(alongX?after: 0), yCoord+1, zCoord+1+(alongX?0: after));
 		for(Object entity : worldObj.getEntitiesWithinAABB(EntityLivingBase.class, box))
 			((EntityLivingBase)entity).attackEntityFrom(IEDamageSources.causeRazorShockDamage(), 2);
-		return accepted;
 	}
 	private boolean isWire(boolean alongX, int offset)
 	{
@@ -91,15 +108,9 @@ public class TileEntityRazorWire extends TileEntityImmersiveConnectable
 	}
 
 	@Override
-	public Vec3 getRaytraceOffset(IImmersiveConnectable link)
+	public Vec3 getConnectionOffset(ConnectionPoint here, ConnectionPoint other, WireType type)
 	{
-		return Vec3.createVectorHelper(.5, .5, .5);
-	}
-	@Override
-	public Vec3 getConnectionOffset(Connection con)
-	{
-		ChunkCoordinates other = con.start.equals(Utils.toCC(this))?con.end: con.start;
-		int dx = other.posX-xCoord, dy = other.posY-yCoord, dz = other.posZ-zCoord;
+		int dx = other.getX()-xCoord, dy = other.getY()-yCoord, dz = other.getZ()-zCoord;
 		int facing = getFacing();
 		boolean facesX = facing>=4;
 		boolean supportLeft = hasSupport(true), supportRight = hasSupport(false);

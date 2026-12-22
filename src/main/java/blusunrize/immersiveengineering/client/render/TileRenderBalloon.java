@@ -14,8 +14,14 @@ import net.minecraft.util.IIcon;
 import net.minecraftforge.client.model.obj.Vertex;
 import net.minecraftforge.client.model.obj.WavefrontObject;
 
-public class TileRenderBalloon extends TileRenderImmersiveConnectable
+public class TileRenderBalloon extends TileRenderIE
 {
+	@Override
+	public void renderDynamic(TileEntity tile, double x, double y, double z, float partial)
+	{
+		WireRenderer.renderWires(tile, x, y, z);
+	}
+
 	//	ModelIEObj model = new ModelIEObj("immersiveengineering:models/balloon.obj")
 	//	{
 	//		@Override

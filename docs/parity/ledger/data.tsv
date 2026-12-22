@@ -422,15 +422,15 @@ recipe	crafting/concrete_tile	PRESENT	canon/recipes	S	loaded from the canonical 
 recipe	crafting/concrete_tile_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_tile_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/connector_bundled	MISSING	-	S	needs connector_bundled; canon  w /wcw/ w  c=connector_redstone w=#wires/aluminum -> connector_bundled
+recipe	crafting/connector_bundled	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/connector_hv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/connector_hv_relay	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/connector_lv	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/connector_lv_relay	MISSING	-	S	needs LV/MV relay block (ours only has HV relay); canon  i /cic c=#connector_insulator i=#ingots/copper -> 8xconnector_lv_relay
+recipe	crafting/connector_lv_relay	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/connector_mv	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/connector_mv_relay	MISSING	-	S	needs LV/MV relay block (ours only has HV relay); canon  i /cic c=#connector_insulator i=#ingots/electrum -> 8xconnector_mv_relay
-recipe	crafting/connector_probe	MISSING	-	S	needs connector_probe; canon  c /gpg c=connector_redstone g=#glass_panes p=component_electronic -> connector_probe
-recipe	crafting/connector_redstone	MISSING	-	S	needs connector_redstone; canon iii/brb b=#connector_insulator i=#nuggets/electrum r=#dusts/redstone -> 4xconnector_redstone
+recipe	crafting/connector_mv_relay	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_probe	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_redstone	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/connector_structural	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/constantan_mix	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/conveyor_basic	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -597,9 +597,9 @@ recipe	crafting/raw_uranium_to_raw_block_uranium	PRESENT	canon/recipes	S	loaded 
 recipe	crafting/razor_wire	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/redstone_acid	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/redstone_breaker	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/redstone_state_cell	MISSING	-	S	needs redstone_state_cell; canon c/t c=connector_redstone t=electron_tube -> redstone_state_cell
-recipe	crafting/redstone_switchboard	MISSING	-	S	needs redstone_switchboard; canon c c/sws/ses c=connector_redstone e=component_electronic s=#plates/steel w=wirecoil_redstone -> redstone_switchboard
-recipe	crafting/redstone_timer	MISSING	-	S	needs redstone_timer; canon  t /te /  c c=connector_redstone e=component_electronic t=electron_tube -> redstone_timer
+recipe	crafting/redstone_state_cell	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/redstone_switchboard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/redstone_timer	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/reinforced_crate	MISSING	-	S	needs reinforced_crate; canon wpw/rcr/wpw c=crate p=#plates/steel r=#rods/steel w=#treated_wood -> reinforced_crate {copyNBT=[4],quarter_turn=True}
 recipe	crafting/reinforced_window	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/resonanz_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -693,7 +693,7 @@ recipe	crafting/sheetmetal_uranium_from_slab	PRESENT	canon/recipes	S	loaded from
 recipe	crafting/sheetmetal_uranium_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/shield	MISSING	-	S	needs shield; canon sws/scs/sws c=shield s=#plates/steel w=#treated_wood -> shield
 recipe	crafting/shovel_steel	MISSING	-	S	needs shovel_steel; canon i/s/s i=#ingots/steel s=#rods/treated_wood -> shovel_steel
-recipe	crafting/siren	MISSING	-	S	needs siren; canon  c /pmp/ p  c=connector_redstone m=component_iron p=#plates/iron -> siren
+recipe	crafting/siren	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/skyhook	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/slag_brick	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/slag_brick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -770,8 +770,8 @@ recipe	crafting/storage_uranium_to_ingot_uranium	PRESENT	canon/recipes	S	loaded 
 recipe	crafting/storage_uranium_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/string	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/strip_curtain	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/strip_lv	MISSING	-	S	needs wirecoil_copper; canon ingredients=[wirecoil_copper_ins|wirecutter] result=wirecoil_copper
-recipe	crafting/strip_mv	MISSING	-	S	needs wirecoil_electrum; canon ingredients=[wirecoil_electrum_ins|wirecutter] result=wirecoil_electrum
+recipe	crafting/strip_lv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/strip_mv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/survey_tools	MISSING	-	S	needs survey_tools; canon baseRecipe={type=crafting_shaped,category=misc,key={b=glass_bottle,c=writable_book,f=#fabric_hemp,h=hammer},pattern=[cbh|fff],result=survey_tools}
 recipe	crafting/sword_steel	MISSING	-	S	needs sword_steel; canon i/i/s i=#ingots/steel s=#rods/treated_wood -> sword_steel
 recipe	crafting/tesla_coil	MISSING	-	S	needs tesla_coil; canon iii/ l /ehc c=component_iron e=component_electronic_adv h=capacitor_hv i=#plates/aluminum l=coil_mv -> tesla_coil
@@ -853,10 +853,10 @@ recipe	crafting/wire_electrum	PRESENT	canon/recipes	S	loaded from the canonical 
 recipe	crafting/wire_lead	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wire_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wirecoil_copper	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/wirecoil_copper_ins	MISSING	-	S	needs wirecoil_copper_ins; canon csc/sms/csc c=#fabric_hemp m=#fabric_hemp s=wirecoil_copper -> 4xwirecoil_copper_ins
+recipe	crafting/wirecoil_copper_ins	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wirecoil_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/wirecoil_electrum_ins	MISSING	-	S	needs wirecoil_electrum_ins; canon csc/sms/csc c=#fabric_hemp m=#fabric_hemp s=wirecoil_electrum -> 4xwirecoil_electrum_ins
-recipe	crafting/wirecoil_redstone	MISSING	-	S	needs wirecoil_redstone; canon  w /asa/ w  a=#dusts/redstone s=#rods/wooden w=#wires/aluminum -> 4xwirecoil_redstone {quarter_turn=True}
+recipe	crafting/wirecoil_electrum_ins	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_redstone	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wirecoil_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wirecoil_structure_rope	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wirecoil_structure_steel	PRESENT	canon/recipes	S	loaded from the canonical file

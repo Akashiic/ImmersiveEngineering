@@ -1,15 +1,14 @@
 package blusunrize.immersiveengineering.common.blocks.cloth;
 
-import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConnectorStructural;
-import blusunrize.immersiveengineering.common.util.Utils;
+import net.minecraft.util.ChunkCoordinates;
+import blusunrize.immersiveengineering.common.blocks.TileEntityImmersiveConnectable;
+import blusunrize.immersiveengineering.api.wires.WireType;
+import blusunrize.immersiveengineering.api.wires.ConnectionPoint;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Vec3;
 
-public class TileEntityBalloon extends TileEntityConnectorStructural
+public class TileEntityBalloon extends TileEntityImmersiveConnectable
 {
 	public int style = 0;
 	public byte colour0 = 15;
@@ -58,37 +57,18 @@ public class TileEntityBalloon extends TileEntityConnectorStructural
 	}
 	
 	@Override
-	public Vec3 getRaytraceOffset(IImmersiveConnectable link)
+	public boolean canConnectCable(WireType cableType, ConnectionPoint target, ChunkCoordinates offset)
 	{
-		int xDif = ((TileEntity)link).xCoord-xCoord;
-		int zDif = ((TileEntity)link).zCoord-zCoord;
-		int yDif = ((TileEntity)link).yCoord-yCoord;
-		if(yDif<0)
-		{
-			double dist = Math.sqrt(xDif*xDif + zDif*zDif);
-			if(dist/Math.abs(yDif)<2.5)
-				return Vec3.createVectorHelper(.5,.09375,.5);
-		}
-		if(Math.abs(zDif)>Math.abs(xDif))
-			return Vec3.createVectorHelper(.5,.09375,zDif>0?.8125:.1875);
-		else
-			return Vec3.createVectorHelper(xDif>0?.8125:.1875,.09375,.5);
+		return WireType.STRUCTURE_CATEGORY.equals(cableType.getCategory());
 	}
 	@Override
-	public Vec3 getConnectionOffset(Connection con)
+	public Vec3 getConnectionOffset(ConnectionPoint here, ConnectionPoint other, WireType type)
 	{
-		int xDif = (con==null||con.start==null||con.end==null)?0: (con.start.equals(Utils.toCC(this))&&con.end!=null)? con.end.posX-xCoord: (con.end.equals(Utils.toCC(this))&& con.start!=null)?con.start.posX-xCoord: 0;
-		int zDif = (con==null||con.start==null||con.end==null)?0: (con.start.equals(Utils.toCC(this))&&con.end!=null)? con.end.posZ-zCoord: (con.end.equals(Utils.toCC(this))&& con.start!=null)?con.start.posZ-zCoord: 0;
-		int yDif = (con==null||con.start==null||con.end==null)?0: (con.start.equals(Utils.toCC(this))&&con.end!=null)? con.end.posY-yCoord: (con.end.equals(Utils.toCC(this))&& con.start!=null)?con.start.posY-yCoord: 0;
-		if(yDif<0)
-		{
-			double dist = Math.sqrt(xDif*xDif + zDif*zDif);
-			if(dist/Math.abs(yDif)<2.5)
-				return Vec3.createVectorHelper(.5,.09375,.5);
-		}
-		if(Math.abs(zDif)>Math.abs(xDif))
-			return Vec3.createVectorHelper(.5,.09375,zDif>0?.78125:.21875);
-		else
-			return Vec3.createVectorHelper(xDif>0?.78125:.21875,.09375,.5);
+		int dx = other.getX()-xCoord, dy = other.getY()-yCoord, dz = other.getZ()-zCoord;
+		if(dy<0 && Math.sqrt(dx*dx+dz*dz)/-dy<2.5)
+			return Vec3.createVectorHelper(.5, .09375, .5);
+		if(Math.abs(dz)>Math.abs(dx))
+			return Vec3.createVectorHelper(.5, .09375, dz>0?.78125: .21875);
+		return Vec3.createVectorHelper(dx>0?.78125: .21875, .09375, .5);
 	}
 }

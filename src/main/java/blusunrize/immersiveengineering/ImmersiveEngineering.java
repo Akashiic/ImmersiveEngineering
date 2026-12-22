@@ -1,5 +1,13 @@
 package blusunrize.immersiveengineering;
 
+import cpw.mods.fml.common.event.FMLServerStoppedEvent;
+import blusunrize.immersiveengineering.common.util.network.MessageObstructedConnection;
+import blusunrize.immersiveengineering.common.util.network.MessageWireSync;
+import blusunrize.immersiveengineering.common.wires.WireCollisions;
+import blusunrize.immersiveengineering.common.wires.WireSyncManager;
+import blusunrize.immersiveengineering.common.wires.WireNetworks;
+import blusunrize.immersiveengineering.common.wires.IEWireTypes;
+import blusunrize.immersiveengineering.api.wires.GlobalWireNetwork;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChunkLoader;
 import net.minecraftforge.common.ForgeChunkManager;
 import java.io.InputStreamReader;
@@ -30,7 +38,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import blusunrize.immersiveengineering.api.IEApi;
-import blusunrize.immersiveengineering.api.energy.WireType;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
 import blusunrize.immersiveengineering.common.CommonProxy;
@@ -61,7 +68,7 @@ public class ImmersiveEngineering
 	public static final String MODID = "ImmersiveEngineering";
 	public static final String MODNAME = "Immersive Engineering";
 	public static final String VERSION = "0.7.9";
-	public static final double VERSION_D = .73;
+	public static final double VERSION_D = .74;
 
 	@Mod.Instance(MODID)
 	public static ImmersiveEngineering instance = new ImmersiveEngineering();
@@ -75,12 +82,9 @@ public class ImmersiveEngineering
 	{
 		IELogger.debug = VERSION.startsWith("${");
 		Config.init(event);
+		IEWireTypes.register();
+		GlobalWireNetwork.provider = WireNetworks::create;
 		IEContent.preInit();
-
-		WireType.cableLossRatio=Config.getDoubleArray("cableLossRatio");
-		WireType.cableTransferRate=Config.getIntArray("cableTransferRate");
-		WireType.cableColouration=Config.getIntArray("cableColouration");
-		WireType.cableLength=Config.getIntArray("cableLength");
 
 		for(int b : Config.getIntArray("oreDimBlacklist"))
 			IEWorldGen.oreDimBlacklist.add(b);
@@ -105,6 +109,11 @@ public class ImmersiveEngineering
 		ForgeChunkManager.setForcedChunkLoadingCallback(instance, TileEntityChunkLoader::onTicketsLoaded);
 		MinecraftForge.EVENT_BUS.register(new EventHandler());
 		FMLCommonHandler.instance().bus().register(new EventHandler());
+		for(Object handler : new Object[]{new WireNetworks(), new WireSyncManager.Events(), new WireCollisions()})
+		{
+			MinecraftForge.EVENT_BUS.register(handler);
+			FMLCommonHandler.instance().bus().register(handler);
+		}
 		NetworkRegistry.INSTANCE.registerGuiHandler(instance, proxy);
 		proxy.init();
 
@@ -124,6 +133,8 @@ public class ImmersiveEngineering
 		packetHandler.registerMessage(MessageRequestBlockUpdate.Handler.class, MessageRequestBlockUpdate.class, messageId++, Side.SERVER);
 		packetHandler.registerMessage(MessageDrill.Handler.class, MessageDrill.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageGuiState.Handler.class, MessageGuiState.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessageWireSync.Handler.class, MessageWireSync.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessageObstructedConnection.Handler.class, MessageObstructedConnection.class, messageId++, Side.CLIENT);
 	}
 	@Mod.EventHandler
 	public void postInit(FMLPostInitializationEvent event)
@@ -171,6 +182,12 @@ public class ImmersiveEngineering
 		}
 		if(Config.getBoolean("arcfurnace_recycle"))
 			ArcRecycling.updateRecipes();
+	}
+
+	@Mod.EventHandler
+	public void serverStopped(FMLServerStoppedEvent event)
+	{
+		WireSyncManager.onServerStopped();
 	}
 
 	public static CreativeTabs creativeTab = new CreativeTabs(MODID)

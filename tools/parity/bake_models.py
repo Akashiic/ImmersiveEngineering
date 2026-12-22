@@ -32,6 +32,10 @@ for metal in ('alu', 'steel', 'treated'):
 BLOCKS += ['alloy_smelter', 'coke_oven', 'blast_furnace', 'advanced_blast_furnace', 'arc_furnace', 'assembler', 'auto_workbench', 'bottling_machine',
            'bucket_wheel', 'chunk_loader', 'crusher', 'diesel_generator', 'excavator', 'fermenter', 'lightning_rod', 'metal_press', 'mixer',
            'radio_tower', 'refinery', 'sawmill', 'shelf', 'silo', 'squeezer', 'tank']
+BLOCKS += ['connector_lv', 'connector_lv_relay', 'connector_mv', 'connector_mv_relay', 'connector_hv', 'connector_hv_relay', 'connector_structural',
+           'connector_redstone', 'connector_probe', 'connector_bundled', 'redstone_state_cell', 'redstone_timer', 'redstone_switchboard', 'siren',
+           'breaker_switch', 'redstone_breaker', 'current_transformer', 'transformer', 'transformer_hv', 'post_transformer', 'electric_lantern',
+           'floodlight']
 
 # moving parts, which are drawn by the renderers of their blocks
 DYNAMIC = ['arc_furnace_electrodes', 'auto_workbench_animated', 'bottling_machine_dynamic', 'bucket_wheel', 'crusher_barrel_left',
@@ -288,6 +292,28 @@ def state(canon, block, models):
     return out
 
 
+# the connector of each kind of feedthrough insulator, and where its texture shows the end of the hole through the wall
+FEEDTHROUGHS = {'lv': (0, 4, 8, 12), 'mv': (0, 4, 8, 12), 'hv': (0, 4, 8, 12), 'redstone': (3, 8, 11, 16)}
+
+
+def feedthrough_state(canon, models):
+    """The two connectors of a feedthrough insulator, which the canonical mod makes in its code"""
+    parts = []
+    for kind in FEEDTHROUGHS:
+        for part in state(canon, f'connector_{kind}', models)['parts']:
+            parts.append({'when': [{'wire': kind, **when} for when in part['when']],
+                          'models': [{**model, 'name': f'feedthrough_{kind}'} for model in part['models']]})
+    return {'item': None, 'parts': parts}
+
+
+def feedthrough_model(connector, kind):
+    u0, v0, u1, v1 = (number(n / 16) for n in FEEDTHROUGHS[kind])
+    corners = ((.75, .75, u0, v0), (.75, .25, u0, v1), (.25, .25, u1, v1), (.25, .75, u1, v0))
+    parts = {name: quads for name, quads in connector['parts'].items() if name != 'io_out'}
+    parts['hole'] = [[0, -1, -1, 1] + [c for x, z, u, v in corners for c in (x, .001, z, u, v)]]
+    return {'textures': connector['textures'], 'parts': parts}
+
+
 def stand_in(canon, tex):
     base, colour = STAND_INS[tex]
     name = os.path.basename(tex)
@@ -309,6 +335,7 @@ def main(root, vanilla):
     blocks = sorted(BLOCKS + signs)
     for block in blocks:
         write(f'{out}/states/{block}.json', state(canon, block, models))
+    write(f'{out}/states/feedthrough.json', feedthrough_state(canon, models))
     models.update({f'dynamic_{name}': f'immersiveengineering:dynamic/{name}' for name in DYNAMIC})
     for name, theirs in sorted(models.items()):
         baked = bake(canon, theirs)
@@ -337,7 +364,10 @@ def main(root, vanilla):
             names.append('immersiveengineering:' + path)
         baked['textures'] = names
         write(f'{out}/models/{name}.json', baked)
-    write(f'{out}/index.json', {'states': blocks, 'models': sorted(models)})
+        for kind in FEEDTHROUGHS:
+            if name == f'connector_connector_{kind}':
+                write(f'{out}/models/feedthrough_{kind}.json', feedthrough_model(baked, kind))
+    write(f'{out}/index.json', {'states': sorted(blocks + ['feedthrough']), 'models': sorted([*models, *(f'feedthrough_{kind}' for kind in FEEDTHROUGHS)])})
 
 
 def write(path, data):

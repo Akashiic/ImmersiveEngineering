@@ -37,7 +37,6 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 	public static final int META_heavyEngineering=5;
 	public static final int META_generator=6;
 	public static final int META_lightEngineering=7;
-	public static final int META_connectorStructural=8;
 	public static final int META_sheetMetal=10;
 
 	public static final int META_scaffolding2=11;
@@ -48,9 +47,9 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 
 	public BlockMetalDecoration()
 	{
-		super("metalDecoration", Material.iron,3, ItemBlockMetalDecorations.class, "fence","scaffolding","lantern","structuralArm",
+		super("metalDecoration", Material.iron,3, ItemBlockMetalDecorations.class, "fence","scaffolding","","structuralArm",
 				"radiator","heavyEngineering","generator","lightEngineering",
-				"connectorStructural","wallMount","sheetMetal",
+				"","","sheetMetal",
 				"scaffolding2","aluminiumFence","aluminiumScaffolding","aluminiumScaffolding2","aluminiumStructuralArm");
 		setStrength(3, 15);
 		setMetaStrength(META_sheetMetal, 2, 2);
@@ -157,7 +156,6 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 			icons[META_heavyEngineering][i] = iconRegister.registerIcon("immersiveengineering:metalDeco_engine");
 			icons[META_generator][i] = iconRegister.registerIcon("immersiveengineering:metalDeco_generator");
 			icons[META_lightEngineering][i] = iconRegister.registerIcon("immersiveengineering:metalDeco_electricMachine");
-			icons[META_connectorStructural][i] = iconRegister.registerIcon("immersiveengineering:metalDeco_connectorStructural");
 			icons[META_sheetMetal][i] = iconRegister.registerIcon("immersiveengineering:metalDeco_sheetMetal");
 		}
 
@@ -189,31 +187,6 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 		TileEntity tileEntity = world.getTileEntity(x, y, z);
 		if(world.getBlockMetadata(x, y, z)==META_fence||world.getBlockMetadata(x, y, z)==META_aluminiumFence)
 			this.setBlockBounds(canConnectFenceTo(world,x-1,y,z, 4)?0:.375f,0,canConnectFenceTo(world,x,y,z-1, 2)?0:.375f, canConnectFenceTo(world,x+1,y,z, 5)?1:.625f,1,canConnectFenceTo(world,x,y,z+1, 3)?1:.625f);
-		else if(tileEntity instanceof TileEntityConnectorStructural)
-		{
-			float length = .5f;
-			switch(((TileEntityConnectorStructural)tileEntity).facing )
-			{
-			case 0://UP
-				this.setBlockBounds(.25f,0,.25f,  .75f,length,.75f);
-				break;
-			case 1://DOWN
-				this.setBlockBounds(.25f,1-length,.25f,  .75f,1,.75f);
-				break;
-			case 2://SOUTH
-				this.setBlockBounds(.25f,.25f,0,  .75f,.75f,length);
-				break;
-			case 3://NORTH
-				this.setBlockBounds(.25f,.25f,1-length,  .75f,.75f,1);
-				break;
-			case 4://EAST
-				this.setBlockBounds(0,.25f,.25f,  length,.75f,.75f);
-				break;
-			case 5://WEST
-				this.setBlockBounds(1-length,.25f,.25f,  1,.75f,.75f);
-				break;
-			}
-		}
 		else
 			this.setBlockBounds(0,0,0,1,1,1);
 	}
@@ -268,15 +241,13 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 	@Override
 	public boolean hasTileEntity(int meta)
 	{
-		return meta==META_structuralArm||meta==META_aluminiumStructuralArm||meta==META_connectorStructural;
+		return meta==META_structuralArm||meta==META_aluminiumStructuralArm;
 	}
 	@Override
 	public TileEntity createNewTileEntity(World world, int meta)
 	{
 		if(meta==META_structuralArm||meta==META_aluminiumStructuralArm)
 			return new TileEntityStructuralArm();
-		if(meta==META_connectorStructural)
-			return new TileEntityConnectorStructural();
 		return null;
 	}
 	@Override
@@ -285,30 +256,11 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 		return true;
 	}
 
-	@Override
-	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ)
-	{
-		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityConnectorStructural)
-		{	
-			if(Utils.isHammer(player.getCurrentEquippedItem()))
-			{
-				((TileEntityConnectorStructural)te).rotation += 22.5f;
-				((TileEntityConnectorStructural)te).rotation %= 360;
-				te.markDirty();
-				world.markBlockForUpdate(x, y, z);
-				return true;
-			}
-		}
-		return false;
-	}
-
 	@Optional.Method(modid = "AquaTweaks")
 	public boolean shouldRenderFluid(IBlockAccess world, int x, int y, int z)
 	{
 		int meta = world.getBlockMetadata(x, y, z);
 		return meta==META_fence
-				|| meta==META_connectorStructural
 				|| meta==META_aluminiumFence;
 	}
 
@@ -317,7 +269,6 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 	{
 		int meta = world.getBlockMetadata(x, y, z);
 		return meta==META_fence
-				|| meta==META_connectorStructural
 				|| meta==META_aluminiumFence;
 	}
 }

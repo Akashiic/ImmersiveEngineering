@@ -38,23 +38,16 @@ import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-@Optional.Interface(iface = "blusunrize.aquatweaks.api.IAquaConnectable", modid = "AquaTweaks")
-public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatweaks.api.IAquaConnectable
+public class BlockMetalDevices extends BlockIEBase
 {
 	public IIcon[][] icon_capacitorTop = new IIcon[3][3];
 	public IIcon[][] icon_capacitorBot = new IIcon[3][3];
 	public IIcon[][] icon_capacitorSide = new IIcon[3][3];
 	public IIcon[] icons_sorter = new IIcon[6];
 
-	public static final int META_connectorLV=0;
 	public static final int META_capacitorLV=1;
-	public static final int META_connectorMV=2;
 	public static final int META_capacitorMV=3;
-	public static final int META_transformer=4;
-	public static final int META_relayHV=5;
-	public static final int META_connectorHV=6;
 	public static final int META_capacitorHV=7;
-	public static final int META_transformerHV=8;
 	public static final int META_dynamo=9;
 	public static final int META_thermoelectricGen=10;
 	public static final int META_conveyorBelt=11;
@@ -66,18 +59,16 @@ public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatwe
 	public BlockMetalDevices()
 	{
 		super("metalDevice", Material.iron, 4, ItemBlockMetalDevices.class,
-				"connectorLV","capacitorLV",
-				"connectorMV","capacitorMV","transformer",
-				"relayHV","connectorHV","capacitorHV","transformerHV",
+				"","capacitorLV",
+				"","capacitorMV","",
+				"","","capacitorHV","",
 				"dynamo","thermoelectricGen",
 				"conveyorBelt","furnaceHeater","sorter",
 				"sampleDrill","conveyorDropper");
 		setStrength(3, 15);
 		this.setMetaLightOpacity(META_capacitorLV, 255);
 		this.setMetaLightOpacity(META_capacitorMV, 255);
-		this.setMetaLightOpacity(META_transformer, 255);
 		this.setMetaLightOpacity(META_capacitorHV, 255);
-		this.setMetaLightOpacity(META_transformerHV, 255);
 		this.setMetaLightOpacity(META_dynamo, 255);
 		this.setMetaLightOpacity(META_thermoelectricGen, 255);
 		this.setMetaLightOpacity(META_furnaceHeater, 255);
@@ -165,6 +156,8 @@ public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatwe
 	{
 		for(int i=0; i<subNames.length; i++)
 		{
+			if(!isUsed(i))
+				continue;
 			list.add(new ItemStack(item, 1, i));
 			if(i==META_capacitorLV||i==META_capacitorMV||i==META_capacitorHV)
 			{
@@ -203,11 +196,6 @@ public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatwe
 			icon_capacitorTop[1][i]= iconRegister.registerIcon("immersiveengineering:metal_capacitorMV_top_"+s);
 			icon_capacitorSide[1][i]= iconRegister.registerIcon("immersiveengineering:metal_capacitorMV_side_"+s);
 		}
-		//4 transformer
-		icons[META_transformer][0] = iconRegister.registerIcon("immersiveengineering:metal_transformerHV");
-		icons[META_transformer][1] = iconRegister.registerIcon("immersiveengineering:metal_transformerPost");
-		icons[META_transformer][2] = iconRegister.registerIcon("immersiveengineering:metal_transformerHV");
-		icons[META_transformer][3] = iconRegister.registerIcon("immersiveengineering:metal_transformerHV");
 		//7 capacitorHV
 		icons[7][0] = iconRegister.registerIcon("immersiveengineering:metal_capacitorHV_bottom_none");
 		icons[7][1] = iconRegister.registerIcon("immersiveengineering:metal_capacitorHV_top_none");
@@ -249,19 +237,8 @@ public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatwe
 		icons[META_conveyorDropper][2] = iconRegister.registerIcon("immersiveengineering:metal_dynamo_bottom");
 		icons[META_conveyorDropper][3] = iconRegister.registerIcon("immersiveengineering:metal_dynamo_bottom");
 
-		//0 connectorLV
-		//2 connectorMV
-		//4 transformer
-		//5 relayHV
-		//6 connectorHV
-		//8 transformerHV
 		for(int i=0;i<4;i++)
 		{
-			icons[META_connectorLV][i] = iconRegister.registerIcon("immersiveengineering:metal_connectorLV");
-			icons[META_connectorMV][i] = iconRegister.registerIcon("immersiveengineering:metal_connectorMV");
-			icons[META_relayHV][i] = iconRegister.registerIcon("immersiveengineering:metal_relayHV");
-			icons[META_connectorHV][i] = iconRegister.registerIcon("immersiveengineering:metal_connectorHV");
-			icons[META_transformerHV][i] = iconRegister.registerIcon("immersiveengineering:metal_transformerHV");
 			icons[META_sampleDrill][i] = iconRegister.registerIcon("immersiveengineering:metal_coreDrill");
 		}
 	}
@@ -455,56 +432,7 @@ public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatwe
 	public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z)
 	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityConnectorLV)
-		{
-			float length = te instanceof TileEntityRelayHV?.875f: te instanceof TileEntityConnectorHV?.75f: te instanceof TileEntityConnectorMV?.5625f: .5f;
-
-			switch(((TileEntityConnectorLV)te).facing )
-			{
-			case 0://UP
-				this.setBlockBounds(.3125f,0,.3125f,  .6875f,length,.6875f);
-				break;
-			case 1://DOWN
-				this.setBlockBounds(.3125f,1-length,.3125f,  .6875f,1,.6875f);
-				break;
-			case 2://SOUTH
-				this.setBlockBounds(.3125f,.3125f,0,  .6875f,.6875f,length);
-				break;
-			case 3://NORTH
-				this.setBlockBounds(.3125f,.3125f,1-length,  .6875f,.6875f,1);
-				break;
-			case 4://EAST
-				this.setBlockBounds(0,.3125f,.3125f,  length,.6875f,.6875f);
-				break;
-			case 5://WEST
-				this.setBlockBounds(1-length,.3125f,.3125f,  1,.6875f,.6875f);
-				break;
-			}
-		}
-		else if(te instanceof TileEntityTransformer)
-		{
-			TileEntityTransformer tile = (TileEntityTransformer)te;
-			if( !(tile instanceof TileEntityTransformerHV) && tile.postAttached>0)
-			{
-				switch(tile.postAttached)
-				{
-				case 2://SOUTH
-					this.setBlockBounds(.25f,0,.6875f,  .75f,1,1.3125f);
-					break;
-				case 3://NORTH
-					this.setBlockBounds(.25f,0,-.3125f,  .75f,1,.3125f);
-					break;
-				case 4://EAST
-					this.setBlockBounds(.6875f,0,.25f,  1.3125f,1,.75f);
-					break;
-				case 5://WEST
-					this.setBlockBounds(-.3125f,0,.25f,  .3125f,1,.75f);
-				}
-			}
-			else
-				this.setBlockBounds(0,0,0,1,1,1);
-		}
-		else if(te instanceof TileEntityConveyorBelt)
+		if(te instanceof TileEntityConveyorBelt)
 		{
 			TileEntityConveyorBelt tile = (TileEntityConveyorBelt) te;
 			this.setBlockBounds(0F, 0F, 0F, 1F, tile.transportDown||tile.transportUp?1.125f:0.125F, 1F);
@@ -549,24 +477,12 @@ public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatwe
 	{
 		switch(meta)
 		{
-		case META_connectorLV:
-			return new TileEntityConnectorLV();
 		case META_capacitorLV:
 			return new TileEntityCapacitorLV();
-		case META_connectorMV:
-			return new TileEntityConnectorMV();
 		case META_capacitorMV:
 			return new TileEntityCapacitorMV();
-		case META_transformer:
-			return new TileEntityTransformer();
-		case META_relayHV:
-			return new TileEntityRelayHV();
-		case META_connectorHV:
-			return new TileEntityConnectorHV();
 		case META_capacitorHV:
 			return new TileEntityCapacitorHV();
-		case META_transformerHV:
-			return new TileEntityTransformerHV();
 		case META_dynamo:
 			return new TileEntityDynamo();
 		case META_thermoelectricGen:
@@ -595,30 +511,6 @@ public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatwe
 	public void onNeighborBlockChange(World world, int x, int y, int z, Block nbid)
 	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityConnectorLV)
-		{
-			TileEntityConnectorLV relay = (TileEntityConnectorLV)te;
-			ForgeDirection fd = ForgeDirection.getOrientation(relay.facing);
-			if(world.isAirBlock(x+fd.offsetX, y+fd.offsetY, z+fd.offsetZ))
-			{
-				dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
-				world.setBlockToAir(x, y, z);
-			}
-		}
-		if(te instanceof TileEntityTransformer)
-		{
-			TileEntityTransformer transf = (TileEntityTransformer)te;
-			int postX = x+(transf.postAttached==4?1: transf.postAttached==5?-1: 0);
-			int postZ = z+(transf.postAttached==2?1: transf.postAttached==3?-1: 0);
-			Block blockPost = world.getBlock(postX, y, postZ);
-			if(transf.postAttached>0 && !(blockPost instanceof IPostBlock && ((IPostBlock)blockPost).canConnectTransformer(world, postX, y, postZ)))
-			{
-				this.dropBlockAsItem(world, x, y, z, new ItemStack(this,1,world.getBlockMetadata(x, y, z)));
-				world.setBlockToAir(x, y, z);
-			}
-			else if(transf.postAttached<=0 && ((transf.dummy && world.isAirBlock(x,y+1,z))|| (!transf.dummy && world.isAirBlock(x,y-1,z))))
-				world.setBlockToAir(x, y, z);
-		}
 		if(te instanceof TileEntitySampleDrill)
 		{
 			TileEntitySampleDrill drill = (TileEntitySampleDrill)te;
@@ -725,25 +617,5 @@ public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatwe
 				}
 			}
 		}
-	}
-
-
-	@Optional.Method(modid = "AquaTweaks")
-	public boolean shouldRenderFluid(IBlockAccess world, int x, int y, int z)
-	{
-		int meta = world.getBlockMetadata(x, y, z);
-		return meta==META_connectorLV
-				|| meta==META_connectorMV
-				|| meta==META_relayHV
-				|| meta==META_connectorHV;
-	}
-	@Optional.Method(modid = "AquaTweaks")
-	public boolean canConnectTo(IBlockAccess world, int x, int y, int z, int side)
-	{
-		int meta = world.getBlockMetadata(x, y, z);
-		return meta==META_connectorLV
-				|| meta==META_connectorMV
-				|| meta==META_relayHV
-				|| meta==META_connectorHV;
 	}
 }

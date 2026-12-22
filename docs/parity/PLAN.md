@@ -71,3 +71,14 @@ Feita: Misturador, Serraria, Estante de caixotes e Observador de Ressonância, s
 - A Estante guarda o conteúdo dos caixotes num inventário único enquanto eles estão nela, e o devolve ao item na retirada.
 - O Observador usa tickets do `ForgeChunkManager`. No lugar do sensor de sculk calibrado, a estrutura pede um detector de luz do dia.
 - Fica para depois: caixote reforçado (fase 7), lâminas na motosserra e na railgun (fase 8), páginas do manual (fase 10).
+
+## Fase 6, em detalhe
+
+Feita: rede de fios do canônico em `api/wires`, com pontos de conexão, redes locais e globais, perda pelo melhor caminho, queima, dano e fio cortado por blocos.
+
+- [x] Conectores, relés, transformadores, disjuntores, medidor, lanterna elétrica e holofote como blocos próprios em `common/blocks/connectors`.
+- [x] Fio de redstone com 16 canais: conector, sonda, conector agrupado, célula de estado, temporizador, quadro e sirene, com as telas do canônico.
+- [x] Isoladores de passagem, Torre de Rádio e tirolesa.
+- O caixote aéreo e seu dispensador, que só existiam aqui, saíram.
+- Limites da 1.7.10: sem mixins, o choque é testado na atualização da criatura e o corte do fio num ouvinte do mundo.
+- Fica para depois: arame farpado e eletroímã (fase 7), upgrades da tirolesa e roupa de Faraday (fase 8), páginas do manual (fase 10).

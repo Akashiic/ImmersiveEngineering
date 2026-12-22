@@ -1,25 +1,25 @@
-block	connector_lv	PARTIAL	metalDevice:0 TileEntityConnectorLV	M	input/output 256/1024/4096 equal; canon takes exactly 1 wire of its category (insulated wire included), ours several wires of one exact type (HV 1); canon has separate toNet/toMachine buffers, ours one energyStored; wire loss equal. EnergyConnectorBlockEntity.java, IEServerConfig.java
-block	connector_mv	PARTIAL	metalDevice:2 TileEntityConnectorMV	S	as connector_lv
-block	connector_hv	PARTIAL	metalDevice:6 TileEntityConnectorHV	S	as connector_lv; ours already limited to 1 wire
-block	connector_lv_relay	MISSING	-	S	ours has only relayHV; canon EnergyConnectorBlockEntity relay=true, LV category, unlimited wires, no energy access
-block	connector_mv_relay	MISSING	-	S	as connector_lv_relay, MV category
-block	connector_hv_relay	PARTIAL	metalDevice:5 TileEntityRelayHV	S	canon accepts HV category only; ours canConnectCable is not restricted to steel
-block	connector_structural	PARTIAL	metalDecoration:8 TileEntityConnectorStructural	S	offset and 22.5 deg hammer rotation equal; canon mixes rope and cable (category STRUCTURE), ours locks to one type; sneak+hammer reverse rotation missing. ConnectorStructuralBlockEntity.java
-block	connector_redstone	MISSING	-	M	needs redstone wire + RedstoneNetworkHandler; 16 channels, IN/OUT mode, screwdriver GUI (157 lines). ConnectorRedstoneBlockEntity.java 282
-block	connector_probe	MISSING	-	M	comparator read every 8 ticks (through 1 solid block, item frames), send+receive channels, outputThreshold, GUI. ConnectorProbeBlockEntity.java 197
-block	connector_bundled	MISSING	-	M	RedstoneBundleConnection capability -> 1.7.10 interface on the neighbour TE; IBundledProvider hook for other mods. ConnectorBundledBlockEntity.java 233
-block	redstone_state_cell	MISSING	-	M	set/reset/output channels; toggles when set==reset; GUI. RedstoneStateCellBlockEntity.java 213
-block	redstone_timer	MISSING	-	M	period 8-200 ticks, default 80, optional control channel, 1-tick pulse of 15; GUI. RedstoneTimerBlockEntity.java 245
-block	redstone_switchboard	MISSING	-	M	2 connection points (right 0, left 1), not joined internally; colour map with inversion (15-x); GUI 290 lines. RedstoneSwitchboardBlockEntity.java 310
-block	siren	MISSING	-	M	redstone-wire receiver; sound every 160 ticks vol 4, radius 48, GUI for channel+sound; glowing raiders and villager bell memory have no 1.7.10 equivalent. SirenBlockEntity.java 241
-block	feedthrough	MISSING	-	L	3-block wall feedthrough keeping the middle block; 2 connection points with internal connection, one wire per side, any registered wire type; needs connection points. FeedthroughBlockEntity.java 281
+block	connector_lv	PRESENT	metalDevice:0 TileEntityConnectorLV	M	own block, canonical network, loss, limits and model
+block	connector_mv	PRESENT	metalDevice:2 TileEntityConnectorMV	S	own block, canonical network, loss, limits and model
+block	connector_hv	PRESENT	metalDevice:6 TileEntityConnectorHV	S	own block, canonical network, loss, limits and model
+block	connector_lv_relay	PRESENT	-	S	own block, canonical network, loss, limits and model
+block	connector_mv_relay	PRESENT	-	S	own block, canonical network, loss, limits and model
+block	connector_hv_relay	PRESENT	metalDevice:5 TileEntityRelayHV	S	own block, canonical network, loss, limits and model
+block	connector_structural	PRESENT	metalDecoration:8 TileEntityConnectorStructural	S	own block, turns by hammer
+block	connector_redstone	PRESENT	-	M	16 channels, in/out, screen
+block	connector_probe	PRESENT	-	M	comparator of the block and item frames, screen
+block	connector_bundled	PRESENT	-	M	IRedstoneBundle in place of the capability
+block	redstone_state_cell	PRESENT	-	M	screen and channels
+block	redstone_timer	PRESENT	-	M	screen and channels
+block	redstone_switchboard	PRESENT	-	M	two networks, screen
+block	siren	PRESENT	-	M	sounds, screen, glow; outputs follow a channel change at once
+block	feedthrough	PRESENT	-	L	LV, MV, HV and redstone, keeps the middle block
 block	razor_wire	MISSING	-	M	damage 1.5/1/.5 by boots+leggings, motion /5; LV wire sink 64/t, electrifies amount/8 blocks along the row for 2 damage. RazorWireBlockEntity.java 263
-block	breaker_switch	PARTIAL	metalDevice2:0 TileEntityBreakerSwitch	M	max 2 wires equal; canon: LV/MV, both wires of one category, fixed connection points, hammer rotates 0-3, screwdriver inverts redstone, direSwitch sound; ours: hammer inverts, no rotation, end picked by geometry. BreakerSwitchBlockEntity.java
-block	redstone_breaker	PARTIAL	metalDevice2:9 TileEntityRedstoneBreaker	S	canon conducts when active^inverted (active=unpowered) and screwdriver inverts; ours ignores inverted. RedstoneBreakerBlockEntity.java
-block	current_transformer	PARTIAL	metalDevice2:2 TileEntityEnergyMeter	M	2 blocks and 20-sample average equal; canon master is bottom, comparator ceil(15*avg/min side rate), mixes wires of one category; ours master top, one wire type, average not saved. EnergyMeterBlockEntity.java
-block	transformer	PARTIAL	metalDevice:4 TileEntityTransformer	M	canon 3 blocks high (master bottom, wires on top block, y .5/.5625), requires LV on one point and MV on the other, capped at the lower wire rate; ours 2 high (master top), only checks the two types differ. TransformerBlockEntity.java
-block	transformer_hv	PARTIAL	metalDevice:8 TileEntityTransformerHV	M	as transformer; canon requires HV + LV/MV; ours also accepts LV+MV without HV. TransformerHVBlockEntity.java
-block	post_transformer	PARTIAL	metalDevice:4 with postAttached	S	canon separate block; ours a mode of the same TE; same missing category rule. PostTransformerBlockEntity.java
+block	breaker_switch	PRESENT	metalDevice2:0 TileEntityBreakerSwitch	M	one wire per end
+block	redstone_breaker	PRESENT	metalDevice2:9 TileEntityRedstoneBreaker	S	as breaker_switch, takes HV
+block	current_transformer	PRESENT	metalDevice2:2 TileEntityEnergyMeter	M	voltmeter reading, comparator
+block	transformer	PRESENT	metalDevice:4 TileEntityTransformer	M	3 blocks high
+block	transformer_hv	PRESENT	metalDevice:8 TileEntityTransformerHV	M	3 blocks high
+block	post_transformer	PRESENT	metalDevice:4 with postAttached	S	own block
 block	capacitor_lv	PARTIAL	metalDevice:1 TileEntityCapacitorLV	S	capacity/in/out 100k/256/256 equal, default UP=input equal, comparator equal; ours drops itself only through onBlockHarvested, so an explosion loses the block and its energy. CapacitorBlockEntity.java
 block	capacitor_mv	PARTIAL	metalDevice:3 TileEntityCapacitorMV	S	capacity/in/out 1M/1024/1024 equal, default UP=input equal, comparator equal; ours drops itself only through onBlockHarvested, so an explosion loses the block and its energy. CapacitorBlockEntity.java
 block	capacitor_hv	PARTIAL	metalDevice:7 TileEntityCapacitorHV	S	capacity/in/out 4M/4096/4096 equal, default UP=input equal, comparator equal; ours drops itself only through onBlockHarvested, so an explosion loses the block and its energy. CapacitorBlockEntity.java
@@ -31,8 +31,8 @@ block	windmill	PARTIAL	woodenDevice:2 TileEntityWindmill; woodenDevice:3 TileEnt
 block	furnace_heater	PARTIAL	metalDevice:12 TileEntityFurnaceHeater	M	32000 buffer, 256/t, 8/24 cost equal; canon one energy face (6-way, hammer) and needs >3200 to start; ours 6 toggled sockets, no threshold. FurnaceHeaterBlockEntity.java
 block	blastfurnace_preheater	PARTIAL	metalDevice2:11 TileEntityBlastFurnacePreheater	S	3 high, 8000 buffer, 32/t, top input equal; preheater sound missing. BlastFurnacePreheaterBlockEntity.java
 block	charging_station	PRESENT	metalDevice2:10 TileEntityChargingStation	S	buffer 32000 and rate max(average offered energy, 256)/t equal; ours also charges IC2 items
-block	electric_lantern	PARTIAL	metalDevice2:3 TileEntityElectricLantern	S	storage 10, draw 1, range 32 equal; canon hammer flips it floor/ceiling and accepts insulated LV wire. ElectricLanternBlockEntity.java
-block	floodlight	PARTIAL	metalDevice2:4 TileEntityFloodlight	M	80 storage, draw 5, range 32 equal; canon runs when powered^inverted (default needs a signal), screwdriver inverts, is itself a spawn-interdiction source; ours runs when NOT powered, no inversion; both write energyStorage and read energy. FloodlightBlockEntity.java:103
+block	electric_lantern	PRESENT	metalDevice2:3 TileEntityElectricLantern	S	canonical model and wire
+block	floodlight	PRESENT	metalDevice2:4 TileEntityFloodlight	M	turning, redstone, saved state fixed (canon mixes two NBT keys)
 block	fake_light	PRESENT	blockFakeLight TileEntityFakeLight	-	light 15, no collision, interdiction 1024 (32 blocks), removed when its floodlight is off. FakeLightBlock.java
 block	sample_drill	PARTIAL	metalDevice:14 TileEntitySampleDrill	M	40/t equal; 200 ticks equal; canon started by right click, stops on redstone, energy only through the base sides, output is a coresample item; ours starts by itself, chat result, energy any side. SampleDrillBlockEntity.java
 block	coresample	MISSING	-	M	placeable sample item/block with vein list, overlay text, map marking, sneak pickup; map decorations need own map data in 1.7.10. CoresampleBlockEntity.java 226

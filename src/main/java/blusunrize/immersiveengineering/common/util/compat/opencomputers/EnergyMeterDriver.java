@@ -1,6 +1,6 @@
 package blusunrize.immersiveengineering.common.util.compat.opencomputers;
 
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityEnergyMeter;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityEnergyMeter;
 import li.cil.oc.api.machine.Arguments;
 import li.cil.oc.api.machine.Callback;
 import li.cil.oc.api.machine.Context;
@@ -17,7 +17,7 @@ public class EnergyMeterDriver extends DriverTileEntity
 	public ManagedEnvironment createEnvironment(World w, int x, int y, int z)
 	{
 		TileEntity te = w.getTileEntity(x, y, z);
-		if (te instanceof TileEntityEnergyMeter&&((TileEntityEnergyMeter)te).dummy)
+		if (te instanceof TileEntityEnergyMeter&&((TileEntityEnergyMeter)te).dummy==0)
 		{
 			return new EnergyMeterEnvironment(w, te.xCoord, te.yCoord+1, te.zCoord);
 		}

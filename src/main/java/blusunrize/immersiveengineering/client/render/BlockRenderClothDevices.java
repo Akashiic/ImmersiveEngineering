@@ -42,8 +42,6 @@ public class BlockRenderClothDevices implements ISimpleBlockRenderingHandler
 		{
 			TileEntityBalloon tile = (TileEntityBalloon)world.getTileEntity(x, y, z);
 			ClientUtils.handleStaticTileRenderer(tile);
-			if(renderPass==0)
-				ClientUtils.renderAttachedConnections(tile);
 			return true;
 		}
 		return false;

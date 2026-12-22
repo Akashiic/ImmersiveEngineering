@@ -1,5 +1,11 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
+import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
+import net.minecraft.util.ChunkCoordinates;
+import java.util.Collection;
+import blusunrize.immersiveengineering.common.util.network.MessageWireSync;
+import blusunrize.immersiveengineering.api.wires.Connection;
 import java.util.UUID;
 
 import com.mojang.authlib.GameProfile;
@@ -84,6 +90,23 @@ public class CommonProxy implements IGuiHandler
 	{
 	}
 	public void receiveGuiState(int windowId, NBTTagCompound state)
+	{
+	}
+	public void receiveWire(MessageWireSync message)
+	{
+	}
+	/** @param blocking the blocks in the way of the wire */
+	public void showObstructedWire(Connection connection, Collection<ChunkCoordinates> blocking)
+	{
+	}
+	public void receiveSkyhook(MessageSkyhookSync message)
+	{
+	}
+	public void startSkyhookSound(EntitySkylineHook hook)
+	{
+	}
+	/** Opens the settings of a block that has no items */
+	public void openTileScreen(TileEntity tile)
 	{
 	}
 	/** The thick smoke of a chimney */

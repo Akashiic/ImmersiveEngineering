@@ -107,14 +107,19 @@ public class WireUtils
 
 	public static Connection getConnectionMovedThrough(World world, EntityLivingBase entity)
 	{
-		double eyes = entity.posY-entity.yOffset+entity.getEyeHeight(), eyesBefore = eyes-entity.posY+entity.prevPosY;
+		double eyes = getEyes(entity).yCoord, eyesBefore = eyes-entity.posY+entity.prevPosY;
 		return raytraceWires(world, vec(entity.prevPosX, eyesBefore, entity.prevPosZ), vec(entity.posX, eyes, entity.posZ), null);
+	}
+	/** The players on their own client have another position than everyone else */
+	public static Vec3 getEyes(EntityLivingBase entity)
+	{
+		return vec(entity.posX, entity.boundingBox.minY+(entity instanceof EntityPlayer?1.62: entity.getEyeHeight()), entity.posZ);
 	}
 	/** @return the wire that a player looks at, or almost, or null */
 	public static Connection getTargetConnection(World world, EntityPlayer player, Connection ignored, double maxDistance)
 	{
 		Vec3 look = player.getLookVec();
-		Vec3 start = vec(player.posX, player.posY-player.yOffset+player.getEyeHeight(), player.posZ);
+		Vec3 start = getEyes(player);
 		return raytraceWires(world, start, start.addVector(look.xCoord*maxDistance, look.yCoord*maxDistance, look.zCoord*maxDistance), ignored);
 	}
 	/** @return the wire that comes closest to the start, of those in the blocks on the way */

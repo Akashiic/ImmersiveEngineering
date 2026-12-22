@@ -1,11 +1,12 @@
 package blusunrize.immersiveengineering.common.items;
 
-import java.util.HashMap;
+import net.minecraft.util.ChatComponentTranslation;
+import blusunrize.immersiveengineering.common.entities.SkyhookUser;
+import blusunrize.immersiveengineering.api.wires.Connection;
 import java.util.List;
 
 import com.google.common.collect.Multimap;
 
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
 import blusunrize.immersiveengineering.api.tool.ITool;
 import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
 import blusunrize.immersiveengineering.common.gui.IESlot;
@@ -20,7 +21,6 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
@@ -35,6 +35,8 @@ public class ItemSkyhook extends ItemUpgradeableTool implements ITool
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv)
 	{
 		list.add(StatCollector.translateToLocal(Lib.DESC_FLAVOUR+"skyhook"));
+		if(isSpeedLimited(stack))
+			list.add(StatCollector.translateToLocal(Lib.CANON_DESC+"flavour.skyhook.speedLimit"));
 	}
 
 	@Override
@@ -55,46 +57,50 @@ public class ItemSkyhook extends ItemUpgradeableTool implements ITool
 		return multimap;
 	}
 
-	public static HashMap<String, EntitySkylineHook> existingHooks = new HashMap<String, EntitySkylineHook>();
+	private static boolean isSpeedLimited(ItemStack stack)
+	{
+		return ItemNBTHelper.getBoolean(stack, "limitSpeed");
+	}
+	/** Upgrades will change it */
+	private float getSlopeModifier(ItemStack stack)
+	{
+		return 1;
+	}
 
 	@Override
 	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player)
 	{
-		TileEntity connector = null;
-		double lastDist = 0;
-		Connection line = null;
-		double py = player.posY+player.getEyeHeight();
-		for(int xx=-2; xx<=2; xx++)
-			for(int zz=-2; zz<=2; zz++)
-				for(int yy=0; yy<=3; yy++)
-				{
-					TileEntity tile = world.getTileEntity((int)player.posX+xx, (int)py+yy, (int)player.posZ+zz);
-					if(tile!=null)
-					{
-						Connection con = SkylineHelper.getTargetConnection(world, tile.xCoord,tile.yCoord,tile.zCoord, player, null);
-						if(con!=null)
-						{
-							double d = tile.getDistanceFrom(player.posX,py,player.posZ);
-							if(connector==null || d<lastDist)
-							{
-								connector=tile;
-								lastDist=d;
-								line=con;
-							}
-						}
-					}
-				}
-		if(line!=null&&connector!=null)
+		SkyhookUser user = SkyhookUser.get(player);
+		if(user.isOnCooldown(world.getTotalWorldTime()))
+			return stack;
+		if(player.isSneaking())
 		{
-			SkylineHelper.spawnHook(player, connector, line);
+			if(world.isRemote)
+				return stack;
+			boolean limit = !isSpeedLimited(stack);
+			ItemNBTHelper.setBoolean(stack, "limitSpeed", limit);
+			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+(limit?"skyhookLimited": "skyhookUnlimited")));
+		}
+		else if(player.ridingEntity instanceof EntitySkylineHook)
+		{
+			if(!world.isRemote)
+				user.dismount();
+		}
+		else
+		{
+			user.startHolding(player);
 			player.setItemInUse(stack, this.getMaxItemUseDuration(stack));
 		}
 		return stack;
 	}
-
-	public float getSkylineSpeed(ItemStack stack)
+	@Override
+	public void onUsingTick(ItemStack stack, EntityPlayer player, int count)
 	{
-		return 3f+this.getUpgrades(stack).getFloat("speed");
+		if(player.worldObj.isRemote)
+			return;
+		Connection wire = SkyhookUser.get(player).findWire(player);
+		if(wire!=null)
+			SkylineHelper.spawnHook(player, wire, isSpeedLimited(stack), getSlopeModifier(stack));
 	}
 
 	@Override
@@ -106,16 +112,8 @@ public class ItemSkyhook extends ItemUpgradeableTool implements ITool
 	@Override
 	public void onPlayerStoppedUsing(ItemStack stack, World world, EntityPlayer player, int ticks)
 	{
-		if(existingHooks.containsKey(player.getCommandSenderName()))
-		{
-			EntitySkylineHook hook = existingHooks.get(player.getCommandSenderName());
-			//			player.motionX = hook.motionX;
-			//			player.motionY = hook.motionY;
-			//			player.motionZ = hook.motionZ;
-			//			IELogger.debug("player motion: "+player.motionX+","+player.motionY+","+player.motionZ);
-			hook.setDead();
-			existingHooks.remove(player.getCommandSenderName());
-		}
+		if(!world.isRemote)
+			SkyhookUser.get(player).release();
 	}
 
 	@Override

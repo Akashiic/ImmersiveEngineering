@@ -1,5 +1,9 @@
 package blusunrize.immersiveengineering.client.canon;
 
+import java.util.Locale;
+import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
+import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraft.util.Vec3;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
@@ -103,11 +107,33 @@ public class CanonModels
 
 	private static CanonQuad[][][] find(String look)
 	{
+		int split = look.indexOf('+');
+		if(split>=0)
+		{
+			CanonQuad[][][] first = find(look.substring(0, split)), others = find(look.substring(split+1));
+			CanonQuad[][][] all = Arrays.copyOf(first, first.length+others.length);
+			System.arraycopy(others, 0, all, first.length, others.length);
+			return all;
+		}
+		split = look.indexOf('~');
+		if(split>=0)
+		{
+			CanonQuad[][][] parts = find(look.substring(0, split));
+			Movement movement = new Movement(look.substring(split+1).split(","));
+			for(CanonQuad[][] part : parts)
+				for(CanonQuad[] quads : part)
+					for(int i=0; i<quads.length; i++)
+						quads[i] = movement.apply(quads[i]);
+			return parts;
+		}
+		split = look.indexOf('^');
+		if(split>=0)
+			return turn(find(look.substring(0, split)), look.substring(look.indexOf("facing=")+7), Double.parseDouble(look.substring(split+1)));
 		String cell = null;
 		//The parts that show, each with the texture that it has instead of its own
 		Map<String, String> visible = null;
 		String rest = look;
-		int split = rest.indexOf('@');
+		split = rest.indexOf('@');
 		if(split>=0)
 		{
 			cell = rest.substring(split);
@@ -159,6 +185,35 @@ public class CanonModels
 		return parts.toArray(new CanonQuad[parts.size()][][]);
 	}
 
+	/** Turns models by the axis away from the side that they face */
+	private static CanonQuad[][][] turn(CanonQuad[][][] parts, String facing, double angle)
+	{
+		ForgeDirection side = ForgeDirection.UNKNOWN;
+		for(ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS)
+			if(facing.startsWith(dir.name().toLowerCase(Locale.ENGLISH)))
+				side = dir;
+		Matrix4 matrix = new Matrix4();
+		matrix.translate(.5, .5, .5).rotate(Math.toRadians(angle), -side.offsetX, -side.offsetY, -side.offsetZ).translate(-.5, -.5, -.5);
+		for(CanonQuad[][] part : parts)
+			for(CanonQuad[] quads : part)
+				for(int i=0; i<quads.length; i++)
+					quads[i] = transform(matrix, quads[i]);
+		return parts;
+	}
+	private static CanonQuad transform(Matrix4 matrix, CanonQuad quad)
+	{
+		float[] corners = quad.corners.clone();
+		for(int i=0; i<20; i+=5)
+		{
+			Vec3 corner = Vec3.createVectorHelper(corners[i], corners[i+1], corners[i+2]);
+			matrix.apply(corner);
+			corners[i] = (float)corner.xCoord;
+			corners[i+1] = (float)corner.yCoord;
+			corners[i+2] = (float)corner.zCoord;
+		}
+		return new CanonQuad(corners, quad.icon, quad.part, quad.tint, -1, quad.shaded);
+	}
+
 	private static boolean matches(JsonObject condition, Map<String, String> properties)
 	{
 		for(Map.Entry<String, JsonElement> entry : condition.entrySet())
@@ -170,6 +225,29 @@ public class CanonModels
 	private static int getInt(JsonObject object, String name)
 	{
 		return object.has(name)?object.get(name).getAsInt(): 0;
+	}
+
+	/** The end of a look after "~": a point of the model, the place in the block that it goes to, and turns around it in degrees */
+	private static class Movement
+	{
+		private final float[] numbers = new float[9];
+		private final Matrix4 matrix = new Matrix4();
+
+		Movement(String[] numbers)
+		{
+			for(int i=0; i<9; i++)
+				this.numbers[i] = Float.parseFloat(numbers[i]);
+			matrix.translate(this.numbers[3], this.numbers[4], this.numbers[5]);
+			matrix.rotate(Math.toRadians(this.numbers[7]), 0, 1, 0);
+			matrix.rotate(Math.toRadians(this.numbers[8]), 0, 0, 1);
+			matrix.rotate(Math.toRadians(this.numbers[6]), 1, 0, 0);
+			matrix.translate(-this.numbers[0], -this.numbers[1], -this.numbers[2]);
+		}
+
+		CanonQuad apply(CanonQuad quad)
+		{
+			return transform(matrix, quad);
+		}
 	}
 
 	private static class Model

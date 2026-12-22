@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.common.util.compat.computercraft;
 
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityFloodlight;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityEnergyMeter;
 import dan200.computercraft.api.peripheral.IPeripheral;
 import dan200.computercraft.api.peripheral.IPeripheralProvider;
 import net.minecraft.tileentity.TileEntity;
@@ -10,8 +12,6 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitorHV
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitorLV;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitorMV;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityEnergyMeter;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFloodlight;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySampleDrill;
 
 public class IEPeripheralProvider implements IPeripheralProvider
@@ -23,7 +23,7 @@ public class IEPeripheralProvider implements IPeripheralProvider
 		TileEntity te = world.getTileEntity(x, y, z);
 		if (te instanceof TileEntityIEBase)
 		{
-			if (te instanceof TileEntityEnergyMeter&&((TileEntityEnergyMeter)te).dummy)
+			if (te instanceof TileEntityEnergyMeter&&((TileEntityEnergyMeter)te).dummy==0)
 			{
 				return new PeripheralEnergyMeter(world, x, y, z);
 			}

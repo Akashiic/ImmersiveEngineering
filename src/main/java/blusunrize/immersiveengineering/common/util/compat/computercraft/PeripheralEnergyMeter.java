@@ -1,6 +1,6 @@
 package blusunrize.immersiveengineering.common.util.compat.computercraft;
 
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityEnergyMeter;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityEnergyMeter;
 import dan200.computercraft.api.lua.ILuaContext;
 import dan200.computercraft.api.lua.LuaException;
 import dan200.computercraft.api.peripheral.IComputerAccess;

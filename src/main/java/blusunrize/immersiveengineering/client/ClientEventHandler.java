@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.client.render.WireRenderer;
+import blusunrize.immersiveengineering.common.wires.WireLink;
+import blusunrize.immersiveengineering.api.wires.WireType;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -58,10 +61,6 @@ import org.lwjgl.opengl.GL11;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.AdvancedAABB;
 import blusunrize.immersiveengineering.api.crafting.BlastFurnaceRecipe;
-import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.api.energy.WireType;
 import blusunrize.immersiveengineering.api.shader.ShaderCase;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import blusunrize.immersiveengineering.api.tool.IDrillHead;
@@ -105,7 +104,8 @@ public class ClientEventHandler
 			for(Map.Entry<Fluid, String> own : IEContent.ownFluids.entrySet())
 				own.getKey().setIcons(event.map.registerIcon("immersiveengineering:fluid/"+own.getValue()+"_still"), event.map.registerIcon("immersiveengineering:fluid/"+own.getValue()+"_flow"));
 			CanonModels.load(event.map);
-			WireType.iconDefaultWire = event.map.registerIcon("immersiveengineering:wire");
+			WireRenderer.icon = event.map.registerIcon("immersiveengineering:wire");
+			WireRenderer.onTexturesLoaded();
 			TileRenderArcFurnace.hotMetal_flow = event.map.registerIcon("immersiveengineering:fluid/hot_metal_flow");
 			TileRenderArcFurnace.hotMetal_still = event.map.registerIcon("immersiveengineering:fluid/hot_metal_still");
 		}
@@ -204,45 +204,9 @@ public class ClientEventHandler
 		}
 	}
 
-	public static Set<Connection> skyhookGrabableConnections = new HashSet();
 	@SubscribeEvent
 	public void onPlayerTick(TickEvent.PlayerTickEvent event)
 	{
-		if(event.side.isClient() && event.phase==TickEvent.Phase.START && event.player==ClientUtils.mc().renderViewEntity)
-		{
-			skyhookGrabableConnections.clear();
-			EntityPlayer player = event.player;
-			ItemStack stack = player.getCurrentEquippedItem();
-			if(stack!=null && stack.getItem() instanceof ItemSkyhook)
-			{
-				TileEntity connector = null;
-				double lastDist = 0;
-				Connection line = null;
-				double py = player.posY+player.getEyeHeight();
-				for(int xx=-2; xx<=2; xx++)
-					for(int zz=-2; zz<=2; zz++)
-						for(int yy=0; yy<=3; yy++)
-						{
-							TileEntity tile = player.worldObj.getTileEntity((int)player.posX+xx, (int)py+yy, (int)player.posZ+zz);
-							if(tile!=null)
-							{
-								Connection con = SkylineHelper.getTargetConnection(player.worldObj, tile.xCoord,tile.yCoord,tile.zCoord, player, null);
-								if(con!=null)
-								{
-									double d = tile.getDistanceFrom(player.posX,py,player.posZ);
-									if(connector==null || d<lastDist)
-									{
-										connector=tile;
-										lastDist=d;
-										line=con;
-									}
-								}
-							}
-						}
-				if(line!=null&&connector!=null)
-					skyhookGrabableConnections.add(line);
-			}
-		}
 		if(event.side.isClient() && event.phase == TickEvent.Phase.END && event.player!=null)
 		{
 			EntityPlayer player = event.player;
@@ -298,68 +262,7 @@ public class ClientEventHandler
 	@SubscribeEvent()
 	public void lastWorldRender(RenderWorldLastEvent event)
 	{
-		connectionsRendered = false;
 		ParticleRenderer.dispatch();
-	}
-	static boolean connectionsRendered = false;
-	public static void renderAllIEConnections(float partial)
-	{
-		if(connectionsRendered)
-			return;
-		GL11.glPushMatrix();
-
-		GL11.glDisable(GL11.GL_CULL_FACE);
-		//		GL11.glDisable(GL11.GL_TEXTURE_2D);
-		GL11.glEnable(GL11.GL_BLEND);
-		GL11.glDisable(GL11.GL_ALPHA_TEST);
-		OpenGlHelper.glBlendFunc(770, 771, 1, 0);
-		GL11.glShadeModel(GL11.GL_SMOOTH);
-		RenderHelper.enableStandardItemLighting();
-
-		Tessellator.instance.startDrawing(GL11.GL_QUADS);
-
-		EntityLivingBase viewer = ClientUtils.mc().renderViewEntity;
-		double dx = viewer.lastTickPosX + (viewer.posX - viewer.lastTickPosX) * partial;//(double)event.partialTicks;
-		double dy = viewer.lastTickPosY + (viewer.posY - viewer.lastTickPosY) * partial;//(double)event.partialTicks;
-		double dz = viewer.lastTickPosZ + (viewer.posZ - viewer.lastTickPosZ) * partial;//(double)event.partialTicks;
-
-		for(Object o : ClientUtils.mc().renderGlobal.tileEntities)
-			if(o instanceof IImmersiveConnectable)
-			{
-				TileEntity tile = (TileEntity)o;
-				//				int lb = tile.getWorldObj().getLightBrightnessForSkyBlocks(tile.xCoord, tile.yCoord, tile.zCoord, 0);
-				//				int lb_j = lb % 65536;
-				//				int lb_k = lb / 65536;
-				//				OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, (float)lb_j / 1.0F, (float)lb_k / 1.0F);
-
-
-				Tessellator.instance.setTranslation(tile.xCoord-dx, tile.yCoord-dy, tile.zCoord-dz);
-				//				GL11.glTranslatef((tile.xCoord+.5-dx), (tile.yCoord+.5-dy), (tile.zCoord+.5-dz));
-				ClientUtils.renderAttachedConnections((TileEntity)tile);
-				//				GL11.glTranslatef(-(tile.xCoord+.5-dx), -(tile.yCoord+.5-dy), -(tile.zCoord+.5-dz));
-
-			}
-
-		Iterator<ImmersiveNetHandler.Connection> it = skyhookGrabableConnections.iterator();
-		World world = viewer.worldObj;
-		while(it.hasNext())
-		{
-			ImmersiveNetHandler.Connection con = it.next();
-			Tessellator.instance.setTranslation(con.start.posX-dx, con.start.posY-dy, con.start.posZ-dz);
-			double r = con.cableType.getRenderDiameter()/2;
-			ClientUtils.drawConnection(con, Utils.toIIC(con.start, world), Utils.toIIC(con.end, world),   0x00ff99,128,r*1.75, con.cableType.getIcon(con));
-		}
-
-		Tessellator.instance.setTranslation(0,0,0);
-		Tessellator.instance.draw();
-
-		GL11.glDisable(GL11.GL_BLEND);
-		GL11.glEnable(GL11.GL_ALPHA_TEST);
-		GL11.glEnable(GL11.GL_TEXTURE_2D);
-		GL11.glEnable(GL11.GL_CULL_FACE);
-
-		GL11.glPopMatrix();
-		connectionsRendered = true;
 	}
 
 	@SubscribeEvent()
@@ -452,14 +355,11 @@ public class ClientEventHandler
 				ItemStack equipped = player.getCurrentEquippedItem();
 				if(OreDictionary.itemMatches(new ItemStack(IEContent.itemTool,1,2), equipped, false) || OreDictionary.itemMatches(new ItemStack(IEContent.itemWireCoil,1,OreDictionary.WILDCARD_VALUE), equipped, false) )
 				{
-					if(ItemNBTHelper.hasKey(equipped, "linkingPos"))
+					WireLink link = WireLink.get(equipped);
+					if(link!=null)
 					{
-						int[] link = ItemNBTHelper.getIntArray(equipped, "linkingPos");
-						if(link!=null&&link.length>3)
-						{
-							String s = StatCollector.translateToLocalFormatted(Lib.DESC_INFO+"attachedTo", link[1],link[2],link[3]);
-							ClientUtils.font().drawString(s, event.resolution.getScaledWidth()/2 - ClientUtils.font().getStringWidth(s)/2, event.resolution.getScaledHeight()-GuiIngameForge.left_height-10, WireType.ELECTRUM.getColour(null), true);
-						}
+						String s = StatCollector.translateToLocalFormatted(Lib.DESC_INFO+"attachedTo", link.point.getX(), link.point.getY(), link.point.getZ());
+						ClientUtils.font().drawString(s, event.resolution.getScaledWidth()/2 - ClientUtils.font().getStringWidth(s)/2, event.resolution.getScaledHeight()-GuiIngameForge.left_height-10, WireType.ELECTRUM.getColour(null), true);
 					}
 				}
 				else if(equipped.getItem() instanceof ItemRevolver && equipped.getItemDamage()!=2)

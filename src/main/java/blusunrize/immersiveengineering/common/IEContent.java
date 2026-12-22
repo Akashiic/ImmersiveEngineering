@@ -1,5 +1,25 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityFeedthrough;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityFloodlight;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityElectricLantern;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityPostTransformer;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityTransformer;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityEnergyMeter;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityRedstoneBreaker;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityBreakerSwitch;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntitySiren;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityRedstoneSwitchboard;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityRedstoneTimer;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityRedstoneStateCell;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityConnectorBundled;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityConnectorProbe;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityConnectorRedstone;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityConnectorStructural;
+import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityEnergyConnector;
+import blusunrize.immersiveengineering.common.blocks.connectors.BlockFeedthrough;
+import blusunrize.immersiveengineering.common.blocks.connectors.BlockConnector.Placement;
+import blusunrize.immersiveengineering.common.blocks.connectors.BlockConnector;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -35,7 +55,6 @@ import blusunrize.immersiveengineering.api.ComparableItemStack;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.energy.DieselHandler;
 import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
-import blusunrize.immersiveengineering.api.energy.WireType;
 import blusunrize.immersiveengineering.api.tool.BelljarHandler;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Extinguish;
@@ -64,35 +83,22 @@ import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDecoration2
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices2;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBlastFurnacePreheater;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBreakerSwitch;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitorCreative;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitorHV;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitorLV;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitorMV;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChargingStation;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConnectorHV;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConnectorLV;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConnectorMV;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConnectorStructural;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorBelt;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorSorter;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityDynamo;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityElectricLantern;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityEnergyMeter;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFloodlight;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPump;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFurnaceHeater;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalBarrel;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRedstoneBreaker;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRelayHV;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySampleDrill;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySkycrateDispenser;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityStructuralArm;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityThermoelectricGen;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTransformer;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTransformerHV;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.plant.BlockIECrop;
 import blusunrize.immersiveengineering.common.blocks.shaped.BlockCatwalk;
@@ -141,7 +147,6 @@ import blusunrize.immersiveengineering.common.entities.EntityGunpowderBarrel;
 import blusunrize.immersiveengineering.common.entities.EntityRailgunShot;
 import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
 import blusunrize.immersiveengineering.common.entities.EntityRevolvershotHoming;
-import blusunrize.immersiveengineering.common.entities.EntitySkycrate;
 import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
 import blusunrize.immersiveengineering.common.entities.EntityWolfpackShot;
 import blusunrize.immersiveengineering.common.fluids.BlockIEFluidConcreteLegacy;
@@ -243,6 +248,29 @@ public class IEContent
 	public static Block blockGunpowderBarrel;
 	public static Block blockPottedHemp;
 	public static Block blockRazorWire;
+	public static BlockConnector blockConnectorLV;
+	public static BlockConnector blockConnectorLVRelay;
+	public static BlockConnector blockConnectorMV;
+	public static BlockConnector blockConnectorMVRelay;
+	public static BlockConnector blockConnectorHV;
+	public static BlockConnector blockConnectorHVRelay;
+	public static BlockConnector blockConnectorStructural;
+	public static BlockConnector blockConnectorRedstone;
+	public static BlockConnector blockConnectorProbe;
+	public static BlockConnector blockConnectorBundled;
+	public static BlockConnector blockRedstoneStateCell;
+	public static BlockConnector blockRedstoneTimer;
+	public static BlockConnector blockRedstoneSwitchboard;
+	public static BlockConnector blockSiren;
+	public static BlockConnector blockBreakerSwitch;
+	public static BlockConnector blockRedstoneBreaker;
+	public static BlockConnector blockCurrentTransformer;
+	public static BlockConnector blockTransformer;
+	public static BlockConnector blockTransformerHV;
+	public static BlockConnector blockPostTransformer;
+	public static BlockConnector blockElectricLantern;
+	public static BlockConnector blockFloodlight;
+	public static Block blockFeedthrough;
 	public static Item itemTreatedSign;
 	public static Item itemSteelSign;
 	public static Item itemAluminumSign;
@@ -345,6 +373,7 @@ public class IEContent
 		blockStoneDecoration2 = new BlockStoneDecoration2();
 		addDecoration();
 		addShapedBlocks();
+		addConnectors();
 		blockConcreteStair = new BlockIEStairs("concreteStairs",blockStoneDecoration,4);
 		blockConcreteTileStair = new BlockIEStairs("concreteTileStairs",blockStoneDecoration,5);
 		blockCrop = new BlockIECrop("hemp", "0B","1B","2B","3B","4B","0T");
@@ -372,7 +401,6 @@ public class IEContent
 		itemSeeds = new ItemIESeed(blockCrop,"hemp");
 		MinecraftForge.addGrassSeed(new ItemStack(itemSeeds), 5);
 		itemWireCoil = new ItemWireCoil();
-		WireType.ieWireCoil = itemWireCoil;
 		itemTool = new ItemIETool();
 		itemToolbox = new ItemToolbox();
 		itemRevolver = new ItemRevolver();
@@ -489,7 +517,33 @@ public class IEContent
 		addConfiguredWorldgen(blockOres,2, "ore_lead");
 		addConfiguredWorldgen(blockOres,3, "ore_silver");
 		addConfiguredWorldgen(blockOres,4, "ore_nickel");
+	}	private static void addConnectors()
+	{
+		blockConnectorLV = new BlockConnector("connectorLV", "connector_lv", () -> new TileEntityEnergyConnector(0, false), Placement.ATTACHED);
+		blockConnectorLVRelay = new BlockConnector("connectorLVRelay", "connector_lv_relay", () -> new TileEntityEnergyConnector(0, true), Placement.ATTACHED);
+		blockConnectorMV = new BlockConnector("connectorMV", "connector_mv", () -> new TileEntityEnergyConnector(1, false), Placement.ATTACHED);
+		blockConnectorMVRelay = new BlockConnector("connectorMVRelay", "connector_mv_relay", () -> new TileEntityEnergyConnector(1, true), Placement.ATTACHED);
+		blockConnectorHV = new BlockConnector("connectorHV", "connector_hv", () -> new TileEntityEnergyConnector(2, false), Placement.ATTACHED);
+		blockConnectorHVRelay = new BlockConnector("connectorHVRelay", "connector_hv_relay", () -> new TileEntityEnergyConnector(2, true), Placement.ATTACHED);
+		blockConnectorStructural = new BlockConnector("connectorStructural", "connector_structural", TileEntityConnectorStructural::new, Placement.ATTACHED);
+		blockConnectorRedstone = new BlockConnector("connectorRedstone", "connector_redstone", TileEntityConnectorRedstone::new, Placement.ATTACHED);
+		blockConnectorProbe = new BlockConnector("connectorProbe", "connector_probe", TileEntityConnectorProbe::new, Placement.ATTACHED);
+		blockConnectorBundled = new BlockConnector("connectorBundled", "connector_bundled", TileEntityConnectorBundled::new, Placement.ATTACHED);
+		blockRedstoneStateCell = new BlockConnector("redstoneStateCell", "redstone_state_cell", TileEntityRedstoneStateCell::new, Placement.ATTACHED);
+		blockRedstoneTimer = new BlockConnector("redstoneTimer", "redstone_timer", TileEntityRedstoneTimer::new, Placement.ATTACHED);
+		blockRedstoneSwitchboard = new BlockConnector("redstoneSwitchboard", "redstone_switchboard", TileEntityRedstoneSwitchboard::new, Placement.WALL_OR_LOOKED_AT);
+		blockSiren = new BlockConnector("siren", "siren", TileEntitySiren::new, Placement.LOOKED_AT_3D_NOT_DOWN);
+		blockBreakerSwitch = new BlockConnector("breakerSwitch", "breaker_switch", TileEntityBreakerSwitch::new, Placement.ATTACHED);
+		blockRedstoneBreaker = new BlockConnector("redstoneBreaker", "redstone_breaker", TileEntityRedstoneBreaker::new, Placement.ATTACHED);
+		blockCurrentTransformer = new BlockConnector("currentTransformer", "current_transformer", TileEntityEnergyMeter::new, Placement.TO_PLAYER, 2);
+		blockTransformer = new BlockConnector("transformer", "transformer", () -> new TileEntityTransformer(false), Placement.LOOKED_AT, 3);
+		blockTransformerHV = new BlockConnector("transformerHV", "transformer_hv", () -> new TileEntityTransformer(true), Placement.LOOKED_AT, 3);
+		blockPostTransformer = new BlockConnector("postTransformer", "post_transformer", TileEntityPostTransformer::new, Placement.POST);
+		blockElectricLantern = new BlockConnector("electricLantern", "electric_lantern", TileEntityElectricLantern::new, Placement.DOWN);
+		blockFloodlight = new BlockConnector("floodlight", "floodlight", TileEntityFloodlight::new, Placement.SIDE);
+		blockFeedthrough = new BlockFeedthrough();
 	}
+
 
 	/** The canonical building blocks, which exist only as cubes, slabs, stairs and walls */
 	private static void addShapedBlocks()
@@ -664,15 +718,9 @@ public class IEContent
 		registerTile(TileEntityModWorkbench.class);
 		registerTile(TileEntityWoodenBarrel.class);
 
-		registerTile(TileEntityConnectorLV.class);
 		registerTile(TileEntityCapacitorLV.class);
-		registerTile(TileEntityConnectorMV.class);
 		registerTile(TileEntityCapacitorMV.class);
-		registerTile(TileEntityTransformer.class);
-		registerTile(TileEntityRelayHV.class);
-		registerTile(TileEntityConnectorHV.class);
 		registerTile(TileEntityCapacitorHV.class);
-		registerTile(TileEntityTransformerHV.class);
 		registerTile(TileEntityDynamo.class);
 		registerTile(TileEntityThermoelectricGen.class);
 		registerTile(TileEntityConveyorBelt.class);
@@ -686,18 +734,29 @@ public class IEContent
 		registerTile(TileEntityStripCurtain.class);
 		registerTile(TileEntityRazorWire.class);
 		registerTile(TileEntityIESign.class);
-		registerTile(TileEntityConnectorStructural.class);
 
+		registerTile(TileEntityEnergyConnector.class);
+		registerTile(TileEntityConnectorStructural.class);
+		registerTile(TileEntityConnectorRedstone.class);
+		registerTile(TileEntityConnectorProbe.class);
+		registerTile(TileEntityConnectorBundled.class);
+		registerTile(TileEntityRedstoneStateCell.class);
+		registerTile(TileEntityRedstoneTimer.class);
+		registerTile(TileEntityRedstoneSwitchboard.class);
+		registerTile(TileEntitySiren.class);
 		registerTile(TileEntityBreakerSwitch.class);
-		registerTile(TileEntitySkycrateDispenser.class);
+		registerTile(TileEntityRedstoneBreaker.class);
 		registerTile(TileEntityEnergyMeter.class);
+		registerTile(TileEntityTransformer.class);
+		registerTile(TileEntityPostTransformer.class);
 		registerTile(TileEntityElectricLantern.class);
 		registerTile(TileEntityFloodlight.class);
+		registerTile(TileEntityFeedthrough.class);
+
 		registerTile(TileEntityFluidPipe.class);
 		registerTile(TileEntityFluidPump.class);
 		registerTile(TileEntityMetalBarrel.class);
 		registerTile(TileEntityCapacitorCreative.class);
-		registerTile(TileEntityRedstoneBreaker.class);
 		registerTile(TileEntityChargingStation.class);
 		registerTile(TileEntityBlastFurnacePreheater.class);
 		registerTile(TileEntityGardenCloche.class);
@@ -710,7 +769,6 @@ public class IEContent
 		/**ENTITIES*/
 		EntityRegistry.registerModEntity(EntityRevolvershot.class, "revolverShot", 0, ImmersiveEngineering.instance, 64, 1, true);
 		EntityRegistry.registerModEntity(EntitySkylineHook.class, "skylineHook", 1, ImmersiveEngineering.instance, 64, 1, true);
-		EntityRegistry.registerModEntity(EntitySkycrate.class, "skylineCrate", 2, ImmersiveEngineering.instance, 64, 1, true);
 		EntityRegistry.registerModEntity(EntityGunpowderBarrel.class, "gunpowderBarrel", 20, ImmersiveEngineering.instance, 64, 10, true);
 		EntityRegistry.registerModEntity(EntityRevolvershotHoming.class, "revolverShotHoming", 3, ImmersiveEngineering.instance, 64, 1, true);
 		EntityRegistry.registerModEntity(EntityWolfpackShot.class, "revolverShotWolfpack", 4, ImmersiveEngineering.instance, 64, 1, true);		
