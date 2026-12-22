@@ -136,6 +136,10 @@ public class CommonProxy implements IGuiHandler
 	{
 		return new String[]{s};
 	}
+	public EntityPlayer getClientPlayer()
+	{
+		return null;
+	}
 	public World getClientWorld()
 	{
 		return null;

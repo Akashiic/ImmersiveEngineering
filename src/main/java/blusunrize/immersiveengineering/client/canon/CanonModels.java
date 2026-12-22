@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.client.canon;
 
+import net.minecraft.block.Block;
 import java.util.Locale;
 import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -32,6 +33,7 @@ import blusunrize.immersiveengineering.common.util.inventory.CrateVariant;
 public class CanonModels
 {
 	private static final String FOLDER = "canon/";
+	private static final JsonObject CONVEYOR_DISPLAY = new JsonParser().parse(ConveyorModels.DISPLAY).getAsJsonObject();
 	private static final Map<String, JsonObject> states = new HashMap<String, JsonObject>();
 	private static final Map<String, Model> models = new HashMap<String, Model>();
 	private static final Map<String, CanonQuad[][][]> looks = new ConcurrentHashMap<String, CanonQuad[][][]>();
@@ -52,6 +54,8 @@ public class CanonModels
 				models.put(name.getAsString(), new Model(read("models/"+name.getAsString()), register));
 			for(String texture : CrateVariant.TEXTURES)
 				register.registerIcon(texture);
+			for(String texture : ConveyorModels.ICONS)
+				register.registerIcon(texture);
 		} catch(IOException e)
 		{
 			IELogger.error("The block models could not be read: "+e);
@@ -71,13 +75,15 @@ public class CanonModels
 		}
 	}
 
-	/** An icon for particles, and wherever else a block needs one */
 	/** How the item of a block is shown, or null */
 	public static JsonObject getDisplay(String look)
 	{
+		if(look.startsWith(ConveyorModels.PREFIX))
+			return CONVEYOR_DISPLAY;
 		JsonObject state = states.get(look);
 		return state==null?null: state.getAsJsonObject("display");
 	}
+	/** An icon for particles, and wherever else a block needs one */
 	public static IIcon getIcon(String look)
 	{
 		for(CanonQuad[][] part : getParts(look))
@@ -105,9 +111,14 @@ public class CanonModels
 		return parts;
 	}
 
+	private static final String COVER = "cover:";
 	private static CanonQuad[][][] find(String look)
 	{
+		if(look.startsWith(ConveyorModels.PREFIX))
+			return ConveyorModels.build(look);
 		int split = look.indexOf('+');
+		if(look.startsWith(COVER) && split<0)
+			return new CanonQuad[][][]{{buildCover(look.substring(COVER.length()))}};
 		if(split>=0)
 		{
 			CanonQuad[][][] first = find(look.substring(0, split)), others = find(look.substring(split+1));
@@ -185,6 +196,35 @@ public class CanonModels
 		return parts.toArray(new CanonQuad[parts.size()][][]);
 	}
 
+	/** The corners of each side of a block, from the upper left one on, anticlockwise, as seen from outside */
+	private static final int[][][] CORNERS = {
+			{{0, 0, 1}, {0, 0, 0}, {1, 0, 0}, {1, 0, 1}}, {{0, 1, 0}, {0, 1, 1}, {1, 1, 1}, {1, 1, 0}},
+			{{1, 1, 0}, {1, 0, 0}, {0, 0, 0}, {0, 1, 0}}, {{0, 1, 1}, {0, 0, 1}, {1, 0, 1}, {1, 1, 1}},
+			{{0, 1, 0}, {0, 0, 0}, {0, 0, 1}, {0, 1, 1}}, {{1, 1, 1}, {1, 0, 1}, {1, 0, 0}, {1, 1, 0}}
+	};
+	/** A whole block around something else, with its inside like the canonical scaffoldings */
+	private static CanonQuad[] buildCover(String name)
+	{
+		int split = name.indexOf('/');
+		Block block = Block.getBlockFromName(name.substring(0, split));
+		int meta = Integer.parseInt(name.substring(split+1));
+		CanonQuad[] quads = new CanonQuad[12];
+		for(int side=0; side<6; side++)
+			for(int inside=0; inside<2; inside++)
+			{
+				float[] corners = new float[20];
+				for(int i=0; i<4; i++)
+				{
+					int[] corner = CORNERS[side][inside==0?i: 3-i];
+					for(int axis=0; axis<3; axis++)
+						corners[i*5+axis] = inside==0?corner[axis]: corner[axis]==0?.0009765625f: .9990234375f;
+					corners[i*5+3] = (inside==0?i>1: i<2)?1: 0;
+					corners[i*5+4] = i==1||i==2?1: 0;
+				}
+				quads[side*2+inside] = new CanonQuad(corners, block.getIcon(side, meta), "cover", -1, -1, true);
+			}
+		return quads;
+	}
 	/** Turns models by the axis away from the side that they face */
 	private static CanonQuad[][][] turn(CanonQuad[][][] parts, String facing, double angle)
 	{

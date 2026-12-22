@@ -52,6 +52,19 @@ public class BlockDevice extends BlockIEShaped
 		block.setFlammable(true);
 		return block;
 	}
+	/** A metal device of two blocks, with the second one before the first */
+	public static BlockDevice metalAhead(String name, String canonId, Supplier<? extends TileEntityDevice> tile, Placement placement)
+	{
+		return new BlockDevice(name, canonId, Material.iron, soundTypeMetal, 3, 15, tile, placement)
+		{
+			@Override
+			public int[] getPartOffset(int facing, int part)
+			{
+				ForgeDirection dir = ForgeDirection.getOrientation(facing);
+				return new int[]{part*dir.offsetX, part*dir.offsetY, part*dir.offsetZ};
+			}
+		}.setParts(2);
+	}
 	/** For devices of several blocks, see {@link #getPartOffset} */
 	public BlockDevice setParts(int parts)
 	{
@@ -192,7 +205,7 @@ public class BlockDevice extends BlockIEShaped
 			return false;
 		if(Utils.isHammer(held))
 		{
-			if(tile.useHammer(player, side))
+			if(tile.useHammer(player, side, hitX, hitY, hitZ))
 				return true;
 			if(tile instanceof ISideConfig && ((ISideConfig)tile).toggleSide(player.isSneaking()?side^1: side, player))
 				return true;
@@ -227,6 +240,18 @@ public class BlockDevice extends BlockIEShaped
 				part.sendUpdate();
 			}
 		return true;
+	}
+	@Override
+	public float getPlayerRelativeBlockHardness(EntityPlayer player, World world, int x, int y, int z)
+	{
+		TileEntityDevice tile = getTile(world, x, y, z);
+		return tile!=null && !tile.canBeBrokenBy(player)?0: super.getPlayerRelativeBlockHardness(player, world, x, y, z);
+	}
+	@Override
+	public boolean canEntityDestroy(IBlockAccess world, int x, int y, int z, Entity entity)
+	{
+		TileEntityDevice tile = getTile(world, x, y, z);
+		return (tile==null || tile.canBeBrokenBy(entity)) && super.canEntityDestroy(world, x, y, z, entity);
 	}
 	/** For turntables and other mods */
 	@Override

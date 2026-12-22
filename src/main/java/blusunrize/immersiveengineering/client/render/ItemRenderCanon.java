@@ -38,7 +38,7 @@ public class ItemRenderCanon implements IItemRenderer
 	}
 	private JsonObject getDisplay(ItemStack stack)
 	{
-		String look = getBlock(stack).getItemLook(stack.getItemDamage());
+		String look = getBlock(stack).getItemLook(stack, stack.getItemDamage());
 		return look==null?null: CanonModels.getDisplay(look);
 	}
 

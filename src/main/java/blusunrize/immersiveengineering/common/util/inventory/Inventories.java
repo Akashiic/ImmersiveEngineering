@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.common.util.inventory;
 
+import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraft.inventory.InventoryLargeChest;
 import java.util.function.Predicate;
 import java.util.stream.IntStream;
 
@@ -23,9 +25,27 @@ public class Inventories
 			return null;
 		Block block = world.getBlock(x, y, z);
 		if(block instanceof BlockChest)
-			return ((BlockChest)block).func_149951_m(world, x, y, z);
+			return getChest(world, x, y, z, block);
 		TileEntity tile = world.getTileEntity(x, y, z);
 		return tile instanceof IInventory?(IInventory)tile: null;
+	}
+	/** The vanilla way to get both halves returns nothing when something is on top of the chest */
+	private static IInventory getChest(World world, int x, int y, int z, Block block)
+	{
+		TileEntity tile = world.getTileEntity(x, y, z);
+		if(!(tile instanceof IInventory))
+			return null;
+		for(int side=2; side<6; side++)
+		{
+			ForgeDirection direction = ForgeDirection.getOrientation(side);
+			if(world.getBlock(x+direction.offsetX, y, z+direction.offsetZ)!=block)
+				continue;
+			TileEntity other = world.getTileEntity(x+direction.offsetX, y, z+direction.offsetZ);
+			if(other instanceof IInventory)
+				return side==2||side==4?new InventoryLargeChest("container.chestDouble", (IInventory)other, (IInventory)tile):
+						new InventoryLargeChest("container.chestDouble", (IInventory)tile, (IInventory)other);
+		}
+		return (IInventory)tile;
 	}
 	public static int[] getSlots(IInventory inventory, int side)
 	{

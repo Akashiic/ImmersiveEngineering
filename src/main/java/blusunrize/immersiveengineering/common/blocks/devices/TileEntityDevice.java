@@ -154,6 +154,15 @@ public abstract class TileEntityDevice extends TileEntityIEBase implements IGuiS
 		if(player!=null && canBeUsedBy(player))
 			receiveMessageFromClient(message);
 	}
+	/** Only on the client, see {@link blusunrize.immersiveengineering.common.util.network.MessageTileUpdate} */
+	public void receiveMessageFromServer(NBTTagCompound message)
+	{
+	}
+	/** @return whether a player, or another creature, can take this away */
+	public boolean canBeBrokenBy(Entity entity)
+	{
+		return true;
+	}
 	/** @return whether a hammer turns this in the usual way of its {@link Placement} */
 	public boolean canHammerRotate(EntityPlayer player, int side)
 	{
@@ -161,6 +170,10 @@ public abstract class TileEntityDevice extends TileEntityIEBase implements IGuiS
 	}
 	public void afterRotation(int oldFacing, int newFacing)
 	{
+	}
+	public boolean useHammer(EntityPlayer player, int side, float hitX, float hitY, float hitZ)
+	{
+		return useHammer(player, side);
 	}
 	public boolean useHammer(EntityPlayer player, int side)
 	{

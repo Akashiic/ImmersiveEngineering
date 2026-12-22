@@ -1,0 +1,1 @@
+{"item":"item_chute_colored_gray","parts":[{"when":[{}],"models":[{"name":"metal_device_chute_colored_gray"}]}],"display":{"gui":{"translation":[0.0,0.0,0.0],"rotation":[-150.0,-45.0,180.0],"scale":[0.625,0.625,0.625]},"ground":0.25,"third_person":0.375,"first_person":0.4}}

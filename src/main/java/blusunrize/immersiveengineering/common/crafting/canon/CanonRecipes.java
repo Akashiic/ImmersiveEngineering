@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.crafting.canon;
 
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.BlockConveyor;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -626,12 +627,12 @@ public class CanonRecipes
 		if(stack==null)
 			return null;
 		stack.stackSize = object.has("count")?object.get("count").getAsInt(): 1;
-		if(object.has("components")&&!applyComponents(stack, object.getAsJsonObject("components")))
+		if(object.has("components")&&!applyComponents(stack, object.getAsJsonObject("components"), names))
 			return null;
 		return stack;
 	}
 
-	private static boolean applyComponents(ItemStack stack, JsonObject components)
+	private static boolean applyComponents(ItemStack stack, JsonObject components, CanonNames names)
 	{
 		if(components.has("immersiveengineering:blueprint")&&stack.getItem()==IEContent.itemBlueprint)
 		{
@@ -640,6 +641,12 @@ public class CanonRecipes
 				return false;
 			stack.setItemDamage(BlueprintCraftingRecipe.blueprintCategories.indexOf(category));
 			return true;
+		}
+		if(components.has("immersiveengineering:default_cover"))
+		{
+			ItemStack cover = names.item(components.get("immersiveengineering:default_cover").getAsString());
+			BlockConveyor.setCover(stack, cover);
+			return cover!=null;
 		}
 		return false;
 	}

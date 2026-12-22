@@ -145,8 +145,14 @@ public abstract class BlockIEShaped extends BlockIEBase implements ICanonBlock, 
 	@Override
 	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z)
 	{
-		AxisAlignedBB union = getUnion(getShape(world, x, y, z, true));
-		return union==null?null: union.getOffsetBoundingBox(x, y, z);
+		List<AxisAlignedBB> shape = getShape(world, x, y, z, true);
+		AxisAlignedBB union = getUnion(shape);
+		if(union==null)
+			return null;
+		//Items are pushed out of blocks whose box is at least as big as a full one
+		if(shape.size()>1 && union.getAverageEdgeLength()>=1)
+			union = union.contract(.001, .001, .001);
+		return union.getOffsetBoundingBox(x, y, z);
 	}
 	@Override
 	@SideOnly(Side.CLIENT)

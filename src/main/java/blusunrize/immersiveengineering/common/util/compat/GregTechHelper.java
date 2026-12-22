@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.common.util.compat;
 
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorBasic;
+import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
 import gregtech.api.interfaces.tileentity.IBasicEnergyContainer;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 import net.minecraft.init.Items;
@@ -32,8 +34,8 @@ public class GregTechHelper extends IECompatModule
 	@Override
 	public void init()
 	{
-		IERecipes.addOredictRecipe(new ItemStack(IEContent.blockMetalDevice,8, BlockMetalDevices.META_conveyorBelt), "LLL","IRI", 'I',"ingotIron",'R',"dustRedstone",'L',"sheetRubber");
-		IERecipes.addOredictRecipe(new ItemStack(IEContent.blockMetalDevice,1, BlockMetalDevices.META_thermoelectricGen), "III","CBC","CCC", 'I',"ingotSteel",'C',"ingotCupronickel",'B',new ItemStack(IEContent.blockCoils,1,0));
+		IERecipes.addOredictRecipe(new ItemStack(ConveyorHandler.getBlock(ConveyorBasic.TYPE), 8), "LLL","IRI", 'I',"ingotIron",'R',"dustRedstone",'L',"sheetRubber");
+		IERecipes.addOredictRecipe(new ItemStack(IEContent.blockThermoelectricGen), "III","CBC","CCC", 'I',"ingotSteel",'C',"ingotCupronickel",'B',new ItemStack(IEContent.blockCoils,1,0));
 		if(Config.getBoolean("hardmodeBulletRecipes"))
 			BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,3), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"ingotSteel","ingotCupronickel");
 		else

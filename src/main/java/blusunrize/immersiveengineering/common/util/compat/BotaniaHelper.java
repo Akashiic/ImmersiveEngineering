@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.util.compat;
 
+import net.minecraftforge.oredict.OreDictionary;
+import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorType;
+import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
 import java.util.List;
 
 import org.lwjgl.opengl.GL11;
@@ -50,8 +53,8 @@ public class BotaniaHelper extends IECompatModule
 
 		if(Utils.getModVersion("Botania").startsWith("r1.8"))
 		{
-			BotaniaAPI.blacklistBlockFromMagnet(IEContent.blockMetalDevice, BlockMetalDevices.META_conveyorBelt);
-			BotaniaAPI.blacklistBlockFromMagnet(IEContent.blockMetalDevice, BlockMetalDevices.META_conveyorDropper);
+			for(ConveyorType type : ConveyorHandler.getTypes())
+				BotaniaAPI.blacklistBlockFromMagnet(ConveyorHandler.getBlock(type), OreDictionary.WILDCARD_VALUE);
 		}
 
 		ShaderRegistry.rarityWeightMap.put(EnumRarity.valueOf("RELIC"),2);

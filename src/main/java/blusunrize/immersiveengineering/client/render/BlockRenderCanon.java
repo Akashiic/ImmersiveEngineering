@@ -36,7 +36,7 @@ public class BlockRenderCanon implements ISimpleBlockRenderingHandler
 	/** @param whiteAlpha to draw everything in white instead of its colours, from 0 to 255, or -1 */
 	public static void renderItem(ICanonBlock block, ItemStack stack, int damage, int whiteAlpha)
 	{
-		String look = block.getItemLook(damage);
+		String look = block.getItemLook(stack, damage);
 		if(look==null)
 			return;
 		GL11.glPushMatrix();

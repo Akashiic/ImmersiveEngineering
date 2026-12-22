@@ -194,6 +194,12 @@ public class Config
 		setInt("assembler_consumption", config.get("machines", "Assembler: Consumed", 80, "The RF the Assembler will consume to craft an item from a recipe").getInt());
 		setInt("charger_consumption", config.get("machines", "ChargingStation: Charge", 256, "The RF per tick the Charging Station can insert into an item. It goes faster while more than this is being supplied").getInt());
 		setInt("preheater_consumption", config.get("machines", "BlastFurnacePreheater: Charge", 32, "The RF per tick the Blast Furnace Preheater will consume to speed up the Blast Furnace").getInt());
+		setInt("teslacoil_consumption", config.get("machines", "Tesla Coil: Consumption", 256, "The RF the Tesla Coil will consume, simply to run").getInt());
+		setInt("teslacoil_consumption_active", config.get("machines", "Tesla Coil: Active Consumption", 512, "The RF the Tesla Coil will consume when shocking an entity").getInt());
+		setDouble("teslacoil_damage", config.get("machines", "Tesla Coil: Damage", 6d, "The amount of damage the Tesla Coil will do when shocking an entity").getDouble());
+		setInt("turret_consumption", config.get("machines", "Turret: Consumption", 64, "The RF per tick any turret consumes to monitor the area").getInt());
+		setInt("turret_chem_consumption", config.get("machines", "Chemthrower Turret: Consumption", 32, "The RF per tick the chemthrower turret consumes to shoot").getInt());
+		setInt("turret_gun_consumption", config.get("machines", "Gun Turret: Consumption", 32, "The RF per tick the gun turret consumes to shoot").getInt());
 		setInt("gardenCloche_consumption", config.get("machines", "Garden Cloche: Consumed", 8, "The RF per tick consumed by the Garden Cloche while growing plants").getInt());
 		setInt("gardenCloche_fertilizerDuration", config.get("machines", "Garden Cloche: Fertilizer Duration", 6000, "The amount of ticks one dose of fertilizer lasts in the Garden Cloche").getInt());
 		setInt("gardenCloche_fluidPerDose", config.get("machines", "Garden Cloche: Fluid per Dose", 250, "The amount of fertilizer fluid consumed per Garden Cloche dose in mB").getInt());

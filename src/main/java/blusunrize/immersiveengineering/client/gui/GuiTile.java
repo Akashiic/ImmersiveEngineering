@@ -36,6 +36,7 @@ public abstract class GuiTile<T extends TileEntityIEBase> extends GuiScreen
 	protected final int ySize;
 	protected int guiLeft;
 	protected int guiTop;
+	private Runnable clicked = null;
 
 	protected GuiTile(T tile, int xSize, int ySize)
 	{
@@ -63,8 +64,8 @@ public abstract class GuiTile<T extends TileEntityIEBase> extends GuiScreen
 	@Override
 	protected void actionPerformed(GuiButton button)
 	{
-		if(button instanceof GuiTile.SettingButton)
-			((GuiTile<?>.SettingButton)button).onClick.run();
+		if(button instanceof GuiTile.SettingButton && clicked==null)
+			clicked = ((GuiTile<?>.SettingButton)button).onClick;
 	}
 
 	protected void send(NBTTagCompound message)
@@ -144,7 +145,14 @@ public abstract class GuiTile<T extends TileEntityIEBase> extends GuiScreen
 	{
 		SelectBox opened = getOpened();
 		if(opened==null)
+		{
 			super.mouseClicked(mouseX, mouseY, button);
+			//Only now, because it can replace the buttons that are gone through before
+			Runnable action = clicked;
+			clicked = null;
+			if(action!=null)
+				action.run();
+		}
 		else if(button==0)
 		{
 			opened.func_146113_a(mc.getSoundHandler());

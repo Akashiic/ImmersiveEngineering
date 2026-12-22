@@ -17,6 +17,11 @@ public interface ICanonBlock
 	String getLook(IBlockAccess world, int x, int y, int z);
 	/** The look of the item, or null if it is a flat icon. Without properties, it is the canonical model of the item. */
 	String getItemLook(int damage);
+	/** For looks that depend on more than the damage. The stack can be null. */
+	default String getItemLook(ItemStack stack, int damage)
+	{
+		return getItemLook(damage);
+	}
 	/** The colour of the quads with a tint index, or of a part of an OBJ model if the index is -1 */
 	int getTint(IBlockAccess world, int x, int y, int z, int index, String part);
 	int getItemTint(ItemStack stack, int damage, int index, String part);

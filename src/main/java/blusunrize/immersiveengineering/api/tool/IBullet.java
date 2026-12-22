@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.api.tool;
 
+import net.minecraft.util.Vec3;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.world.World;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
@@ -14,5 +17,25 @@ public interface IBullet
 
 	public void spawnBullet(EntityPlayer player, ItemStack bulletStack, boolean electro);
 	
+	/**
+	 * Unlike the other one, this also works for things that aren't players
+	 *
+	 * @param shooter   whom the damage comes from
+	 * @param direction of length 1
+	 */
+	default void spawnBullet(World world, EntityLivingBase shooter, Vec3 start, Vec3 direction, ItemStack bulletStack, boolean electro)
+	{
+		if(shooter instanceof EntityPlayer)
+			spawnBullet((EntityPlayer)shooter, bulletStack, electro);
+	}
+	default boolean isValidForTurret(ItemStack bulletStack)
+	{
+		return true;
+	}
+	default String getSound(ItemStack bulletStack)
+	{
+		return "fireworks.blast";
+	}
+
 	public ItemStack getCasing(ItemStack stack);
 }

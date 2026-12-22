@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.multiblocks.machine;
 
+import blusunrize.immersiveengineering.common.blocks.devices.BlockDevice;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,7 +14,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
 import blusunrize.immersiveengineering.common.blocks.TileEntityIESlab;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorBelt;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPump;
 import blusunrize.immersiveengineering.common.blocks.shaped.BlockWindow;
 import blusunrize.immersiveengineering.common.crafting.canon.CanonNames;
@@ -73,7 +73,7 @@ public class ExpectedBlock
 	/** Whether the metadata says something about the place instead of the kind */
 	private boolean hasDirectionAsMeta()
 	{
-		return block==Blocks.daylight_detector||block==Blocks.piston||block==Blocks.hopper||block instanceof BlockWindow;
+		return block==Blocks.daylight_detector||block==Blocks.piston||block==Blocks.hopper||block instanceof BlockWindow||block instanceof BlockDevice;
 	}
 
 	public boolean matches(World world, int x, int y, int z, Orientation orientation)
@@ -90,10 +90,8 @@ public class ExpectedBlock
 		TileEntity tile = world.getTileEntity(x, y, z);
 		if(tile instanceof TileEntityIESlab)
 			return ((TileEntityIESlab)tile).slabType==(upperHalf?1: 0);
-		if(tile instanceof TileEntityConveyorBelt)
-			return ((TileEntityConveyorBelt)tile).facing==side;
-		if(tile instanceof TileEntityFluidPump)
-			return ((TileEntityFluidPump)tile).dummy==slave;
+		if(here instanceof BlockDevice)
+			return (side<0||(meta&7)==side) && (!(tile instanceof TileEntityFluidPump) || ((TileEntityFluidPump)tile).dummy==(slave?1: 0));
 		return true;
 	}
 
@@ -102,15 +100,14 @@ public class ExpectedBlock
 	{
 		Block placed = instead==null?block: Block.getBlockFromItem(instead.getItem());
 		int side = facing<0?-1: orientation.turn(facing);
-		int meta = instead!=null?instead.getItemDamage(): hasDirectionAsMeta()&&side>=0?side: damage;
+		//Devices face north if they can not be turned
+		int meta = placed instanceof BlockDevice?side<0?2: side: instead!=null?instead.getItemDamage(): hasDirectionAsMeta()&&side>=0?side: damage;
 		world.setBlock(x, y, z, placed, meta, 3);
 		TileEntity tile = world.getTileEntity(x, y, z);
 		if(tile instanceof TileEntityIESlab)
 			((TileEntityIESlab)tile).slabType = upperHalf?1: 0;
-		else if(tile instanceof TileEntityConveyorBelt)
-			((TileEntityConveyorBelt)tile).facing = side;
 		else if(tile instanceof TileEntityFluidPump)
-			((TileEntityFluidPump)tile).dummy = slave;
+			((TileEntityFluidPump)tile).dummy = slave?1: 0;
 		else
 			return;
 		tile.markDirty();

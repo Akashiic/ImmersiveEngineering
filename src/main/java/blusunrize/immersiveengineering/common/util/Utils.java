@@ -378,6 +378,12 @@ public class Utils
 		return tag;
 	}
 
+	/** @return the fluid that a block is, also if it flows, or null */
+	public static Fluid getFluid(Block block)
+	{
+		return block==Blocks.flowing_water?FluidRegistry.WATER: block==Blocks.flowing_lava?FluidRegistry.LAVA:
+				block instanceof IFluidBlock?((IFluidBlock)block).getFluid(): FluidRegistry.lookupFluidForBlock(block);
+	}
 	public static FluidStack drainFluidBlock(World world, int x, int y, int z, boolean doDrain)
 	{
 		Block b = world.getBlock(x, y, z);

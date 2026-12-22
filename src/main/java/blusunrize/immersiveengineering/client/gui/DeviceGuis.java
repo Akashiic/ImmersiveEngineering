@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.client.gui;
 
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurret;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.InventoryPlayer;
 import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
@@ -38,6 +39,8 @@ public class DeviceGuis
 			return new GuiSorter(player, (TileEntitySorter)device);
 		if(device instanceof TileEntityFluidSorter)
 			return new GuiFluidSorter(player, (TileEntityFluidSorter)device);
+		if(device instanceof TileEntityTurret)
+			return new GuiTurret(player, (TileEntityTurret)device);
 		return null;
 	}
 }

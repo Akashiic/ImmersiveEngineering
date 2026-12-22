@@ -45,6 +45,10 @@ public class Lib
 	public static final int GUIID_Device = 20;
 	public static final int GUIID_CartCrate = 21;
 	
+	/** Keeps magnets away from an entity */
+	public static final String MAGNET_PREVENT_NBT = "PreventRemoteMovement";
+	public static final String MAGNET_SOURCE_NBT = "immersiveengineering:magnet_source";
+	public static final String MAGNET_TIME_NBT = "immersiveengineering:magnet_last_pulled";
 	public static final int colour_nixieTubeText = 0xff9900;
 	
 	public static String DMG_RevolverCasull="ieRevolver_casull";

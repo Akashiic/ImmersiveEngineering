@@ -8,7 +8,6 @@ import java.util.TreeMap;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChunkCoordinates;
@@ -130,9 +129,7 @@ public class TileEntityFluidPlacer extends TileEntityDevice implements IFluidHan
 	}
 	private Fluid getFluidAt(ChunkCoordinates pos)
 	{
-		Block block = worldObj.getBlock(pos.posX, pos.posY, pos.posZ);
-		return block==Blocks.flowing_water?FluidRegistry.WATER: block==Blocks.flowing_lava?FluidRegistry.LAVA:
-				block instanceof IFluidBlock?((IFluidBlock)block).getFluid(): FluidRegistry.lookupFluidForBlock(block);
+		return Utils.getFluid(worldObj.getBlock(pos.posX, pos.posY, pos.posZ));
 	}
 	private boolean isSource(ChunkCoordinates pos)
 	{

@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.world.World;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -193,60 +195,31 @@ public class ItemBullet extends ItemIEBase implements IBullet
 	@Override
 	public void spawnBullet(EntityPlayer player, ItemStack bulletStack, boolean electro)
 	{
-		Vec3 vec = player.getLookVec();
-		int type = bulletStack.getItemDamage()-2;
-		switch(type)
-		{
-		case 0://casull
-			doSpawnBullet(player, vec, vec, type, bulletStack, electro);
-			break;
-		case 1://armorPiercing
-			doSpawnBullet(player, vec, vec, type, bulletStack, electro);
-			break;
-		case 2://buckshot
-			for(int i=0; i<10; i++)
-			{
-				Vec3 vecDir = vec.addVector(player.getRNG().nextGaussian()*.1,player.getRNG().nextGaussian()*.1,player.getRNG().nextGaussian()*.1);
-				doSpawnBullet(player, vec, vecDir, type, bulletStack, electro);
-			}
-			break;
-		case 3://HE
-			doSpawnBullet(player, vec, vec, type, bulletStack, electro);
-			break;
-		case 4://dragonsbreath
-			for(int i=0; i<30; i++)
-			{
-				Vec3 vecDir = vec.addVector(player.getRNG().nextGaussian()*.1,player.getRNG().nextGaussian()*.1,player.getRNG().nextGaussian()*.1);
-				EntityRevolvershot shot = doSpawnBullet(player, vec, vecDir, type, bulletStack, electro);
-				shot.setTickLimit(10);
-				shot.setFire(3);
-			}
-			break;
-		case 5://homing
-			EntityRevolvershotHoming bullet = new EntityRevolvershotHoming(player.worldObj, player, vec.xCoord*1.5,vec.yCoord*1.5,vec.zCoord*1.5, type, bulletStack);
-			bullet.setFlightDirection(vec);
-			bullet.bulletElectro = electro;
-			player.worldObj.spawnEntityInWorld(bullet);
-			break;
-		case 6://wolfpack
-			doSpawnBullet(player, vec, vec, type, bulletStack, electro);
-			break;
-		case 7://Silver
-			doSpawnBullet(player, vec, vec, type, bulletStack, electro);
-			break;
-		case 8://Potion
-			EntityRevolvershot shot = doSpawnBullet(player, vec, vec, type, bulletStack, electro);
-			shot.bulletPotion = ItemNBTHelper.getItemStack(bulletStack, "potion");
-			break;
-		}
+		spawnBullet(player.worldObj, player, Vec3.createVectorHelper(player.posX, player.posY+player.getEyeHeight(), player.posZ), player.getLookVec(), bulletStack, electro);
 	}
-
-	EntityRevolvershot doSpawnBullet(EntityPlayer player, Vec3 vecSpawn, Vec3 vecDir, int type, ItemStack stack, boolean electro)
+	@Override
+	public void spawnBullet(World world, EntityLivingBase shooter, Vec3 start, Vec3 direction, ItemStack bulletStack, boolean electro)
 	{
-		EntityRevolvershot bullet = new EntityRevolvershot(player.worldObj, player, vecDir.xCoord*1.5,vecDir.yCoord*1.5,vecDir.zCoord*1.5, type, stack);
-		bullet.setFlightDirection(vecDir);
-		bullet.bulletElectro = electro;
-		player.worldObj.spawnEntityInWorld(bullet);
-		return bullet;
+		int type = bulletStack.getItemDamage()-2;
+		int count = type==2?10: type==4?30: 1;
+		for(int i=0; i<count; i++)
+		{
+			Vec3 dir = count==1?direction: direction.addVector(world.rand.nextGaussian()*.1, world.rand.nextGaussian()*.1, world.rand.nextGaussian()*.1);
+			double x = start.xCoord+dir.xCoord*1.5, y = start.yCoord+dir.yCoord*1.5, z = start.zCoord+dir.zCoord*1.5;
+			EntityRevolvershot bullet = type==5?new EntityRevolvershotHoming(world, x, y, z, 0, 0, 0, type): new EntityRevolvershot(world, x, y, z, 0, 0, 0, type);
+			bullet.shootingEntity = shooter;
+			bullet.rotationYaw = shooter.rotationYaw;
+			bullet.rotationPitch = shooter.rotationPitch;
+			bullet.setFlightDirection(dir);
+			bullet.bulletElectro = electro;
+			if(type==4)
+			{
+				bullet.setTickLimit(10);
+				bullet.setFire(3);
+			}
+			if(type==8)
+				bullet.bulletPotion = ItemNBTHelper.getItemStack(bulletStack, "potion");
+			world.spawnEntityInWorld(bullet);
+		}
 	}
 }

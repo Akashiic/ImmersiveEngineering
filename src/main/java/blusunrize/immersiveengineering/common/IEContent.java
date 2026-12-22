@@ -1,5 +1,23 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.common.crafting.canon.CanonNames;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurretChem;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurretGun;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTeslaCoil;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityElectromagnet;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChute;
+import org.apache.commons.lang3.text.WordUtils;
+import org.apache.commons.lang3.StringUtils;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.BlockConveyor;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorExtract;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorSplitter;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorVertical;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorDropper;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorRedstone;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorBasic;
+import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorType;
+import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -86,7 +104,7 @@ import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices2;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBlastFurnacePreheater;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitor;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChargingStation;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorBelt;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.TileEntityConveyorBelt;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityDynamo;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPlacer;
@@ -309,6 +327,16 @@ public class IEContent
 	public static BlockDevice blockFluidPlacer;
 	public static BlockDevice blockPipeValve;
 	public static BlockDevice blockTurntable;
+	public static BlockDevice blockElectromagnet;
+	public static BlockDevice blockFluidPipe;
+	public static BlockDevice blockFluidPump;
+	public static BlockDevice blockTeslaCoil;
+	public static BlockDevice blockTurretGun;
+	public static BlockDevice blockTurretChem;
+	/** Of iron, steel, aluminum and copper */
+	public static final BlockDevice[] blockChutes = new BlockDevice[4];
+	/** By the canonical number of the colour */
+	public static final BlockDevice[] blockColoredChutes = new BlockDevice[16];
 	public static BlockDevice blockMachineInterface;
 	public static BlockDevice blockFluidSorter;
 	public static BlockDevice blockSorter;
@@ -582,6 +610,27 @@ public class IEContent
 		blockMetalBarrel = new BlockDevice("metalBarrel", "metal_barrel", Material.iron, Block.soundTypeMetal, 2, 5, TileEntityMetalBarrel::new, Placement.NORTH).setSolid().setComparator();
 		blockFluidPlacer = BlockDevice.metal("fluidPlacer", "fluid_placer", TileEntityFluidPlacer::new, Placement.NORTH);
 		blockPipeValve = BlockDevice.metal("pipeValve", "pipe_valve", TileEntityPipeValve::new, Placement.ATTACHED);
+		for(ConveyorType type : new ConveyorType[]{ConveyorBasic.TYPE, ConveyorRedstone.TYPE, ConveyorDropper.TYPE, ConveyorVertical.TYPE, ConveyorSplitter.TYPE, ConveyorExtract.TYPE})
+			ConveyorHandler.registerType(type);
+		for(ConveyorType type : ConveyorHandler.getTypes())
+			new BlockConveyor(type);
+		String[] chutes = {"iron", "steel", "aluminum", "copper"};
+		for(int i=0; i<4; i++)
+			blockChutes[i] = BlockDevice.metal("chute"+StringUtils.capitalize(chutes[i]), "chute_"+chutes[i], TileEntityChute::new, Placement.LOOKED_AT);
+		for(int i=0; i<16; i++)
+			blockColoredChutes[i] = BlockDevice.metal("chuteColored"+StringUtils.remove(WordUtils.capitalize(DYES[i], '_'), '_'), "chute_colored_"+DYES[i], TileEntityChute::new, Placement.LOOKED_AT);
+		blockElectromagnet = BlockDevice.metal("electromagnet", "electromagnet", TileEntityElectromagnet::new, Placement.TO_PLAYER_3D);
+		blockTeslaCoil = BlockDevice.metalAhead("teslaCoil", "tesla_coil", TileEntityTeslaCoil::new, Placement.SIDE);
+		blockTurretGun = BlockDevice.metal("turretGun", "turret_gun", TileEntityTurretGun::new, Placement.LOOKED_AT).setParts(2);
+		blockTurretChem = BlockDevice.metal("turretChem", "turret_chem", TileEntityTurretChem::new, Placement.LOOKED_AT).setParts(2);
+		blockFluidPipe = BlockDevice.metal("fluidPipe", "fluid_pipe", TileEntityFluidPipe::new, Placement.NORTH);
+		blockFluidPump = BlockDevice.metal("fluidPump", "fluid_pump", TileEntityFluidPump::new, Placement.NORTH).setParts(2);
+		for(String name : new String[]{"treated_scaffold", "steel_scaffolding_standard", "steel_scaffolding_grate_top", "steel_scaffolding_wooden_top",
+				"alu_scaffolding_standard", "alu_scaffolding_grate_top", "alu_scaffolding_wooden_top"})
+			TileEntityFluidPipe.addCovering(CanonNames.instance().item("immersiveengineering:"+name));
+		ConveyorHandler.registerMagnetSuppression(
+				(entity, tile) -> entity.getEntityData().setBoolean(Lib.MAGNET_PREVENT_NBT, true),
+				(entity, tile) -> entity.getEntityData().removeTag(Lib.MAGNET_PREVENT_NBT));
 		blockTurntable = BlockDevice.wood("turntable", "turntable", TileEntityTurntable::new, Placement.LOOKED_AT_3D).setSolid();
 		blockMachineInterface = BlockDevice.wood("machineInterface", "machine_interface", TileEntityMachineInterface::new, Placement.WALL_OR_LOOKED_AT).setSolid();
 		blockFluidSorter = BlockDevice.wood("fluidSorter", "fluid_sorter", TileEntityFluidSorter::new, Placement.NORTH).setSolid();
@@ -799,6 +848,11 @@ public class IEContent
 		registerTile(TileEntityPipeValve.class);
 		ToolboxTypes.register();
 		registerTile(TileEntityTurntable.class);
+		registerTile(TileEntityChute.class);
+		registerTile(TileEntityTeslaCoil.class);
+		registerTile(TileEntityTurretGun.class);
+		registerTile(TileEntityTurretChem.class);
+		registerTile(TileEntityElectromagnet.class);
 		registerTile(TileEntityMachineInterface.class);
 		registerTile(TileEntityFluidSorter.class);
 		registerTile(TileEntitySorter.class);

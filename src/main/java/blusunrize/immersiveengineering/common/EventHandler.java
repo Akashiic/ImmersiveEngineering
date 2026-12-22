@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.Queue;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -93,6 +96,8 @@ import blusunrize.immersiveengineering.common.util.network.ServerNetworkTaskQueu
 
 public class EventHandler
 {
+	/** Things to do in the next tick, for tiles that can not look around yet when they are loaded */
+	public static final Queue<Runnable> SERVER_TASKS = new ConcurrentLinkedQueue<Runnable>();
 	public static ArrayList<ISpawnInterdiction> interdictionTiles = new ArrayList<ISpawnInterdiction>();
 	public static Set<TileEntityRequest> ccRequestedTEs = Collections.newSetFromMap(new ConcurrentHashMap<TileEntityRequest, Boolean>());
 	public static Set<TileEntityRequest> cachedRequestResults = Collections.newSetFromMap(new ConcurrentHashMap<TileEntityRequest, Boolean>());
@@ -149,6 +154,7 @@ public class EventHandler
 	@SubscribeEvent
 	public void onUnload(WorldEvent.Unload event)
 	{
+		TileEntityFluidPipe.forgetOutputs(event.world);
 		IESaveData.setDirty(0);
 	}
 
@@ -218,7 +224,16 @@ public class EventHandler
 	public void onServerTick(ServerTickEvent event)
 	{
 		if(event.phase==TickEvent.Phase.START)
+		{
 			ServerNetworkTaskQueue.drain();
+			//Only those that are there now; they may add more
+			for(int i=SERVER_TASKS.size(); i>0; i--)
+			{
+				Runnable task = SERVER_TASKS.poll();
+				if(task!=null)
+					task.run();
+			}
+		}
 	}
 
 	@SubscribeEvent
@@ -400,6 +415,8 @@ public class EventHandler
 	@SubscribeEvent
 	public void onEnderTeleport(EnderTeleportEvent event)
 	{
+		if(event.entityLiving.isPotionActive(IEPotions.stunned))
+			event.setCanceled(true);
 		if(event.entityLiving.isCreatureType(EnumCreatureType.monster, false))
 		{
 			synchronized (interdictionTiles) {
@@ -412,14 +429,14 @@ public class EventHandler
 						if(((TileEntity)interdictor).isInvalid() || ((TileEntity)interdictor).getWorldObj()==null)
 							it.remove();
 						else if( ((TileEntity)interdictor).getWorldObj().provider.dimensionId==event.entity.worldObj.provider.dimensionId && ((TileEntity)interdictor).getDistanceFrom(event.entity.posX, event.entity.posY, event.entity.posZ)<=interdictor.getInterdictionRangeSquared())
-							event.setResult(Event.Result.DENY);
+							event.setCanceled(true);
 					}
 					else if(interdictor instanceof Entity)
 					{
 						if(((Entity)interdictor).isDead || ((Entity)interdictor).worldObj==null)
 							it.remove();
 						else if(((Entity)interdictor).worldObj.provider.dimensionId==event.entity.worldObj.provider.dimensionId && ((Entity)interdictor).getDistanceSqToEntity(event.entity)<=interdictor.getInterdictionRangeSquared())
-							event.setResult(Event.Result.DENY);
+							event.setCanceled(true);
 					}
 				}
 			}

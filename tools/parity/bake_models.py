@@ -41,10 +41,13 @@ BLOCKS += ['capacitor_lv', 'capacitor_mv', 'capacitor_hv', 'capacitor_creative',
            'crate', 'reinforced_crate', 'workbench', 'craftingtable', 'circuit_table', 'blueprint_shelf', 'toolbox_block', 'hatch', 'sorter',
            'fluid_sorter', 'item_batcher', 'logic_unit', 'machine_interface', 'chute_iron', 'chute_steel', 'chute_aluminum', 'chute_copper',
            'electromagnet', 'tesla_coil', 'turret_gun', 'turret_chem', 'cloche', 'sample_drill', 'coresample', 'fluid_pipe']
+BLOCKS += [f'chute_colored_{colour}' for colour in ('black', 'blue', 'brown', 'cyan', 'gray', 'green', 'light_blue',
+           'light_gray', 'lime', 'magenta', 'orange', 'pink', 'purple', 'red', 'white', 'yellow')]
 
 # moving parts, which are drawn by the renderers of their blocks
-DYNAMIC = ['arc_furnace_electrodes', 'auto_workbench_animated', 'blastfurnace_preheater_fan', 'bottling_machine_dynamic', 'bucket_wheel', 'crusher_barrel_left',
-           'crusher_barrel_right', 'diesel_gen_fan', 'metal_press_piston', 'mixer_agitator', 'sawmill_blade', 'squeezer_piston']
+DYNAMIC = ['arc_furnace_electrodes', 'auto_workbench_animated', 'blastfurnace_preheater_fan', 'bottling_machine_dynamic', 'bucket_wheel', 'conveyor_redstone_panel',
+           'crusher_barrel_left', 'crusher_barrel_right', 'diesel_gen_fan', 'metal_press_piston', 'mixer_agitator', 'sawmill_blade', 'squeezer_piston',
+           'turret_chem', 'turret_gun']
 
 # vanilla textures that 1.7.10 lacks -> (canonical texture to start from, its new average colour)
 STAND_INS = {'minecraft:block/netherite_block': ('metal/storage_steel', (66, 61, 63)),

@@ -18,6 +18,8 @@ public class IEPotions
 	public static Potion slippery;
 	public static Potion conductive;
 	public static Potion sticky;
+	/** Keeps endermen from teleporting */
+	public static Potion stunned;
 	public static Potion incognito;
 
 	public static void init()
@@ -38,6 +40,9 @@ public class IEPotions
 
 		potionID = getPotionID(potionID, "Incognito");
 		incognito = new IEPotion(potionID, false,0x624a98,0, false,7).setPotionName("effect.immersiveengineering.incognito").func_111184_a(SharedMonsterAttributes.knockbackResistance, new UUID(potionUUIDBase,02L).toString(), 1, 0);
+
+		potionID = getPotionID(potionID, "Stunned");
+		stunned = new IEPotion(potionID, true,0x624a98,0, false,4).setPotionName("effect.immersiveengineering.stunned");
 
 		IEApi.potions = new Potion[]{flammable,slippery,conductive,sticky};
 	}

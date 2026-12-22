@@ -1,5 +1,13 @@
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.client.render.TileRenderTurret;
+import blusunrize.immersiveengineering.client.render.TileRenderTeslaCoil;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurretChem;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurretGun;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTeslaCoil;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorDropper;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorBasic;
+import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
 import blusunrize.immersiveengineering.common.gui.ContainerToolbox;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -178,6 +186,9 @@ public class ClientProxy extends CommonProxy
 		FMLCommonHandler.instance().bus().register(new ClientWires());
 		RenderingRegistry.registerBlockHandler(new BlockRenderMetalDecoration());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityChargingStation.class, new TileRenderChargingStation());
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityTurretChem.class, new TileRenderTurret());
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityTurretGun.class, new TileRenderTurret());
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityTeslaCoil.class, new TileRenderTeslaCoil());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityModWorkbench.class, new TileRenderWorkbench());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBlastFurnacePreheater.class, new TileRenderBlastFurnacePreheater());
 		// MULTIBLOCKS
@@ -440,9 +451,9 @@ public class ClientProxy extends CommonProxy
 				new ManualPages.Text(ManualHelper.getManual(), "lightningrod2"));
 
 		ManualHelper.addEntry("conveyor", ManualHelper.CAT_MACHINES,
-				new ManualPages.Crafting(ManualHelper.getManual(), "conveyor0", new ItemStack(IEContent.blockMetalDevice,1,BlockMetalDevices.META_conveyorBelt)),
+				new ManualPages.Crafting(ManualHelper.getManual(), "conveyor0", new ItemStack(ConveyorHandler.getBlock(ConveyorBasic.TYPE))),
 				new ManualPages.Text(ManualHelper.getManual(), "conveyor1"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "conveyor2", new ItemStack(IEContent.blockMetalDevice,1,BlockMetalDevices.META_conveyorDropper)));
+				new ManualPages.Crafting(ManualHelper.getManual(), "conveyor2", new ItemStack(ConveyorHandler.getBlock(ConveyorDropper.TYPE))));
 		ManualHelper.addEntry("furnaceHeater", ManualHelper.CAT_MACHINES,
 				new ManualPages.Crafting(ManualHelper.getManual(), "furnaceHeater0", new ItemStack(IEContent.blockMetalDevice,1,BlockMetalDevices.META_furnaceHeater)),
 				new ManualPages.Text(ManualHelper.getManual(), "furnaceHeater1"),
@@ -786,6 +797,11 @@ public class ClientProxy extends CommonProxy
 		return ((List<String>)ClientUtils.font().listFormattedStringToWidth(s, w)).toArray(new String[0]);
 	}
 
+	@Override
+	public EntityPlayer getClientPlayer()
+	{
+		return ClientUtils.mc().thePlayer;
+	}
 	@Override
 	public World getClientWorld()
 	{

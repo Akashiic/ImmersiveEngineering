@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorBasic;
+import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorType;
+import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -56,6 +59,7 @@ public class IEAchievements
 
 	public static Achievement secret_birthdayParty;
 	public static Achievement secret_luckOfTheDraw;
+	public static Achievement secret_chuteBonk;
 	
 	public static StatBase statDistanceSkyhook;
 
@@ -67,7 +71,10 @@ public class IEAchievements
 		blastfurnace = new AchievementIE("blastfurnace", 2, 0, new ItemStack(IEMultiblocks.BLAST_FURNACE.getBlock()), craftHammer);
 		makeSteel = new AchievementIE("makeSteel", 2, -2, new ItemStack(IEContent.itemMetal,1,7), blastfurnace);
 		
-		placeConveyor = new AchievementIE("placeConveyor", 1, 2, new ItemStack(IEContent.blockMetalDevice,1,11), openManual).setPlacement(new ItemStack(IEContent.blockMetalDevice,1,11),new ItemStack(IEContent.blockMetalDevice,1,15));
+		List<ItemStack> conveyors = new ArrayList<ItemStack>();
+		for(ConveyorType type : ConveyorHandler.getTypes())
+			conveyors.add(new ItemStack(ConveyorHandler.getBlock(type)));
+		placeConveyor = new AchievementIE("placeConveyor", 1, 2, new ItemStack(ConveyorHandler.getBlock(ConveyorBasic.TYPE)), openManual).setPlacement(conveyors.toArray(new ItemStack[0]));
 		placeWindmill = new AchievementIE("placeWindmill", -1, 2, new ItemStack(IEContent.blockWoodenDevice,1,2), openManual).setPlacement(new ItemStack(IEContent.blockWoodenDevice,1,2),new ItemStack(IEContent.blockWoodenDevice,1,3));
 		craftHeater = new AchievementIE("craftHeater", -2, 3, new ItemStack(IEContent.blockMetalDevice,1,12), openManual).setNormalCrafting();
 		craftPump = new AchievementIE("craftPump", 2, 3, new ItemStack(IEContent.blockMetalDevice2,1,6), openManual).setNormalCrafting();
@@ -117,6 +124,7 @@ public class IEAchievements
 		
 		secret_birthdayParty = new AchievementIE("secret_birthdayParty", -4,-2, new ItemStack(IEContent.itemFakeIcons,1,0), null).setSpecial();
 		secret_luckOfTheDraw = new AchievementIE("secret_luckOfTheDraw", -4, 0, new ItemStack(IEContent.itemFakeIcons,1,1), null).setSpecial();
+		secret_chuteBonk = new AchievementIE("secret_chuteBonk", -4, 1, new ItemStack(IEContent.blockChutes[0]), null).setSpecial();
 		
 		ieAchievementPage = new AchievementPage(ImmersiveEngineering.MODNAME, AchievementIE.achievements.toArray(new Achievement[AchievementIE.achievements.size()]));
 		AchievementPage.registerAchievementPage(ieAchievementPage);

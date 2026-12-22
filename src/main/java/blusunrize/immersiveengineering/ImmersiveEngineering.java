@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering;
 
+import blusunrize.immersiveengineering.common.util.network.MessageTileUpdate;
 import blusunrize.immersiveengineering.common.util.network.MessageIncognitoSync;
 import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import blusunrize.immersiveengineering.common.util.network.MessageObstructedConnection;
@@ -137,6 +138,7 @@ public class ImmersiveEngineering
 		packetHandler.registerMessage(MessageWireSync.Handler.class, MessageWireSync.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageObstructedConnection.Handler.class, MessageObstructedConnection.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageIncognitoSync.Handler.class, MessageIncognitoSync.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessageTileUpdate.Handler.class, MessageTileUpdate.class, messageId++, Side.CLIENT);
 	}
 	@Mod.EventHandler
 	public void postInit(FMLPostInitializationEvent event)

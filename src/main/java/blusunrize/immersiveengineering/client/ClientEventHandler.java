@@ -545,26 +545,7 @@ public class ClientEventHandler
 				}
 			}
 			if(ClientUtils.mc().objectMouseOver!=null)
-			{
-				boolean hammer = player.getCurrentEquippedItem()!=null?Utils.isHammer(player.getCurrentEquippedItem()): false;
-				MovingObjectPosition mop = ClientUtils.mc().objectMouseOver;
-				TileEntity tileEntity = player.worldObj.getTileEntity(mop.blockX, mop.blockY, mop.blockZ);
-				if(tileEntity instanceof IBlockOverlayText)
-				{
-					IBlockOverlayText overlayBlock = (IBlockOverlayText) tileEntity;
-					String[] text = overlayBlock.getOverlayText(ClientUtils.mc().thePlayer, mop, hammer);
-					boolean useNixie = overlayBlock.useNixieFont(ClientUtils.mc().thePlayer, mop);
-					if(text!=null && text.length>0)
-					{
-						FontRenderer font = useNixie?ClientProxy.nixieFontOptional:ClientUtils.font();
-						int col = (useNixie&&Config.getBoolean("nixietubeFont"))?Lib.colour_nixieTubeText:0xffffff;
-						int i = 0;
-						for(String s : text)
-							if(s!=null)
-								font.drawString(s, event.resolution.getScaledWidth()/2+8, event.resolution.getScaledHeight()/2+8+(i++)*font.FONT_HEIGHT, col, true);
-					}
-				}
-			}
+				BlockOverlays.drawText(player, ClientUtils.mc().objectMouseOver, event.resolution);
 		}
 	}
 
@@ -694,6 +675,7 @@ public class ClientEventHandler
 				}
 			}
 
+			BlockOverlays.drawHints(event.player, event.target, event.target.blockX-d0, event.target.blockY-d1, event.target.blockZ-d2);
 
 			ItemStack stack = event.player.getCurrentEquippedItem();
 			World world = event.player.worldObj;
