@@ -1,0 +1,240 @@
+advancement	main/buy_oremap	ADAPT	-	S	villager_trade não tem evento na 1.7.10: detectar no slot de troca; exige mapa de veio
+advancement	main/buy_shaderbag	ADAPT	-	S	villager_trade não tem evento na 1.7.10: detectar no slot de troca; shader bag existe
+advancement	main/chorus_cloche	ADAPT	-	S	ClocheMenu:89: colher chorus fruit na estufa; chorus não existe na 1.7.10 vanilla. Usar chorus de mod se presente, senão omitir
+advancement	main/chute_bonk	MISSING	-	S	código em ChuteBlockEntity:161; exige calha
+advancement	main/connect_wire	PARTIAL	connectWire	S	gatilho igual (WireCoilItem:179); mudam pai/posição na árvore
+advancement	main/craft_batcher	MISSING	-	S	exige item batcher
+advancement	main/craft_drop_conveyor	MISSING	-	S	ter esteira de queda; bloco existe
+advancement	main/craft_extract_conveyor	MISSING	-	S	exige esteira extratora
+advancement	main/craft_hammer	PARTIAL	craftHammer	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar
+advancement	main/craft_heater	PARTIAL	craftHeater	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; pai canônico connect_wire
+advancement	main/craft_pump	PARTIAL	craftPump	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; pai canônico craft_heater
+advancement	main/craft_router	MISSING	-	S	ter roteador de itens; bloco existe
+advancement	main/craft_treatedwood	MISSING	-	S	ter madeira tratada; bloco existe
+advancement	main/craft_workbench	PARTIAL	craftWorkbench	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; pai canônico craft_treatedwood, nosso makeSteel
+advancement	main/creosote	MISSING	-	S	ter balde de creosoto; item existe
+advancement	main/kill_illager	ADAPT	-	S	não há raiders na 1.7.10; equivalente: matar os mobs engenheiros portados (ou bruxa, membro da tag raiders) com revólver, railgun ou chemthrower; recompensa rara
+advancement	main/main_root	PARTIAL	openManual	S	canônico: ter o manual; nosso: abrir o manual (ItemIETool:259)
+advancement	main/make_steel	PARTIAL	makeSteel	S	canônico: ter lingote de aço; nosso: retirar do slot (IESlot:59)
+advancement	main/mb_blastfurnace	PARTIAL	blastfurnace	S	gatilho igual (formar); pai canônico mb_cokeoven
+advancement	main/mb_cokeoven	MISSING	-	S	formar o forno de coque; MultiblockCokeOven existe sem gatilho
+advancement	main/place_conveyor	PARTIAL	placeConveyor	S	canônico aceita 6 esteiras; nosso aceita 2
+advancement	main/place_dynamo	MISSING	-	S	colocar dínamo; bloco existe
+advancement	main/place_windmill	PARTIAL	placeWindmill	S	nosso aceita também o moinho melhorado; pai canônico place_dynamo
+advancement	main/secret_achtung	MISSING	-	S	melodia no bloco ressonante (EventHandler:429), recompensa masterwork; exige o bloco
+advancement	main/secret_friedbird	MISSING	-	S	morrer eletrocutado por fio (EventHandler:488), recompensa masterwork; exige dano de fio
+advancement	main/secret_luckofthedraw	PARTIAL	secret_luckOfTheDraw	S	falta recompensa (1 shader bag masterwork); nosso não fica oculto
+advancement	main/secret_snake	MISSING	-	S	EventHandler:147, recompensa masterwork; exige caixa vestível
+advancement	main/villager	ADAPT	-	S	clicar em um dos 5 aldeões engenheiros; 1.7.10 não tem profissões por bloco: detectar pelos IDs de aldeão do mod (nosso tem 1)
+advancement	manual/automatons	ADAPT	-	S	sem display: desbloqueia entradas do manual com require_advancement ao ter o blueprint automatons; na 1.7.10 usar flag no NBT do jogador ou Achievement fora da página, mais aviso próprio
+advancement	manual/manual_root	NA	-	S	avanço invisível, só pai técnico dos desbloqueios do manual
+advancement	manual/resonanz	ADAPT	-	S	sem display: desbloqueia entradas ao ter echo shard (inexistente na 1.7.10, precisa substituto); flag no jogador mais aviso próprio
+advancement	multiblocks/craft_duroplast	MISSING	-	S	exige duroplast
+advancement	multiblocks/craft_sheetmetal	MISSING	-	S	ter chapa de ferro; bloco existe
+advancement	multiblocks/liquid_concrete	MISSING	-	S	ter o efeito concrete_feet; exige o efeito
+advancement	multiblocks/mb_arcfurnace	PARTIAL	mbArcFurnace	S	gatilho igual; muda página e pai
+advancement	multiblocks/mb_crusher	PARTIAL	mbCrusher	S	gatilho igual; muda página e pai
+advancement	multiblocks/mb_dieselgen	PARTIAL	mbDieselGen	S	gatilho igual; pai canônico mb_refinery
+advancement	multiblocks/mb_excavator	PARTIAL	mbExcavator	S	gatilho igual; pai canônico mb_crusher
+advancement	multiblocks/mb_fermenter	MISSING	-	S	multibloco existe sem gatilho
+advancement	multiblocks/mb_improvedblastfurnace	PARTIAL	mbImprovedBlastFurnace	S	título canônico Next Level Blasting, nosso Refined Arts
+advancement	multiblocks/mb_metalpress	MISSING	-	S	multibloco existe; gatilho comentado em MultiblockMetalPress:166
+advancement	multiblocks/mb_mixer	MISSING	-	S	exige misturador
+advancement	multiblocks/mb_refinery	MISSING	-	S	multibloco existe sem gatilho
+advancement	multiblocks/mb_silo	PARTIAL	mbSilo	S	gatilho igual; pai canônico craft_sheetmetal
+advancement	multiblocks/mb_squeezer	MISSING	-	S	multibloco existe sem gatilho
+advancement	multiblocks/mb_tank	MISSING	-	S	MultiblockSheetmetalTank existe sem gatilho
+advancement	multiblocks/multiblocks_root	MISSING	-	S	raiz da 2a página: ter lingote de aço
+advancement	tools/craft_buzzsaw	MISSING	-	S	exige motosserra
+advancement	tools/craft_chemthrower	PARTIAL	craftChemthrower	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; página própria Tools & Upgrades
+advancement	tools/craft_drill	PARTIAL	craftDrill	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; página própria Tools & Upgrades
+advancement	tools/craft_powerpack	MISSING	-	S	exige powerpack
+advancement	tools/craft_railgun	PARTIAL	craftRailgun	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; página própria Tools & Upgrades
+advancement	tools/craft_revolver	PARTIAL	craftRevolver	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; página própria Tools & Upgrades
+advancement	tools/craft_wolfpack	PARTIAL	craftWolfPack	S	nosso só existe com Botania; canônico sempre, oculto. canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar
+advancement	tools/secret_birthdayparty	PARTIAL	secret_birthdayParty	S	falta recompensa (1 shader bag masterwork) e ficar oculto
+advancement	tools/secret_bttf	MISSING	-	S	PowerpackItem:278, recompensa masterwork; exige powerpack
+advancement	tools/secret_drillbreak	MISSING	-	S	EventHandler:288, recompensa masterwork; furadeira existe
+advancement	tools/secret_ravenholm	MISSING	-	S	SawbladeEntity:145, recompensa masterwork; exige lâmina no railgun
+advancement	tools/skyhook_distance	PARTIAL	skyhookPro	S	mesmo 1 km; título canônico Booker, Catch! (nosso o usa em craftSkyhook)
+advancement	tools/tools_root	MISSING	-	S	raiz da 3a página: ter a bancada
+advancement	tools/upgrade_buzzsaw	MISSING	-	S	BuzzsawItem:134, recompensa rara; exige motosserra
+advancement	tools/upgrade_drill	PARTIAL	upgradeDrill	S	falta recompensa (1 shader bag rara); gatilho removeFromWorkbench equivalente
+advancement	tools/upgrade_powerpack	MISSING	-	S	PowerpackItem:412, recompensa rara; exige powerpack
+advancement	tools/upgrade_railgun	MISSING	-	S	RailgunItem:330, recompensa rara; railgun existe (gatilho comentado em ItemRailgun:242)
+advancement	tools/upgrade_revolver	PARTIAL	upgradeRevolver	S	falta recompensa (1 shader bag rara)
+compat	CreateCompatModule	NA	-	S	converte poções líquidas do Create, mod que não existe na 1.7.10
+compat	IECompatModules	PRESENT	IECompatModule	S	mesma mecânica: carrega se o mod existe e a config do módulo está ligada; nosso registra 33 mods
+compat	OneProbeCompatModule	ADAPT	compat/waila	S	registro via IMC do TOP; equivalente é o registro IMC do Waila já existente (WailaHelper)
+compat	computers	PARTIAL	compat/computercraft, compat/opencomputers	M	API Callback nova; faltam mixer, serraria, silo, tesla, bancada automática e redstone empacotada; nomes diferem (isRunning x isActive, getAveragePower x getAvgEnergy). OpenComputers não existe no canônico: manter como extra
+compat	jade	PARTIAL	compat/waila	M	Jade: ícone, tanques e inventário de multiblocos; nosso Waila só mostra planta e barril de madeira
+compat	jei	PARTIAL	client/nei	L	20 categorias; faltam ao NEI: estufa, fertilizante, serraria, misturador, misturador-poções, envase-poções, envase-baldes; combustível do alto-forno é só parte do handler do forno; faltam ghost slots (IEGhostItemHandler, FluidSorterGhostHandler) e transferência na mesa de trabalho
+compat	top	ADAPT	compat/waila	M	5 provedores (energia, processo, tesla, lados, fluido) + ícone de multibloco; na 1.7.10 vira IWailaDataProvider com NBT do servidor
+manual	accumulator_backpack	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	accumulators	PARTIAL	wiring (wiringCapacitor)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	alloy_kiln	PARTIAL	alloyKiln	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	arc_furnace	PARTIAL	arcfurnace	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	assembler	PARTIAL	assembler	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	automated_engineers_workbench	PARTIAL	autoworkbench	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	automaton_wolves	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado; só aparece com o avanço manual/automatons
+manual	balloon	PARTIAL	balloon	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	basic_metal_products	PARTIAL	alloys+plates+oreProcessing	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	basic_tools	PARTIAL	introduction (martelo)+wiring (alicate, voltímetro)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	basic_wiring	PARTIAL	wiring+highvoltage	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	blueprints	PARTIAL	blueprints	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	bottling_machine	PARTIAL	bottlingMachine	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; página bottling
+manual	buzzsaw	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	catwalks	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	charging_station	PARTIAL	chargingStation	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	chemical_thrower	PARTIAL	chemthrower	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	chutes	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	circuit_breakers	PARTIAL	breaker	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	clinker_brick	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	coke_and_graphite	PARTIAL	graphite	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	coke_oven	PARTIAL	cokeoven	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	collapsible_glider	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	concrete	PARTIAL	concrete	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; inclui página mixer
+manual	conveyor_belts	PARTIAL	conveyor	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	crafting_components	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado; 5 páginas blueprint
+manual	crude_blast_furnace	PARTIAL	blastfurnace	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	crusher	PARTIAL	crusher	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	current_transformer	PARTIAL	eMeter	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	diesel_generator	PARTIAL	dieselgen	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; tabela dinâmica generatorfuel
+manual	doors_and_trapdoors	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	ear_defenders	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	electromagnet	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	engineered_bricks	NA	-	S	en_us/engineered_bricks.txt tem 0 bytes e não está no autoload: nunca aparece no jogo
+manual	engineered_lighting	PARTIAL	lighting	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	engineers_circuit_workbench	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	engineers_crafting_table	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	engineers_skyhook	PARTIAL	skyhook	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	engineers_toolbox	PARTIAL	toolbox	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	engineers_workbench	PARTIAL	workbench	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	esoteric_components	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado; só aparece com o avanço manual/resonanz
+manual	excavator	PARTIAL	excavator	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; 3 páginas multiblock
+manual	external_heater	PARTIAL	furnaceHeater	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	feedthrough_insulators	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	fermenter	PARTIAL	biodiesel (biodiesel2)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; tabela dinâmica fermenter
+manual	fluid_outlet	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	fluid_pipes	PARTIAL	fluidPipes (0-1)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	fluid_pump	PARTIAL	fluidPipes (2-4)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	fluid_router	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	garden_cloche	MISSING	-	S	estufa existe na 1.7.10 e não tem página
+manual	gunpowder_barrels	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	heavy_plated_shield	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	hempcrete	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	improved_blast_furnace	PARTIAL	improvedBlastfurnace	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	industrial_byproducts	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	industrial_dyes	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	industrial_fluids	PARTIAL	biodiesel (0,4)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; páginas mixer e bottling
+manual	industrial_hemp	PARTIAL	hemp	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	introduction	PARTIAL	introduction	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	item_batcher	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	item_hatch	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	item_router	PARTIAL	sorter	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	jerrycan	PARTIAL	jerrycan	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	kinetic_generators	PARTIAL	generator	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	large_constructions	PARTIAL	multiblocks	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	lightning_rod	PARTIAL	lightningrod	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	logic_unit	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	machine_components	PARTIAL	multiblocks (receitas)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	machine_interface	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	maintenance_kit	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	metal_constructions	PARTIAL	metalconstruction	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	metal_press	PARTIAL	metalPress	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	mineral_deposits	PARTIAL	minerals	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; texto + páginas geradas por IEManual.getMineralVeinTexts; não está no autoload
+manual	mining_drill	PARTIAL	drill	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	mixer	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	ores	PARTIAL	ores	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	other_engineers	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado; 5 páginas entity (aldeões): tipo de página ausente
+manual	pipe_valve	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	posts_and_wallmounts	PARTIAL	treatedwood+metalconstruction	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	radio_tower	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	railgun	PARTIAL	railgun	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	razor_wire	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	redstone_probe	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	redstone_state_cells	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	redstone_switchboard	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	redstone_timer	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	redstone_wiring	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	refinery	PARTIAL	biodiesel (biodiesel3)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	resin_and_duroplast	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	resonanz_observer	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado; só aparece com o avanço manual/resonanz
+manual	revolver	PARTIAL	revolver	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	revolver_cartridges	PARTIAL	bullets	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; 10 páginas blueprint
+manual	sawmill	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	scaffolding_and_ladders	PARTIAL	metalconstruction	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	shaders	PARTIAL	shader	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; mais a entrada oculta shader_list gerada em código
+manual	signs	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	silo	PARTIAL	tanksilo (1)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	siren	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	slag_products	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	squeezer	PARTIAL	biodiesel (biodiesel1)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; tabela dinâmica squeezer
+manual	storage_barrels	PARTIAL	barrel+metalbarrel	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	storage_crates	PARTIAL	crate	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	storage_minecarts	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	storage_shelf	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	strip_curtains	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	tank	PARTIAL	tanksilo (0)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	tesla_coil	MISSING	-	S	bobina de Tesla existe na 1.7.10 e não tem página
+manual	thermoelectric_generator	PARTIAL	thermoElectric	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; tabela dinâmica thermoelectric
+manual	transformers	PARTIAL	wiring (wiringTransformer)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; página image (misc/wiring.png)
+manual	treated_wood	PARTIAL	treatedwood	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
+manual	turntable	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	turrets	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	warning_signs	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	windows	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+sound	alert	MISSING	-	S	one-shot vol 1 (EventHandler:144); exige caixa vestível (easter egg Snake)
+sound	arc_furnace	MISSING	-	S	loop vol 0.375 (ArcFurnaceLogic:171); host existe
+sound	assembler	MISSING	-	S	loop vol 0.625 (AssemblerLogic:109); host existe
+sound	birthday_party	PARTIAL	birthdayParty	S	one-shot; canônico vol 1, pitch 1.2/(rand*0.2+0.9), do servidor (RevolvershotEntity:152); nosso vol 1.5 pitch 1. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	bottling	MISSING	-	S	one-shot vol .125 pitch .8 (BottlingMachineLogic:114); host existe
+sound	buzzer	MISSING	-	S	SirenSound.BUZZER (SirenBlockEntity:226); exige bloco sirene
+sound	buzzsaw_attack	MISSING	-	S	one-shot ao atacar (MessageNoisyToolAttack), attenuation 24; mesmo runtime de buzzsaw_idle
+sound	buzzsaw_busy	MISSING	-	S	loop enquanto minera, attenuation 24; mesmo runtime de buzzsaw_idle
+sound	buzzsaw_fade	MISSING	-	S	one-shot ao parar de minerar, attenuation 24; mesmo runtime de buzzsaw_idle
+sound	buzzsaw_harvest_grind	MISSING	-	S	loop no bloco com disco abrasivo (BuzzsawItem:326), attenuation 28; exige motosserra
+sound	buzzsaw_harvest_saw	MISSING	-	S	loop no bloco com lâmina de serra (BuzzsawItem:327), attenuation 28; exige motosserra
+sound	buzzsaw_idle	MISSING	-	M	loop do motor ligado na mão (NoisyToolSoundGroup), attenuation 22; exige motosserra
+sound	charge_fast	PARTIAL	chargeFast	S	one-shot 1.5/1.0 igual (RailgunItem:160). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	charge_slow	PARTIAL	chargeSlow	S	one-shot 1.5/1.0 igual (RailgunItem:160). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	chute	MISSING	-	S	4 variantes, vol .6+.4r pitch .5+.5r (ChuteBlockEntity:150); exige calha
+sound	crusher	PARTIAL	crusher	S	loop; canônico vol 0.5 por multibloco (CrusherLogic:124); nosso vol 1 e 1 instância por nome de som. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	diesel_generator	PARTIAL	dieselGenerator	S	loop vol 0.5 igual (DieselGeneratorLogic:146), mas só 1 gerador soa por vez (ClientProxy.soundMap por nome). ogg nosso estéreo: trocar pelo mono
+sound	dire_switch	MISSING	-	S	one-shot vol 2.5 (BreakerSwitchBlockEntity:186); TileEntityBreakerSwitch existe e está mudo
+sound	drill_attack	MISSING	-	S	one-shot ao atacar (MessageNoisyToolAttack), attenuation 24; mesmo runtime de drill_idle
+sound	drill_busy	MISSING	-	S	loop enquanto minera, attenuation 24; mesmo runtime de drill_idle
+sound	drill_fade	MISSING	-	S	one-shot ao parar de minerar, attenuation 24; mesmo runtime de drill_idle
+sound	drill_harvest	MISSING	-	S	loop no bloco minerado (NoisyToolHarvestSound), attenuation 28; mesmo runtime de drill_idle
+sound	drill_idle	MISSING	-	M	loop do motor ligado na mão (NoisyToolSoundGroup), attenuation 22; ItemDrill existe
+sound	electromagnet	MISSING	-	S	one-shot vol .125+.25r no item puxado (ElectromagnetBlockEntity:131, PowerpackItem:318); exige eletroímã/powerpack
+sound	fermenter	MISSING	-	S	loop vol 0.25 (FermenterLogic:117), ogg de 205 s: usar stream; host existe
+sound	glider	MISSING	-	S	3 variantes, vol 1 (GliderItem:85); exige planador
+sound	klaxon	MISSING	-	S	SirenSound.KLAXON (SirenBlockEntity:225); exige bloco sirene
+sound	metal_press_piston	MISSING	-	S	one-shot vol .3 em transportTime e maxTicks-transportTime (MetalPressLogic:96,100); host TileEntityMetalPress existe
+sound	metal_press_smash	MISSING	-	S	one-shot vol .3 em transportTime+pressTime (MetalPressLogic:98); host existe
+sound	mill_creaking	MISSING	-	S	loop vol 0.5 (WindmillBlockEntity:86, WatermillBlockEntity:104), ogg de 75 s: usar stream; hosts existem
+sound	mixer	MISSING	-	S	loop vol 0.075 (MixerLogic:199); exige misturador (só MixerRecipe existe)
+sound	note_block_resonanz	MISSING	-	S	one-shot vol 3, pitch da nota (EventHandler:411), via NoteBlockEvent.Play; exige bloco de engenharia ressonante
+sound	ore_conveyor	MISSING	-	S	loop vol 0.125 (ExcavatorLogic:122); host existe
+sound	ore_dump	MISSING	-	S	one-shot ao despejar minério (ExcavatorLogic:200); host existe
+sound	preheater	MISSING	-	S	loop vol 0.5 por bloco (BlastFurnacePreheaterBlockEntity:83); host existe
+sound	process_1	MISSING	-	S	one-shot vol .25 no tick 39 (AutoWorkbenchLogic:137); host existe
+sound	process_1_lift	MISSING	-	S	one-shot vol .64 nos ticks 40 e 78 (AutoWorkbenchLogic:141); host existe
+sound	process_2	MISSING	-	S	one-shot vol 1 no tick 144 (AutoWorkbenchLogic:148); host existe
+sound	process_2_lift	MISSING	-	S	one-shot vol 1 nos ticks 136 e 163 (AutoWorkbenchLogic:145); host existe
+sound	railgun_fire	PARTIAL	railgunFire	S	one-shot vol 1 pitch .5+.5r igual (RailgunItem:211). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	refinery	MISSING	-	S	loop vol 0.25 (RefineryLogic:122); host existe
+sound	revolver_fire	MISSING	-	S	RevolverItem:351 vol noise/2 pitch 1; nosso usa fireworks.blast .6 + mob.wither.shoot .3; também torreta
+sound	revolver_fire_thump	MISSING	-	S	som próprio dos cartuchos em IEBullets:124 e FireworkBullet:66; exige IBullet.getSound
+sound	revolver_reload	MISSING	-	S	MessageSpeedloaderSync:44 vol 1; exige speedloader (nosso toca note.hat/fire.ignite no lugar)
+sound	saw_empty	MISSING	-	S	loop vol .4 em IDLE_WITH_BLADE (SawmillLogic:154); exige serraria
+sound	saw_full	MISSING	-	S	loop vol .4 em SAWING e one-shot a cada 21 ticks (SawmillLogic:155,195); exige serraria
+sound	saw_shutdown	MISSING	-	S	one-shot vol .4 em NOT_RUNNING (SawmillLogic:152); exige serraria
+sound	saw_startup	NA	-	S	registrado em IESounds mas nenhum código canônico o toca; copiar o ogg só por completude
+sound	siren	MISSING	-	S	SirenSound.SIREN (SirenBlockEntity:224); exige bloco sirene
+sound	skyhook	MISSING	-	S	loop seguindo a entidade, vol min(v,.75), pitch min(.5v,.75) (SkyhookSound); EntitySkylineHook existe
+sound	spark	PARTIAL	spark	S	railgun igual (.8+.2r/.5+.5r); faltam gatilhos: powerpack tesla (EventHandler:266) e escudo (IEShieldItem:165). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	spray	PARTIAL	spray	S	chemthrower .5/.75 igual; falta a torreta química (TurretChemBlockEntity:124). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	spray_fire	PARTIAL	spray_fire	S	chemthrower .5/1.5 igual; falta torreta (TurretChemBlockEntity:122) e IA de illager. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	tesla	MISSING	-	S	one-shot vol 2.5 pitch .5+r (TeslaCoilBlockEntity:307,355); TileEntityTeslaCoil existe e está mudo

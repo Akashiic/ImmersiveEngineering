@@ -1,0 +1,114 @@
+block	connector_lv	PARTIAL	metalDevice:0 TileEntityConnectorLV	M	input/output 256/1024/4096 equal; canon takes exactly 1 wire of its category (insulated wire included), ours several wires of one exact type (HV 1); canon has separate toNet/toMachine buffers, ours one energyStored; wire loss .05/.025/.025 vs .0125/.003/.0008. EnergyConnectorBlockEntity.java, IEServerConfig.java
+block	connector_mv	PARTIAL	metalDevice:2 TileEntityConnectorMV	S	as connector_lv
+block	connector_hv	PARTIAL	metalDevice:6 TileEntityConnectorHV	S	as connector_lv; ours already limited to 1 wire
+block	connector_lv_relay	MISSING	-	S	ours has only relayHV; canon EnergyConnectorBlockEntity relay=true, LV category, unlimited wires, no energy access
+block	connector_mv_relay	MISSING	-	S	as connector_lv_relay, MV category
+block	connector_hv_relay	PARTIAL	metalDevice:5 TileEntityRelayHV	S	canon accepts HV category only; ours canConnectCable is not restricted to steel
+block	connector_structural	PARTIAL	metalDecoration:8 TileEntityConnectorStructural	S	offset and 22.5 deg hammer rotation equal; canon mixes rope and cable (category STRUCTURE), ours locks to one type; sneak+hammer reverse rotation missing. ConnectorStructuralBlockEntity.java
+block	connector_redstone	MISSING	-	M	needs redstone wire + RedstoneNetworkHandler; 16 channels, IN/OUT mode, screwdriver GUI (157 lines). ConnectorRedstoneBlockEntity.java 282
+block	connector_probe	MISSING	-	M	comparator read every 8 ticks (through 1 solid block, item frames), send+receive channels, outputThreshold, GUI. ConnectorProbeBlockEntity.java 197
+block	connector_bundled	MISSING	-	M	RedstoneBundleConnection capability -> 1.7.10 interface on the neighbour TE; IBundledProvider hook for other mods. ConnectorBundledBlockEntity.java 233
+block	redstone_state_cell	MISSING	-	M	set/reset/output channels; toggles when set==reset; GUI. RedstoneStateCellBlockEntity.java 213
+block	redstone_timer	MISSING	-	M	period 8-200 ticks, default 80, optional control channel, 1-tick pulse of 15; GUI. RedstoneTimerBlockEntity.java 245
+block	redstone_switchboard	MISSING	-	M	2 connection points (right 0, left 1), not joined internally; colour map with inversion (15-x); GUI 290 lines. RedstoneSwitchboardBlockEntity.java 310
+block	siren	MISSING	-	M	redstone-wire receiver; sound every 160 ticks vol 4, radius 48, GUI for channel+sound; glowing raiders and villager bell memory have no 1.7.10 equivalent. SirenBlockEntity.java 241
+block	feedthrough	MISSING	-	L	3-block wall feedthrough keeping the middle block; 2 connection points with internal connection, one wire per side, any registered wire type; needs connection points. FeedthroughBlockEntity.java 281
+block	razor_wire	MISSING	-	M	damage 1.5/1/.5 by boots+leggings, motion /5; LV wire sink 64/t, electrifies amount/8 blocks along the row for 2 damage. RazorWireBlockEntity.java 263
+block	breaker_switch	PARTIAL	metalDevice2:0 TileEntityBreakerSwitch	M	max 2 wires equal; canon: LV/MV, both wires of one category, fixed connection points, hammer rotates 0-3, screwdriver inverts redstone, direSwitch sound; ours: hammer inverts, no rotation, end picked by geometry. BreakerSwitchBlockEntity.java
+block	redstone_breaker	PARTIAL	metalDevice2:9 TileEntityRedstoneBreaker	S	canon conducts when active^inverted (active=unpowered) and screwdriver inverts; ours ignores inverted. RedstoneBreakerBlockEntity.java
+block	current_transformer	PARTIAL	metalDevice2:2 TileEntityEnergyMeter	M	2 blocks and 20-sample average equal; canon master is bottom, comparator ceil(15*avg/min side rate), mixes wires of one category; ours master top, one wire type, average not saved. EnergyMeterBlockEntity.java
+block	transformer	PARTIAL	metalDevice:4 TileEntityTransformer	M	canon 3 blocks high (master bottom, wires on top block, y .5/.5625), requires LV on one point and MV on the other, capped at the lower wire rate; ours 2 high (master top), only checks the two types differ. TransformerBlockEntity.java
+block	transformer_hv	PARTIAL	metalDevice:8 TileEntityTransformerHV	M	as transformer; canon requires HV + LV/MV; ours also accepts LV+MV without HV. TransformerHVBlockEntity.java
+block	post_transformer	PARTIAL	metalDevice:4 with postAttached	S	canon separate block; ours a mode of the same TE; same missing category rule. PostTransformerBlockEntity.java
+block	capacitor_lv	PARTIAL	metalDevice:1 TileEntityCapacitorLV	S	capacity/in/out 100k/256/256 equal, default UP=input equal, comparator equal; ours drops itself only through onBlockHarvested, so an explosion loses the block and its energy. CapacitorBlockEntity.java
+block	capacitor_mv	PARTIAL	metalDevice:3 TileEntityCapacitorMV	S	capacity/in/out 1M/1024/1024 equal, default UP=input equal, comparator equal; ours drops itself only through onBlockHarvested, so an explosion loses the block and its energy. CapacitorBlockEntity.java
+block	capacitor_hv	PARTIAL	metalDevice:7 TileEntityCapacitorHV	S	capacity/in/out 4M/4096/4096 equal, default UP=input equal, comparator equal; ours drops itself only through onBlockHarvested, so an explosion loses the block and its energy. CapacitorBlockEntity.java
+block	capacitor_creative	PARTIAL	metalDevice2:8 TileEntityCapacitorCreative	S	infinite in/out and all sides output equal; canon keeps the side config in the drop, ours loses it
+block	dynamo	PARTIAL	metalDevice:9 TileEntityDynamo	S	canon output = (dynamo_output/3)*rotation, ours dynamo_output*rotation (default 3 in both), i.e. factor 1 vs 3; change together with wind/watermill formulas. DynamoBlockEntity.java:87
+block	thermoelectric_generator	PARTIAL	metalDevice:10 TileEntityThermoelectricGen	S	formula sqrt(dT)/2 equal; sources differ: ice 260 K vs 273, packed ice 240 vs 200, snow 273 missing; blue ice and magma block do not exist in 1.7.10. data recipe/thermoelectric
+block	watermill	PARTIAL	woodenDevice:1 TileEntityWatermill	M	up to 3 wheels equal; canon rebuilt physics: torque = r x flow over 16 cells, overshot/breastshot, source-block resistance, *1.25, 12 extra blocking checks, mill_creaking sound; ours older flow sum *.75*3. WatermillBlockEntity.java
+block	windmill	PARTIAL	woodenDevice:2 TileEntityWindmill; woodenDevice:3 TileEntityWindmillAdvanced	M	canon one block, radius 4, 0-8 sails added by hand, speed .5+.125*sails, power speed*2400, WindmillBiome modifier, no height factor; ours radius 6, two blocks (.5 / 1), power speed*400*3, height factors .33-2. Biome modifier maps to 1.7.10 biomes. WindmillBlockEntity.java
+block	furnace_heater	PARTIAL	metalDevice:12 TileEntityFurnaceHeater	M	32000 buffer, 256/t, 8/24 cost equal; canon one energy face (6-way, hammer) and needs >3200 to start; ours 6 toggled sockets, no threshold. Bug: readCustomNBT makes int[0] when sockets<6, then indexes it. FurnaceHeaterBlockEntity.java
+block	blastfurnace_preheater	PARTIAL	metalDevice2:11 TileEntityBlastFurnacePreheater	S	3 high, 8000 buffer, 32/t, top input equal; preheater sound missing. BlastFurnacePreheaterBlockEntity.java
+block	charging_station	PARTIAL	metalDevice2:10 TileEntityChargingStation	S	buffer 32000; canon charges max(average input,256)/t, ours charger_consumption 4000/t. ChargingStationBlockEntity.java
+block	electric_lantern	PARTIAL	metalDevice2:3 TileEntityElectricLantern	S	storage 10, draw 1, range 32 equal; canon hammer flips it floor/ceiling and accepts insulated LV wire. ElectricLanternBlockEntity.java
+block	floodlight	PARTIAL	metalDevice2:4 TileEntityFloodlight	M	80 storage, draw 5, range 32 equal; canon runs when powered^inverted (default needs a signal), screwdriver inverts, is itself a spawn-interdiction source; ours runs when NOT powered, no inversion; both write energyStorage and read energy. FloodlightBlockEntity.java:103
+block	fake_light	PRESENT	blockFakeLight TileEntityFakeLight	-	light 15, no collision, interdiction 1024 (32 blocks), removed when its floodlight is off. FakeLightBlock.java
+block	sample_drill	PARTIAL	metalDevice:14 TileEntitySampleDrill	M	40/t equal; canon 200 ticks, started by right click, stops on redstone, energy only through the base sides, output is a coresample item; ours 600 ticks, starts by itself, chat result, energy any side and not saved. SampleDrillBlockEntity.java
+block	coresample	MISSING	-	M	placeable sample item/block with vein list, overlay text, map marking, sneak pickup; map decorations need own map data in 1.7.10. CoresampleBlockEntity.java 226
+block	cloche	PARTIAL	metalDevice2:12 TileEntityGardenCloche	M	16000 energy, 4000 mB, 8/t, 250 mB, 4 outputs equal; canon time and fluid come from the cloche recipe, growth += growth_mod*fertilizer; ours BelljarHandler steps with soil and fluid modifiers. ClocheBlockEntity.java
+block	tesla_coil	MISSING	TileEntityTeslaCoil (empty stub, not registered)	M	48000 buffer, 256 idle/512 active per 32 ticks, radius 6 (3 low power), damage 6, stun 128, 2 blocks, screwdriver toggles redstone/low power, lightning render. TeslaCoilBlockEntity.java 586
+block	electromagnet	MISSING	-	M	32000 buffer, 32/t, radius 6 in front, redstone invertible, conveyor magnet suppression tags. ElectromagnetBlockEntity.java 189
+block	turret_gun	MISSING	-	L	16000 buffer, 64/t, target list/whitelist/animals/players/neutrals, owner, redstone inversion, 2 blocks. TurretBlockEntity.java 614; range 16, 32 per shot, bullet+casing slots, expel casings. TurretGunBlockEntity.java 242
+block	turret_chem	MISSING	-	M	16000 buffer, 64/t, target list/whitelist/animals/players/neutrals, owner, redstone inversion, 2 blocks. TurretBlockEntity.java 614; range 8, 4000 mB, 32 per activation, 8 shots, ignite. TurretChemBlockEntity.java 169 (base shared with turret_gun)
+block	fluid_pipe	PARTIAL	metalDevice2:5 TileEntityFluidPipe	M	50 / 1000 mB/t equal, cover equal; canon drains through pipes, splits proportionally, 16 dye colours decide connections, handles pressurized outputs; ours drain returns null, colour is only a tint, connection cache has no dimension key. FluidPipeBlockEntity.java
+block	fluid_pump	PARTIAL	metalDevice2:6 TileEntityFluidPump	M	4000 mB, 8000 energy, 250/5 cost, cobble equal; down=input default and per-side config equal; canon screwdriver inverts redstone, moves the IFluidPipe amount, infinite for any source-forming fluid, handles entities; ours no inversion, 500/t, water only; bug: searchFluid is never cleared, so the pump stays locked to its first fluid. FluidPumpBlockEntity.java
+block	fluid_placer	MISSING	-	M	4000 mB, top input, all other sides output, one source per 16 ticks lowest layer first, 64 block range, redstone stops (screwdriver inverts). FluidPlacerBlockEntity.java 280
+block	pipe_valve	MISSING	-	S	one-way fluid pass-through along the facing, closed by redstone, no buffer. PipeValveBlockEntity.java 192
+block	wooden_barrel	PARTIAL	woodenDevice:6 TileEntityWoodenBarrel	S	12000 mB, 573 K limit, top in/bottom out, comparator equal; canon outputs 1000 mB/t, ours 40; ours drops fluid NBT when pushing and falls back to bottom=none if NBT is missing. WoodenBarrelBlockEntity.java
+block	metal_barrel	PARTIAL	metalDevice2:7 TileEntityMetalBarrel	S	as wooden_barrel, any fluid; canon stops output when powered, ours does not. MetalBarrelBlockEntity.java
+block	fluid_sorter	MISSING	-	M	8 fluid filters per side with NBT toggle, random filtered then unfiltered side, no buffer, keeps config in drop, GUI. FluidSorterBlockEntity.java 312
+block	sorter	PARTIAL	metalDevice:13 TileEntityConveyorSorter	M	8 slots per side equal; canon filters by chosen tag or mod, NBT, ignore-damage, can be pulled from (concat filters), DFS set stops router loops, keeps config in the drop; ours any shared ore name, isRouting flag, no extraction, config lost. Block is metal, canon wood. SorterBlockEntity.java
+block	item_batcher	MISSING	-	M	9 filters + 9 buffers, SINGLE/ALL, every 8 ticks, output to facing, redstone stops, bundled colour outputs. ItemBatcherBlockEntity.java 274
+block	crate	PARTIAL	woodenDevice:4 TileEntityWoodenCrate	S	27 slots, comparator equal; canon spills unless sealed by 6 sneak-hammer hits, keeps name/enchantments, loot tables, blocks all storage items (isAllowedInCrate); ours always keeps contents and only refuses itself. WoodenCrateBlockEntity.java
+block	reinforced_crate	MISSING	-	S	same TE as crate, strength 2/1200. IEBlocks.java:442
+block	workbench	PARTIAL	woodenDevice:5 TileEntityModWorkbench	M	2 blocks equal; canon 7 slots (tool + 6 blueprint inputs kept in the block) and tool config messages; ours 1 slot. ModWorkbenchBlockEntity.java
+block	craftingtable	MISSING	-	M	3x3 grid kept in the block + 18 storage slots, storage open to automation. CraftingTableBlockEntity.java 143
+block	circuit_table	MISSING	-	L	2 blocks, 32000 energy, 5000 per board, slots backplane/logic/solder/edit, GUI 291 lines; needs circuit board item. CircuitTableBlockEntity.java 212
+block	logic_unit	MISSING	-	M	10 circuit boards, 16 colour in/out + registers over bundled connection, keeps boards in drop. LogicUnitBlockEntity.java 253
+block	machine_interface	MISSING	-	M	reads IMachineInterfaceConnection checks from the machine in front to colour channels; every machine must offer checks; GUI 289 lines. MachineInterfaceBlockEntity.java 258
+block	turntable	MISSING	-	M	rotates the block in front on rising edge per side, 90/180/270 by sneak-hammer; use Block.rotateBlock with blacklist. TurntableBlockEntity.java 217
+block	blueprint_shelf	MISSING	-	M	9 blueprints placed and taken by hit position, overlay names the blueprint, contents kept in drop. BlueprintShelfBlockEntity.java 193
+block	toolbox_block	MISSING	-	M	toolbox item placed as a block, same inventory, sneak pickup, name kept. ToolboxBlockEntity.java 217
+block	hatch	MISSING	-	S	plate on a container; empty hand takes the first stack. HatchBlock.java 102
+block	chute_iron	MISSING	-	M	shared TE: item/entity drop shaft, sneak-hammer diagonal, inserts below or in front, sound; ChuteBlockEntity.java 433
+block	chute_steel	MISSING	-	S	meta of the chute block
+block	chute_aluminum	MISSING	-	S	meta of the chute block
+block	chute_copper	MISSING	-	S	meta of the chute block
+block	chute_colored_*	MISSING	-	S	16 dyes: one more chute block with 16 metas, same TE
+block	balloon	PARTIAL	blockClothDevice:0 TileEntityBalloon	S	two colours, style hammer, shader equal; canon sneak click picks it up, mixes rope and cable; ours stores a full shader stack. BalloonBlockEntity.java
+block	conveyor_basic	PARTIAL	metalDevice:11 TileEntityConveyorBelt	M	canon always runs (redstone stops only conveyor_redstone), outputBlocked stop, covers, dye, centering .45-.55, magnet suppression; ours stops on any redstone, centering .35-.65, no covers/dye/blocked check. IConveyorBelt.java, ConveyorBase.java
+block	conveyor_dropper	PARTIAL	metalDevice:15 TileEntityConveyorBelt(dropping)	S	canon redstone turns it into a plain belt, drops through partial shapes; ours redstone stops it and needs air below. DropConveyor.java
+block	conveyor_vertical	MISSING	-	M	lifts entities along a wall, own bounds with cover. VerticalConveyor.java
+block	conveyor_splitter	MISSING	-	M	alternates left/right output, side stored on the entity. SplitConveyor.java
+block	conveyor_extract	MISSING	-	M	pulls 1/2/4/8/16 (screwdriver) every 20 ticks from the back or a side (sneak hammer), redstone stops extraction. ExtractConveyor.java
+block	conveyor_redstone	MISSING	-	S	stops when powered, side panel left/right. RedstoneConveyor.java
+conveyor	ConveyorBase	PARTIAL	BlockMetalDevices.onEntityCollidedWithBlock	L	canon IConveyorBelt/ConveyorHandler API with type registry; ours logic sits in the block. canon always runs (redstone stops only conveyor_redstone), outputBlocked stop, covers, dye, centering .45-.55, magnet suppression; ours stops on any redstone, centering .35-.65, no covers/dye/blocked check. IConveyorBelt.java, ConveyorBase.java
+conveyor	BasicConveyor	PARTIAL	metalDevice:11	S	see block conveyor_basic
+conveyor	DropConveyor	PARTIAL	metalDevice:15	S	see block conveyor_dropper
+conveyor	VerticalConveyor	MISSING	-	M	see block conveyor_vertical
+conveyor	SplitConveyor	MISSING	-	M	see block conveyor_splitter
+conveyor	ExtractConveyor	MISSING	-	M	see block conveyor_extract
+conveyor	RedstoneConveyor	MISSING	-	S	see block conveyor_redstone; ours basic belt already behaves like it
+fluid	creosote	PARTIAL	IEContent.fluidCreosote	S	density/viscosity canon 1230/2000, ours 800/3000; bucket present; bucket burn time 800 to check in fuels. IEFluids.java
+block	creosote_fluid_block	MISSING	-	S	no world block in ours; canon flowing block, slope 4, drop-off 1, never makes sources, effect FLAMMABLE 100/0. IEFluidBlock.java, IEContent.java:242
+fluid	plantoil	PARTIAL	IEContent.fluidPlantoil	S	density/viscosity canon 920/1000, ours 925/2000; bucket present. IEFluids.java
+block	plantoil_fluid_block	MISSING	-	S	no world block in ours; canon flowing block, slope 4, drop-off 1, never makes sources, no effect. IEFluidBlock.java, IEContent.java:242
+fluid	ethanol	PARTIAL	IEContent.fluidEthanol	S	density/viscosity canon 790/1000, ours 789/1000; bucket present. IEFluids.java
+block	ethanol_fluid_block	MISSING	-	S	no world block in ours; canon flowing block, slope 4, drop-off 1, never makes sources, effect nausea 70/0. IEFluidBlock.java, IEContent.java:242
+fluid	biodiesel	PARTIAL	IEContent.fluidBiodiesel	S	density/viscosity canon 880/1000, ours 789/1000; bucket present. IEFluids.java
+block	biodiesel_fluid_block	MISSING	-	S	no world block in ours; canon flowing block, slope 4, drop-off 1, never makes sources, effect FLAMMABLE 100/1. IEFluidBlock.java, IEContent.java:242
+fluid	concrete	PARTIAL	IEContent.fluidConcrete	S	density/viscosity 2400/4000 equal; bucket missing (only creosote, plantoil, ethanol, biodiesel have containers). IEFluids.java
+block	concrete_fluid_block	PARTIAL	BlockIEFluidConcreteLegacy	S	tick 20, hardens at age 31, slab at level>=5, slowness 20/3 equal; CONCRETE_FEET on trapped entities missing. ConcreteFluid.java
+fluid	herbicide	MISSING	-	S	density/viscosity 1100/1000; fluid + bucket. IEFluids.java
+block	herbicide_fluid_block	MISSING	-	S	flowing block, no effect. IEFluidBlock.java, IEContent.java:242
+fluid	redstone_acid	MISSING	-	S	density/viscosity 1200/1000; fluid + bucket. IEFluids.java
+block	redstone_acid_fluid_block	MISSING	-	S	flowing block, effect CONDUCTIVE 100/1. IEFluidBlock.java, IEContent.java:242
+fluid	acetaldehyde	MISSING	-	S	density/viscosity 788/210; fluid + bucket. IEFluids.java
+block	acetaldehyde_fluid_block	MISSING	-	S	flowing block, effect nausea 70/0. IEFluidBlock.java, IEContent.java:242
+fluid	phenolic_resin	MISSING	-	S	density/viscosity 1100/2800; fluid + bucket. IEFluids.java
+block	phenolic_resin_fluid_block	MISSING	-	S	flowing block, effect STICKY 40/1. IEFluidBlock.java, IEContent.java:242
+fluid	high_power_biodiesel	MISSING	-	S	density/viscosity 910/1000; fluid + bucket. IEFluids.java
+block	high_power_biodiesel_fluid_block	MISSING	-	S	flowing block, effect FLAMMABLE 100/2. IEFluidBlock.java, IEContent.java:242
+menu	Cloche	PARTIAL	ContainerGardenCloche/GuiGardenCloche	S	exists; follows block cloche (recipe time, seed/soil slot limit 1)
+menu	Sorter	PARTIAL	ContainerSorter/GuiSorter	M	same slot layout; canon buttons tag/NBT/damage plus tag selection per slot. SorterMenu.java 116, SorterScreen.java 221
+menu	WoodenCrate	PARTIAL	ContainerCrate/GuiCrate	S	same 27 slots; slot filter refuses only the crate itself. CrateMenu.java
+menu	Workbench	PARTIAL	ContainerModWorkbench/GuiModWorkbench	M	canon 6 persistent blueprint input slots, tool config buttons. ModWorkbenchContainer.java 233
+menu	CraftingTable	MISSING	-	S	CraftingTableMenu.java 178, screen 31
+menu	CircuitTable	MISSING	-	M	CircuitTableMenu.java 162, screen 291
+menu	FluidSorter	MISSING	-	M	ghost fluid slots; FluidSorterMenu.java 108, screen 172
+menu	ItemBatcher	MISSING	-	M	ItemBatcherMenu.java 143, screen 110
+menu	LogicUnit	MISSING	-	S	LogicUnitMenu.java 48, screen 32
+menu	Turret_Gun	MISSING	-	M	TurretMenu.java 216 and TurretScreen.java 187 shared, screen 73
+menu	Turret_Chem	MISSING	-	S	shared turret menu, screen 78
+menu	ToolboxBlock	MISSING	ContainerToolbox (item only)	S	ToolboxMenu.java 131, screen 50; reuse the item container on the TE

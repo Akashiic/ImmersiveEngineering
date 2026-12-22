@@ -34,6 +34,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
@@ -109,8 +110,20 @@ public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatwe
 	@Override
 	public void onBlockHarvested(World world, int x, int y, int z, int meta, EntityPlayer player)
 	{
+		if(player!=null && !player.capabilities.isCreativeMode)
+			dropCapacitor(world, x, y, z, meta);
+	}
+	@Override
+	public void onBlockExploded(World world, int x, int y, int z, Explosion explosion)
+	{
+		dropCapacitor(world, x, y, z, world.getBlockMetadata(x, y, z));
+		super.onBlockExploded(world, x, y, z, explosion);
+	}
+	/** Capacitors keep their energy and side config in the dropped item, so getDrops leaves them out. */
+	private void dropCapacitor(World world, int x, int y, int z, int meta)
+	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(!world.isRemote && te instanceof TileEntityCapacitorLV && player!=null && !player.capabilities.isCreativeMode)
+		if(!world.isRemote && te instanceof TileEntityCapacitorLV)
 		{
 			ItemStack stack = new ItemStack(this,1,meta);
 			if(((TileEntityCapacitorLV)te).energyStorage.getEnergyStored()>0)
@@ -734,4 +747,4 @@ public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatwe
 				|| meta==META_relayHV
 				|| meta==META_connectorHV;
 	}
-}
+}

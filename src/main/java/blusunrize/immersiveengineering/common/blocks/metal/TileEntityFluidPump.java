@@ -116,6 +116,7 @@ public class TileEntityFluidPump extends TileEntityIEBase implements IFluidHandl
 		openList.clear();
 		closedList.clear();
 		checked.clear();
+		searchFluid = null;
 		for(int i=0; i<6; i++)
 			if(sideConfig[i]==0)
 			{

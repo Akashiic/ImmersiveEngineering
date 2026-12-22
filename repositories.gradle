@@ -1,5 +1,9 @@
 // Add any additional repositories for your dependencies here
 
-repositories {
-
+// Proxy of Maven Central; avoids its rate limits (HTTP 429) on shared build hosts.
+def gtnhProxy = repositories.maven {
+    name = "GTNH Public"
+    url = uri("https://nexus.gtnewhorizons.com/repository/public/")
 }
+repositories.remove(gtnhProxy)
+repositories.addFirst(gtnhProxy)

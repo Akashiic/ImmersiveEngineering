@@ -1,0 +1,398 @@
+bullet	FireworkBullet	MISSING	-	S	fires EntityFireworkRocket with the stored explosion
+bullet	FlareBullet	MISSING	-	S	coloured flare, sets fire 8 s, 400 ticks life, falls after 40 ticks and lights the area
+bullet	HomingBullet	PARTIAL	EntityRevolvershotHoming.java	S	canon skips allies; otherwise equal steering
+bullet	IEBullets	PARTIAL	ItemBullet.java, EntityRevolvershot.java	M	ours is a meta switch, canon a registry with IBullet; damage differences in item bullet_*
+bullet	PotionBullet	PARTIAL	EntityRevolvershot.java	S	same splash; lingering only with EtFuturum
+bullet	WolfpackBullet	PARTIAL	EntityRevolvershot.java	S	6 parts both; damage 6 vs 4; no wolf buff; casing ours 0, canon shell
+bullet	WolfpackPartBullet	PARTIAL	EntityWolfpackShot.java	S	damage ours 4, canon 8
+damage	acid	PRESENT	IEDamageSources.causeAcidDamage	S	exists
+damage	crushed	PRESENT	IEDamageSources.causeCrusherDamage	S	same death message role
+damage	railgun	PARTIAL	IEDamageSources.causeRailgunDamage	S	bypasses armour both; missing setProjectile()
+damage	railgun_turret	MISSING	-	S	own death message when the shooter is a turret
+damage	razor_shock	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
+damage	razor_wire	MISSING	-	S	with the razor wire block
+damage	revolver_armorpiercing	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_armorpiercing_turret	MISSING	-	S	own death message when the shooter is a turret
+damage	revolver_buckshot	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_buckshot_turret	MISSING	-	S	own death message when the shooter is a turret
+damage	revolver_casull	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_casull_turret	MISSING	-	S	own death message when the shooter is a turret
+damage	revolver_dragonsbreath	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_dragonsbreath_turret	MISSING	-	S	own death message when the shooter is a turret
+damage	revolver_homing	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_homing_turret	MISSING	-	S	own death message when the shooter is a turret
+damage	revolver_potion	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_potion_turret	MISSING	-	S	own death message when the shooter is a turret
+damage	revolver_silver	PRESENT	IEDamageSources.causeSilverDamage	S	projectile flag set; the undead bonus is in item bullet_silver
+damage	revolver_silver_turret	MISSING	-	S	own death message when the shooter is a turret
+damage	revolver_wolfpack	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_wolfpack_turret	MISSING	-	S	own death message when the shooter is a turret
+damage	sawblade	MISSING	-	S	projectile, bypasses armour
+damage	sawblade_turret	MISSING	-	S	own death message when the shooter is a turret
+damage	sawmill	MISSING	-	S	with the sawmill
+damage	tesla	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
+damage	tesla_primary	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
+damage	wire_shock	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
+effect	concrete_feet	MISSING	-	S	speed -2, no jump, ends when no longer in concrete; given by concrete fluid and chemthrower
+effect	conductive	PARTIAL	IEPotions.conductive	S	same formula, but only for "flux" damage; canon also razor shock and all wire/tesla damage
+effect	flammable	PRESENT	IEPotions.flammable	S	colour 8f3f1f, fire damage x(1.5+amp^2/2) both
+effect	flashed	MISSING	-	S	speed -.15, white overlay; needs shield
+effect	incognito	MISSING	-	S	crouching still 60 t with a crate in the chest slot: visibility x0.125, then 0 and mobs cannot target (CrateItem.java); knockback resistance 1
+effect	slippery	PRESENT	IEPotions.slippery	S	push .005 and 1/300 item drop both (canon random hand)
+effect	sticky	PARTIAL	IEPotions.sticky	S	speed ours -.5, canon -.2; jump ours -.3, canon -.2 per level
+effect	stunned	MISSING	-	S	marker effect: blocks enderman teleport (SpawnInterdictionHandler.java); given by tesla coil 128 t, powerpack tesla 60 t, end rod shot 200 t
+entity	bulwark	ADAPT	-	M	24 HP, armour 17, toughness 4 (no toughness in 1.7.10), speed .25, ignited ethanol chemthrower + shield; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
+entity	cart_metalbarrel	MISSING	-	S	EntityMinecart with FluidTank (block capacity), bucket interaction, renders the block; metal version accepts hot and gas fluids
+entity	cart_reinforcedcrate	MISSING	-	S	as wooden crate, explosion proof
+entity	cart_woodenbarrel	MISSING	-	S	EntityMinecart with FluidTank (block capacity), bucket interaction, renders the block; metal version accepts hot and gas fluids
+entity	cart_woodencrate	MISSING	-	S	EntityMinecartContainer, 27 slots, keeps contents when broken
+entity	chemthrower_shot	PARTIAL	EntityChemthrowerShot	M	missing effects: potion, concrete, herbicide, high-power biodiesel, acetaldehyde, phenolic resin (sticky), redstone acid (conductive)
+entity	commando	ADAPT	-	M	24 HP, speed .35, revolver + shield, 4 rounds (8 buffed), 10% dragon breath, 2% firework; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
+entity	explosive	MISSING	-	S	GunpowderBarrelEntity: EntityTNTPrimed clone, fuse 80, size 8 (barrel), flaming and drop mode flags
+entity	fluorescentTube	MISSING	-	S	placed tube, length 1.5, rotates, lit 35 ticks
+entity	fusilier	ADAPT	-	M	24 HP, speed .35, railgun + powerpack, steel rod shot at speed 3; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
+entity	railgun_shot	PARTIAL	EntityRailgunShot	M	speed 3 vs 20; damage iron 7/16, steel 9/24, aluminium 6/10, graphite 12/30 (ours/canon); 25% break on block; missing blaze rod, sawblade, ender pearl, end rod, netherite; trident and breeze rod NA
+entity	revolver_shot	PARTIAL	EntityRevolvershot	S	speed ours 1, canon 3 blocks/tick; no inaccuracy 1.0; both live 40 ticks (range 40 vs about 120)
+entity	revolver_shot_flare	MISSING	-	S	extends the revolver shot; colour in data watcher
+entity	revolver_shot_homing	PARTIAL	EntityRevolvershotHoming	S	see bullet HomingBullet
+entity	revolver_shot_wolfpack	PARTIAL	EntityWolfpackShot	S	see bullet WolfpackPartBullet
+entity	sawblade	MISSING	-	S	railgun sawblade: 12 damage, pierces 3, 5% wear, can be picked up
+entity	skylineHook	PARTIAL	EntitySkylineHook	M	ours steps along sub-points at fixed speed 2; canon catenary physics with gravity, W/S control, strafing, friction, speed limit, momentum across connectors and a volume based collision test
+item	acetaldehyde_bucket	MISSING	-	S	fluid missing too; bucket appended on odd metas from fluidContainers:9
+item	armor_faraday_boots	MISSING	-	M	armour 1/3/2/1 and durability 11/16/15/13 (helm/chest/legs/boots), enchantability 0; full set cancels wire/tesla shock below 1.75, above that x1.2 damage and 2 wear; needs ElectricDamageSource
+item	armor_faraday_chestplate	MISSING	-	M	armour 1/3/2/1 and durability 11/16/15/13 (helm/chest/legs/boots), enchantability 0; full set cancels wire/tesla shock below 1.75, above that x1.2 damage and 2 wear; needs ElectricDamageSource
+item	armor_faraday_helmet	MISSING	-	M	armour 1/3/2/1 and durability 11/16/15/13 (helm/chest/legs/boots), enchantability 0; full set cancels wire/tesla shock below 1.75, above that x1.2 damage and 2 wear; needs ElectricDamageSource
+item	armor_faraday_leggings	MISSING	-	M	armour 1/3/2/1 and durability 11/16/15/13 (helm/chest/legs/boots), enchantability 0; full set cancels wire/tesla shock below 1.75, above that x1.2 damage and 2 wear; needs ElectricDamageSource
+item	armor_steel_boots	MISSING	-	S	armour 2/7/6/2 (helm/chest/legs/boots), durability 231/336/315/273, enchantability 10 (SteelArmorItem)
+item	armor_steel_chestplate	MISSING	-	S	armour 2/7/6/2 (helm/chest/legs/boots), durability 231/336/315/273, enchantability 10 (SteelArmorItem)
+item	armor_steel_helmet	MISSING	-	S	armour 2/7/6/2 (helm/chest/legs/boots), durability 231/336/315/273, enchantability 10 (SteelArmorItem)
+item	armor_steel_leggings	MISSING	-	S	armour 2/7/6/2 (helm/chest/legs/boots), durability 231/336/315/273, enchantability 10 (SteelArmorItem)
+item	axe_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
+item	bannerpattern_bevels	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
+item	bannerpattern_hammer	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
+item	bannerpattern_ornate	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
+item	bannerpattern_screwdriver	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
+item	bannerpattern_treated_wood	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
+item	bannerpattern_warning	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
+item	bannerpattern_windmill	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
+item	bannerpattern_wirecutter	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
+item	bannerpattern_wolf	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
+item	biodiesel_bucket	PRESENT	fluidContainers:7	S	1000 mB, stack 1, returns bucket
+item	blueprint	PARTIAL	blueprint	S	ours categories bullet, specialBullet, electrode; canon components, molds, bullet, specialBullet, automatons, bannerpatterns (electrode category gone). NBT key "blueprint" must keep reading old values
+item	bullet_armor_piercing	PARTIAL	bullet:3	S	damage 10/10, ignores armour in both; flight differs, see entity revolver_shot
+item	bullet_buckshot	PARTIAL	bullet:4	S	10 pellets x 2 in both; canon has 15% chance to disable shields and 3 b/t spread
+item	bullet_casull	PARTIAL	bullet:2	S	damage 10/10; flight differs, see entity revolver_shot
+item	bullet_dragons_breath	PARTIAL	bullet:6	S	30 pellets, 10 ticks, 3 s fire in both; pellet damage ours 3, canon 1
+item	bullet_firework	MISSING	-	S	append bullet:12; firework NBT copied to the shot; texture bullet_firework.png already in our assets
+item	bullet_flare	MISSING	-	S	append bullet:11; coloured NBT, shell casing; see bullet FlareBullet
+item	bullet_he	PARTIAL	bullet:5	S	ours returns casing (meta 0), canon returns shell; canon round falls (gravity 0.05, decay 0.9)
+item	bullet_homing	PARTIAL	bullet:7	S	damage 10/10; ours listed only with Botania, canon always; canon ignores allies
+item	bullet_potion	PARTIAL	bullet:10	S	damage 1/1 and same splash logic; lingering only through EtFuturum; flight differs
+item	bullet_silver	PARTIAL	bullet:9	S	damage 10/10; canon x1.5 against undead missing
+item	bullet_wolfpack	PARTIAL	bullet:8	S	ours 6 + 6x4, canon 4 + 6x8; casing ours 0, canon shell; canon buffs owner wolves within 32 (Speed, Strength II, 200 t); ours listed only with Botania
+item	bulwark_spawn_egg	MISSING	-	S	via EntityRegistry egg colours once the entity exists
+item	buzzsaw	MISSING	-	L	2000 mB, 5 slots (blade, 2 upgrades, 2 quiver), fells trees (3+ logs, max 256 logs/512 blocks, 5 per tick), shader slot; OBJ model + render as drill (BuzzsawItem)
+item	chemthrower	PARTIAL	chemthrower	M	2000 mB +2000, 10 mB/t both; scatter ours .15 gas/.05 liquid (focus -.025), canon .25/.15 (focus .025); canon adds shooter motion, recoil, multitank; ours 3 upgrade slots, canon 2
+item	circuit_board	MISSING	-	S	plain ingredient; append meta after material:16
+item	coal_coke	PRESENT	material:6	S	burn 3200 in both (IEFuelHandler / COKE_BURN_TIME)
+item	commando_spawn_egg	MISSING	-	S	via EntityRegistry egg colours once the entity exists
+item	component_electronic	MISSING	-	S	plain ingredient; append meta after material:16
+item	component_electronic_adv	MISSING	-	S	plain ingredient; append meta after material:16
+item	component_iron	PRESENT	material:11	S	plain ingredient, stack 64
+item	component_steel	PRESENT	material:12	S	plain ingredient, stack 64
+item	concrete_bucket	MISSING	-	S	fluid exists (IEContent.fluidConcrete), no bucket item registered; append from fluidContainers:9 (keep even=bottle, odd=bucket)
+item	creosote_bucket	PRESENT	fluidContainers:1	S	1000 mB, stack 1, returns bucket
+item	drill	PARTIAL	drill:0	M	2000 mB both; missing DRILL_LUBE and DRILL_FORTUNE, single-block mode toggle, melee fuel/head wear; ours upgrade slots differ and our extra block hardness limit is .8 not .4; bug: ItemDrill reads raw NBT "speed" so drillSpeed upgrade never applies
+item	drillhead_iron	PARTIAL	drillhead:1	S	2x2, level 2, speed 9, damage 6 both; durability ours 4000, canon 6000
+item	drillhead_steel	PARTIAL	drillhead:0	S	3x3, level 3, speed 10, damage 7 both; durability ours 8000, canon 10000
+item	dust_aluminum	PRESENT	metal:11	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_coke	PRESENT	metal:17	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_constantan	PRESENT	metal:15	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_copper	PRESENT	metal:10	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_electrum	PRESENT	metal:16	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_gold	PRESENT	metal:9	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_hop_graphite	PRESENT	metal:19	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_iron	PRESENT	metal:8	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_lead	PRESENT	metal:12	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_nickel	PRESENT	metal:14	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_saltpeter	MISSING	-	S	plain ingredient; append meta after material:16 (dust_wood burns 100 ticks, IEItems.java)
+item	dust_silver	PRESENT	metal:13	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_steel	MISSING	-	S	plain ingredient; append meta after metal:38
+item	dust_sulfur	MISSING	-	S	plain ingredient; append meta after material:16 (dust_wood burns 100 ticks, IEItems.java)
+item	dust_uranium	MISSING	-	S	uranium metal set (EnumMetals.URANIUM); append metas after metal:38, ore dict *Uranium
+item	dust_wood	MISSING	-	S	plain ingredient; append meta after material:16 (dust_wood burns 100 ticks, IEItems.java)
+item	earmuffs	MISSING	-	M	dyeable 0x486c94, volume multiplier 0.1 default, per-category switches, GUI-less crafting onto helmets (EarmuffsItem); see mixin SoundEngineMixin
+item	electron_tube	MISSING	-	S	plain ingredient; append meta after material:16
+item	empty_casing	PRESENT	bullet:0	S	stack 64
+item	empty_shell	PRESENT	bullet:1	S	stack 64
+item	ersatz_leather	MISSING	-	S	plain ingredient; append meta after material:16
+item	ethanol_bucket	PRESENT	fluidContainers:5	S	1000 mB, stack 1, returns bucket
+item	faraday_suit_chest	NA	-	S	leftover models with no registered item; the real items are armor_faraday_*
+item	faraday_suit_feet	NA	-	S	leftover models with no registered item; the real items are armor_faraday_*
+item	faraday_suit_head	NA	-	S	leftover models with no registered item; the real items are armor_faraday_*
+item	faraday_suit_legs	NA	-	S	leftover models with no registered item; the real items are armor_faraday_*
+item	fertilizer	MISSING	-	S	bone-meal behaviour through ItemDye.applyBonemeal + dispenser behaviour (FertilizerItem.java)
+item	fluorescent_tube	MISSING	-	M	RGB colour in NBT, dyeable, lights 35 ticks when hit or near tesla coil, placed as entity (FluorescentTubeItem/Entity)
+item	fusilier_spawn_egg	MISSING	-	S	via EntityRegistry egg colours once the entity exists
+item	glider	MISSING	-	M	216 durability, chest slot, -1 per 20 ticks (-3 above 1.5 speed), hemp fabric repair; 1.7.10 has no elytra flight: own physics in player tick, pose via model hook
+item	graphite_electrode	PARTIAL	graphiteElectrode	S	96000 damage in both; ours stack 1 and NBT graphDmg, canon stacks to 16 (GraphiteElectrodeItem)
+item	grindingdisk	MISSING	-	S	4000 durability, speed 20, damage 9, metal blocks, silk touch, wear 10 on wrong blocks
+item	gunpart_barrel	PARTIAL	material:7	M	ours is a plain part; canon RevolverpartItem carries random revolver perks (cooldown, noise, luck) in data, sold by the gunsmith and merged into the crafted revolver
+item	gunpart_drum	PARTIAL	material:8	M	ours is a plain part; canon RevolverpartItem carries random revolver perks (cooldown, noise, luck) in data, sold by the gunsmith and merged into the crafted revolver
+item	gunpart_hammer	PARTIAL	material:10	M	ours is a plain part; canon RevolverpartItem carries random revolver perks (cooldown, noise, luck) in data, sold by the gunsmith and merged into the crafted revolver
+item	hammer	PARTIAL	tool:0	S	durability 100/100; canon also has multiblock allow+forbid lists, iron repair, Efficiency/Unbreaking enchants, repairs golem-like entities
+item	hemp_fabric	PRESENT	material:4	S	plain ingredient, stack 64; ore fabricHemp
+item	hemp_fiber	PRESENT	material:3	S	plain ingredient, stack 64
+item	herbicide_bucket	MISSING	-	S	fluid missing too; bucket appended on odd metas from fluidContainers:9
+item	high_power_biodiesel_bucket	MISSING	-	S	fluid missing too; bucket appended on odd metas from fluidContainers:9
+item	hoe_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
+item	ingot_aluminum	PRESENT	metal:1	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_constantan	PRESENT	metal:5	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_electrum	PRESENT	metal:6	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_hop_graphite	PRESENT	metal:20	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_lead	PRESENT	metal:2	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_nickel	PRESENT	metal:4	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_silver	PRESENT	metal:3	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_steel	PRESENT	metal:7	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_uranium	MISSING	-	S	uranium metal set (EnumMetals.URANIUM); append metas after metal:38, ore dict *Uranium
+item	jerrycan	PARTIAL	jerrycan	S	10000 mB both; canon crafting remainder drains 1000 mB generally, ours only through jerrycanDrain
+item	light_bulb	MISSING	-	S	plain ingredient; append meta after material:16
+item	logic_circuit	MISSING	-	S	LogicCircuitBoardItem stack 1, stores one LogicCircuitInstruction + tooltip; needs circuit table and logic unit (devices)
+item	maintenance_kit	MISSING	-	M	50 uses, opens MaintenanceKit menu to change tool upgrades in the field, 1 wear per change
+item	maneuver_gear	NA	-	S	model and lang only, no Java class or registration in canon; not obtainable
+item	manual	PRESENT	tool:3	S	opens the manual; contents belong to the presentation ledger
+item	minecart_metalbarrel	MISSING	-	S	ItemMinecart variant that keeps contents, dispenser behaviour; see entity cart_*
+item	minecart_reinforcedcrate	MISSING	-	S	ItemMinecart variant that keeps contents, dispenser behaviour; see entity cart_*
+item	minecart_woodenbarrel	MISSING	-	S	ItemMinecart variant that keeps contents, dispenser behaviour; see entity cart_*
+item	minecart_woodencrate	MISSING	-	S	ItemMinecart variant that keeps contents, dispenser behaviour; see entity cart_*
+item	mold_bullet_casing	MISSING	-	S	stack 1; append metas from mold:3
+item	mold_gear	PARTIAL	mold:1	S	hidden unless a gear ore exists (IERecipes setMetaUnhidden); canon always listed
+item	mold_packing_4	MISSING	-	S	stack 1; append metas from mold:3
+item	mold_packing_9	MISSING	-	S	stack 1; append metas from mold:3
+item	mold_plate	PRESENT	mold:0	S	stack 1 in both
+item	mold_rod	PRESENT	mold:2	S	stack 1 in both
+item	mold_unpacking	MISSING	-	S	stack 1; append metas from mold:3
+item	mold_wire	MISSING	-	S	stack 1; append metas from mold:3
+item	nugget_aluminum	PRESENT	metal:23	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_constantan	PRESENT	metal:27	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_copper	PRESENT	metal:22	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_electrum	PRESENT	metal:28	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_lead	PRESENT	metal:24	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_netherite	ADAPT	-	S	no netherite in 1.7.10; register only when a mod provides ingotNetherite in the ore dictionary (EtFuturum), otherwise omit
+item	nugget_nickel	PRESENT	metal:26	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_silver	PRESENT	metal:25	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_steel	PRESENT	metal:29	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_uranium	MISSING	-	S	uranium metal set (EnumMetals.URANIUM); append metas after metal:38, ore dict *Uranium
+item	phenolic_resin_bucket	MISSING	-	S	fluid missing too; bucket appended on odd metas from fluidContainers:9
+item	pickaxe_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
+item	plantoil_bucket	PRESENT	fluidContainers:3	S	1000 mB, stack 1, returns bucket
+item	plate_aluminum	PRESENT	metal:32	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	plate_constantan	PRESENT	metal:36	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	plate_copper	PARTIAL	metal:31	S	exists but setMetaHidden in IEContent (not in creative/NEI list); canon always lists it
+item	plate_duroplast	MISSING	-	S	plain ingredient; append meta after material:16
+item	plate_electrum	PARTIAL	metal:37	S	exists but setMetaHidden in IEContent (not in creative/NEI list); canon always lists it
+item	plate_gold	MISSING	-	S	plain ingredient; append meta after metal:38
+item	plate_hop_graphite	MISSING	-	S	plain ingredient; append meta after metal:38
+item	plate_iron	PRESENT	metal:30	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	plate_lead	PRESENT	metal:33	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	plate_nickel	PARTIAL	metal:35	S	exists but setMetaHidden in IEContent (not in creative/NEI list); canon always lists it
+item	plate_silver	PARTIAL	metal:34	S	exists but setMetaHidden in IEContent (not in creative/NEI list); canon always lists it
+item	plate_steel	PRESENT	metal:38	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	plate_uranium	MISSING	-	S	uranium metal set (EnumMetals.URANIUM); append metas after metal:38, ore dict *Uranium
+item	potion_bucket	MISSING	-	S	1000 mB of potion fluid with potion in NBT (PotionBucketItem); needs potion fluid
+item	powerpack	MISSING	-	L	chest slot, 4 slots (capacitor block sets capacity, banner/shader, 2 upgrades), 256 FE/t to held and worn items (PowerpackItem); attachable to chestplates
+item	railgun	PARTIAL	railgun	M	800 FE/shot and charge time equal; ours shot speed 3 with spread, canon 20 with none; capacitors add 4000 FE in ours, canon stays at 8000; no ammo selection
+item	raw_aluminum	MISSING	-	S	raw ore drop; append metas to metal; ores must drop it (Fortune applies) instead of the block, decision belongs to the ore area
+item	raw_lead	MISSING	-	S	raw ore drop; append metas to metal; ores must drop it (Fortune applies) instead of the block, decision belongs to the ore area
+item	raw_nickel	MISSING	-	S	raw ore drop; append metas to metal; ores must drop it (Fortune applies) instead of the block, decision belongs to the ore area
+item	raw_silver	MISSING	-	S	raw ore drop; append metas to metal; ores must drop it (Fortune applies) instead of the block, decision belongs to the ore area
+item	raw_uranium	MISSING	-	S	raw ore drop; append metas to metal; ores must drop it (Fortune applies) instead of the block, decision belongs to the ore area
+item	redstone_acid_bucket	MISSING	-	S	fluid missing too; bucket appended on odd metas from fluidContainers:9
+item	revolver	PARTIAL	revolver:0	M	8 chambers, +6 magazine both; missing 15-tick cooldown, 60-tick reload cooldown, perks, scope upgrade, scroll through cylinder, mob noise (64 blocks), shader effect, own fire sounds
+item	robot_wolf	MISSING	-	M	spawns tamed wolf, 50 HP, 6 damage, no feeding, +16 HP with hammer and repair item (RobotWolfItem, wolf_variant); 1.7.10: EntityWolf subclass with own texture
+item	rockcutter	MISSING	-	S	5000 durability, speed 8, damage 9, silk touch on stone
+item	sawblade	MISSING	-	S	10000 durability, speed 8, damage 9, fells trees; also railgun ammo
+item	screwdriver	MISSING	-	S	durability like hammer class IEToolItem; second-mode configuration of blocks. Append tool:4 (tool:0-3 are fixed)
+item	seed	PRESENT	seed:0	S	hemp seed, stack 64; grass drop
+item	shader	PARTIAL	shader	M	cases revolver, chemthrower, drill, railgun, minecart, balloon; missing buzzsaw, shield, banner, item; no replication cost, no dynamic or block-scaled layers, no effect function; name is stored by display string
+item	shader_acepride	MISSING	-	S	one addShader line (overlay 8, epic, bg/primary/secondary/blade ff510053,ffffffff,ff6c6c6c,ff6c6c6c, texture 1_2)
+item	shader_ancient	MISSING	-	S	one addShader line (overlay 6, masterwork, bg/primary/secondary/blade ff9c3a2d,ff514848,fff6ae4a,ff80fcf2); masterwork, pulsing 1_6 layer, drill head layer
+item	shader_angelsthesis	PARTIAL	shader "Angel's Thesis"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_argo	PARTIAL	shader "Argo"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_astartes	MISSING	-	S	one addShader line (overlay 3, rare, bg/primary/secondary/blade ff212429,ff8e3334,ff7b7e87,ff7b7e87)
+item	shader_bag	PARTIAL	shaderBag	S	rarity in NBT; no masterwork bag
+item	shader_bag_common	PRESENT	shaderBag	S	weight 9 both, rarity in NBT
+item	shader_bag_epic	PRESENT	shaderBag	S	weight 3 both, rarity in NBT
+item	shader_bag_immersiveengineering_masterwork	MISSING	-	S	weight 1, gold; EnumHelper.addRarity
+item	shader_bag_rare	PRESENT	shaderBag	S	weight 5 both, rarity in NBT
+item	shader_bag_uncommon	PRESENT	shaderBag	S	weight 7 both, rarity in NBT
+item	shader_bipride	MISSING	-	S	one addShader line (overlay 8, epic, bg/primary/secondary/blade ff0035a9,ff9c4e97,ffd70071,ff0035a9)
+item	shader_chloris	PARTIAL	shader "Chloris"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_crescentrose	PARTIAL	shader "Crescent Rose"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_crimsonlotus	MISSING	-	S	one addShader line (overlay 3, masterwork, bg/primary/secondary/blade ffd83239,ffd83239,ff4e4f53,ff2ff177, texture whitestripe); masterwork
+item	shader_darkfire	MISSING	-	S	one addShader line (overlay 5, epic, bg/primary/secondary/blade ff1e131b,ff211633,ff330812,ff412965); greyscale fire layer
+item	shader_dominator	MISSING	-	S	one addShader line (overlay 1, uncommon, bg/primary/secondary/blade ff4c311f,ff2a2c36,ff5bfffb,ff2a2c36, texture 1_3)
+item	shader_dragonsbreath	PARTIAL	shader "Dragon's Breath"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_enbypride	MISSING	-	S	one addShader line (overlay 8, epic, bg/primary/secondary/blade ff282828,ff282828,ff9d59d2,ffffffff, texture 1_2)
+item	shader_erruption	MISSING	-	S	one addShader line (overlay 5, rare, bg/primary/secondary/blade ff2b160b,ff58432f,80bf301f,ff58432f); destroy_stage layer
+item	shader_exia	MISSING	-	S	one addShader line (overlay 8, rare, bg/primary/secondary/blade ffb2220c,ff5571d2,ffece7e1,ffc0fdc7, texture whitestripe)
+item	shader_eyas	MISSING	-	S	one addShader line (overlay 3, common, bg/primary/secondary/blade ff52534e,ff7a2a08,ff2d2d2d,fff4eeeb)
+item	shader_felix	PARTIAL	shader "Felix"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_fox	PARTIAL	shader "Fox"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_gaypride	MISSING	-	S	one addShader line (overlay 8, epic, bg/primary/secondary/blade ff5049cc,ff26ceaa,ff7bade2,00ffffff, texture whitestripe)
+item	shader_glacis	PARTIAL	shader "Glacis"	S	colours ours ff499bc2,c876d0f9,c8bdfffd,c8bdfffd canon ff499bc2,3376d0f9,33bdfffd,33bdfffd
+item	shader_harrowed	PARTIAL	shader "Harrowed"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_hawk	PARTIAL	shader "Falconmoon"	S	same colours, overlay and rarity, old name; map the NBT name to hawk
+item	shader_hollow	PARTIAL	shader "Hollow"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_ikelos	MISSING	-	S	one addShader line (overlay 2, masterwork, bg/primary/secondary/blade ff74665d,ff424348,ff424348,ff313131); masterwork, pulsing circuit layer, fractal particles
+item	shader_kindled	MISSING	-	S	one addShader line (overlay 5, epic, bg/primary/secondary/blade ff2b160b,ff3a3a3a,80bf541f,ff4f4f4f); fire layer
+item	shader_lesbianpride	MISSING	-	S	one addShader line (overlay 8, epic, bg/primary/secondary/blade ffa50062,ffd462a5,ffff9b55,ffa50062, texture 1_2)
+item	shader_locus	PARTIAL	shader "Locus"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_lususnaturae	MISSING	-	S	one addShader line (overlay 0, epic, bg/primary/secondary/blade ff141919,ff141919,ffadb4bf,ffadb4bf); needs block-scaled destroy_stage layer
+item	shader_magnum	PARTIAL	shader "Magnum"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_massfusion	PARTIAL	shader "Mass Fusion"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_matrix	PARTIAL	shader "Matrix"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_microshark	MISSING	-	S	one addShader line (overlay 8, rare, bg/primary/secondary/blade ff775054,fff7f6cf,ff936267,ff936267, texture shark)
+item	shader_milo	PARTIAL	shader "Milo"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_n7	MISSING	-	S	one addShader line (overlay 2, epic, bg/primary/secondary/blade ff13171b,ff524d4a,ffe01919,ff8a8684, texture whitestripe)
+item	shader_netherforged	MISSING	-	S	one addShader line (overlay 0, epic, bg/primary/secondary/blade ff575046,ff323c2c,80bf541f,ff4f4f4f); magma layer (own texture in 1.7.10)
+item	shader_normandy	MISSING	-	S	one addShader line (overlay 8, rare, bg/primary/secondary/blade ffffffff,ff1a1a1a,ffffffff,ffffffff, texture whitestripe)
+item	shader_omnitool	MISSING	-	S	one addShader line (overlay 2, rare, bg/primary/secondary/blade 40ff952c,30ff952c,40ff952c,20ff952c)
+item	shader_phoenix	PARTIAL	shader "Phoenix"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_qrow	PARTIAL	shader "Qrow"	S	colours ours ff6d1c11,ffd8d7d0,ff313640,ffb1a7a3 canon ff6d1c11,ffd8d7d0,ff313640,ff730008
+item	shader_radiant	PARTIAL	shader "Radiant"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_regal	PARTIAL	shader "Regal"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_rosequartz	PARTIAL	shader "Rosequartz"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_sharkface	PARTIAL	shader "Sharkface"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_sponsor	PARTIAL	shader "Sponsor"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_stormflower	PARTIAL	shader "StormFlower"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_sunstrike	PARTIAL	shader "Sunstrike"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_sutherland	MISSING	-	S	one addShader line (overlay 0, rare, bg/primary/secondary/blade ff44404f,ff6b5eae,ff702739,ff44404f, texture whitestripe)
+item	shader_taken	PARTIAL	shader "Taken"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_transpride	MISSING	-	S	one addShader line (overlay 2, epic, bg/primary/secondary/blade fff5abb9,ff5bcffa,fff5abb9,ffffffff, texture whitestripe)
+item	shader_trident	PARTIAL	shader "Trident"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_twili	PARTIAL	shader "Twili"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_usurper	PARTIAL	shader "Usurper"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_vanguard	PARTIAL	shader "Vanguard"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_vaulttec	PARTIAL	shader "Vault-Tec"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader_waaagh	MISSING	-	S	one addShader line (overlay 5, rare, bg/primary/secondary/blade ff0f0f0f,ffdea712,ffc15b09,ff2f2f2f, texture 1_7)
+item	shader_warbird	PARTIAL	shader "Warbird"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shield	MISSING	-	M	1024 durability, 2 upgrade slots, 3200 FE with flash/shock; 1.7.10 has no shield: EnumAction.block + LivingAttackEvent cancel from the front 180 degrees
+item	shovel_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
+item	skyhook	PARTIAL	skyhook	M	damage 5, 2 slots both; missing speed-limit toggle, slope/insulation/mace upgrades, air attach; motion: see entity skylineHook
+item	slag	PRESENT	material:13	S	plain ingredient, stack 64
+item	speedloader	PARTIAL	revolver:1	S	8 rounds both; ours is a revolver meta. Keep the meta, canon keeps extra-magazine offset on reload
+item	stick_aluminum	PRESENT	material:16	S	plain ingredient, stack 64
+item	stick_iron	PRESENT	material:14	S	plain ingredient, stack 64
+item	stick_netherite	ADAPT	-	S	no netherite in 1.7.10; register only when a mod provides ingotNetherite in the ore dictionary (EtFuturum), otherwise omit
+item	stick_steel	PRESENT	material:15	S	plain ingredient, stack 64
+item	stick_treated	PRESENT	material:0	S	plain ingredient, stack 64
+item	survey_tools	MISSING	-	M	300 uses, 50 tick use on surveyToolTargets, 3 samples at least 4 blocks apart give type, direction, distance (SurveyToolsItem); depends on vein worldgen
+item	sword_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
+item	toolbox	PARTIAL	toolbox	M	23 slots, same category rules; missing sneak-placement as block, right-click insertion inside inventory and content tooltip; blocked from crates in canon
+item	toolupgrade_buzzsaw_spareblades	MISSING	-	S	2 quiver slots, auto swap; append from toolupgrade:10
+item	toolupgrade_chemthrower_focus	PARTIAL	toolupgrade:7	S	ours subtracts .025, canon sets scatter to .025
+item	toolupgrade_chemthrower_multitank	MISSING	-	S	3 tanks, exclusive with capacity; append from toolupgrade:10
+item	toolupgrade_drill_capacity	PARTIAL	toolupgrade:3	S	+2000 mB both; canon also fits buzzsaw
+item	toolupgrade_drill_damage	PARTIAL	toolupgrade:2	S	stack 3 both; canon each +1 damage and +2 speed, ours damage only, speed lives in toolupgrade:1 (drillSpeed, gone from canon; keep meta as legacy)
+item	toolupgrade_drill_fortune	MISSING	-	S	Fortune III on drill; append from toolupgrade:10
+item	toolupgrade_drill_lube	MISSING	-	S	head wears with 25% chance; drill and buzzsaw; append from toolupgrade:10
+item	toolupgrade_drill_waterproof	PARTIAL	toolupgrade:0	S	same effect; slot layout differs
+item	toolupgrade_powerpack_antenna	MISSING	-	S	32 FE/t from an overhead wire, excludes tesla
+item	toolupgrade_powerpack_induction	MISSING	-	S	charges the whole inventory every 4 ticks
+item	toolupgrade_powerpack_magnet	MISSING	-	S	6 block item magnet, 8 FE per item
+item	toolupgrade_powerpack_tesla	MISSING	-	S	1024 FE discharge, excludes antenna
+item	toolupgrade_railgun_capacitors	PARTIAL	toolupgrade:9	S	speed +1 both; ours also +4000 FE, canon does not
+item	toolupgrade_railgun_scope	PARTIAL	toolupgrade:8	S	canon also fits the revolver; zoom steps equal
+item	toolupgrade_revolver_bayonet	PRESENT	toolupgrade:4	S	+6 melee both
+item	toolupgrade_revolver_electro	PARTIAL	toolupgrade:6	S	ours drains 15% per shot, canon 15% divided by pellet count
+item	toolupgrade_revolver_magazine	PRESENT	toolupgrade:5	S	+6 rounds both
+item	toolupgrade_shield_flash	MISSING	-	S	cone 9 blocks, flashed II 100 ticks, cooldown 40
+item	toolupgrade_shield_magnet	MISSING	-	S	key magnetEquip swaps the shield to hand
+item	toolupgrade_shield_shock	MISSING	-	S	destroys the projectile or 1 tesla damage below 2 blocks, cooldown 40
+item	toolupgrade_skyhook_insulation	MISSING	-	S	no shock from the ridden wire
+item	toolupgrade_skyhook_mace	MISSING	-	S	fall damage bonus 4 per block to 3, +2 per block to 8, then +1
+item	toolupgrade_skyhook_slope	MISSING	-	S	slope modifier 0.5 (faster climbing)
+item	voltmeter	PARTIAL	tool:2	S	energy read and wire link present; canon also shows redstone level on sneak and a HUD readout
+item	waterwheel_segment	PRESENT	material:1	S	plain ingredient, stack 64
+item	windmill_blade	PRESENT	material:2	S	plain ingredient, stack 64
+item	windmill_sail	PARTIAL	material:5	M	ours is the "Improved Windmill Blade" that crafts a separate advanced windmill (woodenDevice:3); canon sail is right-clicked onto a windmill, max 8 (WindmillBlockEntity.java:224). Reuse meta 5
+item	wire_aluminum	MISSING	-	S	plain ingredient, ore dict wire*; needs mold_wire; append meta after material:16
+item	wire_copper	MISSING	-	S	plain ingredient, ore dict wire*; needs mold_wire; append meta after material:16
+item	wire_electrum	MISSING	-	S	plain ingredient, ore dict wire*; needs mold_wire; append meta after material:16
+item	wire_lead	MISSING	-	S	plain ingredient, ore dict wire*; needs mold_wire; append meta after material:16
+item	wire_steel	MISSING	-	S	plain ingredient, ore dict wire*; needs mold_wire; append meta after material:16
+item	wirecoil_copper	PARTIAL	coil:0	S	rate and length equal; loss .05 vs .0125 per 16 blocks (Config cableLossRatio vs IEServerConfig.Wires); no wire shock
+item	wirecoil_copper_ins	MISSING	-	S	length 16, does not shock; append coil:6
+item	wirecoil_electrum	PARTIAL	coil:1	S	rate and length equal; loss .025 vs .003 per 16 blocks (Config cableLossRatio vs IEServerConfig.Wires); no wire shock
+item	wirecoil_electrum_ins	MISSING	-	S	length 16, does not shock; append coil:7
+item	wirecoil_redstone	MISSING	-	M	length 32, carries 16 redstone channels; append coil:5; new WireType, wire network in devices area
+item	wirecoil_steel	PARTIAL	coil:2	S	rate and length equal; loss .025 vs .0008 per 16 blocks (Config cableLossRatio vs IEServerConfig.Wires); no wire shock
+item	wirecoil_structure_rope	PRESENT	coil:3	S	length 32 both
+item	wirecoil_structure_steel	PRESENT	coil:4	S	length 32 both
+item	wirecutter	PARTIAL	tool:1	S	ours never wears; canon durability 250, enchantable, dig ability for wires
+item	wooden_grip	PRESENT	material:9	S	gunpartGrip; plain ingredient in both
+key	chemthrowerSwitch	MISSING	-	S	unbound by default; switches multitank
+key	magnetEquip	MISSING	-	S	default S (with sneak); ClientRegistry.registerKeyBinding + packet
+key	railgunZoom	PARTIAL	ClientEventHandler.java	S	zoom works by sneaking, not by a key; canon default middle mouse
+menu	CartCrate	MISSING	-	S	27 slots, crate GUI bound to the cart entity
+menu	MaintenanceKit	MISSING	-	S	tool slot + its upgrade slots; reuse the workbench container logic
+menu	Revolver	PARTIAL	ContainerRevolver / GuiRevolver	S	one cylinder; canon also shows a second revolver held in the other hand (no off-hand in 1.7.10, optional)
+menu	Toolbox	PRESENT	ContainerToolbox / GuiToolbox	S	23 slots, same layout
+mixin	AbstractArrowAccess	ADAPT	-	S	piercing of railgun/sawblade shots; implement in EntityIEProjectile
+mixin	AbstractBlockStateMixin	ADAPT	-	M	gameplay: wires shock entities inside the block. LivingUpdateEvent testing the wire blocks at the bounding box; no mixin
+mixin	AdvancementToastAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	BETypeAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	BaseContainerBEAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	BipedModelMixin	ADAPT	-	S	visual: arm poses for chemthrower, railgun, drill, glider. UniMixins on ModelBiped.setRotationAngles, or RenderPlayerEvent with aimedBow
+mixin	BreezeDeflectionMixin	NA	-	S	no Breeze in 1.7.10
+mixin	ChatComponentAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	CompiledSectionAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	ConcretePowderBlockAccess	ADAPT	-	S	chemthrower water hardens powder; only with EtFuturum concrete powder
+mixin	ContainerAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	CraftingContainerAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	CropBlockAccess	ADAPT	-	S	cloche crop rendering only (ClocheRenderFunctions.java); no hook needed
+mixin	DamageSourcesAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	DataStorageAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	ExplosionAccess	NA	-	S	declared but unused in canon code
+mixin	FlowingFluidAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	FontResourceManagerAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	FurnaceTEAccess	ADAPT	-	S	external heater writes TileEntityFurnace burn/cook times, public in 1.7.10
+mixin	GuiSubtitleOverlayAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	HeroGiftsTaskAccess	NA	-	S	no Hero of the Village in 1.7.10
+mixin	ItemEntityAccess	ADAPT	-	S	item age for vertical conveyors and chutes: EntityItem.age is public in 1.7.10
+mixin	ItemModelGeneratorsAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	MinecartRendererAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	MinecartRendererMixin	PRESENT	EntityPropertiesShaderCart.java, MessageMinecartShaderSync.java	S	shader on minecarts already drawn without a mixin
+mixin	MinecraftAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	PaletteAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	ParticleManagerAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	PlayerControllerAccess	ADAPT	-	S	block break overlay of the multi-block drill (RenderUtils.java): access transformer on PlayerControllerMP.curBlockDamageMP
+mixin	PotionBrewingAccess	ADAPT	-	S	mixer potion recipes; use PotionHelper / ItemPotion
+mixin	PotionMixAccess	NA	-	S	declared but unused in canon code
+mixin	RenderTypeAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	ServerPlayNetHandlerAccess	ADAPT	-	S	skyhook/glider must not be kicked for flying: access transformer on NetHandlerPlayServer.floatingTickCount
+mixin	ServerWorldMixin	ADAPT	-	M	gameplay: placing a block cuts the wire. IWorldAccess.markBlockForUpdate listener or PlaceEvent; no mixin
+mixin	ShapedPatternAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	ShapedRecipeAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	SimpleModelAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	SoundEngineMixin	ADAPT	-	S	gameplay: earmuffs. PlaySoundEvent17 for new sounds; ticking sounds and live changes need UniMixins on SoundManager volume
+mixin	TNTEntityAccess	ADAPT	-	S	sets the igniter; own entity class for the gunpowder barrel, no hook
+mixin	TemplateAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	TemplateMixin	NA	-	S	structure templates with wires; no template engine in 1.7.10
+mixin	TemplatePoolAccess	ADAPT	VillageEngineersHouse.java	L	engineer houses in villages: IVillageCreationHandler; canon has 5 professions x 5 biomes, ours one house and one villager (id 512). Trades: Villages.java
+mixin	TrimModelDataAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	WallMixin	ADAPT	-	S	visual: walls connect to IE windows. UniMixins on BlockWall.canConnectWallTo; only after windows exist
+mixin	WaterwheelBoundsMixin	ADAPT	-	S	gameplay, minor: water cannot flow under the wheel. Needs UniMixins on BlockDynamicLiquid, or skip
+mixin	WorldRendererAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+shadercase	ShaderCase	PARTIAL	api/shader/ShaderCase.java	M	int[] colours per pass; canon ShaderLayer list with texture bounds, cutout bounds and dynamic colour
+shadercase	ShaderCaseBalloon	PARTIAL	api/shader/ShaderCaseBalloon.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
+shadercase	ShaderCaseBanner	MISSING	-	S	with the shader banner block
+shadercase	ShaderCaseBuzzsaw	MISSING	-	S	with the buzzsaw
+shadercase	ShaderCaseChemthrower	PARTIAL	api/shader/ShaderCaseChemthrower.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
+shadercase	ShaderCaseDrill	PARTIAL	api/shader/ShaderCaseDrill.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
+shadercase	ShaderCaseItem	PARTIAL	ItemShader.java	S	3 tinted layers drawn by the item itself, not by a case
+shadercase	ShaderCaseMinecart	PARTIAL	api/shader/ShaderCaseMinecart.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
+shadercase	ShaderCaseRailgun	PARTIAL	api/shader/ShaderCaseRailgun.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
+shadercase	ShaderCaseRevolver	PARTIAL	api/shader/ShaderCaseRevolver.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
+shadercase	ShaderCaseShield	MISSING	-	S	with the shield

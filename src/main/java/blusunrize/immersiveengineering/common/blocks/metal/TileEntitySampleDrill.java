@@ -85,12 +85,14 @@ public class TileEntitySampleDrill extends TileEntityIEBase implements IEnergyRe
 	{
 		nbt.setInteger("pos", pos);
 		nbt.setInteger("process", process);
+		energyStorage.writeToNBT(nbt);
 	}
 	@Override
 	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
 	{
 		pos = nbt.getInteger("pos");
 		process = nbt.getInteger("process");
+		energyStorage.readFromNBT(nbt);
 	}
 
 	@SideOnly(Side.CLIENT)
@@ -149,4 +151,4 @@ public class TileEntitySampleDrill extends TileEntityIEBase implements IEnergyRe
 		return energyStorage.getMaxEnergyStored();
 	}
 
-}
+}

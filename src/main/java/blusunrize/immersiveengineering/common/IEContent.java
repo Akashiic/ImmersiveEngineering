@@ -742,7 +742,7 @@ public class IEContent
 			@Override
 			public ItemStack[] getOutput(ItemStack seed, ItemStack soil, TileEntity tile)
 			{
-				return new ItemStack[]{new ItemStack(itemMaterial, 4, 4), new ItemStack(itemSeeds, 2)};
+				return new ItemStack[]{new ItemStack(itemMaterial, 4, 3), new ItemStack(itemSeeds, 2)};
 			}
 
 			@Override

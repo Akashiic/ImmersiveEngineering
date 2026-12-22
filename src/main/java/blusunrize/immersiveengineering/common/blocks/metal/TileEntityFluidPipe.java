@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+import blusunrize.immersiveengineering.api.DimensionChunkCoordinates;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.IColouredTile;
@@ -51,8 +52,9 @@ public class TileEntityFluidPipe extends TileEntityIEBase implements IFluidHandl
 
 	public static Set<DirectionalFluidOutput> getConnectedFluidHandlers(ChunkCoordinates node, World world)
 	{
-		if(indirectConnections.containsKey(node))
-			return indirectConnections.get(node);
+		ChunkCoordinates cacheKey = new DimensionChunkCoordinates(world.provider.dimensionId, node);
+		if(indirectConnections.containsKey(cacheKey))
+			return indirectConnections.get(cacheKey);
 
 		ArrayList<ChunkCoordinates> openList = new ArrayList();
 		ArrayList<ChunkCoordinates> closedList = new ArrayList();
@@ -98,10 +100,10 @@ public class TileEntityFluidPipe extends TileEntityIEBase implements IFluidHandl
 		}
 		if(FMLCommonHandler.instance().getEffectiveSide() == Side.SERVER)
 		{
-			if(!indirectConnections.containsKey(node))
+			if(!indirectConnections.containsKey(cacheKey))
 			{
-				indirectConnections.put(node, newSetFromMap(new ConcurrentHashMap<DirectionalFluidOutput, Boolean>()));
-				indirectConnections.get(node).addAll(fluidHandlers);
+				indirectConnections.put(cacheKey, newSetFromMap(new ConcurrentHashMap<DirectionalFluidOutput, Boolean>()));
+				indirectConnections.get(cacheKey).addAll(fluidHandlers);
 			}
 		}
 		return fluidHandlers;
@@ -334,4 +336,4 @@ public class TileEntityFluidPipe extends TileEntityIEBase implements IFluidHandl
 		}
 		return false;
 	}
-}
+}

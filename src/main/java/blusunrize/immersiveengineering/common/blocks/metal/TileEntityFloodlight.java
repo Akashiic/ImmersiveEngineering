@@ -225,7 +225,7 @@ public class TileEntityFloodlight extends TileEntityImmersiveConnectable
 	{
 		super.readCustomNBT(nbt, descPacket);
 		active = nbt.getBoolean("active");
-		energyStorage = nbt.getInteger("energy");
+		energyStorage = nbt.getInteger("energyStorage");
 		facing = nbt.getInteger("facing");
 		side = nbt.getInteger("side");
 		rotY = nbt.getFloat("rotY");
@@ -378,4 +378,4 @@ public class TileEntityFloodlight extends TileEntityImmersiveConnectable
 	{
 		return computerTurnCooldown<=0||!active;
 	}
-}
+}

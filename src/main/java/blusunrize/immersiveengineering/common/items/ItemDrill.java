@@ -312,14 +312,14 @@ public class ItemDrill extends ItemUpgradeableTool implements IShaderEquipableIt
 	public float func_150893_a(ItemStack stack, Block block)
 	{
 		ItemStack head = getHead(stack);
-		return isEffective(block.getMaterial())&&head!=null&&!isDrillBroken(stack) ? ((IDrillHead)head.getItem()).getMiningSpeed(head)+ItemNBTHelper.getInt(stack, "speed") : 1.0F;
+		return isEffective(block.getMaterial())&&head!=null&&!isDrillBroken(stack) ? ((IDrillHead)head.getItem()).getMiningSpeed(head)+this.getUpgrades(stack).getInteger("speed") : 1.0F;
 	}
 	@Override
 	public float getDigSpeed(ItemStack stack, Block block, int meta)
 	{
 		ItemStack head = getHead(stack);
 		if(ForgeHooks.isToolEffective(stack, block, meta) && head!=null && !isDrillBroken(stack))
-			return ((IDrillHead)head.getItem()).getMiningSpeed(head)+ItemNBTHelper.getInt(stack, "speed");
+			return ((IDrillHead)head.getItem()).getMiningSpeed(head)+this.getUpgrades(stack).getInteger("speed");
 		return super.getDigSpeed(stack, block, meta);
 	}
 	public boolean canBreakExtraBlock(World world, Block block, int x, int y, int z, int meta, EntityPlayer player, ItemStack drill, ItemStack head, boolean inWorld)
@@ -476,4 +476,4 @@ public class ItemDrill extends ItemUpgradeableTool implements IShaderEquipableIt
 	{
 		return true;
 	}
-}
+}

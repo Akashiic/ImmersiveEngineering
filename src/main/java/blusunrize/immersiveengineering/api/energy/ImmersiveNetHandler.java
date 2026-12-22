@@ -20,6 +20,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.api.DimensionChunkCoordinates;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.DimensionBlockPos;
 import blusunrize.immersiveengineering.api.TargetingInfo;
@@ -341,8 +342,9 @@ public class ImmersiveNetHandler
 	 */
 	public Set<AbstractConnection> getIndirectEnergyConnections(ChunkCoordinates node, World world)
 	{
-		if(indirectConnections.containsKey(node))
-			return indirectConnections.get(node);
+		ChunkCoordinates cacheKey = new DimensionChunkCoordinates(world.provider.dimensionId, node);
+		if(indirectConnections.containsKey(cacheKey))
+			return indirectConnections.get(cacheKey);
 
 		List<IImmersiveConnectable> openList = new ArrayList<IImmersiveConnectable>();
 		Set<AbstractConnection> closedList = newSetFromMap(new ConcurrentHashMap<AbstractConnection, Boolean>());
@@ -429,9 +431,9 @@ public class ImmersiveNetHandler
 		}
 		if(FMLCommonHandler.instance().getEffectiveSide() == Side.SERVER)
 		{
-			if(!indirectConnections.containsKey(node))
-				indirectConnections.put(node, newSetFromMap(new ConcurrentHashMap<AbstractConnection, Boolean>()));
-			indirectConnections.get(node).addAll(closedList);
+			if(!indirectConnections.containsKey(cacheKey))
+				indirectConnections.put(cacheKey, newSetFromMap(new ConcurrentHashMap<AbstractConnection, Boolean>()));
+			indirectConnections.get(cacheKey).addAll(closedList);
 		}
 		return closedList;
 	}
@@ -567,4 +569,4 @@ public class ImmersiveNetHandler
 			return Math.min(f,1);
 		}
 	}
-}
+}

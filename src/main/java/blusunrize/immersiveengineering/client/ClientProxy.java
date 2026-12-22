@@ -2,6 +2,7 @@ package blusunrize.immersiveengineering.client;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -196,6 +197,7 @@ import net.minecraft.client.particle.EntityReddustFX;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.texture.TextureMap;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
@@ -660,52 +662,46 @@ public class ClientProxy extends CommonProxy
 		return null;
 	}
 
+	/** Playing machine loops, one per tile and sound name. */
 	HashMap<String, IESound> soundMap = new HashMap<String, IESound>();
+	private static String tileSoundKey(String soundName, TileEntity tile)
+	{
+		return soundName+"@"+tile.xCoord+","+tile.yCoord+","+tile.zCoord;
+	}
 	@Override
 	public void handleTileSound(String soundName, TileEntity tile, boolean tileActive, float volume, float pitch)
 	{
-		IESound sound = soundMap.get(soundName);
+		EntityLivingBase viewer = ClientUtils.mc().renderViewEntity;
+		//Vanilla attenuates positioned sounds to silence at this distance; past it the loop would only hold a sound channel
+		double range = 16*Math.max(volume, 1);
+		if(!tileActive || viewer==null || viewer.getDistanceSq(tile.xCoord+.5, tile.yCoord+.5, tile.zCoord+.5)>range*range)
+		{
+			stopTileSound(soundName, tile);
+			return;
+		}
+		String key = tileSoundKey(soundName, tile);
+		IESound sound = soundMap.get(key);
 		if(sound!=null)
 		{
-			if(sound.getXPosF()==tile.xCoord && sound.getYPosF()==tile.yCoord && sound.getZPosF()==tile.zCoord)
-			{
-				if(!tileActive)
-				{
-					sound.donePlaying = true;
-					sound.volume = 0;
-					ClientUtils.mc().getSoundHandler().stopSound(sound);
-					soundMap.remove(soundName);
-				}
-			}
-			else if(tileActive)
-			{
-				double dx = (sound.getXPosF()-ClientUtils.mc().renderViewEntity.posX)*(sound.getXPosF()-ClientUtils.mc().renderViewEntity.posX);
-				double dy = (sound.getYPosF()-ClientUtils.mc().renderViewEntity.posY)*(sound.getYPosF()-ClientUtils.mc().renderViewEntity.posY);
-				double dz = (sound.getZPosF()-ClientUtils.mc().renderViewEntity.posZ)*(sound.getZPosF()-ClientUtils.mc().renderViewEntity.posZ);
-				double dx1 = (tile.xCoord-ClientUtils.mc().renderViewEntity.posX)*(tile.xCoord-ClientUtils.mc().renderViewEntity.posX);
-				double dy1 = (tile.yCoord-ClientUtils.mc().renderViewEntity.posY)*(tile.yCoord-ClientUtils.mc().renderViewEntity.posY);
-				double dz1 = (tile.zCoord-ClientUtils.mc().renderViewEntity.posZ)*(tile.zCoord-ClientUtils.mc().renderViewEntity.posZ);
-				if((dx1+dy1+dz1)<(dx+dy+dz))
-				{
-					sound.setPos(tile.xCoord, tile.yCoord, tile.zCoord);
-					soundMap.put(soundName, sound);
-				}
-			}
+			//The engine drops loops on world change, resource reload or when out of channels; retry those once per second
+			boolean recheck = tile.getWorldObj().getTotalWorldTime()%20==0;
+			if(!sound.isDonePlaying() && (!recheck || ClientUtils.mc().getSoundHandler().isSoundPlaying(sound)))
+				return;
 		}
-		else if(tileActive)
-		{
-			sound = ClientUtils.generatePositionedIESound("immersiveengineering:"+soundName, volume, pitch, true, 0, tile.xCoord, tile.yCoord, tile.zCoord);
-			soundMap.put(soundName, sound);
-		}
+		Iterator<IESound> it = soundMap.values().iterator();
+		while(it.hasNext())
+			if(it.next().isDonePlaying())
+				it.remove();
+		soundMap.put(key, ClientUtils.generatePositionedIESound("immersiveengineering:"+soundName, volume, pitch, true, 0, tile.xCoord, tile.yCoord, tile.zCoord));
 	}
 	@Override
 	public void stopTileSound(String soundName, TileEntity tile)
 	{
-		IESound sound = soundMap.get(soundName);
-		if(sound!=null && sound.getXPosF()==tile.xCoord && sound.getYPosF()==tile.yCoord && sound.getZPosF()==tile.zCoord)
+		IESound sound = soundMap.remove(tileSoundKey(soundName, tile));
+		if(sound!=null)
 		{
+			sound.donePlaying = true;
 			ClientUtils.mc().getSoundHandler().stopSound(sound);
-			sound = null;
 		}
 	}
 	@Override
@@ -874,4 +870,4 @@ public class ClientProxy extends CommonProxy
 	{
 		return Minecraft.getMinecraft().func_152347_ac().fillProfileProperties(new GameProfile(UUID.fromString(uuid.replaceAll("(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})", "$1-$2-$3-$4-$5")), null), false).getName();
 	}
-}
+}

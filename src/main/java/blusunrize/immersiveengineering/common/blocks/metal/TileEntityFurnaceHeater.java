@@ -99,7 +99,7 @@ public class TileEntityFurnaceHeater extends TileEntityIEBase implements IEnergy
 		energyStorage.readFromNBT(nbt);
 		sockets = nbt.getIntArray("sockets");
 		if(sockets.length<6)
-			sockets = new int[0];
+			sockets = new int[6];
 		active = nbt.getBoolean("active");
 	}
 	@Override

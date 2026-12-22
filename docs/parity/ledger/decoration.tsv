@@ -1,0 +1,306 @@
+banner	bevels	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/bevels.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	hammer	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/hammer.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	hammer_grip	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/hammer_grip.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	hammer_head	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/hammer_head.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	ornate	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/ornate.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	screwdriver	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/screwdriver.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	screwdriver_grip	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/screwdriver_grip.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	screwdriver_head	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/screwdriver_head.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	treated_wood	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/treated_wood.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning_cat	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_cat.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning_cold	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_cold.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning_ear_defenders	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_ear_defenders.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning_electric	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_electric.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning_falling	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_falling.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning_fire	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_fire.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning_hot	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_hot.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning_magnet	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_magnet.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning_sound	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_sound.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning_turret	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_turret.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	warning_warden	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_warden.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	windmill	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/windmill.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	wirecutter	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wirecutter.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	wirecutter_grip	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wirecutter_grip.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	wirecutter_head	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wirecutter_head.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	wolf	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wolf.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	wolf_l	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wolf_l.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	wolf_r	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wolf_r.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+block	alloybrick	PARTIAL	stoneDecoration2:0	S	hardness/resistance ours 2/12, canon 2/8; texture pixel-identical; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	alu_catwalk	MISSING	-	M	3/15, as treated_catwalk plus 16 dye colours; 16 dyes x 16 railings needs a TE
+block	alu_catwalk_stairs	MISSING	-	M	3/15, as treated_catwalk_stairs plus 16 dye colours; needs a TE
+block	alu_fence	PARTIAL	metalDecoration:12	S	ours 3/9, canon 3/15; same storage texture, fenceAluminum oredict; canConnectFenceTo returns true for every metalDecoration meta (lantern, wallmount, scaffolding), canon only fences, gates and solid faces
+block	alu_fence_gate	MISSING	-	S	3/15, vanilla gate shape, copper door sounds; own block (facing+open)
+block	alu_post	MISSING	-	M	3/15, 4 high with hammer arms, climbable; same logic as treated_post, metal variant of TileEntityWoodenPost needed
+block	alu_scaffolding_grate_top	MISSING	-	S	3/15; third top texture, no free metalDecoration meta
+block	alu_scaffolding_standard	PARTIAL	metalDecoration:13	S	ours 3/9, canon 3/15; textures pixel-identical, climbable, 1/16 inset collision; canon gives flat full faces when used from above; no oredict
+block	alu_scaffolding_wooden_top	PARTIAL	metalDecoration:14	S	ours 3/9, canon 3/15; textures pixel-identical, climbable, 1/16 inset collision; canon gives flat full faces when used from above; no oredict
+block	alu_slope	PARTIAL	metalDecoration:15	M	ours 3/9, canon 3/15; render slope computed from neighbours, capped at 8 each way, canon unlimited (totalLength/slopePosition in BE); ours collision and selection are a full cube, canon two boxes following the slope
+block	alu_wallmount	MISSING	-	S	3/15; TileEntityWallmountMetal reusable, but metalDecoration has no free meta
+block	alu_window	MISSING	-	S	3/15, 2.5/16 thick pane on 3 axes, 6 facings, window_thin model, storage texture frame
+block	aluminum_hanging_sign	ADAPT	-	M	3/3; hanging signs do not exist in 1.7.10; port as own block + TESR on the sign tile, one-sided text
+block	aluminum_sign	MISSING	-	S	3/3, no collision, editable text, 16 rotations; 1.7.10 text is one-sided, no dye/glow/wax
+block	aluminum_wall_hanging_sign	ADAPT	-	M	3/3; hanging signs do not exist in 1.7.10; wall half, drops the hanging sign item
+block	aluminum_wall_sign	MISSING	-	S	3/3, wall half of the sign, 4 facings, drops the sign item
+block	basic_engineering	MISSING	-	S	2/5, cube, axe; do not put in treatedWood, its wildcard oredict would make it plankTreatedWood
+block	blastbrick	PARTIAL	stoneDecoration:2	S	hardness/resistance ours 2/12, canon 2/8; texture pixel-identical; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	blastbrick_reinforced	PARTIAL	stoneDecoration:6	S	hardness/resistance ours 2/12, canon 2.5/12; texture pixel-identical; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	cagelamp	MISSING	-	M	3/15, 6 facings, light 0-15 (default 14) when redstone active, screwdriver changes level, sneak inverts; cagelamp.obj; needs a TE
+block	clinker_brick	MISSING	-	S	2/8, cube, 8 random variants
+block	clinker_brick_quoin	MISSING	-	S	2/8, full cube, 4 horizontal facings, overlay textures over 8 random clinker variants
+block	clinker_brick_sill	MISSING	-	S	2/8, full cube, 2 facings (up/down) from clicked half; side_up/side_down/top textures
+block	coil_hv	PARTIAL	storage:10	S	ours 4/3 vertical only, canon 3/15 and rotates on 3 axes; textures pixel-identical; ours needs iron pickaxe, canon any pickaxe; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	coil_lv	PARTIAL	storage:8	S	ours 4/3 vertical only, canon 3/15 and rotates on 3 axes; top and side are old art; ours needs iron pickaxe, canon any pickaxe; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	coil_mv	PARTIAL	storage:9	S	ours 4/3 vertical only, canon 3/15 and rotates on 3 axes; textures pixel-identical; ours needs iron pickaxe, canon any pickaxe; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	coke	PARTIAL	stoneDecoration:3	S	hardness/resistance ours 2/12, canon 5/6; texture pixel-identical; blockFuelCoke oredict present; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	cokebrick	PARTIAL	stoneDecoration:1	S	hardness/resistance ours 2/12, canon 2/8; texture pixel-identical; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	concrete	PARTIAL	stoneDecoration:4	S	hardness/resistance ours 2/12, canon 2/10; canon picks 1 of 8 random texture variants per position, ours one texture (2% off variant 0); mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	concrete_brick	MISSING	-	S	1.75/10, cube, 8 random variants
+block	concrete_brick_cracked	MISSING	-	S	1.75/10, cube
+block	concrete_chiseled	MISSING	-	S	2/10, cube
+block	concrete_leaded	MISSING	-	S	2/100, cube; in tag teleport_blocking, which canon only declares (IETags) for other mods, no behaviour in IE itself
+block	concrete_pillar	MISSING	-	S	2/10, 3-axis pillar, separate end texture
+block	concrete_quarter	MISSING	-	S	2/20, no tool needed, box height 4/16
+block	concrete_reinforced	MISSING	-	S	20/1200, cube, wither_immune (canEntityDestroy)
+block	concrete_reinforced_tile	MISSING	-	S	20/1200, cube, wither_immune (canEntityDestroy)
+block	concrete_sheet	MISSING	-	S	2/20, no tool needed, box height 1/16
+block	concrete_sprayed	MISSING	-	S	0.2/1, no drops, no tool needed, OBJ sprayed_concrete.obj, non-occluding
+block	concrete_three_quarter	MISSING	-	S	2/20, no tool needed, box height 12/16
+block	concrete_tile	PARTIAL	stoneDecoration:5	S	hardness/resistance ours 2/12, canon 2/10; canon picks 1 of 8 random texture variants per position, ours one texture (2% off variant 0); mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	cushion	MISSING	-	S	0.8/0.8, wool, cube, cancels fall damage; free slot clothDevice:1
+block	deepslate_ore_aluminum	ADAPT	-	S	no deepslate in 1.7.10; 4.5/3, drops raw_aluminum. Register the block with canon art and hook Et Futurum DeepslateOreRegistry.addOre when present, never generate otherwise
+block	deepslate_ore_lead	ADAPT	-	S	no deepslate in 1.7.10; 4.5/3, drops raw_lead. Register the block with canon art and hook Et Futurum DeepslateOreRegistry.addOre when present, never generate otherwise
+block	deepslate_ore_nickel	ADAPT	-	S	no deepslate in 1.7.10; 4.5/3, drops raw_nickel. Register the block with canon art and hook Et Futurum DeepslateOreRegistry.addOre when present, never generate otherwise
+block	deepslate_ore_silver	ADAPT	-	S	no deepslate in 1.7.10; 4.5/3, drops raw_silver. Register the block with canon art and hook Et Futurum DeepslateOreRegistry.addOre when present, never generate otherwise
+block	deepslate_ore_uranium	ADAPT	-	S	no deepslate in 1.7.10; 4.5/3, drops raw_uranium. Register the block with canon art and hook Et Futurum DeepslateOreRegistry.addOre when present, never generate otherwise
+block	duroplast	MISSING	-	S	0.5/0.5, translucent
+block	fiberboard	MISSING	-	S	1.25/1, cube, axe; do not put in treatedWood, its wildcard oredict would make it plankTreatedWood
+block	generator	PARTIAL	metalDecoration:6	S	ours 3/9, canon 3/15; texture pixel-identical; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	grit_sand	MISSING	-	S	0.6/0.6, falling, 8 random variants; same class and random tick as slag_gravel
+block	gunpowder_barrel	MISSING	-	M	2/0, TNT behaviour, primes GunpowderBarrelEntity with power argument 8 (entity row is in the equipment ledger), chain-reaction fuse, flammability 100, bottom/top/side and festive textures
+block	heavy_engineering	PARTIAL	metalDecoration:5	S	ours 3/9, canon 3/15; texture pixel-identical; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	hemp	PARTIAL	hemp:0-5	S	textures pixel-identical, same selection heights; canon grows at light>=9 rolling 1/(25/speed+1), ours light>=12 and 50/speed; canon drops a seed at every stage plus fibre 3+F at 4/8 (age 4) and extra 3+F at 5/8 (upper half), ours nothing below meta 4 and 3+F at 5/8 or 6/8
+block	hempcrete	PARTIAL	stoneDecoration:0	S	hardness/resistance ours 2/12, canon 2/10; canon picks 1 of 8 random texture variants per position, ours one texture (2% off variant 0); mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	hempcrete_brick	MISSING	-	S	1.75/10, cube, 8 random variants
+block	hempcrete_brick_cracked	MISSING	-	S	1.75/10, cube
+block	hempcrete_chiseled	MISSING	-	S	2/10, cube
+block	hempcrete_pillar	MISSING	-	S	2/10, 3-axis pillar, separate end texture
+block	insulating_glass	PARTIAL	stoneDevice:4	S	ours 2/12, canon 0.5/0.5; texture pixel-identical, translucent; shares a block with formed coke oven/blast furnace metas, so hardness must become per-meta
+block	lantern	PARTIAL	metalDecoration:2	S	ours 3/9, canon 3/15; texture and shape near canon (side bounds start at y 0, canon 1/16); light fixed 15, canon default 14 and screwdriver cycles 0-15; canon drops without a tool
+block	light_engineering	PARTIAL	metalDecoration:7	S	ours 3/9, canon 3/15; texture pixel-identical; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	metal_ladder_alu	MISSING	-	S	3/15, caged ladder without support, 4 facings x open/closed (hammer+sneak), frame collision
+block	metal_ladder_none	MISSING	-	S	3/15, ladder needing wall support, 4 facings
+block	metal_ladder_steel	MISSING	-	S	3/15, caged ladder without support, 4 facings x open/closed (hammer+sneak), frame collision
+block	ore_aluminum	PARTIAL	ore:1	S	hardness/resistance 3/3 and harvest level (stone) match; drops itself, canon drops raw_aluminum (fortune ore_drops, silk touch=block); texture ore_Aluminum.png is old art, 98-99% of pixels differ
+block	ore_lead	PARTIAL	ore:2	S	hardness/resistance 3/3 and harvest level (iron) match; drops itself, canon drops raw_lead (fortune ore_drops, silk touch=block); texture ore_Lead.png is old art, 98-99% of pixels differ
+block	ore_nickel	PARTIAL	ore:4	S	hardness/resistance 3/3 and harvest level (iron) match; drops itself, canon drops raw_nickel (fortune ore_drops, silk touch=block); texture ore_Nickel.png is old art, 98-99% of pixels differ
+block	ore_silver	PARTIAL	ore:3	S	hardness/resistance 3/3 and harvest level (iron) match; drops itself, canon drops raw_silver (fortune ore_drops, silk touch=block); texture ore_Silver.png is old art, 98-99% of pixels differ
+block	ore_uranium	MISSING	-	S	3/3, iron pickaxe, drops raw_uranium; free slot ore:5; oredict oreUranium
+block	potted_hemp	MISSING	-	S	0/0, flower pot shape, hemp/potted.png, drops pot + hemp seed; BlockFlowerPot whitelist is hardcoded, needs own block
+block	radiator	PARTIAL	metalDecoration:4	S	ours 3/9, canon 3/15; texture pixel-identical; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	raw_block_aluminum	MISSING	-	S	5/6, stone pickaxe, cube, tag storage_blocks/raw_aluminum = oredict blockRawAluminum; needs the raw_aluminum item
+block	raw_block_lead	MISSING	-	S	5/6, iron pickaxe, cube, tag storage_blocks/raw_lead = oredict blockRawLead; needs the raw_lead item
+block	raw_block_nickel	MISSING	-	S	5/6, iron pickaxe, cube, tag storage_blocks/raw_nickel = oredict blockRawNickel; needs the raw_nickel item
+block	raw_block_silver	MISSING	-	S	5/6, iron pickaxe, cube, tag storage_blocks/raw_silver = oredict blockRawSilver; needs the raw_silver item
+block	raw_block_uranium	MISSING	-	S	5/6, iron pickaxe, cube, tag storage_blocks/raw_uranium = oredict blockRawUranium; needs the raw_uranium item
+block	reinforced_window	MISSING	-	S	20/1200, wither_immune, window_thick model with panzerglass; frame uses vanilla netherite texture, which 1.7.10 lacks and Mojang assets should not be bundled
+block	resonanz_engineering	MISSING	-	S	3/15, cube, animated texture (frametime 10, interpolated; 1.7.10 mcmeta cannot interpolate); free metalDecoration2 meta
+block	rs_engineering	PARTIAL	metalDecoration2:3	S	ours 3/9, canon 3/15; texture pixel-identical; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	sawdust	MISSING	-	S	0.5, 9 layers = metas 0-8, first layer no collision, passable, needs solid face or full layer below, flammability 60/60, drops one per layer
+block	shader_banner	ADAPT	-	M	1.0, no collision, drops a white banner; 1.7.10 has no banners; own banner block/TESR taking IE shaders, or Et Futurum banner when present
+block	shader_banner_wall	ADAPT	-	M	1.0, no collision, drops a white banner; 1.7.10 has no banners; own banner block/TESR taking IE shaders, or Et Futurum banner when present
+block	sheetmetal_aluminum	PARTIAL	metalDecoration2:0	S	ours 3/9, canon 2/2 with no tool needed for drops; texture pixel-identical; no oredict (canon tag sheetmetals/aluminum); mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	sheetmetal_colored_black	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_blue	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_brown	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_cyan	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_gray	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_green	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_light_blue	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_light_gray	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_lime	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_magenta	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_orange	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_pink	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_purple	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_red	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_white	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_yellow	MISSING	-	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_constantan	MISSING	-	S	2/2, no tool needed, cube; oredict blockSheetmetalConstantan for tag sheetmetals/constantan; fits free metalDecoration2 metas
+block	sheetmetal_copper	MISSING	-	S	2/2, no tool needed, cube; oredict blockSheetmetalCopper for tag sheetmetals/copper; fits free metalDecoration2 metas
+block	sheetmetal_electrum	MISSING	-	S	2/2, no tool needed, cube; oredict blockSheetmetalElectrum for tag sheetmetals/electrum; fits free metalDecoration2 metas
+block	sheetmetal_gold	MISSING	-	S	2/2, no tool needed, cube; oredict blockSheetmetalGold for tag sheetmetals/gold; fits free metalDecoration2 metas
+block	sheetmetal_iron	PARTIAL	metalDecoration:10	S	ours 3/9, canon 2/2 with no tool needed for drops; texture pixel-identical; no oredict (canon tag sheetmetals/iron); mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	sheetmetal_lead	PARTIAL	metalDecoration2:1	S	ours 3/9, canon 2/2 with no tool needed for drops; old art, 100% of pixels differ; no oredict (canon tag sheetmetals/lead); mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	sheetmetal_nickel	MISSING	-	S	2/2, no tool needed, cube; oredict blockSheetmetalNickel for tag sheetmetals/nickel; fits free metalDecoration2 metas
+block	sheetmetal_silver	MISSING	-	S	2/2, no tool needed, cube; oredict blockSheetmetalSilver for tag sheetmetals/silver; fits free metalDecoration2 metas
+block	sheetmetal_steel	PARTIAL	metalDecoration2:2	S	ours 3/9, canon 2/2 with no tool needed for drops; texture pixel-identical; no oredict (canon tag sheetmetals/steel); mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	sheetmetal_uranium	MISSING	-	S	2/2, no tool needed, cube; oredict blockSheetmetalUranium for tag sheetmetals/uranium; fits free metalDecoration2 metas
+block	slab_alloybrick	MISSING	-	S	2/8; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_alu_scaffolding_grate_top	MISSING	-	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_alu_scaffolding_standard	MISSING	-	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_alu_scaffolding_wooden_top	MISSING	-	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_blastbrick	MISSING	-	S	2/8; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_blastbrick_reinforced	MISSING	-	S	2.5/12; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_clinker_brick	MISSING	-	S	2/8; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_coke	MISSING	-	S	5/6; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_cokebrick	MISSING	-	S	2/8; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_concrete	PARTIAL	stoneSlab:1	S	ours 4/3, canon 2/10; 8 random variants missing; drops only through removedByPlayer
+block	slab_concrete_brick	MISSING	-	S	1.75/10; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_concrete_leaded	MISSING	-	S	2/100; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_concrete_reinforced	MISSING	-	S	20/1200, wither_immune; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_concrete_reinforced_tile	MISSING	-	S	20/1200, wither_immune; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_concrete_tile	PARTIAL	stoneSlab:2	S	ours 4/3, canon 2/10; 8 random variants missing; drops only through removedByPlayer
+block	slab_hempcrete	PARTIAL	stoneSlab:0	S	ours 4/3, canon 2/10; 8 random variants missing; drops only through removedByPlayer
+block	slab_hempcrete_brick	MISSING	-	S	1.75/10; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_insulating_glass	MISSING	-	S	0.5/0.5, translucent; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_sheetmetal_aluminum	MISSING	-	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_colored_black	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_blue	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_brown	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_cyan	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_gray	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_green	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_light_blue	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_light_gray	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_lime	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_magenta	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_orange	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_pink	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_purple	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_red	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_white	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_yellow	MISSING	-	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_constantan	MISSING	-	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_copper	MISSING	-	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_electrum	MISSING	-	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_gold	MISSING	-	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_iron	MISSING	-	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_lead	MISSING	-	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_nickel	MISSING	-	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_silver	MISSING	-	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_steel	MISSING	-	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_uranium	MISSING	-	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_slag_brick	MISSING	-	S	2/8; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_steel_scaffolding_grate_top	MISSING	-	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_steel_scaffolding_standard	MISSING	-	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_steel_scaffolding_wooden_top	MISSING	-	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_storage_aluminum	PARTIAL	storageSlab:1	S	same metal texture, top/bottom/double via TileEntityIESlab; ours 4/3, canon 5/10; drops only through removedByPlayer, so nothing drops from explosions or machines
+block	slab_storage_constantan	PARTIAL	storageSlab:5	S	same metal texture, top/bottom/double via TileEntityIESlab; ours 4/3, canon 5/10; drops only through removedByPlayer, so nothing drops from explosions or machines
+block	slab_storage_electrum	PARTIAL	storageSlab:6	S	same metal texture, top/bottom/double via TileEntityIESlab; ours 4/3, canon 5/10; drops only through removedByPlayer, so nothing drops from explosions or machines
+block	slab_storage_lead	PARTIAL	storageSlab:2	S	same metal texture, top/bottom/double via TileEntityIESlab; ours 4/3, canon 5/10; drops only through removedByPlayer, so nothing drops from explosions or machines
+block	slab_storage_nickel	PARTIAL	storageSlab:4	S	same metal texture, top/bottom/double via TileEntityIESlab; ours 4/3, canon 5/10; drops only through removedByPlayer, so nothing drops from explosions or machines
+block	slab_storage_silver	PARTIAL	storageSlab:3	S	same metal texture, top/bottom/double via TileEntityIESlab; ours 4/3, canon 5/10; drops only through removedByPlayer, so nothing drops from explosions or machines
+block	slab_storage_steel	PARTIAL	storageSlab:7	S	same metal texture, top/bottom/double via TileEntityIESlab; ours 4/3, canon 5/10; drops only through removedByPlayer, so nothing drops from explosions or machines
+block	slab_storage_uranium	MISSING	-	S	5/10; free slot storageSlab:8; needs separate top/side icons, BlockIESlabs has one icon per meta
+block	slab_treated_wood_horizontal	PARTIAL	woodenDecoration:2-4	S	slab0/slab1/doubleSlab metas, texture pixel-identical, slabTreatedWood oredict; ours 2/3, canon 2/5; ours burns (setFlammable 20/5), canon defines no flammability
+block	slab_treated_wood_packaged	MISSING	-	S	2/5; no free woodenDecoration layout (3 metas each), use a BlockIESlabs of Material.wood; oredict slabTreatedWood
+block	slab_treated_wood_vertical	MISSING	-	S	2/5; no free woodenDecoration layout (3 metas each), use a BlockIESlabs of Material.wood; oredict slabTreatedWood
+block	slag_brick	MISSING	-	S	2/8, cube, 8 random variants
+block	slag_glass	MISSING	-	S	0.5/0.5, translucent, light opacity 8
+block	slag_gravel	MISSING	-	S	0.6/0.6, falling, 8 random variants; random tick also ticks the topmost underwater plant above (SlagGravelBlock.randomTick)
+block	stairs_alu_scaffolding_grate_top	MISSING	-	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_alu_scaffolding_standard	MISSING	-	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_alu_scaffolding_wooden_top	MISSING	-	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_clinker_brick	MISSING	-	S	2/8; BlockIEStairs, one block ID
+block	stairs_concrete	PARTIAL	concreteStairs	S	ours 2/12, canon 2/10; vanilla stair shape matches; 8 random variants missing
+block	stairs_concrete_brick	MISSING	-	S	1.75/10; BlockIEStairs, one block ID
+block	stairs_concrete_leaded	MISSING	-	S	2/100; BlockIEStairs, one block ID
+block	stairs_concrete_tile	PARTIAL	concreteTileStairs	S	ours 2/12, canon 2/10; vanilla stair shape matches; 8 random variants missing
+block	stairs_hempcrete	MISSING	-	S	2/10; BlockIEStairs, one block ID
+block	stairs_hempcrete_brick	MISSING	-	S	1.75/10; BlockIEStairs, one block ID
+block	stairs_slag_brick	MISSING	-	S	2/8; BlockIEStairs, one block ID
+block	stairs_steel_scaffolding_grate_top	MISSING	-	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_steel_scaffolding_standard	MISSING	-	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_steel_scaffolding_wooden_top	MISSING	-	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_treated_wood_horizontal	PARTIAL	woodenStairs	S	same shape and texture; ours 2/3, canon 2/5; ours burns (setFlammable 20/5), canon defines no flammability
+block	stairs_treated_wood_packaged	PARTIAL	woodenStairs2	S	same shape and texture; ours 2/3, canon 2/5; ours burns (setFlammable 20/5), canon defines no flammability
+block	stairs_treated_wood_vertical	PARTIAL	woodenStairs1	S	same shape and texture; ours 2/3, canon 2/5; ours burns (setFlammable 20/5), canon defines no flammability
+block	steel_catwalk	MISSING	-	M	3/15, as treated_catwalk plus 16 dye colours; 16 dyes x 16 railings needs a TE
+block	steel_catwalk_stairs	MISSING	-	M	3/15, as treated_catwalk_stairs plus 16 dye colours; needs a TE
+block	steel_door	MISSING	-	M	3/15, opens by hand unless powered (locked by redstone), never places open, zombies cannot break it
+block	steel_fence	PARTIAL	metalDecoration:0	S	ours 3/9, canon 3/15; same storage texture, fenceSteel oredict; canConnectFenceTo returns true for every metalDecoration meta (lantern, wallmount, scaffolding), canon only fences, gates and solid faces
+block	steel_fence_gate	MISSING	-	S	3/15, vanilla gate shape, copper door sounds; own block (facing+open)
+block	steel_hanging_sign	ADAPT	-	M	3/3; hanging signs do not exist in 1.7.10; port as own block + TESR on the sign tile, one-sided text
+block	steel_post	MISSING	-	M	3/15, 4 high with hammer arms, climbable; same logic as treated_post, metal variant of TileEntityWoodenPost needed
+block	steel_scaffolding_grate_top	MISSING	-	S	3/15; third top texture, no free metalDecoration meta
+block	steel_scaffolding_standard	PARTIAL	metalDecoration:1	S	ours 3/9, canon 3/15; textures pixel-identical, climbable, 1/16 inset collision; canon gives flat full faces when used from above; no oredict
+block	steel_scaffolding_wooden_top	PARTIAL	metalDecoration:11	S	ours 3/9, canon 3/15; textures pixel-identical, climbable, 1/16 inset collision; canon gives flat full faces when used from above; no oredict
+block	steel_sign	MISSING	-	S	3/3, no collision, editable text, 16 rotations; 1.7.10 text is one-sided, no dye/glow/wax
+block	steel_slope	PARTIAL	metalDecoration:3	M	ours 3/9, canon 3/15; render slope computed from neighbours, capped at 8 each way, canon unlimited (totalLength/slopePosition in BE); ours collision and selection are a full cube, canon two boxes following the slope
+block	steel_trapdoor	MISSING	-	S	3/15, opens by hand unless powered (locked by redstone)
+block	steel_wall_hanging_sign	ADAPT	-	M	3/3; hanging signs do not exist in 1.7.10; wall half, drops the hanging sign item
+block	steel_wall_sign	MISSING	-	S	3/3, wall half of the sign, 4 facings, drops the sign item
+block	steel_wallmount	PARTIAL	metalDecoration:9	S	ours 3/9, canon 3/15; 32px old texture and wallmount.obj, canon 16px with 4 models; hammer+sneak flip (WallmountBlock.hammerUseSide) missing; floor/ceiling-mounted bounds 1/16 shorter
+block	steel_window	MISSING	-	S	3/15, 2.5/16 thick pane on 3 axes, 6 facings, window_thin model, storage texture frame
+block	storage_aluminum	PARTIAL	storage:1	S	texture pixel-identical, blockAluminum oredict and harvest level match; hardness/resistance ours 4/3, canon 5/10; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	storage_constantan	PARTIAL	storage:5	S	texture pixel-identical, blockConstantan oredict and harvest level match; hardness/resistance ours 4/3, canon 5/10; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	storage_electrum	PARTIAL	storage:6	S	texture pixel-identical, blockElectrum oredict and harvest level match; hardness/resistance ours 4/3, canon 5/10; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	storage_lead	PARTIAL	storage:2	S	texture pixel-identical, blockLead oredict and harvest level match; hardness/resistance ours 4/3, canon 5/10; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	storage_nickel	PARTIAL	storage:4	S	texture pixel-identical, blockNickel oredict and harvest level match; hardness/resistance ours 4/3, canon 5/10; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	storage_silver	PARTIAL	storage:3	S	texture pixel-identical, blockSilver oredict and harvest level match; hardness/resistance ours 4/3, canon 5/10; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	storage_steel	PARTIAL	storage:7	S	texture pixel-identical, blockSteel oredict and harvest level match; hardness/resistance ours 4/3, canon 5/10; canon netherite step sound; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	storage_uranium	MISSING	-	S	5/10, iron pickaxe, separate top/side textures; free slot storage:11, but BlockStorage.isBeaconBase only accepts meta<8
+block	strip_curtain	MISSING	-	M	0.8/0.8, TE with colour, wall or ceiling, 4 facings, emits redstone 15 while an entity is inside, screwdriver toggles strong signal, item keeps colour
+block	treated_catwalk	MISSING	-	M	2/5, 2/16 floor, 4 hammer-toggled railings (sneak), collision 1.625 high, not dyeable; railings in meta or TE
+block	treated_catwalk_stairs	MISSING	-	M	2/5, two half steps, 4 facings, left/right railings toggled with hammer (sneak), not dyeable
+block	treated_door	MISSING	-	S	2/5, normal wooden door, opens by hand and redstone; two-block, one ID plus item
+block	treated_door_framed	MISSING	-	S	2/5, normal wooden door, opens by hand and redstone; two-block, one ID plus item
+block	treated_fence	PARTIAL	woodenDecoration:1	S	ours 2/3, canon 2/5; collision 1.5 high matches; does not connect to other wooden fences or modded gates; no fence oredict; ours burns (setFlammable 20/5), canon defines no flammability
+block	treated_fence_gate	MISSING	-	S	2/5, vanilla gate behaviour and sounds; needs own block (facing+open)
+block	treated_post	PARTIAL	woodenDevice:0	M	4 high, hammer arm, climbable, drops once; ours 2/3, canon 2/5; canon also connects sideways to centred neighbours (PostBlock.hasConnection), ours only to posts; art/model is old: post.obj 64px vs wooden_post.obj.ie 32px
+block	treated_scaffold	PARTIAL	woodenDecoration:5	S	textures pixel-identical, climbable, 1/16 inset collision; ours 2/3, canon 2/5; canon gives flat full faces when used from above (ScaffoldingBlock.CHECK_SHAPE); ours burns (setFlammable 20/5), canon defines no flammability
+block	treated_trapdoor	MISSING	-	S	2/5, normal wooden trapdoor; one ID; vanilla 1.7.10 trapdoor needs a supporting block, canon does not
+block	treated_trapdoor_framed	MISSING	-	S	2/5, normal wooden trapdoor; one ID; vanilla 1.7.10 trapdoor needs a supporting block, canon does not
+block	treated_wallmount	PARTIAL	woodenDecoration:6	S	ours 2/3, canon 2/5; 32px old texture and wallmount.obj, canon 16px with 4 models; hammer+sneak flip (WallmountBlock.hammerUseSide) missing; floor/ceiling-mounted bounds 1/16 shorter
+block	treated_window	MISSING	-	S	2/5, 2.5/16 thick pane on 3 axes, 6 facings, window_thick model, light passes
+block	treated_wood_hanging_sign	ADAPT	-	M	1/1, burnable; hanging signs do not exist in 1.7.10; port as own block + TESR on the sign tile, one-sided text
+block	treated_wood_horizontal	PARTIAL	treatedWood:0	S	texture pixel-identical, plankTreatedWood oredict; ours 2/3, canon 2/5; ours burns (setFlammable 20/5), canon defines no flammability; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	treated_wood_packaged	PARTIAL	treatedWood:2	S	texture pixel-identical, plankTreatedWood oredict; ours 2/3, canon 2/5; ours burns (setFlammable 20/5), canon defines no flammability; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	treated_wood_sign	MISSING	-	S	1/1, burnable, no collision, editable text, 16 rotations; 1.7.10 text is one-sided, no dye/glow/wax
+block	treated_wood_vertical	PARTIAL	treatedWood:1	S	texture pixel-identical, plankTreatedWood oredict; ours 2/3, canon 2/5; ours burns (setFlammable 20/5), canon defines no flammability; mob spawn blocked by BlockIEBase.canCreatureSpawn=false, canon allows
+block	treated_wood_wall_hanging_sign	ADAPT	-	M	1/1, burnable; hanging signs do not exist in 1.7.10; wall half, drops the hanging sign item
+block	treated_wood_wall_sign	MISSING	-	S	1/1, burnable, wall half of the sign, 4 facings, drops the sign item
+block	wall_clinker_brick	MISSING	-	S	2/8; no wall class here; 8 walls fit one BlockWall subclass; separate top/side textures
+block	wall_concrete	MISSING	-	S	2/10; no wall class here; 8 walls fit one BlockWall subclass
+block	wall_concrete_brick	MISSING	-	S	1.75/10; no wall class here; 8 walls fit one BlockWall subclass
+block	wall_concrete_leaded	MISSING	-	S	2/100; no wall class here; 8 walls fit one BlockWall subclass; separate top/side textures
+block	wall_concrete_tile	MISSING	-	S	2/10; no wall class here; 8 walls fit one BlockWall subclass
+block	wall_hempcrete	MISSING	-	S	2/10; no wall class here; 8 walls fit one BlockWall subclass
+block	wall_hempcrete_brick	MISSING	-	S	1.75/10; no wall class here; 8 walls fit one BlockWall subclass
+block	wall_slag_brick	MISSING	-	S	2/8; no wall class here; 8 walls fit one BlockWall subclass; separate top/side textures
+block	warning_sign_arrow_double_down	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_double_left	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_double_right	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_double_up	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_down	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_left	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_right	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_up	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_attention	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_cat	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_cold	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_creeper	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_ear_defenders	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_electric	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_falling	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_fire	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_hot	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_magnet	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_shrieker	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_sound	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_turret	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_villager	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_warden	MISSING	-	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+worldgen	configured_feature/bauxite	PARTIAL	IEWorldGen + Config ore_bauxite	S	vein size ours 4, canon 6; stone only, no deepslate target
+worldgen	configured_feature/deep_nickel	MISSING	-	S	second nickel vein, size 6
+worldgen	configured_feature/lead	PARTIAL	IEWorldGen + Config ore_lead	S	vein size ours 6, canon 8; stone only, no deepslate target
+worldgen	configured_feature/nickel	PARTIAL	IEWorldGen + Config ore_nickel	S	vein size ours 6, canon 5; stone only, no deepslate target
+worldgen	configured_feature/silver	PARTIAL	IEWorldGen + Config ore_silver	S	vein size ours 8, canon 9; canon discards 25% of air-exposed blocks; stone only, no deepslate target
+worldgen	configured_feature/uranium	MISSING	-	S	size 4, discards 50% of air-exposed blocks; needs ore_uranium
+worldgen	placed_feature/bauxite	PARTIAL	IEWorldGen + Config ore_bauxite	S	size/height/count ours 4, y40-85, 8/chunk; canon 6, y32..112 trapezoid, 16/chunk; suggested remap y=(y+64)/2 below 64: 6, y48-112, 16/chunk; ours is uniform only
+worldgen	placed_feature/deep_nickel	ADAPT	-	S	y-120..-8 trapezoid, 11/chunk, half the attempts fall below the world; remap y=(y+64)/2: -28..28, keep the failed attempts
+worldgen	placed_feature/lead	PARTIAL	IEWorldGen + Config ore_lead	S	size/height/count ours 6, y8-36, 4/chunk; canon 8, y-32..80 trapezoid, 12/chunk; suggested remap y=(y+64)/2 below 64: 8, y16-80, 12/chunk; ours is uniform only
+worldgen	placed_feature/nickel	PARTIAL	IEWorldGen + Config ore_nickel	S	size/height/count ours 6, y8-24, 2/chunk; canon 5, y-64..24 uniform, 7/chunk; suggested remap y=(y+64)/2 below 64: 5, y0-44, 7/chunk; ours is uniform only
+worldgen	placed_feature/silver	PARTIAL	IEWorldGen + Config ore_silver	S	size/height/count ours 8, y8-40, 4/chunk at 80%; canon 9, y-48..32 trapezoid, 10/chunk, air exposure 0.25; suggested remap y=(y+64)/2 below 64: 9, y8-48, 10/chunk; ours is uniform only
+worldgen	placed_feature/uranium	ADAPT	-	S	y-64..-16 trapezoid, 9/chunk, wholly below 0; remap y=(y+64)/2: 0-24
