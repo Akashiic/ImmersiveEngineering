@@ -40,14 +40,15 @@ BLOCKS += ['capacitor_lv', 'capacitor_mv', 'capacitor_hv', 'capacitor_creative',
            'blastfurnace_preheater', 'charging_station', 'wooden_barrel', 'metal_barrel', 'fluid_pump', 'fluid_placer', 'pipe_valve', 'turntable',
            'crate', 'reinforced_crate', 'workbench', 'craftingtable', 'circuit_table', 'blueprint_shelf', 'toolbox_block', 'hatch', 'sorter',
            'fluid_sorter', 'item_batcher', 'logic_unit', 'machine_interface', 'chute_iron', 'chute_steel', 'chute_aluminum', 'chute_copper',
-           'electromagnet', 'tesla_coil', 'turret_gun', 'turret_chem', 'cloche', 'sample_drill', 'coresample', 'fluid_pipe']
+           'electromagnet', 'tesla_coil', 'turret_gun', 'turret_chem', 'cloche', 'sample_drill', 'coresample', 'fluid_pipe', 'windmill',
+           'watermill']
 BLOCKS += [f'chute_colored_{colour}' for colour in ('black', 'blue', 'brown', 'cyan', 'gray', 'green', 'light_blue',
            'light_gray', 'lime', 'magenta', 'orange', 'pink', 'purple', 'red', 'white', 'yellow')]
 
 # moving parts, which are drawn by the renderers of their blocks
 DYNAMIC = ['arc_furnace_electrodes', 'auto_workbench_animated', 'blastfurnace_preheater_fan', 'bottling_machine_dynamic', 'bucket_wheel', 'conveyor_redstone_panel',
            'crusher_barrel_left', 'crusher_barrel_right', 'diesel_gen_fan', 'metal_press_piston', 'mixer_agitator', 'sawmill_blade', 'squeezer_piston',
-           'turret_chem', 'turret_gun']
+           'turret_chem', 'turret_gun', 'windmill', 'watermill', 'sample_drill']
 
 # vanilla textures that 1.7.10 lacks -> (canonical texture to start from, its new average colour)
 STAND_INS = {'minecraft:block/netherite_block': ('metal/storage_steel', (66, 61, 63)),
@@ -175,9 +176,12 @@ def obj(canon, model, use):
                 material = rest[0]
             elif word == 'f':
                 points = [[int(i) if i else 0 for i in p.split('/')] for p in rest]
-                assert len(points) in (3, 4), (path, len(points))
-                points += points[-1:] * (4 - len(points))
-                parts.setdefault(part, []).append((use(texture(model, materials[material])), points))
+                # faces with more corners fall apart into several ones
+                for i in range(1, len(points) - 1, 2):
+                    quad = points[:1] + points[i:i + 3]
+                    quad += quad[-1:] * (4 - len(quad))
+                    # the soil of the cloche takes the texture of what is in it
+                    parts.setdefault('farmland' if material == 'farmland' else part, []).append((use(texture(model, materials[material])), quad))
     # Only now, as a face may come before its vertices
     for faces in parts.values():
         for i, (icon, points) in enumerate(faces):

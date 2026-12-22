@@ -1,23 +1,5 @@
 package blusunrize.immersiveengineering.common;
 
-import blusunrize.immersiveengineering.common.crafting.canon.CanonNames;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurretChem;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurretGun;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTeslaCoil;
-import blusunrize.immersiveengineering.common.util.Lib;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityElectromagnet;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChute;
-import org.apache.commons.lang3.text.WordUtils;
-import org.apache.commons.lang3.StringUtils;
-import blusunrize.immersiveengineering.common.blocks.metal.conveyors.BlockConveyor;
-import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorExtract;
-import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorSplitter;
-import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorVertical;
-import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorDropper;
-import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorRedstone;
-import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorBasic;
-import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorType;
-import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -47,19 +29,23 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.oredict.OreDictionary;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.text.WordUtils;
 import static blusunrize.immersiveengineering.common.world.VillageEngineersHouse.crate;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.ComparableItemStack;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
+import blusunrize.immersiveengineering.api.crafting.ClocheRecipe;
 import blusunrize.immersiveengineering.api.energy.DieselHandler;
 import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
-import blusunrize.immersiveengineering.api.tool.BelljarHandler;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Extinguish;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Potion;
 import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
 import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler;
+import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
+import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorType;
 import blusunrize.immersiveengineering.common.blocks.BlockFakeLight;
 import blusunrize.immersiveengineering.common.blocks.BlockFakeLight.TileEntityFakeLight;
 import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
@@ -74,7 +60,7 @@ import blusunrize.immersiveengineering.common.blocks.BlockIEWalls;
 import blusunrize.immersiveengineering.common.blocks.BlockStorage;
 import blusunrize.immersiveengineering.common.blocks.ItemBlockIEBase;
 import blusunrize.immersiveengineering.common.blocks.TileEntityIESlab;
-import blusunrize.immersiveengineering.common.blocks.cloth.BlockClothDevices;
+import blusunrize.immersiveengineering.common.blocks.cloth.BlockBalloon;
 import blusunrize.immersiveengineering.common.blocks.cloth.TileEntityBalloon;
 import blusunrize.immersiveengineering.common.blocks.connectors.BlockConnector;
 import blusunrize.immersiveengineering.common.blocks.connectors.BlockFeedthrough;
@@ -104,20 +90,32 @@ import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices2;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBlastFurnacePreheater;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitor;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChargingStation;
-import blusunrize.immersiveengineering.common.blocks.metal.conveyors.TileEntityConveyorBelt;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChute;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCloche;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityDynamo;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityElectromagnet;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPlacer;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPump;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFurnaceHeater;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityHatch;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalBarrel;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityPipeValve;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySampleDrill;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityStructuralArm;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTeslaCoil;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityThermoelectricGen;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityToolbox;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurretChem;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurretGun;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.BlockConveyor;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorBasic;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorDropper;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorExtract;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorRedstone;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorSplitter;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorVertical;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.TileEntityConveyorBelt;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.plant.BlockIECrop;
 import blusunrize.immersiveengineering.common.blocks.shaped.BlockCatwalk;
@@ -151,6 +149,7 @@ import blusunrize.immersiveengineering.common.blocks.stone.BlockStoneDecoration2
 import blusunrize.immersiveengineering.common.blocks.stone.BlockStoneDevices;
 import blusunrize.immersiveengineering.common.blocks.wooden.BlockCrate;
 import blusunrize.immersiveengineering.common.blocks.wooden.BlockDesk;
+import blusunrize.immersiveengineering.common.blocks.wooden.BlockWatermill;
 import blusunrize.immersiveengineering.common.blocks.wooden.BlockWoodenDecoration;
 import blusunrize.immersiveengineering.common.blocks.wooden.BlockWoodenDevices;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityBlueprintShelf;
@@ -163,11 +162,14 @@ import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityMachineInt
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntitySorter;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityTurntable;
+import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWatermill;
+import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWindmill;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenBarrel;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
 import blusunrize.immersiveengineering.common.crafting.IEFuelHandler;
 import blusunrize.immersiveengineering.common.crafting.MetalPressPackingRecipes;
 import blusunrize.immersiveengineering.common.crafting.PotionRecipes;
+import blusunrize.immersiveengineering.common.crafting.canon.CanonNames;
 import blusunrize.immersiveengineering.common.crafting.canon.CanonRecipes;
 import blusunrize.immersiveengineering.common.entities.EntityChemthrowerShot;
 import blusunrize.immersiveengineering.common.entities.EntityGunpowderBarrel;
@@ -208,6 +210,7 @@ import blusunrize.immersiveengineering.common.items.ItemWireCoil;
 import blusunrize.immersiveengineering.common.util.IEAchievements;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.IEPotions;
+import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.compat.EtFuturumHelper;
 import blusunrize.immersiveengineering.common.util.inventory.ToolboxTypes;
 import blusunrize.immersiveengineering.common.world.IEWorldGen;
@@ -327,6 +330,9 @@ public class IEContent
 	public static BlockDevice blockFluidPlacer;
 	public static BlockDevice blockPipeValve;
 	public static BlockDevice blockTurntable;
+	public static BlockDevice blockCloche;
+	public static BlockDevice blockWatermill;
+	public static BlockDevice blockWindmill;
 	public static BlockDevice blockElectromagnet;
 	public static BlockDevice blockFluidPipe;
 	public static BlockDevice blockFluidPump;
@@ -365,7 +371,7 @@ public class IEContent
 	public static Block blockConcreteTileStair;
 	public static Block blockCrop;
 	public static Block blockFakeLight;
-	public static BlockIEBase blockClothDevice;
+	public static BlockDevice blockBalloon;
 	public static ItemIEBase itemMetal;
 	public static ItemIEBase itemMaterial;
 	public static ItemIEBase itemSeeds;
@@ -450,7 +456,7 @@ public class IEContent
 		blockConcreteTileStair = new BlockIEStairs("concreteTileStairs",blockStoneDecoration,5);
 		blockCrop = new BlockIECrop("hemp", "0B","1B","2B","3B","4B","0T");
 		blockFakeLight = new BlockFakeLight();
-		blockClothDevice = new BlockClothDevices();
+		blockBalloon = new BlockBalloon();
 
 		itemMetal = new ItemIEBase("metal", 64,
 				"ingotCopper","ingotAluminum","ingotLead","ingotSilver","ingotNickel","ingotConstantan","ingotElectrum","ingotSteel",  
@@ -632,6 +638,9 @@ public class IEContent
 				(entity, tile) -> entity.getEntityData().setBoolean(Lib.MAGNET_PREVENT_NBT, true),
 				(entity, tile) -> entity.getEntityData().removeTag(Lib.MAGNET_PREVENT_NBT));
 		blockTurntable = BlockDevice.wood("turntable", "turntable", TileEntityTurntable::new, Placement.LOOKED_AT_3D).setSolid();
+		blockCloche = BlockDevice.metal("cloche", "cloche", TileEntityCloche::new, Placement.LOOKED_AT).setParts(3).setGlass();
+		blockWatermill = new BlockWatermill();
+		blockWindmill = BlockDevice.wood("windmill", "windmill", TileEntityWindmill::new, Placement.WALL_OR_TO_PLAYER);
 		blockMachineInterface = BlockDevice.wood("machineInterface", "machine_interface", TileEntityMachineInterface::new, Placement.WALL_OR_LOOKED_AT).setSolid();
 		blockFluidSorter = BlockDevice.wood("fluidSorter", "fluid_sorter", TileEntityFluidSorter::new, Placement.NORTH).setSolid();
 		blockSorter = BlockDevice.wood("sorter", "sorter", TileEntitySorter::new, Placement.NORTH).setSolid();
@@ -848,6 +857,9 @@ public class IEContent
 		registerTile(TileEntityPipeValve.class);
 		ToolboxTypes.register();
 		registerTile(TileEntityTurntable.class);
+		registerTile(TileEntityCloche.class);
+		registerTile(TileEntityWatermill.class);
+		registerTile(TileEntityWindmill.class);
 		registerTile(TileEntityChute.class);
 		registerTile(TileEntityTeslaCoil.class);
 		registerTile(TileEntityTurretGun.class);
@@ -899,7 +911,6 @@ public class IEContent
 		registerTile(TileEntityMetalBarrel.class);
 		registerTile(TileEntityChargingStation.class);
 		registerTile(TileEntityBlastFurnacePreheater.class);
-		registerTile(TileEntityGardenCloche.class);
 
 		registerTile(TileEntityFakeLight.class);
 
@@ -1052,8 +1063,9 @@ public class IEContent
 
 	public static void postInit()
 	{
-		BelljarHandler.init();
-		registerGardenClocheHemp();
+		ClocheRecipe.registerSoilTexture(new ItemStack(Blocks.dirt, 1, 0), Blocks.farmland, 7);
+		ClocheRecipe.registerSoilTexture(new ItemStack(Blocks.dirt, 1, 1), Blocks.farmland, 7);
+		ClocheRecipe.registerSoilTexture(new ItemStack(Blocks.grass), Blocks.farmland, 7);
 		CanonRecipes.load(IERecipes.ownCrafting);
 		PotionRecipes.register();
 		MetalPressPackingRecipes.init();
@@ -1063,49 +1075,6 @@ public class IEContent
 		int villagerId = Config.getInt("villager_engineer");
 		IEVillagerTradeHandler.instance = new IEVillagerTradeHandler();
 		VillagerRegistry.instance().registerVillageTradeHandler(villagerId, IEVillagerTradeHandler.instance);
-	}
-
-	private static void registerGardenClocheHemp()
-	{
-		BelljarHandler.registerHandler(new BelljarHandler.PlantHandlerBase()
-		{
-			private final ItemStack hempSeed = new ItemStack(itemSeeds);
-
-			@Override
-			public boolean isValid(ItemStack seed)
-			{
-				return seed!=null && OreDictionary.itemMatches(hempSeed, seed, false);
-			}
-
-			@Override
-			public boolean isCorrectSoil(ItemStack seed, ItemStack soil)
-			{
-				return BelljarHandler.isDirtSoil(soil);
-			}
-
-			@Override
-			public float getGrowthStep(ItemStack seed, ItemStack soil, float growth, TileEntity tile, float fertilizer)
-			{
-				return .003125f*fertilizer;
-			}
-
-			@Override
-			public ItemStack[] getOutput(ItemStack seed, ItemStack soil, TileEntity tile)
-			{
-				return new ItemStack[]{new ItemStack(itemMaterial, 4, 3), new ItemStack(itemSeeds, 2)};
-			}
-
-			@Override
-			public BelljarHandler.PlantRenderInfo[] getRenderInfo(ItemStack seed, ItemStack soil, float growth, TileEntity tile)
-			{
-				int age = Math.min(4, Math.max(0, Math.round(growth*4f)));
-				if(age==4)
-					return new BelljarHandler.PlantRenderInfo[]{
-						new BelljarHandler.PlantRenderInfo(blockCrop, 4, .6875f, 0f, 0f, 0f),
-						new BelljarHandler.PlantRenderInfo(blockCrop, 5, .6875f, 0f, .6875f, 0f)};
-				return new BelljarHandler.PlantRenderInfo[]{new BelljarHandler.PlantRenderInfo(blockCrop, age, .6875f, 0f, 0f, 0f)};
-			}
-		});
 	}
 
 	private static Fluid registerFluid(String name, int density, int viscosity, String texture)

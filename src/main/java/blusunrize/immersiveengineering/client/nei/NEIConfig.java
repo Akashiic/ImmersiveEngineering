@@ -29,6 +29,8 @@ public class NEIConfig implements IConfigureNEI
 		registerDualHandler(new NEIFermenterHandler());
 		registerDualHandler(new NEIRefineryHandler());
 		registerDualHandler(new NEISawmillHandler());
+		registerDualHandler(new NEIClocheHandler());
+		registerDualHandler(new NEIClocheHandler.Fertilizer());
 		registerDualHandler(new NEIMixerHandler());
 		registerDualHandler(new NEIMixerHandler.Potions());
 		

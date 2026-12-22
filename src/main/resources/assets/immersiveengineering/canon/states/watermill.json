@@ -1,0 +1,1 @@
+{"item":"item_watermill","parts":[{"when":[{}],"models":[{"name":"watermill"}]}],"display":{"gui":{"translation":[0.0,0.0,0.0],"rotation":[-180.0,-35.0,-180.0],"scale":[0.1875,0.1875,0.1875]},"ground":0.125,"third_person":0.125,"first_person":0.125}}

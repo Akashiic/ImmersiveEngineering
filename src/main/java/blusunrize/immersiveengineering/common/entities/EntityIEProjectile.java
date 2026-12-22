@@ -17,6 +17,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.common.blocks.IProjectileTarget;
 
 public abstract class EntityIEProjectile extends EntityArrow//Yes I have to extend arrow or else it's all weird and broken >_>
 {
@@ -193,6 +194,7 @@ public abstract class EntityIEProjectile extends EntityArrow//Yes I have to exte
 				else if(movingobjectposition.typeOfHit==MovingObjectPosition.MovingObjectType.BLOCK)
 				{
 					this.onImpact(movingobjectposition);
+					IProjectileTarget.hit(worldObj, movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ, this);
 					this.blockX = movingobjectposition.blockX;
 					this.blockY = movingobjectposition.blockY;
 					this.blockZ = movingobjectposition.blockZ;

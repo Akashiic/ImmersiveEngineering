@@ -20,7 +20,11 @@ public class BlockConnector extends BlockDevice
 {
 	public BlockConnector(String name, String canonId, Supplier<? extends TileEntityWired> tile, Placement placement)
 	{
-		super(name, canonId, Material.iron, soundTypeMetal, 3, 15, tile, placement);
+		this(name, canonId, Material.iron, soundTypeMetal, 3, 15, tile, placement);
+	}
+	protected BlockConnector(String name, String canonId, Material material, SoundType sound, float hardness, float resistance, Supplier<? extends TileEntityWired> tile, Placement placement)
+	{
+		super(name, canonId, material, sound, hardness, resistance, tile, placement);
 	}
 
 	@Override

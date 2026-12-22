@@ -69,7 +69,7 @@ public class ItemBlockDevice extends ItemBlockIEBase
 			int[] p = parts[i] = new int[]{origin[0]+offset[0], origin[1]+offset[1], origin[2]+offset[2]};
 			if(p[1]<0 || p[1]>=world.getHeight())
 				return false;
-			if((p[0]!=x || p[1]!=y || p[2]!=z) && (!world.getBlock(p[0], p[1], p[2]).isReplaceable(world, p[0], p[1], p[2]) || !player.canPlayerEdit(p[0], p[1], p[2], side, stack)))
+			if((p[0]!=x || p[1]!=y || p[2]!=z) && (!block.canPlacePart(world, p[0], p[1], p[2]) || !player.canPlayerEdit(p[0], p[1], p[2], side, stack)))
 				return false;
 		}
 		for(int i=0; i<parts.length; i++)

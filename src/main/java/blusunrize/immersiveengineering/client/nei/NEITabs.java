@@ -20,6 +20,8 @@ public class NEITabs
 		send("ieFermenter", "fermenter");
 		send("ieRefinery", "refinery");
 		send("ieSawmill", "sawmill");
+		send("ieCloche", "cloche");
+		send("ieClocheFertilizer", "cloche");
 		send("ieMixer", "mixer");
 		send("ieMixerPotions", "mixer");
 		send("ieArcFurnace", "arc_furnace");

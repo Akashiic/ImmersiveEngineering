@@ -10,7 +10,6 @@ import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IEApi;
-import blusunrize.immersiveengineering.api.tool.BelljarHandler;
 import blusunrize.immersiveengineering.common.items.ItemJerrycan;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.IEPotions;
@@ -193,6 +192,10 @@ public class Config
 		setBoolean("pump_placeCobble", config.get("machines", "Fluid Pump: Cobble", true, "If this is set to true (default) the pump will replace fluids it picks up with cobblestone in order to reduce lag caused by flowing fluids.").getBoolean());
 		setInt("assembler_consumption", config.get("machines", "Assembler: Consumed", 80, "The RF the Assembler will consume to craft an item from a recipe").getInt());
 		setInt("charger_consumption", config.get("machines", "ChargingStation: Charge", 256, "The RF per tick the Charging Station can insert into an item. It goes faster while more than this is being supplied").getInt());
+		setInt("cloche_consumption", config.get("machines", "Garden Cloche: Consumption", 8, "The RF per tick the Garden Cloche consumes to grow plants").getInt());
+		setInt("cloche_fertilizer", config.get("machines", "Garden Cloche: Fertilizer", 6000, "The amount of ticks one dose of fertilizer lasts in the Garden Cloche").getInt());
+		setInt("cloche_fluid", config.get("machines", "Garden Cloche: Fluid", 250, "The amount of fluid the Garden Cloche uses per dose of fertilizer").getInt());
+		setDouble("cloche_growth_mod", config.get("machines", "Garden Cloche: Growth", 1d, "A modifier to apply to the total growing speed of the Garden Cloche").getDouble());
 		setInt("preheater_consumption", config.get("machines", "BlastFurnacePreheater: Charge", 32, "The RF per tick the Blast Furnace Preheater will consume to speed up the Blast Furnace").getInt());
 		setInt("teslacoil_consumption", config.get("machines", "Tesla Coil: Consumption", 256, "The RF the Tesla Coil will consume, simply to run").getInt());
 		setInt("teslacoil_consumption_active", config.get("machines", "Tesla Coil: Active Consumption", 512, "The RF the Tesla Coil will consume when shocking an entity").getInt());
@@ -200,14 +203,6 @@ public class Config
 		setInt("turret_consumption", config.get("machines", "Turret: Consumption", 64, "The RF per tick any turret consumes to monitor the area").getInt());
 		setInt("turret_chem_consumption", config.get("machines", "Chemthrower Turret: Consumption", 32, "The RF per tick the chemthrower turret consumes to shoot").getInt());
 		setInt("turret_gun_consumption", config.get("machines", "Gun Turret: Consumption", 32, "The RF per tick the gun turret consumes to shoot").getInt());
-		setInt("gardenCloche_consumption", config.get("machines", "Garden Cloche: Consumed", 8, "The RF per tick consumed by the Garden Cloche while growing plants").getInt());
-		setInt("gardenCloche_fertilizerDuration", config.get("machines", "Garden Cloche: Fertilizer Duration", 6000, "The amount of ticks one dose of fertilizer lasts in the Garden Cloche").getInt());
-		setInt("gardenCloche_fluidPerDose", config.get("machines", "Garden Cloche: Fluid per Dose", 250, "The amount of fertilizer fluid consumed per Garden Cloche dose in mB").getInt());
-		setDouble("gardenCloche_growthModifier", config.get("machines", "Garden Cloche: Growth Modifier", 1d, "Global modifier applied to Garden Cloche growth speed").getDouble());
-		setDouble("gardenCloche_solidFertilizerModifier", config.get("machines", "Garden Cloche: Solid Fertilizer Modifier", 1d, "Base modifier applied to solid Garden Cloche fertilizers").getDouble());
-		setDouble("gardenCloche_fluidFertilizerModifier", config.get("machines", "Garden Cloche: Fluid Fertilizer Modifier", 1d, "Base modifier applied to fluid Garden Cloche fertilizers").getDouble());
-		BelljarHandler.solidFertilizerModifier = (float)getDouble("gardenCloche_solidFertilizerModifier");
-		BelljarHandler.fluidFertilizerModifier = (float)getDouble("gardenCloche_fluidFertilizerModifier");
 		
 
 		setIntArray("ore_copper", config.get("oregen", "Copper", new int[]{8, 40,72, 8,100}, "Generation config for Copper Ore. Parameters: Blocks per vein, lowest possible Y, highest possible Y, veins per chunk, chance for vein to spawn (out of 100). Set vein size to 0 to disable the generation").getIntList());

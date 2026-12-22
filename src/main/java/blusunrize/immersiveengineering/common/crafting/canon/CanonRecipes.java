@@ -1,6 +1,6 @@
 package blusunrize.immersiveengineering.common.crafting.canon;
 
-import blusunrize.immersiveengineering.common.blocks.metal.conveyors.BlockConveyor;
+import blusunrize.immersiveengineering.api.crafting.ClocheRecipe.ChanceOutput;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -20,10 +20,13 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.registry.GameRegistry;
+import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.item.crafting.IRecipe;
+import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.oredict.OreDictionary;
@@ -36,6 +39,9 @@ import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
 import blusunrize.immersiveengineering.api.crafting.BlastFurnaceRecipe;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.crafting.BottlingMachineRecipe;
+import blusunrize.immersiveengineering.api.crafting.ClocheFertilizer;
+import blusunrize.immersiveengineering.api.crafting.ClocheRecipe;
+import blusunrize.immersiveengineering.api.crafting.ClocheRenderFunction;
 import blusunrize.immersiveengineering.api.crafting.CokeOvenRecipe;
 import blusunrize.immersiveengineering.api.crafting.CrusherRecipe;
 import blusunrize.immersiveengineering.api.crafting.IngredientStack;
@@ -44,9 +50,11 @@ import blusunrize.immersiveengineering.api.crafting.MixerRecipe;
 import blusunrize.immersiveengineering.api.crafting.SawmillRecipe;
 import blusunrize.immersiveengineering.api.energy.DieselHandler;
 import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
+import blusunrize.immersiveengineering.api.energy.WindmillBiome;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.IERecipes;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.BlockConveyor;
 import blusunrize.immersiveengineering.common.fluids.FluidPotion;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.Utils;
@@ -59,7 +67,7 @@ public class CanonRecipes
 {
 	private static final String ROOT = "/assets/immersiveengineering/canon/";
 	private static final String[] FOLDERS = {"crafting", "misc", "smelting", "alloysmelter", "arcfurnace", "blastfurnace", "blueprint",
-			"bottling", "cokeoven", "crusher", "fermenter", "generator_fuel", "metalpress", "mixer", "sawmill", "refinery", "squeezer", "thermoelectric"};
+			"bottling", "cokeoven", "crusher", "fermenter", "generator_fuel", "metalpress", "mixer", "sawmill", "refinery", "squeezer", "thermoelectric", "windmill", "cloche", "fertilizer"};
 	/** RF the squeezer and the fermenter are expected to use every tick; the canonical files only give the total */
 	private static final int PRESS_ENERGY_PER_TICK = 80;
 	/** The damage of its bottle */
@@ -181,6 +189,12 @@ public class CanonRecipes
 			return addRefinery(json);
 		case "thermoelectric_source":
 			return addThermoelectricSource(json);
+		case "cloche":
+			return addCloche(json);
+		case "fertilizer":
+			return addFertilizer(json);
+		case "windmill_biome":
+			return addWindmillBiome(json);
 		default:
 			return Outcome.NOT_HANDLED;
 		}
@@ -333,6 +347,109 @@ public class CanonRecipes
 		if(source==null)
 			return Outcome.UNAVAILABLE;
 		ThermoelectricHandler.registerSourceInKelvin(source, json.get("tempKelvin").getAsInt());
+		return Outcome.LOADED;
+	}
+
+	private Outcome addFertilizer(JsonObject json)
+	{
+		Object input = ingredient(json.get("input"));
+		if(input==null)
+			return Outcome.UNAVAILABLE;
+		ClocheFertilizer.addRecipe(input, json.get("growthModifier").getAsFloat());
+		return Outcome.LOADED;
+	}
+
+	private Outcome addCloche(JsonObject json)
+	{
+		Object seed = ingredient(json.get("input"));
+		Object soil = ingredient(json.get("soil"));
+		Fluid fluid = json.has("fluid")?CanonNames.fluid(json.getAsJsonObject("fluid").get("fluid").getAsString()): null;
+		if(seed==null||soil==null||json.has("fluid")&&fluid==null)
+			return Outcome.UNAVAILABLE;
+		List<ChanceOutput> outputs = new ArrayList<ChanceOutput>();
+		for(JsonElement e : json.getAsJsonArray("results"))
+		{
+			JsonObject output = e.getAsJsonObject();
+			ItemStack stack = result(output.has("output")?output.get("output"): output);
+			if(stack==null)
+				return Outcome.UNAVAILABLE;
+			outputs.add(new ChanceOutput(stack, output.has("chance")?output.get("chance").getAsFloat(): 1));
+		}
+		ClocheRecipe.addRecipe(new ClocheRecipe(outputs, seed, soil, json.get("time").getAsInt(), fluid,
+				renderFunction(json.getAsJsonObject("render"))));
+		return Outcome.LOADED;
+	}
+	/** Crops whose block is not the one of an item */
+	private static Block cropBlock(String name)
+	{
+		switch(name.substring(name.indexOf(':')+1))
+		{
+		case "wheat":
+			return Blocks.wheat;
+		case "carrots":
+			return Blocks.carrots;
+		case "potatoes":
+			return Blocks.potatoes;
+		case "nether_wart":
+			return Blocks.nether_wart;
+		case "sugar_cane":
+			return Blocks.reeds;
+		case "melon":
+			return Blocks.melon_block;
+		case "melon_stem":
+			return Blocks.melon_stem;
+		case "pumpkin_stem":
+			return Blocks.pumpkin_stem;
+		case "hemp":
+			return IEContent.blockCrop;
+		default:
+			return GameRegistry.findBlock("etfuturum", name.substring(name.indexOf(':')+1));
+		}
+	}
+	/** @return null if the plant can not be shown */
+	private ClocheRenderFunction renderFunction(JsonObject json)
+	{
+		String type = json.get("type").getAsString();
+		type = type.substring(type.indexOf(':')+1);
+		if(type.equals("chorus"))
+		{
+			Block plant = GameRegistry.findBlock("etfuturum", "chorus_plant"), flower = GameRegistry.findBlock("etfuturum", "chorus_flower");
+			return plant==null||flower==null?null: new ClocheRenderFunction.Chorus(plant, flower);
+		}
+		String name = json.get(type.equals("stem")?"crop": "block").getAsString();
+		ItemStack item = names.item(name);
+		Block block = cropBlock(name);
+		int meta = 0;
+		if(block==null&&item!=null)
+		{
+			block = Block.getBlockFromItem(item.getItem());
+			meta = item.getItem().getMetadata(item.getItemDamage());
+		}
+		if(block==null||block==Blocks.air)
+			return null;
+		switch(type)
+		{
+		case "crop":
+			return new ClocheRenderFunction.Crop(block);
+		case "doublecrop":
+			//The upper half of hemp comes after its ages
+			return new ClocheRenderFunction.DoubleCrop(block, 4, json.get("doublingAge").getAsInt(), 5);
+		case "stacking":
+			return new ClocheRenderFunction.Stacking(block, meta);
+		case "stem":
+			return new ClocheRenderFunction.Stem(block, cropBlock(json.get("stem").getAsString()));
+		case "doubleflower":
+			return new ClocheRenderFunction.DoubleFlower(block, meta);
+		default:
+			return new ClocheRenderFunction.Generic(block, meta);
+		}
+	}
+
+	private Outcome addWindmillBiome(JsonObject json)
+	{
+		if(!json.has("biomeTag") || !json.get("biomeTag").getAsString().equals("minecraft:is_ocean"))
+			return Outcome.UNAVAILABLE;
+		WindmillBiome.register(BiomeDictionary.Type.OCEAN, json.get("modifier").getAsFloat());
 		return Outcome.LOADED;
 	}
 

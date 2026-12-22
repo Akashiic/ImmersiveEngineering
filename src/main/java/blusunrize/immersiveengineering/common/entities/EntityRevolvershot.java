@@ -2,6 +2,9 @@ package blusunrize.immersiveengineering.common.entities;
 
 import java.util.List;
 
+import cofh.api.energy.IEnergyContainerItem;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -19,6 +22,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.blocks.IProjectileTarget;
 import blusunrize.immersiveengineering.common.util.IEAchievements;
 import blusunrize.immersiveengineering.common.util.IEDamageSources;
 import blusunrize.immersiveengineering.common.util.Lib;
@@ -26,9 +30,6 @@ import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
 import blusunrize.immersiveengineering.common.util.compat.EtFuturumHelper;
 import blusunrize.immersiveengineering.common.util.compat.IC2Helper;
-import cofh.api.energy.IEnergyContainerItem;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 
 public class EntityRevolvershot extends Entity
 {
@@ -179,7 +180,11 @@ public class EntityRevolvershot extends Entity
 				movingobjectposition = new MovingObjectPosition(entity);
 
 			if (movingobjectposition != null)
+			{
 				this.onImpact(movingobjectposition);
+				if(movingobjectposition.typeOfHit==MovingObjectPosition.MovingObjectType.BLOCK)
+					IProjectileTarget.hit(worldObj, movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ, this);
+			}
 
 			this.posX += this.motionX;
 			this.posY += this.motionY;

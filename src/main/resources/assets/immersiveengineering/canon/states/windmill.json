@@ -1,0 +1,1 @@
+{"item":"item_windmill","parts":[{"when":[{}],"models":[{"name":"windmill"}]}],"display":{"gui":{"translation":[0.0,0.0,0.0],"rotation":[0.0,35.0,0.0],"scale":[0.1172,0.1172,0.1172]},"ground":0.0937,"third_person":0.0703,"first_person":0.1875}}

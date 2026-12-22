@@ -15,6 +15,8 @@ public enum Placement
 	ATTACHED,
 	/** Facing away from it */
 	SIDE,
+	/** Facing away from a wall, or facing the player */
+	WALL_OR_TO_PLAYER,
 	/** Facing the side that the player looks to */
 	LOOKED_AT,
 	/** Facing the player */
@@ -46,6 +48,8 @@ public enum Placement
 				return side^1;
 			case SIDE:
 				return side;
+			case WALL_OR_TO_PLAYER:
+				return side>=2?side: getLookedAtSide(placer)^1;
 			case LOOKED_AT:
 				return getLookedAtSide(placer);
 			case TO_PLAYER:
@@ -77,7 +81,7 @@ public enum Placement
 	/** @return whether it never faces up or down */
 	public boolean isHorizontal()
 	{
-		return this==LOOKED_AT || this==TO_PLAYER || this==WALL_OR_LOOKED_AT || this==QUADRANT;
+		return this==LOOKED_AT || this==TO_PLAYER || this==WALL_OR_LOOKED_AT || this==WALL_OR_TO_PLAYER || this==QUADRANT;
 	}
 	private static int getQuadrant(float hitX, float hitZ)
 	{

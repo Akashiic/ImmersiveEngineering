@@ -112,6 +112,12 @@ public class BlockDevice extends BlockIEShaped
 		return new int[]{x, y, z};
 	}
 
+	/** Whether a part may go to a place besides the one that was clicked */
+	public boolean canPlacePart(World world, int x, int y, int z)
+	{
+		return world.getBlock(x, y, z).isReplaceable(world, x, y, z);
+	}
+
 	protected static TileEntityDevice getTile(IBlockAccess world, int x, int y, int z)
 	{
 		TileEntity tile = world.getTileEntity(x, y, z);

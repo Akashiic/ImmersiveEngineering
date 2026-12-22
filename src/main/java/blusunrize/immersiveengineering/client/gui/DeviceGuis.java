@@ -1,10 +1,11 @@
 package blusunrize.immersiveengineering.client.gui;
 
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurret;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.InventoryPlayer;
 import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCloche;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityToolbox;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurret;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityCircuitTable;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityCraftingTable;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityFluidSorter;
@@ -41,6 +42,8 @@ public class DeviceGuis
 			return new GuiFluidSorter(player, (TileEntityFluidSorter)device);
 		if(device instanceof TileEntityTurret)
 			return new GuiTurret(player, (TileEntityTurret)device);
+		if(device instanceof TileEntityCloche)
+			return new GuiCloche(player, (TileEntityCloche)device);
 		return null;
 	}
 }

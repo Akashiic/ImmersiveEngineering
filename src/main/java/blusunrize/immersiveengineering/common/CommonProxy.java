@@ -15,13 +15,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.fluids.FluidStack;
 import blusunrize.immersiveengineering.api.wires.Connection;
 import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
 import blusunrize.immersiveengineering.common.entities.EntityMinecartCrate;
 import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
 import blusunrize.immersiveengineering.common.gui.ContainerCrate;
-import blusunrize.immersiveengineering.common.gui.ContainerGardenCloche;
 import blusunrize.immersiveengineering.common.gui.ContainerModWorkbench;
 import blusunrize.immersiveengineering.common.gui.ContainerRevolver;
 import blusunrize.immersiveengineering.common.gui.ContainerToolbox;
@@ -55,8 +53,6 @@ public class CommonProxy implements IGuiHandler
 		//			return new ContainerDrill(player.inventory, world);
 		if(ID==Lib.GUIID_Toolbox && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemToolbox)
 			return ContainerToolbox.ofHeld(player.inventory);
-		if(ID==Lib.GUIID_GardenCloche && te instanceof TileEntityGardenCloche)
-			return new ContainerGardenCloche(player.inventory, (TileEntityGardenCloche)te);
 		return null;
 	}
 

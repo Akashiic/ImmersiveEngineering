@@ -338,7 +338,7 @@ recipe	crafting/blueprint_bannerpatterns	PRESENT	canon/recipes	S	loaded from the
 recipe	crafting/blueprint_bullets	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blueprint_components	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blueprint_molds	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/blueprint_shelf	MISSING	-	S	needs blueprint_shelf; canon srs/rsr/www r=#rods/treated_wood s=#treated_wood_slab w=#treated_wood -> blueprint_shelf
+recipe	crafting/blueprint_shelf	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blueprint_warning_sign	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/breaker_switch	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/bullet_firework	MISSING	-	S	needs bullet_firework; canon f/c c=empty_shell f=firework_rocket -> bullet_firework {copyNBT=[0]}
@@ -349,43 +349,43 @@ recipe	crafting/capacitor_lv	PRESENT	canon/recipes	S	loaded from the canonical f
 recipe	crafting/capacitor_mv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/charging_station	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/chemthrower	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/chute_aluminum	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_black	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_black_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_blue	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_blue_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_brown	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_brown_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_cyan	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_cyan_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_gray	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_gray_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_green	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_green_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_light_blue	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_light_blue_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_light_gray	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_light_gray_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_lime	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_lime_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_magenta	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_magenta_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_orange	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_orange_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_pink	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_pink_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_purple	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_purple_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_red	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_red_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_white	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_white_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_colored_yellow	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_colored_yellow_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
-recipe	crafting/chute_copper	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_iron	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/chute_steel	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
-recipe	crafting/circuit_table	MISSING	-	S	needs circuit_table; canon sst/c e c=craftingtable e=light_engineering s=#treated_wood_slab t=screwdriver -> circuit_table
+recipe	crafting/chute_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_black	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_black_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_blue	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_blue_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_brown	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_brown_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_cyan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_cyan_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_gray	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_gray_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_green	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_green_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_light_blue	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_light_blue_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_light_gray	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_light_gray_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_lime	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_lime_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_magenta	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_magenta_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_orange	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_orange_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_pink	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_pink_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_purple	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_purple_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_red	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_red_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_white	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_white_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_yellow	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_yellow_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/circuit_table	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/clinker_brick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/clinker_brick_quoin	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/clinker_brick_sill	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -434,18 +434,18 @@ recipe	crafting/connector_redstone	PRESENT	canon/recipes	S	loaded from the canon
 recipe	crafting/connector_structural	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/constantan_mix	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/conveyor_basic	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/conveyor_basic_covered	MISSING	-	S	needs covered conveyors (cover NBT) and conveyor variants
+recipe	crafting/conveyor_basic_covered	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/conveyor_dropper	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/conveyor_dropper_covered	MISSING	-	S	needs covered conveyors (cover NBT) and conveyor variants
-recipe	crafting/conveyor_extract	MISSING	-	S	needs the conveyor variant
-recipe	crafting/conveyor_extract_covered	MISSING	-	S	needs covered conveyors (cover NBT) and conveyor variants
-recipe	crafting/conveyor_redstone	MISSING	-	S	needs the conveyor variant
-recipe	crafting/conveyor_splitter	MISSING	-	S	needs the conveyor variant
-recipe	crafting/conveyor_splitter_covered	MISSING	-	S	needs covered conveyors (cover NBT) and conveyor variants
-recipe	crafting/conveyor_vertical	MISSING	-	S	no separate vertical conveyor item
-recipe	crafting/conveyor_vertical_covered	MISSING	-	S	needs covered conveyors (cover NBT) and conveyor variants
+recipe	crafting/conveyor_dropper_covered	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_extract	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_extract_covered	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_redstone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_splitter	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_splitter_covered	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_vertical	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_vertical_covered	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/copper_ingot_to_nugget_copper	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/craftingtable	MISSING	-	S	needs craftingtable; canon sss/rcr/r r c=crafting_table r=#rods/treated_wood s=#treated_wood_slab -> craftingtable
+recipe	crafting/craftingtable	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/crate	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/current_transformer	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/curtain_colour	MISSING	-	S	needs strip_curtain/earmuffs item and an RGB dye recipe class
@@ -457,7 +457,7 @@ recipe	crafting/dynamo	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/earmuffs	MISSING	-	S	needs earmuffs; canon  S /S S/W W S=#rods/iron W=#wool -> earmuffs
 recipe	crafting/earmuffs_colour	MISSING	-	S	needs strip_curtain/earmuffs item and an RGB dye recipe class
 recipe	crafting/electric_lantern	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/electromagnet	MISSING	-	S	needs electromagnet; canon pcp/wiw/pwp c=component_electronic i=#ingots/iron p=#rods/steel w=wirecoil_copper -> electromagnet
+recipe	crafting/electromagnet	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/electrum_mix	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/empty_casing	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/empty_shell	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -466,9 +466,9 @@ recipe	crafting/fertilizer	PRESENT	canon/recipes	S	loaded from the canonical fil
 recipe	crafting/fiberboard	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/floodlight	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fluid_pipe	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/fluid_placer	MISSING	-	S	needs fluid_placer; canon ibi/b b/ibi b=iron_bars i=#plates/iron -> fluid_placer
+recipe	crafting/fluid_placer	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fluid_pump	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/fluid_sorter	MISSING	-	S	needs fluid_sorter; canon c/w/b b=fluid_pipe c=component_iron w=basic_engineering -> fluid_sorter
+recipe	crafting/fluid_sorter	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fluorescent_tube	MISSING	-	S	needs fluorescent_tube; canon GeG/GgG/GgG G=#glass_blocks e=graphite_electrode g=#dusts/glowstone -> fluorescent_tube
 recipe	crafting/furnace_heater	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/generator	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -495,7 +495,7 @@ recipe	crafting/hammercrushing_tin	PRESENT	canon/recipes	S	loaded from the canon
 recipe	crafting/hammercrushing_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hammercrushing_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hammercrushing_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/hatch	MISSING	-	S	needs hatch; canon rr/pp p=#plates/iron r=#rods/iron -> hatch
+recipe	crafting/hatch	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/heavy_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hemp_fabric	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hempcrete	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -524,23 +524,23 @@ recipe	crafting/ingot_uranium_to_nugget_uranium	PRESENT	canon/recipes	S	loaded f
 recipe	crafting/ingot_uranium_to_storage_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/insulating_glass_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/insulating_glass_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/item_batcher	MISSING	-	S	needs item_batcher; canon c/w/e c=component_iron e=component_electronic w=basic_engineering -> item_batcher
+recipe	crafting/item_batcher	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/jerrycan	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/lantern	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/lead_white	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/light_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/logic_unit	MISSING	-	S	needs logic_unit; canon  t /twt/ t  t=electron_tube w=basic_engineering -> logic_unit
-recipe	crafting/machine_interface	MISSING	-	S	needs machine_interface; canon  r /awa/ e  a=#wires/aluminum e=component_electronic_adv r=#dusts/redstone w=basic_engineering -> machine_interface
+recipe	crafting/logic_unit	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/machine_interface	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/maintenance_kit	MISSING	-	S	needs maintenance_kit; canon baseRecipe={type=crafting_shaped,category=misc,key={c=wirecutter,f=#fabric_hemp,s=screwdriver},pattern=[sc |fff],result=maintenance_kit}
 recipe	crafting/manual	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/metal_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/metal_ladder_alu	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/metal_ladder_none	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/metal_ladder_steel	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/minecart_metalbarrel	MISSING	-	M	needs the IE minecart item and entity
-recipe	crafting/minecart_reinforcedcrate	MISSING	-	M	needs the IE minecart item and entity
-recipe	crafting/minecart_woodenbarrel	MISSING	-	M	needs the IE minecart item and entity
-recipe	crafting/minecart_woodencrate	MISSING	-	M	needs the IE minecart item and entity
+recipe	crafting/minecart_metalbarrel	PRESENT	canon/recipes	M	loaded from the canonical file
+recipe	crafting/minecart_reinforcedcrate	PRESENT	canon/recipes	M	loaded from the canonical file
+recipe	crafting/minecart_woodenbarrel	PRESENT	canon/recipes	M	loaded from the canonical file
+recipe	crafting/minecart_woodencrate	PRESENT	canon/recipes	M	loaded from the canonical file
 recipe	crafting/netherite_ingot_to_nugget_netherite	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_aluminum_to_ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_constantan_to_ingot_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -554,7 +554,7 @@ recipe	crafting/nugget_steel_to_ingot_steel	PRESENT	canon/recipes	S	loaded from 
 recipe	crafting/nugget_uranium_to_ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/paper_from_sawdust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/pickaxe_steel	MISSING	-	S	needs pickaxe_steel; canon iii/ s / s  i=#ingots/steel s=#rods/treated_wood -> pickaxe_steel
-recipe	crafting/pipe_valve	MISSING	-	S	needs pipe_valve; canon pc/sr c=component_iron p=fluid_pipe r=#dusts/redstone s=#rods/iron -> pipe_valve
+recipe	crafting/pipe_valve	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/plate_aluminum_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/plate_constantan_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/plate_copper_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -600,7 +600,7 @@ recipe	crafting/redstone_breaker	PRESENT	canon/recipes	S	loaded from the canonic
 recipe	crafting/redstone_state_cell	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/redstone_switchboard	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/redstone_timer	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/reinforced_crate	MISSING	-	S	needs reinforced_crate; canon wpw/rcr/wpw c=crate p=#plates/steel r=#rods/steel w=#treated_wood -> reinforced_crate {copyNBT=[4],quarter_turn=True}
+recipe	crafting/reinforced_crate	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/reinforced_window	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/resonanz_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/revolver	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -774,7 +774,7 @@ recipe	crafting/strip_lv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/strip_mv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/survey_tools	MISSING	-	S	needs survey_tools; canon baseRecipe={type=crafting_shaped,category=misc,key={b=glass_bottle,c=writable_book,f=#fabric_hemp,h=hammer},pattern=[cbh|fff],result=survey_tools}
 recipe	crafting/sword_steel	MISSING	-	S	needs sword_steel; canon i/i/s i=#ingots/steel s=#rods/treated_wood -> sword_steel
-recipe	crafting/tesla_coil	MISSING	-	S	needs tesla_coil; canon iii/ l /ehc c=component_iron e=component_electronic_adv h=capacitor_hv i=#plates/aluminum l=coil_mv -> tesla_coil
+recipe	crafting/tesla_coil	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/thermoelectric_generator	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/tinted_glass_lead_wire	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolbox	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -830,9 +830,9 @@ recipe	crafting/treated_wood_sign	PRESENT	canon/recipes	S	loaded from the canoni
 recipe	crafting/treated_wood_vertical_from_horizontal	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wood_vertical_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wood_vertical_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/turntable	MISSING	-	S	needs turntable; canon  c /sws/ r  c=component_iron r=#dusts/redstone s=wirecoil_copper w=basic_engineering -> turntable
-recipe	crafting/turret_chem	MISSING	-	S	needs turret_chem; canon  s / gc/bte b=metal_barrel c=component_electronic_adv e=rs_engineering g=chemthrower s=toolupgrade_railgun_scope t=turntable -> turret_chem
-recipe	crafting/turret_gun	MISSING	-	S	needs turret_gun; canon  s / gc/bte b=toolupgrade_revolver_magazine c=component_electronic_adv e=rs_engineering g=revolver s=toolupgrade_railgun_scope t=turntable -> turret_gun
+recipe	crafting/turntable	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/turret_chem	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/turret_gun	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/voltmeter	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wall_clinker_brick	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wall_concrete	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -863,7 +863,7 @@ recipe	crafting/wirecoil_structure_steel	PRESENT	canon/recipes	S	loaded from the
 recipe	crafting/wirecutter	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wooden_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wooden_grip	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/workbench	PARTIAL	common/IERecipes.java	S	ours slab row + vanilla crafting table + fence; needs IE craftingtable; canon iss/c f c=craftingtable f=treated_fence i=#ingots/iron s=#treated_wood_slab -> workbench
+recipe	crafting/workbench	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/amethyst	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/black_dye	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/blaze_powder	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -1332,7 +1332,7 @@ recipe	thermoelectric/blue_ice	ADAPT	-	S	no blue ice in 1.7.10; register 200K if
 recipe	thermoelectric/ice	PRESENT	common/IEContent.java	S	blockIce 260K
 recipe	thermoelectric/magma	ADAPT	-	S	no magma block in 1.7.10; register 1300K if a mod provides it
 recipe	thermoelectric/packed_ice	PRESENT	common/IEContent.java	S	blockPackedIce 240K
-recipe	thermoelectric/snow	PRESENT	-	S	snow block and layers 273K
+recipe	thermoelectric/snow	PARTIAL	-	S	snow block and layers 273K
 recipe	thermoelectric/uranium	PRESENT	common/IEContent.java	S	blockUranium 2000K
 recipe	windmill/ocean	MISSING	-	S	no biome modifier in TileEntityWindmill; ocean biomes x1.15 (BiomeDictionary OCEAN)
 worldgen	configured_feature/mineral_veins	PARTIAL	api/tool/ExcavatorHandler.java	L	ours one mix per chunk (12.5% of chunks, seed 940610, lazily rolled, 76800 yield); canon simplex noise > .9 per chunk, circular veins radius 12-43 at a block position, overlap-weighted, spoils, biome filter, 0-20% initial depletion, 38400 yield

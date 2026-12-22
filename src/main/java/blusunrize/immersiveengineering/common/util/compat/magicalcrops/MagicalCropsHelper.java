@@ -1,18 +1,22 @@
 package blusunrize.immersiveengineering.common.util.compat.magicalcrops;
 
+import blusunrize.immersiveengineering.api.crafting.ClocheRecipe.ChanceOutput;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-import blusunrize.immersiveengineering.api.tool.BelljarHandler;
-import blusunrize.immersiveengineering.common.util.IELogger;
-import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemSeeds;
 import net.minecraft.item.ItemStack;
+import blusunrize.immersiveengineering.api.crafting.ClocheRecipe;
+import blusunrize.immersiveengineering.api.crafting.ClocheRenderFunction;
+import blusunrize.immersiveengineering.common.util.IELogger;
+import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 
 /**
  * Soft compatibility for Magical Crops 4.x on Minecraft 1.7.10.
@@ -86,7 +90,7 @@ public class MagicalCropsHelper extends IECompatModule
 					continue;
 
 				Item drop = (Item)dropValue;
-				BelljarHandler.registerCompatCrop(new ItemStack(seed), new ItemStack[]{new ItemStack(drop)}, crop, 7);
+				ClocheRecipe.addRecipe(new ClocheRecipe(Collections.singletonList(new ChanceOutput(new ItemStack(drop), 1)), new ItemStack(seed), new ItemStack(Blocks.dirt), 800, null, new ClocheRenderFunction.Crop(crop, 7)));
 				count++;
 			}
 		}

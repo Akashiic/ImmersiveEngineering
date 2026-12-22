@@ -1,10 +1,5 @@
 package blusunrize.immersiveengineering.client.canon;
 
-import net.minecraft.block.Block;
-import java.util.Locale;
-import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
-import net.minecraftforge.common.util.ForgeDirection;
-import net.minecraft.util.Vec3;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
@@ -12,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -20,13 +16,18 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.Vec3;
+import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.FluidRegistry;
 import blusunrize.immersiveengineering.client.render.MachineRenderer;
 import blusunrize.immersiveengineering.common.blocks.ICanonBlock;
 import blusunrize.immersiveengineering.common.util.IELogger;
+import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
 import blusunrize.immersiveengineering.common.util.inventory.CrateVariant;
 
 /** Reads the models that tools/parity/bake_models.py made and finds the faces for the looks of {@link ICanonBlock} */
@@ -290,6 +291,19 @@ public class CanonModels
 		}
 	}
 
+	/** @param texture its name, "top:" and a block with its damage value, or "fluid:" and a fluid */
+	private static IIcon findIcon(String texture)
+	{
+		if(texture.startsWith("top:"))
+		{
+			int split = texture.lastIndexOf('/');
+			return Block.getBlockFromName(texture.substring(4, split)).getIcon(1, Integer.parseInt(texture.substring(split+1)));
+		}
+		if(texture.startsWith("fluid:"))
+			return FluidRegistry.getFluid(texture.substring(6)).getStillIcon();
+		return Minecraft.getMinecraft().getTextureMapBlocks().getTextureExtry(texture);
+	}
+
 	private static class Model
 	{
 		private final IIcon[] icons;
@@ -327,7 +341,7 @@ public class CanonModels
 				if(cell!=null && split>=0 && !name.endsWith(cell) || visible!=null && !visible.containsKey(part))
 					continue;
 				String texture = visible==null?null: visible.get(part);
-				IIcon icon = texture==null?null: Minecraft.getMinecraft().getTextureMapBlocks().getTextureExtry(texture);
+				IIcon icon = texture==null?null: findIcon(texture);
 				for(float[] quad : entry.getValue())
 				{
 					float[] corners = Arrays.copyOfRange(quad, 4, 24);

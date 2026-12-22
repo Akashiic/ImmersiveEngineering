@@ -1,12 +1,5 @@
 package blusunrize.immersiveengineering.common.util.compat.mfr;
 
-import blusunrize.immersiveengineering.api.tool.BelljarHandler;
-import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
-import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Potion;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.util.IELogger;
-import blusunrize.immersiveengineering.common.util.IEPotions;
-import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
@@ -17,8 +10,14 @@ import net.minecraft.item.ItemSeeds;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.tileentity.TileEntity;
 import powercrystals.minefactoryreloaded.api.FactoryRegistry;
+import blusunrize.immersiveengineering.api.crafting.ClocheRecipe;
+import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
+import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Potion;
+import blusunrize.immersiveengineering.common.IEContent;
+import blusunrize.immersiveengineering.common.util.IELogger;
+import blusunrize.immersiveengineering.common.util.IEPotions;
+import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 
 public class MFRHelper extends IECompatModule
 {
@@ -37,7 +36,7 @@ public class MFRHelper extends IECompatModule
 			return;
 		}
 
-		BelljarHandler.registerSoilHandler(new BelljarHandler.SoilHandler()
+		ClocheRecipe.registerSoil(new ClocheRecipe.SoilHandler()
 		{
 			private boolean matchesFertileSoil(ItemStack soil)
 			{
@@ -77,19 +76,13 @@ public class MFRHelper extends IECompatModule
 			}
 
 			@Override
-			public boolean isValid(ItemStack soil)
+			public boolean isDirt(ItemStack soil)
 			{
 				return matchesFertileSoil(soil);
 			}
 
 			@Override
-			public boolean isDirtReplacement(ItemStack soil)
-			{
-				return matchesFertileSoil(soil);
-			}
-
-			@Override
-			public float getGrowthMultiplier(ItemStack seed, ItemStack soil, TileEntity tile)
+			public float getGrowthModifier(ItemStack seed, ItemStack soil)
 			{
 				if(hasAgriStats(seed))
 					return 1f;
