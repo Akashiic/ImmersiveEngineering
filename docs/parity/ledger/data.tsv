@@ -122,22 +122,22 @@ recipe	arcfurnace/ore_platinum	PRESENT	canon/recipes	S	loaded from the canonical
 recipe	arcfurnace/ore_silver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	arcfurnace/ore_tin	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	arcfurnace/ore_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	arcfurnace/ore_uranium	PARTIAL	common/IERecipes.java	S	needs uranium ore/ingot/dust/nugget/plate/storage items; until then only works if another mod registers them; time/energy/slag already match
+recipe	arcfurnace/ore_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	arcfurnace/ore_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	arcfurnace/raw_block_aluminum	MISSING	-	S	needs raw aluminum storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
+recipe	arcfurnace/raw_block_aluminum	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_ardite	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_cobalt	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_copper	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_gold	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_iron	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_lead	MISSING	-	S	needs raw lead storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_block_nickel	MISSING	-	S	needs raw nickel storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
+recipe	arcfurnace/raw_block_lead	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_block_nickel	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_osmium	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_platinum	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_silver	MISSING	-	S	needs raw silver storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
+recipe	arcfurnace/raw_block_silver	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_tin	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_tungsten	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
-recipe	arcfurnace/raw_block_uranium	MISSING	-	S	needs raw uranium storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
+recipe	arcfurnace/raw_block_uranium	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_zinc	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_ore_aluminum	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_ore_ardite	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
@@ -294,23 +294,23 @@ recipe	cokeoven/charcoal	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	cokeoven/coke	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	cokeoven/coke_block	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alloybrick	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/alloybrick_from_slab	MISSING	-	S	needs alloybrick slab
-recipe	crafting/alloybrick_to_slab	MISSING	-	S	needs alloybrick slab
+recipe	crafting/alloybrick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alloybrick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_catwalk	MISSING	-	S	needs alu_catwalk; canon rrr/r r/sss r=#rods/aluminum s=#scaffolding_slabs/aluminum -> 6xalu_catwalk
 recipe	crafting/alu_catwalk_stairs	MISSING	-	S	needs alu_catwalk_stairs; canon s  /rs / rs r=#rods/aluminum s=#scaffolding_slabs/aluminum -> 4xalu_catwalk_stairs
 recipe	crafting/alu_fence	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_fence_gate	MISSING	-	S	needs alu_fence_gate; canon sis/sis i=#ingots/aluminum s=#rods/aluminum -> alu_fence_gate
 recipe	crafting/alu_post	MISSING	-	S	needs alu post block (ours has only the wooden post); canon f/f/s f=alu_fence s=stone_bricks -> alu_post
-recipe	crafting/alu_scaffolding_grate_top_from_slab	MISSING	-	S	needs alu_scaffolding_grate_top slab
-recipe	crafting/alu_scaffolding_grate_top_from_standard	MISSING	-	S	needs grate-top scaffolding (ours has 2 of the 3 variants)
-recipe	crafting/alu_scaffolding_grate_top_to_slab	MISSING	-	S	needs alu_scaffolding_grate_top slab
+recipe	crafting/alu_scaffolding_grate_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_grate_top_from_standard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_grate_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_scaffolding_standard	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/alu_scaffolding_standard_from_slab	MISSING	-	S	needs alu_scaffolding_standard slab
+recipe	crafting/alu_scaffolding_standard_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_scaffolding_standard_from_wooden_top	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/alu_scaffolding_standard_to_slab	MISSING	-	S	needs alu_scaffolding_standard slab
-recipe	crafting/alu_scaffolding_wooden_top_from_grate_top	PARTIAL	common/IERecipes.java	S	ours converts standard -> wooden directly; canon cycles standard -> grate -> wooden
-recipe	crafting/alu_scaffolding_wooden_top_from_slab	MISSING	-	S	needs alu_scaffolding_wooden_top slab
-recipe	crafting/alu_scaffolding_wooden_top_to_slab	MISSING	-	S	needs alu_scaffolding_wooden_top slab
+recipe	crafting/alu_scaffolding_standard_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_wooden_top_from_grate_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_wooden_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_wooden_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_slope	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_wallmount	MISSING	-	S	needs aluminium wallmount block; canon ii/is i=#ingots/aluminum s=#rods/aluminum -> 4xalu_wallmount
 recipe	crafting/alu_window	MISSING	-	S	needs alu_window; canon rgr/ggg/rgr g=#glass_panes r=#sheetmetals/aluminum -> 8xalu_window
@@ -326,14 +326,14 @@ recipe	crafting/armor_steel_helmet	MISSING	-	S	needs armor_steel_helmet; canon x
 recipe	crafting/armor_steel_leggings	MISSING	-	S	needs armor_steel_leggings; canon xxx/x x/x x x=#plates/steel -> armor_steel_leggings
 recipe	crafting/axe_steel	MISSING	-	S	needs axe_steel; canon ii/is/ s i=#ingots/steel s=#rods/treated_wood -> axe_steel
 recipe	crafting/balloon	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/basic_engineering	MISSING	-	S	needs basic_engineering; canon iwi/w w/iwi i=#ingots/iron w=#treated_wood -> 4xbasic_engineering
+recipe	crafting/basic_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blastbrick	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/blastbrick_from_slab	MISSING	-	S	needs blastbrick slab
+recipe	crafting/blastbrick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blastbrick_reinforced	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/blastbrick_reinforced_from_slab	MISSING	-	S	needs blastbrick_reinforced slab
-recipe	crafting/blastbrick_reinforced_to_slab	MISSING	-	S	needs blastbrick_reinforced slab
-recipe	crafting/blastbrick_to_slab	MISSING	-	S	needs blastbrick slab
-recipe	crafting/blastfurnace_preheater	PARTIAL	common/IERecipes.java	S	ours 2 iron sheetmetal in one column (canon 4); canon ss/ss/ph h=furnace_heater p=fluid_pipe s=#sheetmetals/iron -> blastfurnace_preheater
+recipe	crafting/blastbrick_reinforced_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blastbrick_reinforced_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blastbrick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blastfurnace_preheater	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blueprint_bannerpatterns	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blueprint_bullets	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blueprint_components	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -344,9 +344,9 @@ recipe	crafting/breaker_switch	PRESENT	canon/recipes	S	loaded from the canonical
 recipe	crafting/bullet_firework	MISSING	-	S	needs bullet_firework; canon f/c c=empty_shell f=firework_rocket -> bullet_firework {copyNBT=[0]}
 recipe	crafting/buzzsaw	MISSING	-	S	needs buzzsaw; canon   g/rhg/r   g=wooden_grip h=heavy_engineering r=#rods/steel -> buzzsaw
 recipe	crafting/cagelamp	MISSING	-	S	needs cagelamp; canon  c /crc/igi c=#wires/copper g=#dusts/glowstone i=#nuggets/iron r={type=neoforge:intersection,children=[#glass_blocks|#dyed/red]} -> cagelamp
-recipe	crafting/capacitor_hv	PARTIAL	common/IERecipes.java	S	ours III/ALA/WRW steel, aluminium, lead block + redstone block; needs basic_engineering + redstone_acid; canon ere/awc a=#plates/aluminum c=#plates/hop_graphite e=#ingots/aluminum r=#redstone_acid{type=fluid_stack,amount=1000} w=basic_engineering -> capacitor_hv
-recipe	crafting/capacitor_lv	PARTIAL	common/IERecipes.java	S	ours III/CLC/WRW iron, copper, lead ingots + redstone; needs basic_engineering + redstone_acid; canon ere/awa a=#plates/lead e=#ingots/copper r=#redstone_acid{type=fluid_stack,amount=1000} w=basic_engineering -> capacitor_lv
-recipe	crafting/capacitor_mv	PARTIAL	common/IERecipes.java	S	ours III/ELE/WRW iron, electrum, lead + redstone block; needs basic_engineering + redstone_acid; canon ere/awc a=#plates/nickel c=#plates/iron e=#ingots/electrum r=#redstone_acid{type=fluid_stack,amount=1000} w=basic_engineering -> capacitor_mv
+recipe	crafting/capacitor_hv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/capacitor_lv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/capacitor_mv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/charging_station	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/chemthrower	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/chute_aluminum	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
@@ -386,38 +386,38 @@ recipe	crafting/chute_copper	MISSING	-	S	needs chute blocks (4 metals + 16 colou
 recipe	crafting/chute_iron	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
 recipe	crafting/chute_steel	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
 recipe	crafting/circuit_table	MISSING	-	S	needs circuit_table; canon sst/c e c=craftingtable e=light_engineering s=#treated_wood_slab t=screwdriver -> circuit_table
-recipe	crafting/clinker_brick_from_slab	MISSING	-	S	needs clinker_brick slab
-recipe	crafting/clinker_brick_quoin	MISSING	-	S	needs clinker_brick_quoin; canon tb/bb b=clinker_brick t=white_terracotta -> 4xclinker_brick_quoin
-recipe	crafting/clinker_brick_sill	MISSING	-	S	needs clinker_brick_sill; canon tt/bb b=clinker_brick t=white_terracotta -> 4xclinker_brick_sill
-recipe	crafting/clinker_brick_to_slab	MISSING	-	S	needs clinker_brick slab
-recipe	crafting/cloche	PARTIAL	common/IERecipes.java	S	ours  L /G G/WCW with lantern; needs light_bulb + basic_engineering; canon geg/gcg/ w  c=component_iron e=light_bulb g=#glass_blocks w=basic_engineering -> cloche
+recipe	crafting/clinker_brick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/clinker_brick_quoin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/clinker_brick_sill	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/clinker_brick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/cloche	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/coal_coke_to_coke	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/coil_hv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/coil_lv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/coil_mv	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/coke_from_slab	MISSING	-	S	needs coke slab
+recipe	crafting/coke_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/coke_to_coal_coke	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/coke_to_slab	MISSING	-	S	needs coke slab
+recipe	crafting/coke_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/cokebrick	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/cokebrick_from_slab	MISSING	-	S	needs cokebrick slab
-recipe	crafting/cokebrick_to_slab	MISSING	-	S	needs cokebrick slab
+recipe	crafting/cokebrick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/cokebrick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/component_iron	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/component_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/concrete_brick	MISSING	-	S	needs concrete_brick; canon cc/cc c=concrete_tile -> 4xconcrete_brick
-recipe	crafting/concrete_brick_from_slab	MISSING	-	S	needs concrete_brick slab
-recipe	crafting/concrete_brick_to_slab	MISSING	-	S	needs concrete_brick slab
+recipe	crafting/concrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_brick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_brick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/concrete_leaded	MISSING	-	S	needs concrete_leaded; canon ingredients=[concrete|#plates/lead] result=concrete_leaded
-recipe	crafting/concrete_leaded_from_slab	MISSING	-	S	needs concrete_leaded slab
-recipe	crafting/concrete_leaded_to_slab	MISSING	-	S	needs concrete_leaded slab
-recipe	crafting/concrete_pillar	MISSING	-	S	needs concrete_pillar; canon c/c c=concrete_tile -> 2xconcrete_pillar
+recipe	crafting/concrete_leaded	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_leaded_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_leaded_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_pillar	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_reinforced	ADAPT	-	S	needs the block; netherite rods not in 1.7.10: use rods of a provided netherite, else steel rods; canon rrr/rcr/rrr c=#concrete{type=fluid_stack,amount=1000} r=#rods/netherite -> 4xconcrete_reinforced
-recipe	crafting/concrete_reinforced_from_slab	MISSING	-	S	needs concrete_reinforced slab
-recipe	crafting/concrete_reinforced_tile	MISSING	-	S	needs concrete_reinforced_tile; canon cc/cc c=concrete_reinforced -> 4xconcrete_reinforced_tile
-recipe	crafting/concrete_reinforced_tile_from_slab	MISSING	-	S	needs concrete_reinforced_tile slab
-recipe	crafting/concrete_reinforced_tile_to_slab	MISSING	-	S	needs concrete_reinforced_tile slab
-recipe	crafting/concrete_reinforced_to_slab	MISSING	-	S	needs concrete_reinforced slab
+recipe	crafting/concrete_reinforced_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_reinforced_tile	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_reinforced_tile_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_reinforced_tile_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_reinforced_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_tile	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_tile_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_tile_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -463,17 +463,17 @@ recipe	crafting/empty_casing	PRESENT	canon/recipes	S	loaded from the canonical f
 recipe	crafting/empty_shell	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/ersatz_leather	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fertilizer	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/fiberboard	MISSING	-	S	needs fiberboard; canon www/wbw/www b=#phenolic_resin{type=fluid_stack,amount=1000} w=#dusts/wood -> 8xfiberboard
+recipe	crafting/fiberboard	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/floodlight	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fluid_pipe	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fluid_placer	MISSING	-	S	needs fluid_placer; canon ibi/b b/ibi b=iron_bars i=#plates/iron -> fluid_placer
 recipe	crafting/fluid_pump	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fluid_sorter	MISSING	-	S	needs fluid_sorter; canon c/w/b b=fluid_pipe c=component_iron w=basic_engineering -> fluid_sorter
 recipe	crafting/fluorescent_tube	MISSING	-	S	needs fluorescent_tube; canon GeG/GgG/GgG G=#glass_blocks e=graphite_electrode g=#dusts/glowstone -> fluorescent_tube
-recipe	crafting/furnace_heater	PARTIAL	common/IERecipes.java	S	ours ICI/CBC/IRI iron ingots, copper ingots, LV coil; canon pwp/wsw/prp p=#plates/copper r=#dusts/redstone s=#sheetmetals/iron w=wirecoil_copper -> furnace_heater
-recipe	crafting/generator	PARTIAL	common/IERecipes.java	S	ours III/EDE/III steel ingots + electrum + dynamo -> 2; canon ici/cgc/ici c=coil_mv g=component_iron i=#sheetmetals/steel -> 4xgenerator
+recipe	crafting/furnace_heater	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/generator	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/glider	MISSING	-	S	needs glider; canon  f /rcr/frf c=leather_chestplate f=#fabric_hemp r=#rods/aluminum -> glider
-recipe	crafting/grit_sand	MISSING	-	S	needs grit_sand block; canon ingredients=[#gravels|#sands/colorless|#sands/colorless|#sands/colorless|#sands/colorless] result=5xgrit_sand
+recipe	crafting/grit_sand	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/gunpart_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/gunpart_drum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/gunpart_hammer	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -493,17 +493,17 @@ recipe	crafting/hammercrushing_platinum	PRESENT	canon/recipes	S	loaded from the 
 recipe	crafting/hammercrushing_silver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hammercrushing_tin	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hammercrushing_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/hammercrushing_uranium	PARTIAL	common/IERecipes.java	S	needs uranium ore/ingot/dust/nugget/plate/storage items; until then only works if another mod registers them
+recipe	crafting/hammercrushing_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hammercrushing_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hatch	MISSING	-	S	needs hatch; canon rr/pp p=#plates/iron r=#rods/iron -> hatch
-recipe	crafting/heavy_engineering	PARTIAL	common/IERecipes.java	S	ours IGI/PEP/IGI steel ingots + pistons -> 2; canon igi/geg/igi e=#ingots/electrum g=component_steel i=#sheetmetals/steel -> 4xheavy_engineering
+recipe	crafting/heavy_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hemp_fabric	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hempcrete	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/hempcrete_brick	MISSING	-	S	needs hempcrete_brick; canon hh/hh h=hempcrete -> 4xhempcrete_brick
-recipe	crafting/hempcrete_brick_from_slab	MISSING	-	S	needs hempcrete_brick slab
-recipe	crafting/hempcrete_brick_to_slab	MISSING	-	S	needs hempcrete_brick slab
+recipe	crafting/hempcrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hempcrete_brick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hempcrete_brick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hempcrete_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/hempcrete_pillar	MISSING	-	S	needs hempcrete_pillar; canon h/h h=hempcrete -> 2xhempcrete_pillar
+recipe	crafting/hempcrete_pillar	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hempcrete_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hoe_steel	MISSING	-	S	needs hoe_steel; canon ii/ s/ s i=#ingots/steel s=#rods/treated_wood -> hoe_steel
 recipe	crafting/ingot_aluminum_to_nugget_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -521,19 +521,19 @@ recipe	crafting/ingot_silver_to_storage_silver	PRESENT	canon/recipes	S	loaded fr
 recipe	crafting/ingot_steel_to_nugget_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/ingot_steel_to_storage_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/ingot_uranium_to_nugget_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/ingot_uranium_to_storage_uranium	MISSING	-	S	needs uranium items/blocks
-recipe	crafting/insulating_glass_from_slab	MISSING	-	S	needs insulating_glass slab
-recipe	crafting/insulating_glass_to_slab	MISSING	-	S	needs insulating_glass slab
+recipe	crafting/ingot_uranium_to_storage_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/insulating_glass_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/insulating_glass_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/item_batcher	MISSING	-	S	needs item_batcher; canon c/w/e c=component_iron e=component_electronic w=basic_engineering -> item_batcher
 recipe	crafting/jerrycan	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/lantern	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/lead_white	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/light_engineering	PARTIAL	common/IERecipes.java	S	ours IGI/CCC/IGI iron ingots + 3 copper -> 2; canon igi/gcg/igi c=#ingots/copper g=component_iron i=#sheetmetals/iron -> 4xlight_engineering
+recipe	crafting/light_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/logic_unit	MISSING	-	S	needs logic_unit; canon  t /twt/ t  t=electron_tube w=basic_engineering -> logic_unit
 recipe	crafting/machine_interface	MISSING	-	S	needs machine_interface; canon  r /awa/ e  a=#wires/aluminum e=component_electronic_adv r=#dusts/redstone w=basic_engineering -> machine_interface
 recipe	crafting/maintenance_kit	MISSING	-	S	needs maintenance_kit; canon baseRecipe={type=crafting_shaped,category=misc,key={c=wirecutter,f=#fabric_hemp,s=screwdriver},pattern=[sc |fff],result=maintenance_kit}
 recipe	crafting/manual	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/metal_barrel	PARTIAL	common/IERecipes.java	S	ours 8 iron sheetmetal ring; needs sheetmetal slab; canon sss/w w/www s=slab_sheetmetal_iron w=#sheetmetals/iron -> metal_barrel
+recipe	crafting/metal_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/metal_ladder_alu	MISSING	-	S	needs metal_ladder_alu; canon s/l l=metal_ladder_none s=#scaffoldings/aluminum -> 3xmetal_ladder_alu
 recipe	crafting/metal_ladder_none	MISSING	-	S	needs metal_ladder_none; canon s s/sss/s s s=#rods/all_metal -> 3xmetal_ladder_none
 recipe	crafting/metal_ladder_steel	MISSING	-	S	needs metal_ladder_steel; canon s/l l=metal_ladder_none s=#scaffoldings/steel -> 3xmetal_ladder_steel
@@ -567,14 +567,14 @@ recipe	crafting/plate_silver_hammering	PRESENT	canon/recipes	S	loaded from the c
 recipe	crafting/plate_steel_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/plate_uranium_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/powerpack	MISSING	-	S	needs powerpack; canon srs/clc/wrw c=connector_lv l=#leathers r=#rods/steel s=#rods/treated_wood w=wirecoil_copper_ins -> powerpack
-recipe	crafting/radiator	PARTIAL	common/IERecipes.java	S	ours ICI/CBC/ICI steel ingots + copper ingots + water bucket -> 2; canon ici/cbc/ici b=#water{type=fluid_stack,amount=1000} c=#plates/constantan i=#sheetmetals/steel -> 4xradiator {quarter_turn=True}
+recipe	crafting/radiator	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/railgun	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/raw_aluminum_to_raw_block_aluminum	MISSING	-	S	needs raw ore item and raw storage block of aluminum
-recipe	crafting/raw_block_aluminum_to_raw_aluminum	MISSING	-	S	needs raw ore item and raw storage block of aluminum
-recipe	crafting/raw_block_lead_to_raw_lead	MISSING	-	S	needs raw ore item and raw storage block of lead
-recipe	crafting/raw_block_nickel_to_raw_nickel	MISSING	-	S	needs raw ore item and raw storage block of nickel
-recipe	crafting/raw_block_silver_to_raw_silver	MISSING	-	S	needs raw ore item and raw storage block of silver
-recipe	crafting/raw_block_uranium_to_raw_uranium	MISSING	-	S	needs raw ore item and raw storage block of uranium
+recipe	crafting/raw_aluminum_to_raw_block_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_block_aluminum_to_raw_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_block_lead_to_raw_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_block_nickel_to_raw_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_block_silver_to_raw_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_block_uranium_to_raw_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/raw_hammercrushing_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/raw_hammercrushing_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/raw_hammercrushing_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -590,10 +590,10 @@ recipe	crafting/raw_hammercrushing_tin	PRESENT	canon/recipes	S	loaded from the c
 recipe	crafting/raw_hammercrushing_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/raw_hammercrushing_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/raw_hammercrushing_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/raw_lead_to_raw_block_lead	MISSING	-	S	needs raw ore item and raw storage block of lead
-recipe	crafting/raw_nickel_to_raw_block_nickel	MISSING	-	S	needs raw ore item and raw storage block of nickel
-recipe	crafting/raw_silver_to_raw_block_silver	MISSING	-	S	needs raw ore item and raw storage block of silver
-recipe	crafting/raw_uranium_to_raw_block_uranium	MISSING	-	S	needs raw ore item and raw storage block of uranium
+recipe	crafting/raw_lead_to_raw_block_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_nickel_to_raw_block_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_silver_to_raw_block_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_uranium_to_raw_block_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/razor_wire	MISSING	-	S	needs razor_wire; canon sps/fsf f=treated_fence p=#plates/steel s=wire_steel -> 3xrazor_wire
 recipe	crafting/redstone_acid	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/redstone_breaker	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -605,115 +605,115 @@ recipe	crafting/reinforced_window	ADAPT	-	S	needs the block; netherite rods not 
 recipe	crafting/resonanz_engineering	ADAPT	-	S	needs the block; echo shard not in 1.7.10: use a mod echo shard, else ender pearl; canon igi/geg/igi e=echo_shard g=component_electronic_adv i=#sheetmetals/lead -> 4xresonanz_engineering
 recipe	crafting/revolver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/rockcutter	MISSING	-	S	needs rockcutter; canon ipi/p p/ipi i=#gems/diamond p=#plates/steel -> rockcutter
-recipe	crafting/rs_engineering	PARTIAL	common/IERecipes.java	S	ours same shape with iron INGOTS -> 2 (canon iron sheetmetal -> 4); canon iri/rcr/iri c=#ingots/copper i=#sheetmetals/iron r=#dusts/redstone -> 4xrs_engineering {eight_turn=True}
+recipe	crafting/rs_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sample_drill	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sawblade	MISSING	-	S	needs sawblade; canon ipi/p p/ipi i=#ingots/steel p=#plates/steel -> sawblade
 recipe	crafting/sawdust	MISSING	-	S	needs sawdust; canon sss/sss/sss s=#dusts/wood -> 9xsawdust
 recipe	crafting/screwdriver	MISSING	-	S	needs screwdriver; canon  i/s  i=#rods/iron s=#rods/wooden -> screwdriver
 recipe	crafting/sheetmetal_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/sheetmetal_aluminum_from_slab	MISSING	-	S	needs aluminum sheetmetal slab
-recipe	crafting/sheetmetal_aluminum_to_slab	MISSING	-	S	needs aluminum sheetmetal slab
-recipe	crafting/sheetmetal_colored_black	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_black_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_black_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_blue	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_blue_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_blue_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_brown	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_brown_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_brown_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_cyan	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_cyan_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_cyan_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_gray	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_gray_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_gray_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_green	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_green_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_green_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_light_blue	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_light_blue_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_light_blue_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_light_gray	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_light_gray_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_light_gray_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_lime	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_lime_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_lime_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_magenta	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_magenta_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_magenta_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_orange	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_orange_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_orange_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_pink	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_pink_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_pink_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_purple	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_purple_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_purple_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_red	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_red_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_red_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_white	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_white_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_white_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_yellow	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_yellow_from_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_colored_yellow_to_slab	MISSING	-	S	needs 16-colour sheetmetal and slabs; 8 sheetmetal + dye -> 8
-recipe	crafting/sheetmetal_constantan	MISSING	-	S	needs constantan sheetmetal block; 4 plates -> 4
-recipe	crafting/sheetmetal_constantan_from_slab	MISSING	-	S	needs constantan sheetmetal slab
-recipe	crafting/sheetmetal_constantan_to_slab	MISSING	-	S	needs constantan sheetmetal slab
-recipe	crafting/sheetmetal_copper	MISSING	-	S	needs copper sheetmetal block; 4 plates -> 4
-recipe	crafting/sheetmetal_copper_from_slab	MISSING	-	S	needs copper sheetmetal slab
-recipe	crafting/sheetmetal_copper_to_slab	MISSING	-	S	needs copper sheetmetal slab
-recipe	crafting/sheetmetal_electrum	MISSING	-	S	needs electrum sheetmetal block; 4 plates -> 4
-recipe	crafting/sheetmetal_electrum_from_slab	MISSING	-	S	needs electrum sheetmetal slab
-recipe	crafting/sheetmetal_electrum_to_slab	MISSING	-	S	needs electrum sheetmetal slab
-recipe	crafting/sheetmetal_gold	MISSING	-	S	needs gold sheetmetal block; 4 plates -> 4
-recipe	crafting/sheetmetal_gold_from_slab	MISSING	-	S	needs gold sheetmetal slab
-recipe	crafting/sheetmetal_gold_to_slab	MISSING	-	S	needs gold sheetmetal slab
+recipe	crafting/sheetmetal_aluminum_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_aluminum_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_black	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_black_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_black_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_blue	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_blue_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_blue_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_brown	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_brown_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_brown_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_cyan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_cyan_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_cyan_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_gray	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_gray_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_gray_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_green	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_green_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_green_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_blue	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_blue_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_blue_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_gray	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_gray_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_gray_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_lime	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_lime_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_lime_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_magenta	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_magenta_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_magenta_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_orange	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_orange_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_orange_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_pink	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_pink_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_pink_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_purple	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_purple_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_purple_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_red	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_red_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_red_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_white	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_white_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_white_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_yellow	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_yellow_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_yellow_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_constantan_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_constantan_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_copper_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_copper_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_electrum_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_electrum_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_gold_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_gold_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_iron	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/sheetmetal_iron_from_slab	MISSING	-	S	needs iron sheetmetal slab
-recipe	crafting/sheetmetal_iron_to_slab	MISSING	-	S	needs iron sheetmetal slab
+recipe	crafting/sheetmetal_iron_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_iron_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_lead	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/sheetmetal_lead_from_slab	MISSING	-	S	needs lead sheetmetal slab
-recipe	crafting/sheetmetal_lead_to_slab	MISSING	-	S	needs lead sheetmetal slab
-recipe	crafting/sheetmetal_nickel	MISSING	-	S	needs nickel sheetmetal block; 4 plates -> 4
-recipe	crafting/sheetmetal_nickel_from_slab	MISSING	-	S	needs nickel sheetmetal slab
-recipe	crafting/sheetmetal_nickel_to_slab	MISSING	-	S	needs nickel sheetmetal slab
-recipe	crafting/sheetmetal_silver	MISSING	-	S	needs silver sheetmetal block; 4 plates -> 4
-recipe	crafting/sheetmetal_silver_from_slab	MISSING	-	S	needs silver sheetmetal slab
-recipe	crafting/sheetmetal_silver_to_slab	MISSING	-	S	needs silver sheetmetal slab
+recipe	crafting/sheetmetal_lead_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_lead_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_nickel_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_nickel_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_silver_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_silver_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_steel	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/sheetmetal_steel_from_slab	MISSING	-	S	needs steel sheetmetal slab
-recipe	crafting/sheetmetal_steel_to_slab	MISSING	-	S	needs steel sheetmetal slab
-recipe	crafting/sheetmetal_uranium	MISSING	-	S	needs uranium sheetmetal block; 4 plates -> 4
-recipe	crafting/sheetmetal_uranium_from_slab	MISSING	-	S	needs uranium sheetmetal slab
-recipe	crafting/sheetmetal_uranium_to_slab	MISSING	-	S	needs uranium sheetmetal slab
+recipe	crafting/sheetmetal_steel_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_steel_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_uranium_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_uranium_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/shield	MISSING	-	S	needs shield; canon sws/scs/sws c=shield s=#plates/steel w=#treated_wood -> shield
 recipe	crafting/shovel_steel	MISSING	-	S	needs shovel_steel; canon i/s/s i=#ingots/steel s=#rods/treated_wood -> shovel_steel
 recipe	crafting/siren	MISSING	-	S	needs siren; canon  c /pmp/ p  c=connector_redstone m=component_iron p=#plates/iron -> siren
 recipe	crafting/skyhook	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/slag_brick	MISSING	-	S	needs slag_brick block; canon ss/ss s=#slag -> 4xslag_brick
-recipe	crafting/slag_brick_from_slab	MISSING	-	S	needs slag_brick slab
-recipe	crafting/slag_brick_to_slab	MISSING	-	S	needs slag_brick slab
-recipe	crafting/sorter	PARTIAL	common/IERecipes.java	S	ours IRI/WBW/IRI iron, redstone, treated planks, component_iron; needs basic_engineering; canon c/w/b b=conveyor_basic c=component_iron w=basic_engineering -> sorter
+recipe	crafting/slag_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/slag_brick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/slag_brick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sorter	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/speedloader	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/stairs_alu_scaffolding_grate_top	MISSING	-	S	needs stairs_alu_scaffolding_grate_top block; 6 -> 4
-recipe	crafting/stairs_alu_scaffolding_standard	MISSING	-	S	needs stairs_alu_scaffolding_standard block; 6 -> 4
-recipe	crafting/stairs_alu_scaffolding_wooden_top	MISSING	-	S	needs stairs_alu_scaffolding_wooden_top block; 6 -> 4
-recipe	crafting/stairs_clinker_brick	MISSING	-	S	needs stairs_clinker_brick block; 6 -> 4
+recipe	crafting/stairs_alu_scaffolding_grate_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_alu_scaffolding_standard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_alu_scaffolding_wooden_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_clinker_brick	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stairs_concrete	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/stairs_concrete_brick	MISSING	-	S	needs stairs_concrete_brick block; 6 -> 4
-recipe	crafting/stairs_concrete_leaded	MISSING	-	S	needs stairs_concrete_leaded block; 6 -> 4
+recipe	crafting/stairs_concrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_concrete_leaded	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stairs_concrete_tile	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/stairs_hempcrete	MISSING	-	S	needs stairs_hempcrete block; 6 -> 4
-recipe	crafting/stairs_hempcrete_brick	MISSING	-	S	needs stairs_hempcrete_brick block; 6 -> 4
-recipe	crafting/stairs_slag_brick	MISSING	-	S	needs stairs_slag_brick block; 6 -> 4
-recipe	crafting/stairs_steel_scaffolding_grate_top	MISSING	-	S	needs stairs_steel_scaffolding_grate_top block; 6 -> 4
-recipe	crafting/stairs_steel_scaffolding_standard	MISSING	-	S	needs stairs_steel_scaffolding_standard block; 6 -> 4
-recipe	crafting/stairs_steel_scaffolding_wooden_top	MISSING	-	S	needs stairs_steel_scaffolding_wooden_top block; 6 -> 4
+recipe	crafting/stairs_hempcrete	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_hempcrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_slag_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_steel_scaffolding_grate_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_steel_scaffolding_standard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_steel_scaffolding_wooden_top	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stairs_treated_wood_horizontal	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stairs_treated_wood_packaged	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stairs_treated_wood_vertical	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -724,16 +724,16 @@ recipe	crafting/steel_fence	PRESENT	canon/recipes	S	loaded from the canonical fi
 recipe	crafting/steel_fence_gate	MISSING	-	S	needs steel_fence_gate; canon sis/sis i=#ingots/steel s=#rods/steel -> steel_fence_gate
 recipe	crafting/steel_hanging_sign	MISSING	-	S	needs steel_hanging_sign; canon c c/www/www c=chain w=#ingots/steel -> 6xsteel_hanging_sign
 recipe	crafting/steel_post	MISSING	-	S	needs steel post block (ours has only the wooden post); canon f/f/s f=steel_fence s=stone_bricks -> steel_post
-recipe	crafting/steel_scaffolding_grate_top_from_slab	MISSING	-	S	needs steel_scaffolding_grate_top slab
-recipe	crafting/steel_scaffolding_grate_top_from_standard	MISSING	-	S	needs grate-top scaffolding (ours has 2 of the 3 variants)
-recipe	crafting/steel_scaffolding_grate_top_to_slab	MISSING	-	S	needs steel_scaffolding_grate_top slab
+recipe	crafting/steel_scaffolding_grate_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_grate_top_from_standard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_grate_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_scaffolding_standard	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/steel_scaffolding_standard_from_slab	MISSING	-	S	needs steel_scaffolding_standard slab
+recipe	crafting/steel_scaffolding_standard_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_scaffolding_standard_from_wooden_top	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/steel_scaffolding_standard_to_slab	MISSING	-	S	needs steel_scaffolding_standard slab
-recipe	crafting/steel_scaffolding_wooden_top_from_grate_top	PARTIAL	common/IERecipes.java	S	ours converts standard -> wooden directly; canon cycles standard -> grate -> wooden
-recipe	crafting/steel_scaffolding_wooden_top_from_slab	MISSING	-	S	needs steel_scaffolding_wooden_top slab
-recipe	crafting/steel_scaffolding_wooden_top_to_slab	MISSING	-	S	needs steel_scaffolding_wooden_top slab
+recipe	crafting/steel_scaffolding_standard_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_wooden_top_from_grate_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_wooden_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_wooden_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_sign	MISSING	-	S	needs steel_sign; canon www/www/ s  s=#rods/steel w=#ingots/steel -> 3xsteel_sign
 recipe	crafting/steel_slope	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_trapdoor	MISSING	-	S	needs steel_trapdoor; canon iii/iii i=#ingots/steel -> 3xsteel_trapdoor
@@ -765,9 +765,9 @@ recipe	crafting/storage_silver_to_slab	PRESENT	canon/recipes	S	loaded from the c
 recipe	crafting/storage_steel_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/storage_steel_to_ingot_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/storage_steel_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/storage_uranium_from_slab	MISSING	-	S	needs uranium items/blocks
-recipe	crafting/storage_uranium_to_ingot_uranium	MISSING	-	S	needs uranium items/blocks
-recipe	crafting/storage_uranium_to_slab	MISSING	-	S	needs uranium items/blocks
+recipe	crafting/storage_uranium_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_uranium_to_ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_uranium_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/string	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/strip_curtain	MISSING	-	S	needs strip_curtain; canon sss/fff/fff f=hemp_fabric s=#rods/all_metal -> 3xstrip_curtain
 recipe	crafting/strip_lv	MISSING	-	S	needs wirecoil_copper; canon ingredients=[wirecoil_copper_ins|wirecutter] result=wirecoil_copper
@@ -834,14 +834,14 @@ recipe	crafting/turntable	MISSING	-	S	needs turntable; canon  c /sws/ r  c=compo
 recipe	crafting/turret_chem	MISSING	-	S	needs turret_chem; canon  s / gc/bte b=metal_barrel c=component_electronic_adv e=rs_engineering g=chemthrower s=toolupgrade_railgun_scope t=turntable -> turret_chem
 recipe	crafting/turret_gun	MISSING	-	S	needs turret_gun; canon  s / gc/bte b=toolupgrade_revolver_magazine c=component_electronic_adv e=rs_engineering g=revolver s=toolupgrade_railgun_scope t=turntable -> turret_gun
 recipe	crafting/voltmeter	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/wall_clinker_brick	MISSING	-	S	needs wall_clinker_brick block; 6 -> 6
-recipe	crafting/wall_concrete	MISSING	-	S	needs wall_concrete block; 6 -> 6
-recipe	crafting/wall_concrete_brick	MISSING	-	S	needs wall_concrete_brick block; 6 -> 6
-recipe	crafting/wall_concrete_leaded	MISSING	-	S	needs wall_concrete_leaded block; 6 -> 6
-recipe	crafting/wall_concrete_tile	MISSING	-	S	needs wall_concrete_tile block; 6 -> 6
-recipe	crafting/wall_hempcrete	MISSING	-	S	needs wall_hempcrete block; 6 -> 6
-recipe	crafting/wall_hempcrete_brick	MISSING	-	S	needs wall_hempcrete_brick block; 6 -> 6
-recipe	crafting/wall_slag_brick	MISSING	-	S	needs wall_slag_brick block; 6 -> 6
+recipe	crafting/wall_clinker_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_concrete	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_concrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_concrete_leaded	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_concrete_tile	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_hempcrete	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_hempcrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_slag_brick	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/watermill	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/waterwheel_segment	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/windmill	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -928,25 +928,25 @@ recipe	crusher/ore_redstone	PRESENT	canon/recipes	S	loaded from the canonical fi
 recipe	crusher/ore_silver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/ore_tin	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/ore_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crusher/ore_uranium	PARTIAL	common/IERecipes.java	S	needs uranium ore/ingot/dust/nugget/plate/storage items; until then only works if another mod registers them; 6000 energy + 10% lead dust already match
+recipe	crusher/ore_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/ore_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/prismarine	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/prismarine_brick	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/quartz	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crusher/raw_block_aluminum	MISSING	-	S	needs raw aluminum storage block; canon 54000 energy, 12 dust
+recipe	crusher/raw_block_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_copper	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_gold	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_iron	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crusher/raw_block_lead	MISSING	-	S	needs raw lead storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_block_nickel	MISSING	-	S	needs raw nickel storage block; canon 54000 energy, 12 dust
+recipe	crusher/raw_block_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crusher/raw_block_silver	MISSING	-	S	needs raw silver storage block; canon 54000 energy, 12 dust
+recipe	crusher/raw_block_silver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_tin	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crusher/raw_block_uranium	MISSING	-	S	needs raw uranium storage block; canon 54000 energy, 12 dust
+recipe	crusher/raw_block_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_ore_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_ore_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -965,8 +965,8 @@ recipe	crusher/raw_ore_uranium	PRESENT	canon/recipes	S	loaded from the canonical
 recipe	crusher/raw_ore_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/red_sandstone	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/sandstone	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crusher/slag	MISSING	-	S	needs slag_gravel; canon energy=1600 input=#slag result=slag_gravel
-recipe	crusher/slag_brick	MISSING	-	S	needs slag_brick and slag_gravel; canon energy=1600 input=slag_brick result=slag_gravel
+recipe	crusher/slag	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/slag_brick	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/stone	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/white_dye	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/wool	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -1194,14 +1194,14 @@ recipe	sawmill/warped_slab	ADAPT	-	S	wood type not in 1.7.10; register for the s
 recipe	sawmill/warped_stairs	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
 recipe	sawmill/warped_wood	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
 recipe	shaderbag_downgrading	PARTIAL	RecipeShaderBags.java	S	bag -> 2 of the next lower rarity matches; ours also turns an unwanted shader into 1 lower bag
-recipe	smelting/concrete_brick_cracked	MISSING	-	S	needs concrete_brick_cracked; xp 0.1
+recipe	smelting/concrete_brick_cracked	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/copper_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/copper_ingot_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (copper_ingot_from_dust); no faster tier
 recipe	smelting/gold_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/gold_ingot_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (gold_ingot_from_dust); no faster tier
-recipe	smelting/hempcrete_brick_cracked	MISSING	-	S	needs hempcrete_brick_cracked; xp 0.1
+recipe	smelting/hempcrete_brick_cracked	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_aluminum2	ADAPT	-	S	no deepslate in 1.7.10; only if deepslate ores are added for Et Futurum
+recipe	smelting/ingot_aluminum2	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_aluminum3	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_aluminum_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_aluminum); no faster tier
 recipe	smelting/ingot_aluminum_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_aluminum); no faster tier
@@ -1213,7 +1213,7 @@ recipe	smelting/ingot_constantan_from_dust_from_blasting	ADAPT	common/IERecipes.
 recipe	smelting/ingot_electrum_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_electrum_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_electrum_from_dust); no faster tier
 recipe	smelting/ingot_lead	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_lead2	ADAPT	-	S	no deepslate in 1.7.10; only if deepslate ores are added for Et Futurum
+recipe	smelting/ingot_lead2	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_lead3	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_lead_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_lead); no faster tier
 recipe	smelting/ingot_lead_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_lead); no faster tier
@@ -1221,7 +1221,7 @@ recipe	smelting/ingot_lead_from_blasting3	ADAPT	common/IERecipes.java	S	no blast
 recipe	smelting/ingot_lead_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_lead_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_lead_from_dust); no faster tier
 recipe	smelting/ingot_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_nickel2	ADAPT	-	S	no deepslate in 1.7.10; only if deepslate ores are added for Et Futurum
+recipe	smelting/ingot_nickel2	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_nickel3	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_nickel_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_nickel); no faster tier
 recipe	smelting/ingot_nickel_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_nickel); no faster tier
@@ -1229,7 +1229,7 @@ recipe	smelting/ingot_nickel_from_blasting3	ADAPT	common/IERecipes.java	S	no bla
 recipe	smelting/ingot_nickel_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_nickel_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_nickel_from_dust); no faster tier
 recipe	smelting/ingot_silver	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_silver2	ADAPT	-	S	no deepslate in 1.7.10; only if deepslate ores are added for Et Futurum
+recipe	smelting/ingot_silver2	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_silver3	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_silver_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_silver); no faster tier
 recipe	smelting/ingot_silver_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_silver); no faster tier
@@ -1238,8 +1238,8 @@ recipe	smelting/ingot_silver_from_dust	PRESENT	canon/recipes	S	loaded from the c
 recipe	smelting/ingot_silver_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_silver_from_dust); no faster tier
 recipe	smelting/ingot_steel_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_steel_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_steel_from_dust); no faster tier
-recipe	smelting/ingot_uranium	MISSING	-	S	needs uranium ore; xp 1.0
-recipe	smelting/ingot_uranium2	ADAPT	-	S	no deepslate in 1.7.10; only if deepslate ores are added for Et Futurum
+recipe	smelting/ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_uranium2	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_uranium3	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_uranium_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_uranium); no faster tier
 recipe	smelting/ingot_uranium_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_uranium); no faster tier
@@ -1273,7 +1273,7 @@ recipe	smelting/nugget_steel_recycle_steel_leggings	MISSING	-	S	needs steel tool
 recipe	smelting/nugget_steel_recycle_steel_leggings_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_steel_leggings); no faster tier
 recipe	smelting/nugget_steel_recycle_sword	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
 recipe	smelting/nugget_steel_recycle_sword_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_sword); no faster tier
-recipe	smelting/slag_glass	MISSING	-	S	needs slag_glass block; itemSlag exists, xp 0.1
+recipe	smelting/slag_glass	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smoking/clinker_brick	ADAPT	-	S	no smoker in 1.7.10 and brick->clinker conflicts with nothing in the furnace: use a furnace recipe bricks -> clinker_brick, xp 0.1; needs clinker_brick
 recipe	speedloader_load	MISSING	-	S	no crafting-grid loading; needs positional recipe around the speedloader
 recipe	squeezer/beetroot_seeds	PRESENT	canon/recipes	S	loaded from the canonical file

@@ -44,7 +44,7 @@ public class ItemIETool extends ItemIEBase implements cofh.api.item.IToolHammer,
 	static int hammerMaxDamage;
 	public ItemIETool()
 	{
-		super("tool", 1, "hammer","wirecutter","voltmeter","manual");
+		super("tool", 1, "hammer","wirecutter","voltmeter","manual","screwdriver");
 		hammerMaxDamage = Config.getInt("hammerDurabiliy");
 	}
 
@@ -247,7 +247,7 @@ public class ItemIETool extends ItemIEBase implements cofh.api.item.IToolHammer,
 	public boolean doesSneakBypassUse(World world, int x, int y, int z, EntityPlayer player)
 	{
 		if(player.getCurrentEquippedItem()!=null && this.equals(player.getCurrentEquippedItem().getItem()))
-			return player.getCurrentEquippedItem().getItemDamage()==0;
+			return player.getCurrentEquippedItem().getItemDamage()==0||player.getCurrentEquippedItem().getItemDamage()==4;
 		return false;
 	}
 
@@ -297,7 +297,7 @@ public class ItemIETool extends ItemIEBase implements cofh.api.item.IToolHammer,
 	public Set<String> getToolClasses(ItemStack stack)
 	{
 		int meta = stack.getItemDamage();
-		return meta==0?ImmutableSet.of(Lib.TOOL_HAMMER): meta==1?ImmutableSet.of(Lib.TOOL_WIRECUTTER): new HashSet<String>();
+		return meta==0?ImmutableSet.of(Lib.TOOL_HAMMER): meta==1?ImmutableSet.of(Lib.TOOL_WIRECUTTER): meta==4?ImmutableSet.of(Lib.TOOL_SCREWDRIVER): new HashSet<String>();
 	}
 
 	@Override

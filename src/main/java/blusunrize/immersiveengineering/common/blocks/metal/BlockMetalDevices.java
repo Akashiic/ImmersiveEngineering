@@ -72,8 +72,7 @@ public class BlockMetalDevices extends BlockIEBase implements blusunrize.aquatwe
 				"dynamo","thermoelectricGen",
 				"conveyorBelt","furnaceHeater","sorter",
 				"sampleDrill","conveyorDropper");
-		setHardness(3.0F);
-		setResistance(15.0F);
+		setStrength(3, 15);
 		this.setMetaLightOpacity(META_capacitorLV, 255);
 		this.setMetaLightOpacity(META_capacitorMV, 255);
 		this.setMetaLightOpacity(META_transformer, 255);

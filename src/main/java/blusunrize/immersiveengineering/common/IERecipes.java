@@ -55,9 +55,9 @@ public class IERecipes
 
 	private static void addCraftingRecipes()
 	{
-		ItemStack copperCoil = new ItemStack(IEContent.blockStorage,1,8);
-		ItemStack electrumCoil = new ItemStack(IEContent.blockStorage,1,9);
-		ItemStack hvCoil = new ItemStack(IEContent.blockStorage,1,10);
+		ItemStack copperCoil = new ItemStack(IEContent.blockCoils,1,0);
+		ItemStack electrumCoil = new ItemStack(IEContent.blockCoils,1,1);
+		ItemStack hvCoil = new ItemStack(IEContent.blockCoils,1,2);
 		ItemStack componentIron = new ItemStack(IEContent.itemMaterial,1,11);
 		ItemStack componentSteel = new ItemStack(IEContent.itemMaterial,1,12);
 		String[] metals = {"Iron","Copper","Aluminum","Lead","Silver","Nickel","Constantan","Electrum","Steel"};
@@ -161,11 +161,11 @@ public class IERecipes
 
 		for(ItemStack container : Utils.getContainersFilledWith(new FluidStack(IEContent.fluidCreosote,1000)))
 			addOredictRecipe(new ItemStack(IEContent.blockTreatedWood,8,0), "WWW","WCW","WWW", 'W',"plankWood",'C',container);
-		addOredictRecipe(new ItemStack(IEContent.blockTreatedWood,1,0), "W","W", 'W',new ItemStack(IEContent.blockWoodenDecoration,1,2));
+		addOredictRecipe(new ItemStack(IEContent.blockTreatedWood,1,0), "W","W", 'W',new ItemStack(IEContent.blockTreatedWoodSlabs,1,0));
 		for(int i=0; i<IEContent.blockTreatedWood.subNames.length; i++)
 			addShapelessOredictRecipe(new ItemStack(IEContent.blockTreatedWood,1, i==IEContent.blockTreatedWood.subNames.length-1?0:i+1), new ItemStack(IEContent.blockTreatedWood,1,i));
 		addOredictRecipe(new ItemStack(IEContent.blockWoodenDecoration,2,1), "SSS","SSS", 'S',"treatedStick");
-		addOredictRecipe(new ItemStack(IEContent.blockWoodenDecoration,6,2), "WWW", 'W',"plankTreatedWood");
+		addOredictRecipe(new ItemStack(IEContent.blockTreatedWoodSlabs,6,0), "WWW", 'W',"plankTreatedWood");
 		addOredictRecipe(new ItemStack(IEContent.blockWoodenDecoration,6,5), "WWW"," S ","S S", 'W',"plankTreatedWood",'S',new ItemStack(IEContent.blockWoodenDecoration,1,1));
 		addOredictRecipe(new ItemStack(IEContent.blockWoodenStair,4,0), "  W"," WW","WWW", 'W',new ItemStack(IEContent.blockTreatedWood,1,0)).setMirrored(true);
 		addOredictRecipe(new ItemStack(IEContent.blockWoodenStair1,4,0), "  W"," WW","WWW", 'W',new ItemStack(IEContent.blockTreatedWood,1,1)).setMirrored(true);
@@ -182,8 +182,8 @@ public class IERecipes
 		addOredictRecipe(new ItemStack(IEContent.blockWoodenDevice,1,2), " P ","PIP"," P ", 'P',new ItemStack(IEContent.itemMaterial,1,2),'I',"ingotIron");
 		addOredictRecipe(new ItemStack(IEContent.blockWoodenDevice,1,3), "PPP","PIP","PPP", 'P',new ItemStack(IEContent.itemMaterial,1,5),'I',"ingotSteel");
 		addOredictRecipe(new ItemStack(IEContent.blockWoodenDevice,1,4), "WWW","W W","WWW", 'W',"plankTreatedWood");
-		addOredictRecipe(new ItemStack(IEContent.blockWoodenDevice,1,5), "WWW","B F", 'W',new ItemStack(IEContent.blockWoodenDecoration,1,2),'B',"craftingTableWood",'F',new ItemStack(IEContent.blockWoodenDecoration,1,1));
-		addOredictRecipe(new ItemStack(IEContent.blockWoodenDevice,1,6), "SSS","W W","WWW", 'W',"plankTreatedWood",'S',new ItemStack(IEContent.blockWoodenDecoration,1,2));
+		addOredictRecipe(new ItemStack(IEContent.blockWoodenDevice,1,5), "WWW","B F", 'W',new ItemStack(IEContent.blockTreatedWoodSlabs,1,0),'B',"craftingTableWood",'F',new ItemStack(IEContent.blockWoodenDecoration,1,1));
+		addOredictRecipe(new ItemStack(IEContent.blockWoodenDevice,1,6), "SSS","W W","WWW", 'W',"plankTreatedWood",'S',new ItemStack(IEContent.blockTreatedWoodSlabs,1,0));
 
 		addOredictRecipe(new ItemStack(IEContent.blockStoneDecoration,6,0), "CCC","HHH","CCC", 'C',Items.clay_ball,'H',new ItemStack(IEContent.itemMaterial,1,3));
 		addOredictRecipe(new ItemStack(IEContent.blockStoneDecoration,2,1), "CBC","BSB","CBC", 'S',"sandstone",'C',Items.clay_ball,'B',"ingotBrick");
@@ -220,9 +220,9 @@ public class IERecipes
 			if(!IEContent.itemMetal.hiddenMeta[30+i])
 				addShapelessOredictRecipe(new ItemStack(IEContent.itemMetal,1,30+i), "ingot"+metals[i],new ItemStack(IEContent.itemTool,1,0));
 
-		addOredictRecipe(new ItemStack(IEContent.blockStorage,1,8), "WWW","WIW","WWW", 'W',new ItemStack(IEContent.itemWireCoil,1,0),'I',"ingotIron");
-		addOredictRecipe(new ItemStack(IEContent.blockStorage,1,9), "WWW","WIW","WWW", 'W',new ItemStack(IEContent.itemWireCoil,1,1),'I',"ingotIron");
-		addOredictRecipe(new ItemStack(IEContent.blockStorage,1,10), "WWW","WIW","WWW", 'W',new ItemStack(IEContent.itemWireCoil,1,2),'I',"ingotIron");
+		addOredictRecipe(new ItemStack(IEContent.blockCoils,1,0), "WWW","WIW","WWW", 'W',new ItemStack(IEContent.itemWireCoil,1,0),'I',"ingotIron");
+		addOredictRecipe(new ItemStack(IEContent.blockCoils,1,1), "WWW","WIW","WWW", 'W',new ItemStack(IEContent.itemWireCoil,1,1),'I',"ingotIron");
+		addOredictRecipe(new ItemStack(IEContent.blockCoils,1,2), "WWW","WIW","WWW", 'W',new ItemStack(IEContent.itemWireCoil,1,2),'I',"ingotIron");
 
 		addOredictRecipe(new ItemStack(IEContent.blockMetalDevice,8, BlockMetalDevices.META_connectorLV), "BIB"," I ","BIB", 'I',"ingotCopper",'B',Blocks.hardened_clay);
 		addOredictRecipe(new ItemStack(IEContent.blockMetalDevice,1, BlockMetalDevices.META_capacitorLV), "III","CLC","WRW", 'L',"ingotLead",'I',"ingotIron",'C',"ingotCopper",'R',"dustRedstone",'W',"plankTreatedWood");

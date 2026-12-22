@@ -72,8 +72,7 @@ public class BlockMetalDevices2 extends BlockIEBase implements ICustomBoundingbo
 	{
 		super("metalDevice2", Material.iron, 1, ItemBlockMetalDevices2.class,
 				"breakerSwitch","skycrateDispenser","energyMeter","electricLantern","floodlight","fluidPipe", "fluidPump", "barrel", "capacitorCreative", "redstoneBreaker","chargingStation","blastFurnacePreheater","gardenCloche");
-		setHardness(3.0F);
-		setResistance(15.0F);
+		setStrength(3, 15);
 		this.setMetaLightOpacity(META_barrel, 255);
 	}
 

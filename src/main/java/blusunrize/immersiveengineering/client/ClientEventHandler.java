@@ -20,6 +20,7 @@ import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import blusunrize.immersiveengineering.api.tool.IDrillHead;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
+import blusunrize.immersiveengineering.client.canon.CanonModels;
 import blusunrize.immersiveengineering.client.fx.ParticleRenderer;
 import blusunrize.immersiveengineering.client.gui.GuiBlastFurnace;
 import blusunrize.immersiveengineering.client.models.ModelIEObj;
@@ -101,6 +102,7 @@ public class ClientEventHandler
 		{
 			for(Map.Entry<Fluid, String> own : IEContent.ownFluids.entrySet())
 				own.getKey().setIcons(event.map.registerIcon("immersiveengineering:fluid/"+own.getValue()+"_still"), event.map.registerIcon("immersiveengineering:fluid/"+own.getValue()+"_flow"));
+			CanonModels.load(event.map);
 			WireType.iconDefaultWire = event.map.registerIcon("immersiveengineering:wire");
 			TileRenderArcFurnace.hotMetal_flow = event.map.registerIcon("immersiveengineering:fluid/hotMetal_flow");
 			TileRenderArcFurnace.hotMetal_still = event.map.registerIcon("immersiveengineering:fluid/hotMetal_still");

@@ -22,6 +22,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import blusunrize.immersiveengineering.client.render.BlockRenderWoodenDecoration;
 import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
+import blusunrize.immersiveengineering.common.blocks.BlockIEScaffolding;
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -35,8 +36,7 @@ public class BlockWoodenDecoration extends BlockIEBase implements blusunrize.aqu
 				"treatedWood","fence",
 				"slab0","slab1","doubleSlab",
 				"scaffolding","wallMount");
-		this.setHardness(2.0F);
-		this.setResistance(5.0F);
+		setStrength(2, 5);
 	}
 
 	@Override
@@ -101,7 +101,7 @@ public class BlockWoodenDecoration extends BlockIEBase implements blusunrize.aqu
 		if(meta==1||meta==2||meta==3)
 			return true;
 		if(meta==5)
-			return (world.getBlock(x, y, z)==this&&world.getBlockMetadata(x,y,z)==5)?false:true;
+			return !BlockIEScaffolding.isScaffolding(world, x, y, z)&&super.shouldSideBeRendered(world, x, y, z, side);
 		return super.shouldSideBeRendered(world, x, y, z, side);
 	}
 
@@ -109,7 +109,7 @@ public class BlockWoodenDecoration extends BlockIEBase implements blusunrize.aqu
 	public void getSubBlocks(Item item, CreativeTabs tab, List list)
 	{
 		for(int i=0; i<subNames.length; i++)
-			if(i!=0&&i!=3)
+			if(i!=0&&i!=2&&i!=3&&i!=4)
 				list.add(new ItemStack(item, 1, i));
 	}
 	@Override
@@ -190,29 +190,7 @@ public class BlockWoodenDecoration extends BlockIEBase implements blusunrize.aqu
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity ent)
 	{
 		if(world.getBlockMetadata(x, y, z)==5)
-		{
-			float f5 = 0.15F;
-			if (ent.motionX < (double)(-f5))
-				ent.motionX = (double)(-f5);
-			if (ent.motionX > (double)f5)
-				ent.motionX = (double)f5;
-			if (ent.motionZ < (double)(-f5))
-				ent.motionZ = (double)(-f5);
-			if (ent.motionZ > (double)f5)
-				ent.motionZ = (double)f5;
-
-			ent.fallDistance = 0.0F;
-			if (ent.motionY < -0.15D)
-				ent.motionY = -0.15D;
-
-			if(ent.motionY<0 && ent instanceof EntityPlayer && ent.isSneaking())
-			{
-				ent.motionY=.05;
-				return;
-			}
-			if(ent.isCollidedHorizontally)
-				ent.motionY=.2;
-		}
+			BlockIEScaffolding.climb(ent);
 	}
 
 	@Override

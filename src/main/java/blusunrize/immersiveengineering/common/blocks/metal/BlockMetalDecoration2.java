@@ -23,8 +23,12 @@ public class BlockMetalDecoration2 extends BlockIEBase
 	{
 		super("metalDecoration2", Material.iron,1, ItemBlockMetalDecorations.class,
 				"sheetMetalAlu","sheetMetalLead","sheetMetalSteel","redstoneEngineering");
-		setHardness(3.0F);
-		setResistance(15.0F);
+		setStrength(3, 15);
+		for(int i=META_sheetMetalAlu; i<=META_sheetMetalSteel; i++)
+		{
+			setMetaStrength(i, 2, 2);
+			setMetaToolNotRequired(i);
+		}
 		this.setMetaLightOpacity(META_sheetMetalAlu, 255);
 		this.setMetaLightOpacity(META_sheetMetalLead, 255);
 		this.setMetaLightOpacity(META_sheetMetalSteel, 255);

@@ -2,11 +2,15 @@ package blusunrize.immersiveengineering.common.util.compat;
 
 import java.lang.reflect.Field;
 
+import org.apache.logging.log4j.Level;
+
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.util.IELogger;
 import cpw.mods.fml.common.Loader;
 
 public class EtFuturumHelper extends IECompatModule
@@ -38,6 +42,17 @@ public class EtFuturumHelper extends IECompatModule
 
 	}
 	
+	/** Makes Et Futurum's deepslate replace an ore with its deepslate version */
+	public static void addDeepslateOre(Block ore, int oreMeta, Block deepslateOre, int deepslateMeta)
+	{
+		try{
+			Class.forName("ganymedes01.etfuturum.api.DeepslateOreRegistry").getMethod("addOre", Block.class, int.class, Block.class, int.class)
+					.invoke(null, ore, oreMeta, deepslateOre, deepslateMeta);
+		}catch(Exception e){
+			IELogger.log(Level.WARN, "Et Futurum has no registry for deepslate ores: "+e);
+		}
+	}
+
 	@Override
 	public void preInit()
 	{

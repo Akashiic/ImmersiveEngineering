@@ -9,7 +9,6 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -40,6 +39,10 @@ public abstract class BlockIEBase extends BlockContainer
 	public int[] lightOpacities;
 	private Float[] metaHardness;
 	private Float[] metaResistance;
+	private int metasWithoutTool;
+	/** Extra looks per metadata, chosen by position */
+	private final IIcon[][] variants;
+	private final String[] variantTextures;
 
 	protected BlockIEBase(String name, Material mat, int iconDimensions, Class<? extends ItemBlockIEBase> itemBlock, String... subNames)
 	{
@@ -50,6 +53,8 @@ public abstract class BlockIEBase extends BlockContainer
 		this.iconDimensions = iconDimensions;
 		this.icons = new IIcon[subNames.length][iconDimensions];
 		this.lightOpacities = new int[subNames.length];
+		this.variants = new IIcon[subNames.length][];
+		this.variantTextures = new String[subNames.length];
 		this.setBlockName(ImmersiveEngineering.MODID+"."+name);
 		GameRegistry.registerBlock(this, itemBlock, name);
 		this.setCreativeTab(ImmersiveEngineering.creativeTab);
@@ -89,18 +94,62 @@ public abstract class BlockIEBase extends BlockContainer
 		return this;
 	}
 
+	/** Sets the strength of all metadata without one of their own; the resistance is the final one, see {@link #setMetaStrength} */
+	public BlockIEBase setStrength(float hardness, float resistance)
+	{
+		this.setHardness(hardness);
+		this.blockResistance = resistance*5;
+		return this;
+	}
+
+	/** The block drops itself without the right tool */
+	public BlockIEBase setMetaToolNotRequired(int meta)
+	{
+		this.metasWithoutTool |= 1<<meta;
+		return this;
+	}
+
+	/** Gives a metadata several looks, taken from textures that end in 0, 1, 2... */
+	public BlockIEBase setMetaVariants(int meta, String texture, int amount)
+	{
+		this.variantTextures[meta] = texture;
+		this.variants[meta] = new IIcon[amount];
+		return this;
+	}
+
+	/** Chooses between looks by position, so that everything made of a block repeats its pattern */
+	public static int getVariant(int x, int y, int z, int amount)
+	{
+		long hash = (x*3129871)^z*116129781L^y;
+		hash = hash*hash*42317861L+hash*11L;
+		return (int)((hash>>16&0x7fffffff)%amount);
+	}
+
+	public boolean hasVariants(int meta)
+	{
+		return variants[meta]!=null;
+	}
+
+	public float getHardness(int meta)
+	{
+		return metaHardness==null||metaHardness[meta]==null?this.blockHardness: metaHardness[meta];
+	}
+
+	public float getResistance(int meta)
+	{
+		return metaResistance==null||metaResistance[meta]==null?this.blockResistance/5: metaResistance[meta];
+	}
+
 	@Override
 	public float getBlockHardness(World world, int x, int y, int z)
 	{
-		Float f = metaHardness==null?null: metaHardness[world.getBlockMetadata(x, y, z)];
-		return f!=null?f: super.getBlockHardness(world, x, y, z);
+		return getHardness(world.getBlockMetadata(x, y, z));
 	}
 
 	@Override
 	public float getExplosionResistance(Entity entity, World world, int x, int y, int z, double explosionX, double explosionY, double explosionZ)
 	{
-		Float f = metaResistance==null?null: metaResistance[world.getBlockMetadata(x, y, z)];
-		return f!=null?f: super.getExplosionResistance(entity, world, x, y, z, explosionX, explosionY, explosionZ);
+		return getResistance(world.getBlockMetadata(x, y, z));
 	}
 
 	void adjustSound()
@@ -161,12 +210,6 @@ public abstract class BlockIEBase extends BlockContainer
 			list.add(new ItemStack(item, 1, i));
 	}
 	@Override
-	public boolean canCreatureSpawn(EnumCreatureType type, IBlockAccess world, int x, int y, int z)
-	{
-		return false;
-	}
-	
-	@Override
 	public boolean isFlammable(IBlockAccess world, int x, int y, int z, ForgeDirection face)
 	{
 		return isFlammable;
@@ -194,10 +237,28 @@ public abstract class BlockIEBase extends BlockContainer
 	@SideOnly(Side.CLIENT)
 	public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side)
 	{
-		int meta = world.getBlockMetadata(x, y, z);
-		if(meta<icons.length)
-			return icons[meta][getSideForTexture(side)];
-		return null;
+		return getIcon(world, x, y, z, side, world.getBlockMetadata(x, y, z));
+	}
+	/** The icon that the given metadata would show at this position, also used by the slabs, stairs and walls made of it */
+	@SideOnly(Side.CLIENT)
+	public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side, int meta)
+	{
+		if(meta<variants.length && variants[meta]!=null)
+		{
+			return variants[meta][getVariant(x, y, z, variants[meta].length)];
+		}
+		return getIcon(side, meta);
+	}
+	@SideOnly(Side.CLIENT)
+	protected void registerVariants(IIconRegister iconRegister)
+	{
+		for(int i=0; i<variants.length; i++)
+			if(variants[i]!=null)
+			{
+				for(int j=0; j<variants[i].length; j++)
+					variants[i][j] = iconRegister.registerIcon("immersiveengineering:"+variantTextures[i]+j);
+				java.util.Arrays.fill(icons[i], variants[i][0]);
+			}
 	}
 	protected int getSideForTexture(int side)
 	{
@@ -220,7 +281,7 @@ public abstract class BlockIEBase extends BlockContainer
 	@Override
 	public boolean canHarvestBlock(EntityPlayer player, int meta)
 	{
-		if (this.getMaterial().isToolNotRequired())
+		if (this.getMaterial().isToolNotRequired() || (metasWithoutTool>>meta&1)==1)
 			return true;
 		ItemStack stack = player.inventory.getCurrentItem();
 		if(stack!=null && stack.getItem().getToolClasses(stack).contains(Lib.TOOL_HAMMER) && this.allowHammerHarvest(meta))

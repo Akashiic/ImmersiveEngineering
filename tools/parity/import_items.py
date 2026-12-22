@@ -74,6 +74,11 @@ def main(canon):
                 if not os.path.exists(target):
                     copy = textures.copy if ext == '.png' else shutil.copyfile
                     copy(f'{tex}/block/fluid/{texture}_{state}{ext}', target)
+    add_names(canon, res, list(lang_keys()))
+
+
+def add_names(canon, res, keys):
+    """Adds the (our key, canonical key) pairs that a language file lacks, in English where canon has no translation"""
     english = names(canon, res, 'en_US')
     for lang in LANGS:
         path = f'{OURS}/lang/{lang}.lang'
@@ -82,7 +87,7 @@ def main(canon):
         nl = '\r\n' if '\r\n' in text else '\n'
         known = {line.split('=')[0] for line in text.splitlines()}
         local = names(canon, res, lang)
-        add = [f'{k}={local.get(c) or english[c]}' for k, c in lang_keys() if k not in known]
+        add = [f'{k}={local.get(c) or english[c]}' for k, c in keys if k not in known]
         if add:
             with open(path, 'w', encoding='utf-8', newline='') as f:
                 f.write(text.rstrip('\r\n') + nl + nl + nl.join(add) + nl)

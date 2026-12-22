@@ -60,8 +60,7 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 				"industrialSqueezer","fermenter","refinery",
 				"crusher","bucketWheel","excavator","arcFurnace",
 				"tank","silo","assembler","bottlingMachine","metalPress","autoWorkbench");
-		setHardness(3.0F);
-		setResistance(15.0F);
+		setStrength(3, 15);
 	}
 
 

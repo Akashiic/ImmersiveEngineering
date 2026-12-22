@@ -4,6 +4,7 @@ import static blusunrize.immersiveengineering.common.world.VillageEngineersHouse
 
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import blusunrize.immersiveengineering.ImmersiveEngineering;
@@ -30,8 +31,13 @@ import blusunrize.immersiveengineering.common.blocks.BlockFakeLight;
 import blusunrize.immersiveengineering.common.blocks.BlockFakeLight.TileEntityFakeLight;
 import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
 import blusunrize.immersiveengineering.common.blocks.BlockIEBase.BlockIESimple;
+import blusunrize.immersiveengineering.common.blocks.BlockIECubes;
+import blusunrize.immersiveengineering.common.blocks.BlockIECubes.Cube;
+import blusunrize.immersiveengineering.common.blocks.BlockIEPillars;
+import blusunrize.immersiveengineering.common.blocks.BlockIEScaffolding;
 import blusunrize.immersiveengineering.common.blocks.BlockIESlabs;
 import blusunrize.immersiveengineering.common.blocks.BlockIEStairs;
+import blusunrize.immersiveengineering.common.blocks.BlockIEWalls;
 import blusunrize.immersiveengineering.common.blocks.BlockStorage;
 import blusunrize.immersiveengineering.common.blocks.ItemBlockIEBase;
 import blusunrize.immersiveengineering.common.fluids.BlockIEFluidConcreteLegacy;
@@ -111,6 +117,9 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSheet
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSilo;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSqueezer;
 import blusunrize.immersiveengineering.common.blocks.plant.BlockIECrop;
+import blusunrize.immersiveengineering.common.blocks.stone.BlockClinkerBrick;
+import blusunrize.immersiveengineering.common.blocks.stone.BlockIEFalling;
+import blusunrize.immersiveengineering.common.blocks.stone.BlockIEOre;
 import blusunrize.immersiveengineering.common.blocks.stone.BlockStoneDecoration;
 import blusunrize.immersiveengineering.common.blocks.stone.BlockStoneDecoration2;
 import blusunrize.immersiveengineering.common.blocks.stone.BlockStoneDevices;
@@ -129,6 +138,7 @@ import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWindmillAd
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenBarrel;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenPost;
+import blusunrize.immersiveengineering.common.util.compat.EtFuturumHelper;
 import blusunrize.immersiveengineering.common.crafting.IEFuelHandler;
 import blusunrize.immersiveengineering.common.crafting.canon.CanonRecipes;
 import blusunrize.immersiveengineering.common.entities.EntityChemthrowerShot;
@@ -168,11 +178,13 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.common.registry.VillagerRegistry;
 import net.minecraft.block.Block;
+import net.minecraft.block.Block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemDye;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -194,6 +206,27 @@ public class IEContent
 	public static BlockIEBase blockStorage;
 	public static BlockIEBase blockStorageSlabs;
 	public static BlockIEBase blockStoneSlabs;
+	public static BlockIEBase blockDeepslateOres;
+	public static BlockIEBase blockRawStorage;
+	public static BlockIEBase blockStoneBricks;
+	public static BlockIEBase blockStonePillars;
+	public static BlockIEBase blockClinkerBrick;
+	public static BlockIEBase blockFalling;
+	public static BlockIEBase blockStoneGlass;
+	public static BlockIEBase blockSheetmetal;
+	public static BlockIEBase blockSheetmetalColored;
+	public static BlockIEBase blockSheetmetalSlabs;
+	public static BlockIEBase blockSheetmetalColoredSlabs;
+	public static BlockIEBase blockScaffolding;
+	public static BlockIEBase blockScaffoldingSlabs;
+	public static BlockIEBase blockCoils;
+	public static BlockIEBase blockMetalEngineering;
+	public static BlockIEBase blockWoodenEngineering;
+	public static BlockIEBase blockTreatedWoodSlabs;
+	public static BlockIEBase blockGlassSlabs;
+	public static Block blockWalls;
+	/** The stairs of stone bricks, by metadata of {@link #blockStoneBricks}, and those of hempcrete */
+	public static final Map<String, Block> blockStairs = new LinkedHashMap<String, Block>();
 	public static BlockIEBase blockMetalDevice;
 	public static BlockIEBase blockMetalDevice2;
 	public static BlockIEBase blockMetalDecoration;
@@ -253,29 +286,38 @@ public class IEContent
 
 	public static void preInit()
 	{
-		blockOres = (BlockIEBase) new BlockIESimple("ore",Material.rock,ItemBlockIEBase.class, "Copper","Aluminum","Lead","Silver","Nickel").setHardness(3f).setResistance(5f);
-		blockStorage = (BlockIEBase) new BlockStorage("Copper","Aluminum","Lead","Silver","Nickel","Constantan","Electrum","Steel", "CoilCopper","CoilElectrum","CoilHV").setHardness(4f).setResistance(5f);
-		blockStorageSlabs = (BlockIEBase) new BlockIESlabs("storageSlab","storage_",Material.iron,"Copper","Aluminum","Lead","Silver","Nickel","Constantan","Electrum","Steel").setHardness(4f).setResistance(5f);
-		for(int i=0; i<8; i++)
-			blockStorageSlabs.setMetaStrength(i, 5, 10);
-		blockStoneSlabs = (BlockIEBase) new BlockIESlabs("stoneSlab", "stoneDecoration_", Material.rock, "hempcrete", "concrete", "concreteTile").setHardness(4f).setResistance(5f);
-		for(int i=0; i<3; i++)
-			blockStoneSlabs.setMetaStrength(i, 2, 10);
+		SoundType stone = Block.soundTypeStone;
+		SoundType metal = Block.soundTypeMetal;
+		blockOres = new BlockIEOre("ore", new String[]{"rawCopper","rawAluminum","rawLead","rawSilver","rawNickel","rawUranium"},
+				new Cube("Copper",3,3,"ore_Copper").tool("pickaxe",1), new Cube("Aluminum",3,3,"metal/ore_aluminum").tool("pickaxe",1),
+				new Cube("Lead",3,3,"metal/ore_lead").tool("pickaxe",2), new Cube("Silver",3,3,"metal/ore_silver").tool("pickaxe",2),
+				new Cube("Nickel",3,3,"metal/ore_nickel").tool("pickaxe",2), new Cube("Uranium",3,3,"metal/ore_uranium").tool("pickaxe",2));
+		blockDeepslateOres = new BlockIEOre("deepslateOre", new String[]{"rawAluminum","rawLead","rawSilver","rawNickel","rawUranium"},
+				new Cube("Aluminum",4.5f,3,"metal/deepslate_ore_aluminum").tool("pickaxe",1), new Cube("Lead",4.5f,3,"metal/deepslate_ore_lead").tool("pickaxe",2),
+				new Cube("Silver",4.5f,3,"metal/deepslate_ore_silver").tool("pickaxe",2), new Cube("Nickel",4.5f,3,"metal/deepslate_ore_nickel").tool("pickaxe",2),
+				new Cube("Uranium",4.5f,3,"metal/deepslate_ore_uranium").tool("pickaxe",2));
+		blockRawStorage = new BlockIECubes("rawStorage", Material.rock, stone,
+				new Cube("Aluminum",5,6,"metal/raw_aluminum").tool("pickaxe",1), new Cube("Lead",5,6,"metal/raw_lead").tool("pickaxe",2),
+				new Cube("Silver",5,6,"metal/raw_silver").tool("pickaxe",2), new Cube("Nickel",5,6,"metal/raw_nickel").tool("pickaxe",2),
+				new Cube("Uranium",5,6,"metal/raw_uranium").tool("pickaxe",2));
+		blockStorage = new BlockStorage("Copper","Aluminum","Lead","Silver","Nickel","Constantan","Electrum","Steel","Uranium");
+		blockStorageSlabs = new BlockIESlabs("storageSlab",Material.iron,"Copper","Aluminum","Lead","Silver","Nickel","Constantan","Electrum","Steel","Uranium");
 		blockMetalDevice = new BlockMetalDevices();
 		blockMetalDevice2 = new BlockMetalDevices2();
 		blockMetalDecoration = new BlockMetalDecoration();
 		blockMetalDecoration2 = new BlockMetalDecoration2();
 		blockMetalMultiblocks = new BlockMetalMultiblocks();
-		blockWoodenDevice = new BlockWoodenDevices().setFlammable(true);
-		blockWoodenDecoration = new BlockWoodenDecoration().setFlammable(true);
-		blockTreatedWood = (BlockIEBase)new BlockIESimple("treatedWood",Material.wood,ItemBlockIEBase.class, "0","1","2").setFlammable(true).setHasFlavour(true).setHardness(2f).setResistance(5f);
-		blockWoodenStair = new BlockIEStairs("woodenStairs",blockTreatedWood,0).setFlammable(true).setHasFlavour(true);
-		blockWoodenStair1 = new BlockIEStairs("woodenStairs1",blockTreatedWood,1).setFlammable(true).setHasFlavour(true);
-		blockWoodenStair2 = new BlockIEStairs("woodenStairs2",blockTreatedWood,2).setFlammable(true).setHasFlavour(true);
+		blockWoodenDevice = new BlockWoodenDevices();
+		blockWoodenDecoration = new BlockWoodenDecoration();
+		blockTreatedWood = (BlockIEBase)new BlockIESimple("treatedWood",Material.wood,ItemBlockIEBase.class, "0","1","2").setHasFlavour(true).setStrength(2, 5);
+		blockWoodenStair = new BlockIEStairs("woodenStairs",blockTreatedWood,0).setHasFlavour(true);
+		blockWoodenStair1 = new BlockIEStairs("woodenStairs1",blockTreatedWood,1).setHasFlavour(true);
+		blockWoodenStair2 = new BlockIEStairs("woodenStairs2",blockTreatedWood,2).setHasFlavour(true);
 		blockStoneDevice = new BlockStoneDevices();
 		blockStoneDecoration = new BlockStoneDecoration();
 		blockStoneDecoration2 = new BlockStoneDecoration2();
 		blockStoneDevice2 = new BlockStoneDevices2();
+		addDecoration();
 		blockConcreteStair = new BlockIEStairs("concreteStairs",blockStoneDecoration,4);
 		blockConcreteTileStair = new BlockIEStairs("concreteTileStairs",blockStoneDecoration,5);
 		blockCrop = new BlockIECrop("hemp", "0B","1B","2B","3B","4B","0T");
@@ -347,7 +389,17 @@ public class IEContent
 
 		//Ore Dict
 		registerToOreDict("ore", blockOres);
-		registerToOreDict("block", blockStorage, 0,1,2,3,4,5,6,7);
+		registerToOreDict("ore", blockDeepslateOres);
+		registerToOreDict("blockRaw", blockRawStorage);
+		registerToOreDict("block", blockStorage);
+		registerToOreDict("blockSheetmetal", blockSheetmetal);
+		registerToOreDict("slabSheetmetal", blockSheetmetalSlabs);
+		OreDictionary.registerOre("blockSheetmetalIron", new ItemStack(blockMetalDecoration,1,BlockMetalDecoration.META_sheetMetal));
+		OreDictionary.registerOre("blockSheetmetalAluminum", new ItemStack(blockMetalDecoration2,1,BlockMetalDecoration2.META_sheetMetalAlu));
+		OreDictionary.registerOre("blockSheetmetalLead", new ItemStack(blockMetalDecoration2,1,BlockMetalDecoration2.META_sheetMetalLead));
+		OreDictionary.registerOre("blockSheetmetalSteel", new ItemStack(blockMetalDecoration2,1,BlockMetalDecoration2.META_sheetMetalSteel));
+		OreDictionary.registerOre("blockSheetmetalColored", new ItemStack(blockSheetmetalColored,1,OreDictionary.WILDCARD_VALUE));
+		OreDictionary.registerOre("slabSheetmetalColored", new ItemStack(blockSheetmetalColoredSlabs,1,OreDictionary.WILDCARD_VALUE));
 		registerToOreDict("slab", blockStorageSlabs);
 		registerToOreDict("", itemMetal);
 		registerOre("Cupronickel",	null,new ItemStack(itemMetal,1,5),new ItemStack(itemMetal,1,15),new ItemStack(blockStorage,1,5),new ItemStack(itemMetal,1,27));
@@ -357,7 +409,7 @@ public class IEContent
 		OreDictionary.registerOre("fabricHemp", new ItemStack(itemMaterial,1,4));
 		OreDictionary.registerOre("fuelCoke", new ItemStack(itemMaterial,1,6));
 		OreDictionary.registerOre("plankTreatedWood", new ItemStack(blockTreatedWood,1,OreDictionary.WILDCARD_VALUE));
-		OreDictionary.registerOre("slabTreatedWood", new ItemStack(blockWoodenDecoration,1,2));
+		OreDictionary.registerOre("slabTreatedWood", new ItemStack(blockTreatedWoodSlabs,1,OreDictionary.WILDCARD_VALUE));
 		OreDictionary.registerOre("blockFuelCoke", new ItemStack(blockStoneDevice,1,3));
 		OreDictionary.registerOre("blockFuelCoke", new ItemStack(blockStoneDecoration,1,3));
 		OreDictionary.registerOre("concrete", new ItemStack(blockStoneDecoration,1,4));
@@ -382,11 +434,6 @@ public class IEContent
 		//Fluid Containers
 		ItemFluidContainers.registerContainers();
 		//Mining
-		blockOres.setHarvestLevel("pickaxe", 1, 0);//Copper
-		blockOres.setHarvestLevel("pickaxe", 1, 1);//Bauxite
-		blockOres.setHarvestLevel("pickaxe", 2, 2);//Lead
-		blockOres.setHarvestLevel("pickaxe", 2, 3);//Silver
-		blockOres.setHarvestLevel("pickaxe", 2, 4);//Nickel
 		blockStorage.setHarvestLevel("pickaxe", 1, 0);//Copper
 		blockStorage.setHarvestLevel("pickaxe", 1, 1);//Aluminium
 		blockStorage.setHarvestLevel("pickaxe", 2, 2);//Lead
@@ -395,15 +442,119 @@ public class IEContent
 		blockStorage.setHarvestLevel("pickaxe", 2, 5);//Constantan
 		blockStorage.setHarvestLevel("pickaxe", 2, 6);//Electrum
 		blockStorage.setHarvestLevel("pickaxe", 2, 7);//Steel
-		blockStorage.setHarvestLevel("pickaxe", 2, 8);//CoilCopper
-		blockStorage.setHarvestLevel("pickaxe", 2, 9);//CoilElectrum
-		blockStorage.setHarvestLevel("pickaxe", 2,10);//CoilHV
+		blockStorage.setHarvestLevel("pickaxe", 2, 8);//Uranium
+
+		if(Loader.isModLoaded("etfuturum"))
+			for(int i=0; i<5; i++)
+				EtFuturumHelper.addDeepslateOre(blockOres, i+1, blockDeepslateOres, i);
 
 		addConfiguredWorldgen(blockOres,0, "ore_copper");
 		addConfiguredWorldgen(blockOres,1, "ore_bauxite");
 		addConfiguredWorldgen(blockOres,2, "ore_lead");
 		addConfiguredWorldgen(blockOres,3, "ore_silver");
 		addConfiguredWorldgen(blockOres,4, "ore_nickel");
+	}
+
+	/** The canonical building blocks, which exist only as cubes, slabs, stairs and walls */
+	private static void addDecoration()
+	{
+		SoundType stone = Block.soundTypeStone;
+		SoundType metal = Block.soundTypeMetal;
+		SoundType wood = Block.soundTypeWood;
+		blockStoneBricks = new BlockIECubes("stoneBricks", Material.rock, stone,
+				new Cube("slagBrick",2,8,"stone_decoration/slag_brick/slag_brick").variants(8),
+				new Cube("clinkerBrick",2,8,"stone_decoration/clinker_brick/clinker_brick").variants(8),
+				new Cube("hempcreteBrick",1.75f,10,"stone_decoration/hempcrete_brick/hempcrete_brick").variants(8),
+				new Cube("hempcreteBrickCracked",1.75f,10,"stone_decoration/hempcrete_brick_cracked"),
+				new Cube("hempcreteChiseled",2,10,"stone_decoration/hempcrete_chiseled"),
+				new Cube("concreteBrick",1.75f,10,"stone_decoration/concrete_brick/concrete_brick").variants(8),
+				new Cube("concreteBrickCracked",1.75f,10,"stone_decoration/concrete_brick_cracked"),
+				new Cube("concreteChiseled",2,10,"stone_decoration/concrete_chiseled"),
+				new Cube("concreteLeaded",2,100,"stone_decoration/concrete_leaded"),
+				new Cube("concreteReinforced",20,1200,"stone_decoration/concrete_reinforced"),
+				new Cube("concreteReinforcedTile",20,1200,"stone_decoration/concrete_reinforced_tile"));
+		blockStonePillars = new BlockIEPillars("stonePillars", Material.rock, stone,
+				new Cube("hempcretePillar",2,10,"stone_decoration/hempcrete/hempcrete0","stone_decoration/hempcrete_pillar"),
+				new Cube("concretePillar",2,10,"stone_decoration/concrete_tile/concrete_tile0","stone_decoration/concrete_pillar"));
+		blockClinkerBrick = new BlockClinkerBrick();
+		blockFalling = new BlockIEFalling("falling", Block.soundTypeGravel,
+				new Cube("slagGravel",.6f,.6f,"stone_decoration/slag_gravel/slag_gravel").variants(8).tool("shovel",0),
+				new Cube("gritSand",.6f,.6f,"stone_decoration/grit_sand/grit_sand").variants(8).tool("shovel",0));
+		blockStoneGlass = new BlockIECubes("stoneGlass", Material.rock, stone,
+				new Cube("slagGlass",.5f,.5f,"stone_decoration/slag_glass"),
+				new Cube("duroplast",.5f,.5f,"stone_decoration/duroplast")).setGlass(true).setMetaLightOpacity(0, 8);
+		blockSheetmetal = new BlockIECubes("sheetmetal", Material.iron, metal,
+				sheetmetal("Copper"), sheetmetal("Constantan"), sheetmetal("Electrum"), sheetmetal("Gold"), sheetmetal("Nickel"), sheetmetal("Silver"), sheetmetal("Uranium"));
+		Cube[] colored = new Cube[16];
+		for(int i=0; i<16; i++)
+			colored[i] = new Cube(ItemDye.field_150923_a[15-i], 2, 2, "metal/sheetmetal_"+DYES[i]).noToolNeeded();
+		blockSheetmetalColored = new BlockIECubes("sheetmetalColored", Material.iron, metal, colored);
+		blockScaffolding = new BlockIEScaffolding();
+		blockCoils = new BlockIEPillars("coilBlock", Material.iron, metal,
+				new Cube("lv",3,15,"metal_decoration/coil_lv_top","metal_decoration/coil_lv_side"),
+				new Cube("mv",3,15,"metal_decoration/coil_mv_top","metal_decoration/coil_mv_side"),
+				new Cube("hv",3,15,"metal_decoration/coil_hv_top","metal_decoration/coil_hv_side"));
+		blockMetalEngineering = new BlockIECubes("metalEngineering", Material.iron, metal,
+				new Cube("resonanzEngineering",3,15,"metal_decoration/resonanz_engineering"));
+		blockWoodenEngineering = new BlockIECubes("woodenEngineering", Material.wood, wood,
+				new Cube("basicEngineering",2,5,"wooden_decoration/basic_engineering").tool("axe",0),
+				new Cube("fiberboard",1.25f,1,"wooden_decoration/fiberboard").tool("axe",0));
+
+		for(int i=0; i<9; i++)
+			((BlockIESlabs)blockStorageSlabs).setBase(i, blockStorage, i);
+		blockStoneSlabs = new BlockIESlabs("stoneSlab", Material.rock, "hempcrete","concrete","concreteTile","slagBrick","clinkerBrick","hempcreteBrick",
+				"concreteBrick","concreteLeaded","concreteReinforced","concreteReinforcedTile","cokeBrick","blastBrick","blastBrickReinforced","coalCoke","alloyBrick")
+				.setBase(0, blockStoneDecoration, 0).setBase(1, blockStoneDecoration, 4).setBase(2, blockStoneDecoration, 5)
+				.setBase(3, blockStoneBricks, 0).setBase(4, blockStoneBricks, 1).setBase(5, blockStoneBricks, 2).setBase(6, blockStoneBricks, 5)
+				.setBase(7, blockStoneBricks, 8).setBase(8, blockStoneBricks, 9).setBase(9, blockStoneBricks, 10)
+				.setBase(10, blockStoneDecoration, 1).setBase(11, blockStoneDecoration, 2).setBase(12, blockStoneDecoration, 6)
+				.setBase(13, blockStoneDecoration, 3).setBase(14, blockStoneDecoration2, 0);
+		blockGlassSlabs = new BlockIESlabs("glassSlab", Material.rock, "insulatingGlass").setBase(0, blockStoneDevice, 4);
+		blockSheetmetalSlabs = new BlockIESlabs("sheetmetalSlab", Material.iron, "Copper","Constantan","Electrum","Gold","Nickel","Silver","Uranium","Iron","Aluminum","Lead","Steel")
+				.setBase(7, blockMetalDecoration, BlockMetalDecoration.META_sheetMetal).setBase(8, blockMetalDecoration2, 0)
+				.setBase(9, blockMetalDecoration2, 1).setBase(10, blockMetalDecoration2, 2);
+		for(int i=0; i<7; i++)
+			((BlockIESlabs)blockSheetmetalSlabs).setBase(i, blockSheetmetal, i);
+		blockSheetmetalColoredSlabs = new BlockIESlabs("sheetmetalColoredSlab", Material.iron, blockSheetmetalColored.subNames);
+		for(int i=0; i<16; i++)
+			((BlockIESlabs)blockSheetmetalColoredSlabs).setBase(i, blockSheetmetalColored, i);
+		blockTreatedWoodSlabs = new BlockIESlabs("treatedWoodSlab", Material.wood, blockTreatedWood.subNames);
+		for(int i=0; i<3; i++)
+			((BlockIESlabs)blockTreatedWoodSlabs).setBase(i, blockTreatedWood, i);
+		blockScaffoldingSlabs = new BlockIESlabs("scaffoldingSlab", Material.iron, "steel","steelWooden","steelGrate","aluminum","aluminumWooden","aluminumGrate");
+		ItemStack[] scaffoldings = {
+				new ItemStack(blockMetalDecoration,1,BlockMetalDecoration.META_scaffolding), new ItemStack(blockMetalDecoration,1,BlockMetalDecoration.META_scaffolding2),
+				new ItemStack(blockScaffolding,1,0), new ItemStack(blockMetalDecoration,1,BlockMetalDecoration.META_aluminiumScaffolding),
+				new ItemStack(blockMetalDecoration,1,BlockMetalDecoration.META_aluminiumScaffolding2), new ItemStack(blockScaffolding,1,1)};
+		for(int i=0; i<6; i++)
+		{
+			BlockIEBase base = (BlockIEBase)Block.getBlockFromItem(scaffoldings[i].getItem());
+			((BlockIESlabs)blockScaffoldingSlabs).setBase(i, base, scaffoldings[i].getItemDamage());
+			addStairs("scaffoldingStairs_"+blockScaffoldingSlabs.subNames[i], base, scaffoldings[i].getItemDamage());
+		}
+
+		addStairs("slagBrickStairs", blockStoneBricks, 0);
+		addStairs("clinkerBrickStairs", blockStoneBricks, 1);
+		addStairs("hempcreteStairs", blockStoneDecoration, 0);
+		addStairs("hempcreteBrickStairs", blockStoneBricks, 2);
+		addStairs("concreteBrickStairs", blockStoneBricks, 5);
+		addStairs("concreteLeadedStairs", blockStoneBricks, 8);
+		blockWalls = new BlockIEWalls("wall",
+				new ItemStack(blockStoneBricks,1,0), new ItemStack(blockStoneBricks,1,1), new ItemStack(blockStoneDecoration,1,0), new ItemStack(blockStoneBricks,1,2),
+				new ItemStack(blockStoneDecoration,1,4), new ItemStack(blockStoneBricks,1,5), new ItemStack(blockStoneDecoration,1,5), new ItemStack(blockStoneBricks,1,8))
+				.setTexture(0, "stone_decoration/slag_brick/slag_brick_top", "stone_decoration/slag_brick/slag_brick_wall", 8)
+				.setTexture(1, "stone_decoration/clinker_brick/clinker_brick_top", "stone_decoration/clinker_brick/clinker_brick_wall", 8)
+				.setTexture(7, "stone_decoration/concrete_leaded_wall_top", "stone_decoration/concrete_leaded", 0);
+	}
+	/** In the order of wool, unlike the dyes themselves */
+	private static final String[] DYES = {"white","orange","magenta","light_blue","yellow","lime","pink","gray","light_gray","cyan","purple","blue","brown","green","red","black"};
+	private static Cube sheetmetal(String metal)
+	{
+		return new Cube(metal, 2, 2, "metal/sheetmetal_"+metal.toLowerCase(Locale.ENGLISH)).noToolNeeded();
+	}
+	private static void addStairs(String name, BlockIEBase base, int meta)
+	{
+		blockStairs.put(name, new BlockIEStairs(name, base, meta));
 	}
 
 	public static void init()

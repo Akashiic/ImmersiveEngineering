@@ -247,6 +247,11 @@ public class Utils
 		return stack.getItem().getToolClasses(stack).contains(Lib.TOOL_HAMMER);
 	}
 
+	public static boolean isScrewdriver(ItemStack stack)
+	{
+		return stack!=null && stack.getItem().getToolClasses(stack).contains(Lib.TOOL_SCREWDRIVER);
+	}
+
 	public static Vec3 getFlowVector(World world, int x, int y, int z)
 	{
 		if(world.getBlock(x, y, z) instanceof BlockFluidBase)

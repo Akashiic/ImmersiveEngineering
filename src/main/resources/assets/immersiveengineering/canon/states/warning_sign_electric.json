@@ -1,0 +1,1 @@
+{"item":null,"parts":[{"when":[{"facing":"east"}],"models":[{"name":"warning_sign_electric","y":90}]},{"when":[{"facing":"north"}],"models":[{"name":"warning_sign_electric"}]},{"when":[{"facing":"south"}],"models":[{"name":"warning_sign_electric","y":180}]},{"when":[{"facing":"west"}],"models":[{"name":"warning_sign_electric","y":270}]}]}

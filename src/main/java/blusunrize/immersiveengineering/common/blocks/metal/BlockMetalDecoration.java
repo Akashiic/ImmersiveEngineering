@@ -20,6 +20,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import blusunrize.immersiveengineering.client.render.BlockRenderMetalDecoration;
 import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
+import blusunrize.immersiveengineering.common.blocks.BlockIEScaffolding;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWallmount;
 import blusunrize.immersiveengineering.common.util.Utils;
 import cpw.mods.fml.common.Optional;
@@ -53,8 +54,9 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 				"radiator","heavyEngineering","generator","lightEngineering",
 				"connectorStructural","wallMount","sheetMetal",
 				"scaffolding2","aluminiumFence","aluminiumScaffolding","aluminiumScaffolding2","aluminiumStructuralArm");
-		setHardness(3.0F);
-		setResistance(15.0F);
+		setStrength(3, 15);
+		setMetaStrength(META_sheetMetal, 2, 2);
+		setMetaToolNotRequired(META_sheetMetal);
 		this.setMetaLightOpacity(META_radiator, 255);
 		this.setMetaLightOpacity(META_heavyEngineering, 255);
 		this.setMetaLightOpacity(META_generator, 255);
@@ -101,30 +103,8 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity ent)
 	{
-		if(world.getBlockMetadata(x, y, z)==META_scaffolding||world.getBlockMetadata(x, y, z)==META_scaffolding2||world.getBlockMetadata(x, y, z)==META_aluminiumScaffolding||world.getBlockMetadata(x, y, z)==META_aluminiumScaffolding2)
-		{
-			float f5 = 0.15F;
-			if (ent.motionX < (double)(-f5))
-				ent.motionX = (double)(-f5);
-			if (ent.motionX > (double)f5)
-				ent.motionX = (double)f5;
-			if (ent.motionZ < (double)(-f5))
-				ent.motionZ = (double)(-f5);
-			if (ent.motionZ > (double)f5)
-				ent.motionZ = (double)f5;
-
-			ent.fallDistance = 0.0F;
-			if (ent.motionY < -0.15D)
-				ent.motionY = -0.15D;
-
-			if(ent.motionY<0 && ent instanceof EntityPlayer && ent.isSneaking())
-			{
-				ent.motionY=.05;
-				return;
-			}
-			if(ent.isCollidedHorizontally)
-				ent.motionY=.2;
-		}
+		if(BlockIEScaffolding.isScaffolding(world, x, y, z))
+			BlockIEScaffolding.climb(ent);
 	}
 
 	@Override
@@ -133,7 +113,7 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 		int meta = world.getBlockMetadata(x, y, z);
 		if(meta==META_fence||meta==META_aluminiumFence)
 			return side==UP;
-		if(world.getBlockMetadata(x, y, z)==META_scaffolding||world.getBlockMetadata(x, y, z)==META_scaffolding2||world.getBlockMetadata(x, y, z)==META_aluminiumScaffolding||world.getBlockMetadata(x, y, z)==META_aluminiumScaffolding2)
+		if(BlockIEScaffolding.isScaffolding(world, x, y, z))
 			return true;
 		TileEntity te = world.getTileEntity(x, y, z);
 		if(te instanceof TileEntityStructuralArm)
@@ -162,14 +142,11 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 	@Override
 	public boolean shouldSideBeRendered(IBlockAccess world, int x, int y ,int z, int side)
 	{
-		//		int meta = world.getBlockMetadata(x, y, z);
-		//		if(meta==1||meta==2||meta==3)
-		//			return true;
 		int meta = world.getBlockMetadata(x+(side==4?1:side==5?-1:0),y+(side==0?1:side==1?-1:0),z+(side==2?1:side==3?-1:0));
-		if((meta==META_scaffolding||meta==META_scaffolding2||meta==META_aluminiumScaffolding||meta==META_aluminiumScaffolding2)&&world.getBlock(x, y, z)==this)
+		if(meta==META_scaffolding||meta==META_scaffolding2||meta==META_aluminiumScaffolding||meta==META_aluminiumScaffolding2)
 		{
-			int meta2 = world.getBlockMetadata(x,y,z);
-			return !(meta2==META_scaffolding||meta2==META_scaffolding2||meta2==META_aluminiumScaffolding||meta2==META_aluminiumScaffolding2);
+			if(BlockIEScaffolding.isScaffolding(world, x, y, z))
+				return false;
 		}
 		if(meta==META_fence||meta==META_aluminiumFence)
 			return true;

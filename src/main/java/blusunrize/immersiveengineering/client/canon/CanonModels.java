@@ -1,0 +1,251 @@
+package blusunrize.immersiveengineering.client.canon;
+
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.util.IIcon;
+import net.minecraft.util.ResourceLocation;
+
+import blusunrize.immersiveengineering.common.blocks.ICanonBlock;
+import blusunrize.immersiveengineering.common.util.IELogger;
+
+import com.google.common.base.Charsets;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+/** Reads the models that tools/parity/bake_models.py made and finds the faces for the looks of {@link ICanonBlock} */
+public class CanonModels
+{
+	private static final String FOLDER = "canon/";
+	private static final Map<String, JsonObject> states = new HashMap<String, JsonObject>();
+	private static final Map<String, Model> models = new HashMap<String, Model>();
+	private static final Map<String, CanonQuad[][][]> looks = new ConcurrentHashMap<String, CanonQuad[][][]>();
+
+	/** Reads everything anew and puts the textures on the sheet of the blocks */
+	public static void load(IIconRegister register)
+	{
+		states.clear();
+		models.clear();
+		looks.clear();
+		try
+		{
+			JsonObject index = read("index");
+			for(JsonElement name : index.getAsJsonArray("states"))
+				states.put(name.getAsString(), read("states/"+name.getAsString()));
+			for(JsonElement name : index.getAsJsonArray("models"))
+				models.put(name.getAsString(), new Model(read("models/"+name.getAsString()), register));
+		} catch(IOException e)
+		{
+			IELogger.error("The block models could not be read: "+e);
+		}
+	}
+
+	private static JsonObject read(String name) throws IOException
+	{
+		Reader reader = new InputStreamReader(Minecraft.getMinecraft().getResourceManager()
+				.getResource(new ResourceLocation("immersiveengineering", FOLDER+name+".json")).getInputStream(), Charsets.UTF_8);
+		try
+		{
+			return new JsonParser().parse(reader).getAsJsonObject();
+		} finally
+		{
+			reader.close();
+		}
+	}
+
+	/** An icon for particles, and wherever else a block needs one */
+	public static IIcon getIcon(String look)
+	{
+		for(CanonQuad[][] part : getParts(look))
+			if(part[0].length>0)
+				return part[0][0].icon;
+		return null;
+	}
+
+	/** The faces of a look: of each entry, one version is to be shown */
+	public static CanonQuad[][][] getParts(String look)
+	{
+		CanonQuad[][][] parts = looks.get(look);
+		if(parts==null)
+		{
+			try
+			{
+				parts = find(look);
+			} catch(RuntimeException e)
+			{
+				IELogger.error("There is no model for "+look+": "+e);
+				parts = new CanonQuad[0][][];
+			}
+			looks.put(look, parts);
+		}
+		return parts;
+	}
+
+	private static CanonQuad[][][] find(String look)
+	{
+		String cell = null;
+		Set<String> visible = null;
+		String rest = look;
+		int split = rest.indexOf('@');
+		if(split>=0)
+		{
+			cell = rest.substring(split);
+			rest = rest.substring(0, split);
+		}
+		split = rest.indexOf('{');
+		if(split>=0)
+		{
+			visible = new HashSet<String>(Arrays.asList(rest.substring(split+1, rest.length()-1).split(",")));
+			rest = rest.substring(0, split);
+		}
+		split = rest.indexOf('[');
+		if(split<0)
+		{
+			JsonElement item = states.get(rest).get("item");
+			Model model = models.get(item==null||item.isJsonNull()?rest: item.getAsString());
+			return new CanonQuad[][][]{{model.place(0, 0, false, visible, cell)}};
+		}
+
+		Map<String, String> properties = new HashMap<String, String>();
+		for(String property : rest.substring(split+1, rest.length()-1).split(","))
+			if(!property.isEmpty())
+				properties.put(property.substring(0, property.indexOf('=')), property.substring(property.indexOf('=')+1));
+		List<CanonQuad[][]> parts = new ArrayList<CanonQuad[][]>();
+		for(JsonElement e : states.get(rest.substring(0, split)).getAsJsonArray("parts"))
+		{
+			JsonObject part = e.getAsJsonObject();
+			boolean matches = false;
+			for(JsonElement condition : part.getAsJsonArray("when"))
+				matches |= matches(condition.getAsJsonObject(), properties);
+			if(!matches)
+				continue;
+			JsonArray versions = part.getAsJsonArray("models");
+			CanonQuad[][] quads = new CanonQuad[versions.size()][];
+			for(int i=0; i<quads.length; i++)
+			{
+				JsonObject version = versions.get(i).getAsJsonObject();
+				quads[i] = models.get(version.get("name").getAsString())
+						.place(getInt(version, "x"), getInt(version, "y"), version.has("uvlock"), visible, cell);
+			}
+			parts.add(quads);
+		}
+		return parts.toArray(new CanonQuad[parts.size()][][]);
+	}
+
+	private static boolean matches(JsonObject condition, Map<String, String> properties)
+	{
+		for(Map.Entry<String, JsonElement> entry : condition.entrySet())
+			if(!Arrays.asList(entry.getValue().getAsString().split("\\|")).contains(properties.get(entry.getKey())))
+				return false;
+		return true;
+	}
+
+	private static int getInt(JsonObject object, String name)
+	{
+		return object.has(name)?object.get(name).getAsInt(): 0;
+	}
+
+	private static class Model
+	{
+		private final IIcon[] icons;
+		private final Map<String, float[][]> parts = new HashMap<String, float[][]>();
+
+		Model(JsonObject json, IIconRegister register)
+		{
+			JsonArray textures = json.getAsJsonArray("textures");
+			icons = new IIcon[textures.size()];
+			for(int i=0; i<icons.length; i++)
+				icons[i] = register.registerIcon(textures.get(i).getAsString());
+			for(Map.Entry<String, JsonElement> part : json.getAsJsonObject("parts").entrySet())
+			{
+				JsonArray list = part.getValue().getAsJsonArray();
+				float[][] quads = new float[list.size()][24];
+				for(int i=0; i<quads.length; i++)
+					for(int j=0; j<24; j++)
+						quads[i][j] = list.get(i).getAsJsonArray().get(j).getAsFloat();
+				parts.put(part.getKey(), quads);
+			}
+		}
+
+		/**
+		 * @param rotX, rotY as in a canonical state: around x and then around y, clockwise
+		 * @param uvLock whether the textures stay as they are while the model turns
+		 */
+		CanonQuad[] place(int rotX, int rotY, boolean uvLock, Set<String> visible, String cell)
+		{
+			List<CanonQuad> quads = new ArrayList<CanonQuad>();
+			for(Map.Entry<String, float[][]> entry : parts.entrySet())
+			{
+				String name = entry.getKey();
+				int split = name.indexOf('@');
+				String part = split<0?name: name.substring(0, split);
+				if(cell!=null && split>=0 && !name.endsWith(cell) || visible!=null && !visible.contains(part))
+					continue;
+				for(float[] quad : entry.getValue())
+				{
+					float[] corners = Arrays.copyOfRange(quad, 4, 24);
+					if(cell!=null && split>=0)
+					{
+						String[] offset = cell.substring(1).split(",");
+						for(int i=0; i<20; i++)
+							if(i%5<3)
+								corners[i] -= Integer.parseInt(offset[i%5]);
+					}
+					int cullSide = (int)quad[2];
+					//Faces that look up or down turn their texture against the turn of the model
+					boolean lock = uvLock && rotX==0 && isHorizontal(corners);
+					for(int turn=0; turn<(rotX/90&3); turn++)
+					{
+						for(int i=0; i<20; i+=5)
+						{
+							float y = corners[i+1];
+							corners[i+1] = corners[i+2];
+							corners[i+2] = 1-y;
+						}
+						cullSide = TURNED_X[cullSide+1];
+					}
+					for(int turn=0; turn<(rotY/90&3); turn++)
+					{
+						for(int i=0; i<20; i+=5)
+						{
+							float x = corners[i];
+							corners[i] = 1-corners[i+2];
+							corners[i+2] = x;
+							if(lock)
+							{
+								boolean up = new CanonQuad(corners, null, part, -1, -1, true).normalY>0;
+								float u = corners[i+3];
+								corners[i+3] = up?1-corners[i+4]: corners[i+4];
+								corners[i+4] = up?u: 1-u;
+							}
+						}
+						cullSide = TURNED_Y[cullSide+1];
+					}
+					quads.add(new CanonQuad(corners, icons[(int)quad[0]], part, (int)quad[1], cullSide, quad[3]!=0));
+				}
+			}
+			return quads.toArray(new CanonQuad[quads.size()]);
+		}
+
+		private static boolean isHorizontal(float[] corners)
+		{
+			return Math.abs(corners[1]-corners[6])<1e-4 && Math.abs(corners[1]-corners[11])<1e-4 && Math.abs(corners[1]-corners[16])<1e-4;
+		}
+		/** Where each side, from -1 on, goes with a turn */
+		private static final int[] TURNED_X = {-1, 3, 2, 0, 1, 4, 5};
+		private static final int[] TURNED_Y = {-1, 0, 1, 5, 4, 2, 3};
+	}
+}
