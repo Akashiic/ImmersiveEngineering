@@ -37,12 +37,16 @@ import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityFlowerPot;
+import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ChatStyle;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraftforge.event.AnvilUpdateEvent;
@@ -51,7 +55,9 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -70,6 +76,7 @@ import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.ISpawnInterdiction;
 import blusunrize.immersiveengineering.common.blocks.TileEntityImmersiveConnectable;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMultiblockPart;
+import blusunrize.immersiveengineering.common.blocks.wooden.ItemBlockCrate;
 import blusunrize.immersiveengineering.common.entities.EntityPropertiesShaderCart;
 import blusunrize.immersiveengineering.common.items.ItemDrill;
 import blusunrize.immersiveengineering.common.util.IEAchievements;
@@ -162,8 +169,35 @@ public class EventHandler
 			ImmersiveEngineering.packetHandler.sendToServer(new MessageMinecartShaderSync(event.entity,null));
 	}
 	@SubscribeEvent
+	public void onLivingUpdate(LivingUpdateEvent event)
+	{
+		if(!event.entityLiving.worldObj.isRemote && event.entityLiving instanceof EntityPlayer)
+			ItemBlockCrate.updateHiding((EntityPlayer)event.entityLiving);
+	}
+	@SubscribeEvent
+	public void onSetAttackTarget(LivingSetAttackTargetEvent event)
+	{
+		if(event.target instanceof EntityPlayer && event.entityLiving instanceof EntityLiving && !ItemBlockCrate.canNotice(event.entityLiving, (EntityPlayer)event.target))
+			((EntityLiving)event.entityLiving).setAttackTarget(null);
+	}
+	/** Finds a player under a crate and takes it from them */
+	private static void uncover(EntityPlayer finder, EntityPlayer hidden)
+	{
+		finder.setCurrentItemOrArmor(0, hidden.getCurrentArmor(2));
+		hidden.setCurrentItemOrArmor(3, null);
+		for(EntityPlayer player : new EntityPlayer[]{finder, hidden})
+			player.addChatMessage(new ChatComponentText("!").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED).setBold(true)));
+		finder.worldObj.playSoundAtEntity(finder, "immersiveengineering:alert", 1, 1);
+	}
+	@SubscribeEvent
 	public void onEntityInteract(EntityInteractEvent event)
 	{
+		if(!event.entityPlayer.worldObj.isRemote && event.target instanceof EntityPlayer && event.entityPlayer.getCurrentEquippedItem()==null && ItemBlockCrate.isHidden((EntityPlayer)event.target))
+		{
+			uncover(event.entityPlayer, (EntityPlayer)event.target);
+			event.setCanceled(true);
+			return;
+		}
 		if(event.target instanceof EntityLivingBase && OreDictionary.itemMatches(new ItemStack(IEContent.itemRevolver,1,OreDictionary.WILDCARD_VALUE), event.entityPlayer.getCurrentEquippedItem(), false))
 			event.setCanceled(true);
 		if(!event.entityPlayer.worldObj.isRemote && event.target instanceof EntityMinecart && event.entityPlayer.getCurrentEquippedItem()!=null && event.entityPlayer.getCurrentEquippedItem().getItem() instanceof IShaderItem)

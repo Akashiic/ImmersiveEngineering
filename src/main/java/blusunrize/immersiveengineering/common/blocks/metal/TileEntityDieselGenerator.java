@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -144,6 +147,13 @@ public class TileEntityDieselGenerator extends TileEntityMachine
 	protected FluidPort getFluidPort(Cell cell, Face side)
 	{
 		return cell.equals(RIGHT_INPUT)&&(side==null||side==Face.RIGHT)||cell.equals(LEFT_INPUT)&&(side==null||side==Face.LEFT)?fluidInput: null;
+	}
+	@Override
+	protected MachineCheck<?>[] getChecks()
+	{
+		return MachineChecks.of(
+				MachineChecks.active(() -> active),
+				MachineChecks.tank(MachineInterfaceHandler.FLUID_INPUT, tank));
 	}
 	@Override
 	protected RedstoneControl getRedstoneControl()

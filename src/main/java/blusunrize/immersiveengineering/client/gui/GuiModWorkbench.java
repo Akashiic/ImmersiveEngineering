@@ -1,121 +1,119 @@
 package blusunrize.immersiveengineering.client.gui;
 
 import java.util.ArrayList;
+import java.util.List;
 
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.client.gui.GuiButton;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraftforge.oredict.OreDictionary;
-
 import org.lwjgl.opengl.GL11;
-
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
-import blusunrize.immersiveengineering.client.ClientUtils;
+import blusunrize.immersiveengineering.api.crafting.IngredientStack;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.ItemPort;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
 import blusunrize.immersiveengineering.common.gui.ContainerModWorkbench;
 import blusunrize.immersiveengineering.common.gui.IESlot;
+import blusunrize.immersiveengineering.common.items.ItemEngineersBlueprint;
+import blusunrize.immersiveengineering.common.util.Utils;
 
-public class GuiModWorkbench extends GuiContainer
+public class GuiModWorkbench extends GuiMachine<TileEntityModWorkbench>
 {
-	//	TileEntityModWorkbench workbench;
-	public GuiModWorkbench(InventoryPlayer inventoryPlayer, TileEntityModWorkbench tile )
+	private final ContainerModWorkbench container;
+	private ItemStack shownTool;
+
+	public GuiModWorkbench(InventoryPlayer player, TileEntityModWorkbench workbench)
 	{
-		super(new ContainerModWorkbench(inventoryPlayer, tile));
-		//		workbench = tile;
-		this.ySize=168;
+		super(new ContainerModWorkbench(player, workbench), "workbench");
+		container = (ContainerModWorkbench)inventorySlots;
+		ySize = 168;
 	}
 
 	@Override
-	public void drawScreen(int mx, int my, float partial)
+	@SuppressWarnings("unchecked")
+	public void initGui()
 	{
-		super.drawScreen(mx, my, partial);
-		for(int i=0; i<((ContainerModWorkbench)inventorySlots).slotCount; i++)
+		super.initGui();
+		buttonList.clear();
+		shownTool = machine.getTool();
+		if(shownTool!=null && shownTool.getItem() instanceof ItemEngineersBlueprint
+				&& ItemEngineersBlueprint.getRecipes(shownTool).length>ContainerModWorkbench.OUTPUTS_PER_PAGE)
 		{
-			Slot s = inventorySlots.getSlot(i);
-			if(s instanceof IESlot.BlueprintOutput && !s.getHasStack())
-			{
-				BlueprintCraftingRecipe recipe = ((IESlot.BlueprintOutput)s).recipe;
-				if(recipe!=null && recipe.output!=null)
-					if(func_146978_c(s.xDisplayPosition,s.yDisplayPosition, 16,16, mx,my))
-					{
-						ArrayList<String> tooltip = new ArrayList<String>();
-						tooltip.add(recipe.output.getRarity().rarityColor+recipe.output.getDisplayName());
-						ArrayList<ItemStack> inputs = new ArrayList<ItemStack>();  
-						for(Object o : recipe.inputs)
-						{
-							ItemStack toAdd = (o instanceof ItemStack)?(ItemStack)o :(o instanceof ArrayList)?((ArrayList<ItemStack>)o).get(ClientUtils.mc().thePlayer.ticksExisted/10 %((ArrayList)o).size()): null;
-							if(toAdd==null)
-								continue;
-							boolean isNew = true;
-							for(ItemStack ss : inputs)
-								if(OreDictionary.itemMatches(ss, toAdd, true))
-								{
-									ss.stackSize += toAdd.stackSize;
-									isNew = false;
-									break;
-								}
-							if(isNew)
-								inputs.add(toAdd.copy());
-						}
-						for(ItemStack ss : inputs)
-							tooltip.add(EnumChatFormatting.GRAY.toString()+ss.stackSize+"x "+ ss.getDisplayName());
+			buttonList.add(new SpriteButton(ContainerModWorkbench.BUTTON_BACK, 118, 9, 18, 12, () -> "mod_workbench/page_left", () -> "mod_workbench/page_left"));
+			buttonList.add(new SpriteButton(ContainerModWorkbench.BUTTON_FORWARD, 154, 9, 18, 12, () -> "mod_workbench/page_right", () -> "mod_workbench/page_right"));
+		}
+	}
+	@Override
+	public void updateScreen()
+	{
+		super.updateScreen();
+		if(machine.getTool()!=shownTool)
+			initGui();
+	}
+	@Override
+	protected void actionPerformed(GuiButton button)
+	{
+		container.enchantItem(mc.thePlayer, button.id);
+		mc.playerController.sendEnchantPacket(container.windowId, button.id);
+	}
 
-						ClientUtils.drawHoveringText(tooltip, mx, my, fontRendererObj);
-						RenderHelper.enableGUIStandardItemLighting();
-					}
+	/** @return the recipe that is shown in place of an item, or null */
+	private static BlueprintCraftingRecipe getGhost(Slot slot)
+	{
+		return slot instanceof IESlot.BlueprintOutput && !slot.getHasStack() && ((IESlot.BlueprintOutput)slot).isOnPage()?((IESlot.BlueprintOutput)slot).recipe: null;
+	}
+	@Override
+	protected void drawBackground()
+	{
+		for(int i=0; i<container.getOwnSlots(); i++)
+		{
+			Slot slot = container.getSlot(i);
+			if(slot instanceof IESlot.AlwaysEmpty)
+				continue;
+			int x = guiLeft+slot.xDisplayPosition, y = guiTop+slot.yDisplayPosition;
+			drawRect(x-1, y-1, x+16, y, 0x77222222);
+			drawRect(x-1, y, x, y+16, 0x77222222);
+			drawRect(x, y, x+16, y+16, 0x77444444);
+			drawRect(x+16, y, x+17, y+17, 0x77999999);
+			drawRect(x, y+16, x+16, y+17, 0x77999999);
+			GL11.glColor4f(1, 1, 1, 1);
+			BlueprintCraftingRecipe ghost = getGhost(slot);
+			if(ghost!=null && ghost.output!=null)
+			{
+				drawStack(ghost.output, x, y, "");
+				shade(x, y, 0xbb333333);
 			}
 		}
 	}
-
-
 	@Override
-	protected void drawGuiContainerBackgroundLayer(float f, int mx, int my)
+	protected void addTooltip(int mouseX, int mouseY, List<String> tooltip)
 	{
-		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-		ClientUtils.bindTexture("immersiveengineering:textures/gui/workbench.png");
-		this.drawTexturedModalRect(guiLeft,guiTop, 0, 0, xSize, ySize);
-
-
-		for(int i=0; i<((ContainerModWorkbench)inventorySlots).slotCount; i++)
+		for(int i=0; i<container.getOwnSlots(); i++)
 		{
-			Slot s = inventorySlots.getSlot(i);
-
-			ClientUtils.drawColouredRect(guiLeft+ s.xDisplayPosition-1, guiTop+ s.yDisplayPosition-1, 17,1, 0x77222222);
-			ClientUtils.drawColouredRect(guiLeft+ s.xDisplayPosition-1, guiTop+ s.yDisplayPosition+0, 1,16, 0x77222222);
-			ClientUtils.drawColouredRect(guiLeft+ s.xDisplayPosition+16, guiTop+ s.yDisplayPosition+0, 1,17, 0x77999999);
-			ClientUtils.drawColouredRect(guiLeft+ s.xDisplayPosition+0, guiTop+ s.yDisplayPosition+16, 16,1, 0x77999999);
-			if( !(s instanceof IESlot.BlueprintOutput) || s.getHasStack() || ((IESlot.BlueprintOutput)s).recipe.output==null)
-				ClientUtils.drawColouredRect(guiLeft+ s.xDisplayPosition+0, guiTop+ s.yDisplayPosition+0, 16,16, 0x77444444);
-		}
-
-		for(int i=0; i<((ContainerModWorkbench)inventorySlots).slotCount; i++)
-		{
-			Slot s = inventorySlots.getSlot(i);
-			if(s instanceof IESlot.BlueprintOutput && !s.getHasStack())
+			Slot slot = container.getSlot(i);
+			BlueprintCraftingRecipe ghost = getGhost(slot);
+			if(ghost==null || ghost.output==null || !isMouseIn(mouseX, mouseY, slot.xDisplayPosition, slot.yDisplayPosition, 16, 16))
+				continue;
+			tooltip.add(ghost.output.getRarity().rarityColor+ghost.output.getDisplayName());
+			List<ItemStack> inputs = new ArrayList<ItemStack>();
+			for(IngredientStack ingredient : ghost.getItemInputs())
 			{
-				ItemStack ghostStack = ((IESlot.BlueprintOutput)s).recipe.output;
-				if(ghostStack!=null)
-				{
-					this.zLevel = 200.0F;
-					itemRender.zLevel = 200.0F;
-					FontRenderer font = ghostStack.getItem().getFontRenderer(ghostStack);
-					if(font==null)
-						font = fontRendererObj;
-					itemRender.renderItemAndEffectIntoGUI(font, this.mc.getTextureManager(), ghostStack, guiLeft+s.xDisplayPosition, guiTop+s.yDisplayPosition);
-					this.zLevel = 0.0F;
-					itemRender.zLevel = 0.0F;
-
-					GL11.glDisable(GL11.GL_LIGHTING);
-					GL11.glDisable(GL11.GL_DEPTH_TEST);
-					ClientUtils.drawColouredRect(guiLeft+ s.xDisplayPosition+0, guiTop+ s.yDisplayPosition+0, 16,16, 0x77444444);
-					GL11.glEnable(GL11.GL_LIGHTING);
-					GL11.glEnable(GL11.GL_DEPTH_TEST);
-				}
+				List<ItemStack> options = ingredient.getSizedStackList();
+				if(options.isEmpty())
+					continue;
+				ItemStack shown = options.get(mc.thePlayer.ticksExisted/10%options.size()).copy();
+				ItemStack same = null;
+				for(ItemStack input : inputs)
+					if(ItemPort.areSame(input, shown))
+						same = input;
+				if(same!=null)
+					same.stackSize += shown.stackSize;
+				else
+					inputs.add(shown);
 			}
+			for(ItemStack input : inputs)
+				tooltip.add(EnumChatFormatting.GRAY.toString()+input.stackSize+"x "+input.getDisplayName());
 		}
 	}
 }

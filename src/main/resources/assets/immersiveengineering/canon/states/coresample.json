@@ -1,0 +1,1 @@
+{"item":null,"parts":[{"when":[{"facing":"east"}],"models":[{"name":"coresample","y":90}]},{"when":[{"facing":"north"}],"models":[{"name":"coresample"}]},{"when":[{"facing":"south"}],"models":[{"name":"coresample","y":180}]},{"when":[{"facing":"west"}],"models":[{"name":"coresample","y":270}]}]}

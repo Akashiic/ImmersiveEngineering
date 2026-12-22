@@ -80,7 +80,7 @@ public class BlockRenderCanon implements ISimpleBlockRenderingHandler
 		for(CanonQuad[][] part : CanonModels.getParts(look))
 			for(CanonQuad quad : part[part.length==1?0: BlockIEBase.getVariant(x, y, z, part.length)])
 			{
-				if(twoPasses && glass!="glass".equals(quad.part))
+				if(twoPasses && glass!=("glass".equals(quad.part) || "tubes".equals(quad.part)))
 					continue;
 				if(quad.cullSide>=0 && !block.shouldSideBeRendered(world, x+offset(quad.cullSide, 0), y+offset(quad.cullSide, 1), z+offset(quad.cullSide, 2), quad.cullSide))
 					continue;

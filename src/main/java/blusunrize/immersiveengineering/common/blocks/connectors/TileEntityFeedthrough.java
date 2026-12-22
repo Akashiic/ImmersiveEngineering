@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.connectors;
 
+import blusunrize.immersiveengineering.common.blocks.devices.BlockDevice;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -55,7 +56,7 @@ public class TileEntityFeedthrough extends TileEntityWired
 		{
 			return type==WireType.ELECTRUM?ELECTRUM: type==WireType.STEEL?STEEL: type==WireType.REDSTONE?REDSTONE: COPPER;
 		}
-		public BlockConnector getConnector()
+		public BlockDevice getConnector()
 		{
 			return this==COPPER?IEContent.blockConnectorLV: this==ELECTRUM?IEContent.blockConnectorMV: this==STEEL?IEContent.blockConnectorHV: IEContent.blockConnectorRedstone;
 		}

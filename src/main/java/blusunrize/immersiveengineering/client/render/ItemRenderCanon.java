@@ -17,15 +17,28 @@ public class ItemRenderCanon implements IItemRenderer
 	private static final float THIRD_PERSON_SCALE = .375f;
 	private static final float FIRST_PERSON_SCALE = .4f;
 	private final boolean always;
+	/** What the item looks like if it is no block itself */
+	private final ICanonBlock shown;
 
 	/** @param always also for items without settings, because their looks depend on more than their damage */
 	public ItemRenderCanon(boolean always)
 	{
 		this.always = always;
+		this.shown = null;
 	}
-	private static JsonObject getDisplay(ItemStack stack)
+	/** For an item that looks like a block */
+	public ItemRenderCanon(ICanonBlock shown)
 	{
-		String look = ((ICanonBlock)Block.getBlockFromItem(stack.getItem())).getItemLook(stack.getItemDamage());
+		this.always = true;
+		this.shown = shown;
+	}
+	private ICanonBlock getBlock(ItemStack stack)
+	{
+		return shown==null?(ICanonBlock)Block.getBlockFromItem(stack.getItem()): shown;
+	}
+	private JsonObject getDisplay(ItemStack stack)
+	{
+		String look = getBlock(stack).getItemLook(stack.getItemDamage());
 		return look==null?null: CanonModels.getDisplay(look);
 	}
 
@@ -42,7 +55,7 @@ public class ItemRenderCanon implements IItemRenderer
 	@Override
 	public void renderItem(ItemRenderType type, ItemStack stack, Object... data)
 	{
-		ICanonBlock block = (ICanonBlock)Block.getBlockFromItem(stack.getItem());
+		ICanonBlock block = getBlock(stack);
 		JsonObject display = getDisplay(stack);
 		GL11.glPushMatrix();
 		if(type==ItemRenderType.EQUIPPED||type==ItemRenderType.EQUIPPED_FIRST_PERSON)

@@ -1,120 +1,84 @@
 package blusunrize.immersiveengineering.client.render;
 
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.entity.RenderItem;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IIcon;
-import net.minecraftforge.client.model.obj.Vertex;
-
 import org.lwjgl.opengl.GL11;
-
+import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.client.ClientUtils;
-import blusunrize.immersiveengineering.client.models.ModelIEObj;
-import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
-import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
+import blusunrize.immersiveengineering.common.items.ItemEngineersBlueprint;
 
-public class TileRenderWorkbench extends TileRenderIE
+/** Shows the tool on the table, or the drawings of the blueprint and the materials */
+public class TileRenderWorkbench extends DeviceRenderer<TileEntityModWorkbench>
 {
-	static ModelIEObj model = new ModelIEObj("immersiveengineering:models/workbench.obj")
-	{
-		@Override
-		public IIcon getBlockIcon(String groupName)
-		{
-			return IEContent.blockWoodenDevice.getIcon(0, 5);
-		}
-	};
+	private static final float ITEM_WIDTH = 16.6f;
+
 	@Override
-	public void renderDynamic(TileEntity tile, double x, double y, double z, float f)
+	protected void render(TileEntityModWorkbench workbench, float partialTicks)
 	{
-		TileEntityModWorkbench bench = (TileEntityModWorkbench)tile;
-		if(bench.dummy)
+		GL11.glTranslatef(.5f, .5f, .5f);
+		ItemStack tool = workbench.getTool();
+		if(tool!=null && !(tool.getItem() instanceof ItemEngineersBlueprint))
+		{
+			GL11.glTranslatef(0, .5625f, 0);
+			GL11.glRotatef(180, 0, 1, 0);
+			GL11.glRotatef(90, 1, 0, 0);
+			GL11.glTranslatef(-.875f, 0, 0);
+			GL11.glScalef(.75f, .75f, .75f);
+			MachineItems.draw(tool);
 			return;
-		
-		GL11.glPushMatrix();
-		GL11.glTranslatef((float)x,(float)y,(float)z);
-
-		int facing = bench.facing;
-		int off = bench.dummyOffset;
-
-		boolean mirror = facing==2?off>0: facing==3?off<0: facing==4?off<0: facing==5?off>0 : false;
-		float angle = facing==2?180:facing==4?-90:facing==5?90:0;
-
-		GL11.glPushMatrix();
-		GL11.glTranslatef(facing>3?.5f: facing==2&&mirror?1f: facing==3&&!mirror?1f:0f, 0f, facing<4?.5f: facing==5&&mirror?1f: facing==4&&!mirror?1f:0f);
-		GL11.glRotatef(angle, 0,1,0);
-		if(mirror)
-		{
-			GL11.glScaled(-1, 1, 1);
-			GL11.glDisable(GL11.GL_CULL_FACE);
 		}
-		ClientUtils.bindAtlas(0);
-//		model.model.renderAll();
-		if(mirror)
+		if(tool!=null && ClientUtils.mc().thePlayer.getDistanceSq(workbench.xCoord+.5, workbench.yCoord+.5, workbench.zCoord+.5)<120)
+			drawBlueprint(ItemEngineersBlueprint.getRecipes(tool));
+		for(int i=1; i<=TileEntityModWorkbench.INPUTS; i++)
 		{
-			GL11.glScaled(-1, 1, 1);
-			GL11.glEnable(GL11.GL_CULL_FACE);
+			ItemStack stack = workbench.inventory.stacks[i];
+			if(stack==null)
+				continue;
+			GL11.glPushMatrix();
+			GL11.glRotatef(180, 0, 1, 0);
+			GL11.glRotatef(90, 1, 0, 0);
+			if(i<5)
+				GL11.glTranslatef(-.5f+(i==2?-.0625f: i==4?.03215f: 0), i*.25f-.625f, -.515f);
+			else
+				GL11.glTranslatef(-1.25f, -.125f-(i-5)*.25f, -.515f);
+			GL11.glScalef(.25f, .25f, .25f);
+			MachineItems.draw(stack);
+			GL11.glPopMatrix();
 		}
-		GL11.glPopMatrix();
-
-		GL11.glTranslatef(.5f,1.05f,.5f);
-		float offset = off * (mirror?1f:.825f);
-		GL11.glTranslatef(facing<4?offset:0,0,facing>3?offset:0);
-		angle = facing==2?90:facing==4?180:facing==5?0:-90;
-		GL11.glRotatef(angle, 0,1,0);
-		GL11.glRotatef(-90, 1,0,0);
-		GL11.glScalef(1.5f, 1.5f, 1.5f);
-		if(bench.getStackInSlot(0)!=null)
-		{
-			try{
-
-				ItemStack is = bench.getStackInSlot(0).copy();
-				is.stackSize = 1;
-				EntityItem entityitem = new EntityItem(tile.getWorldObj(), 0.0D, 0.0D, 0.0D, is);
-				entityitem.hoverStart = 0.0F;
-				RenderItem.renderInFrame=true;
-				RenderManager.instance.renderEntityWithPosYaw(entityitem, 0.0D, 0.0D, 0.0D, 0.0F, 0.0F);
-				RenderItem.renderInFrame=false;
-			}catch(Exception e)
-			{
-				e.printStackTrace();
-			}
-		}
-		GL11.glPopMatrix();
 	}
-	@Override
-	public void renderStatic(TileEntity tile, Tessellator tes, Matrix4 translationMatrix, Matrix4 rotationMatrix)
+	/** The first drawings are in the lower row, and the others above it from the right to the left */
+	private static void drawBlueprint(BlueprintCraftingRecipe[] recipes)
 	{
-		int f = ((TileEntityModWorkbench)tile).facing;
-		int off = ((TileEntityModWorkbench)tile).dummyOffset;
-		float angle = f==2?180: f==4?-90: f==5?90: 0;
-		boolean mirror = f==2?off>0: f==3?off<0: f==4?off<0: f==5?off>0 : false;
-
-		switch(f)
+		int amount = Math.min(recipes.length, 9);
+		if(amount==0)
+			return;
+		int perRow = amount>6?amount-3: amount>4?amount-2: amount==1?2: amount==2?3: amount;
+		float scale = amount>4?.009375f: .012f;
+		GL11.glPushMatrix();
+		GL11.glTranslatef(0, .502f, 0);
+		GL11.glRotatef(-22.5f, 0, 1, 0);
+		GL11.glRotatef(-90, 1, 0, 0);
+		GL11.glTranslatef(.39f, amount>4?.72f: .78f, 0);
+		GL11.glScalef(scale, -scale, scale);
+		BlueprintRenderer.begin();
+		int drawn = 0;
+		for(int i=0; i<amount; i++)
 		{
-		case 2:
-			angle = 180;
-			translationMatrix.translate(mirror?1:0,0,.5);
-			break;
-		case 3:
-			translationMatrix.translate(!mirror?1:0,0,.5);
-			break;
-		case 4:
-			angle = -90;
-			translationMatrix.translate(.5,0,!mirror?1:0);
-			break;
-		case 5:
-			angle = 90;
-			translationMatrix.translate(.5,0,mirror?1:0);
-			break;
+			BlueprintRenderer.BlueprintLines lines = BlueprintRenderer.getLines(recipes[i]);
+			if(lines==null)
+				continue;
+			GL11.glPushMatrix();
+			if(drawn<perRow)
+				GL11.glTranslatef(.93725f/scale-perRow*ITEM_WIDTH+drawn*ITEM_WIDTH, 0, 0);
+			else
+				GL11.glTranslatef(.70375f/scale-drawn%perRow*ITEM_WIDTH, -.15625f/scale, 0);
+			float size = 16f/lines.textureScale;
+			GL11.glScalef(size, size, size);
+			lines.draw();
+			GL11.glPopMatrix();
+			drawn++;
 		}
-
-		if(mirror)
-			translationMatrix.scale(new Vertex(f<4?-1:1,1,f>3?-1:1));
-		rotationMatrix.rotate(Math.toRadians(angle), 0.0, 1.0, 0.0);
-		model.render(tile, tes, translationMatrix, rotationMatrix, 0, mirror);
+		BlueprintRenderer.end();
+		GL11.glPopMatrix();
 	}
 }

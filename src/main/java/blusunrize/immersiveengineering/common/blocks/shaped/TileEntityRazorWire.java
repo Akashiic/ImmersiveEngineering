@@ -19,7 +19,8 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 public class TileEntityRazorWire extends TileEntityImmersiveConnectable implements EnergyConnector
 {
-	private int getFacing()
+	@Override
+	public int getFacing()
 	{
 		return getBlockMetadata()+2;
 	}

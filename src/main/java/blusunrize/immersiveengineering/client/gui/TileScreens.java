@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.client.gui;
 
+import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityMachineInterface;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.tileentity.TileEntity;
 import blusunrize.immersiveengineering.client.ClientUtils;
@@ -28,6 +29,8 @@ public class TileScreens
 			screen = new GuiRedstoneProbe((TileEntityConnectorProbe)tile);
 		else if(tile instanceof TileEntityConnectorRedstone)
 			screen = new GuiRedstoneConnector((TileEntityConnectorRedstone)tile);
+		else if(tile instanceof TileEntityMachineInterface)
+			screen = new GuiMachineInterface((TileEntityMachineInterface)tile);
 		if(screen!=null)
 			ClientUtils.mc().displayGuiScreen(screen);
 	}

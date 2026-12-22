@@ -18,6 +18,7 @@ public class IEPotions
 	public static Potion slippery;
 	public static Potion conductive;
 	public static Potion sticky;
+	public static Potion incognito;
 
 	public static void init()
 	{
@@ -34,6 +35,9 @@ public class IEPotions
 
 		potionID = getPotionID(potionID, "Sticky");
 		sticky = new IEPotion(potionID, true,0x9c6800,0, false,3).setPotionName("immersiveengineering.potion.sticky").func_111184_a(SharedMonsterAttributes.movementSpeed, new UUID(potionUUIDBase,01L).toString(), -0.2D, 2);
+
+		potionID = getPotionID(potionID, "Incognito");
+		incognito = new IEPotion(potionID, false,0x624a98,0, false,7).setPotionName("effect.immersiveengineering.incognito").func_111184_a(SharedMonsterAttributes.knockbackResistance, new UUID(potionUUIDBase,02L).toString(), 1, 0);
 
 		IEApi.potions = new Potion[]{flammable,slippery,conductive,sticky};
 	}

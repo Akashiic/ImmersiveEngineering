@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.gui.Gui;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
@@ -25,6 +26,9 @@ public class GuiTextList
 	private final int colour;
 	private final int colourHovered;
 	private int offset;
+	/** The line that is marked, or -1 */
+	public int selected = -1;
+	public boolean shadow = false;
 	private int hovered = -1;
 	private long hoveredSince;
 
@@ -87,7 +91,12 @@ public class GuiTextList
 				}
 				line = font.trimStringToWidth(line, space);
 			}
-			font.drawString(line, x+paddingX, y+i*font.FONT_HEIGHT, isHovered?colourHovered: colour);
+			if(i+offset==selected)
+			{
+				Gui.drawRect(x, y+i*font.FONT_HEIGHT-1, x+width-(maxOffset>0?SLIDER_WIDTH: 0), y+(i+1)*font.FONT_HEIGHT-1, 0x88000000|colourHovered);
+				GL11.glEnable(GL11.GL_BLEND);
+			}
+			font.drawString(line, x+paddingX, y+i*font.FONT_HEIGHT, isHovered?colourHovered: colour, shadow);
 		}
 	}
 	private void drawSlider(FontRenderer font, int maxOffset, SpriteDrawer sprites)

@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
 import java.util.List;
 import java.util.Random;
 import java.util.function.Function;
@@ -319,6 +322,18 @@ public class TileEntityArcFurnace extends TileEntityMachine implements ProcessCo
 		return cell.equals(SLAG_OUTPUT)&&side==Face.FRONT?slagPort: null;
 	}
 	@Override
+	protected MachineCheck<?>[] getChecks()
+	{
+		return MachineChecks.of(
+				MachineChecks.active(() -> active),
+				MachineChecks.items(MachineInterfaceHandler.ITEM_INPUT, inventory, 0, INPUTS),
+				MachineChecks.items("arc_furnace/additives", inventory, FIRST_ADDITIVE, ADDITIVES),
+				MachineChecks.items(MachineInterfaceHandler.ITEM_OUTPUT, inventory, FIRST_OUTPUT, OUTPUTS.length),
+				MachineChecks.items("arc_furnace/slag", inventory, SLAG, 1),
+				MachineChecks.energy(energyStorage),
+				MachineChecks.fill("arc_furnace/electrodes", this::getElectrodeIntegrity));
+	}
+	@Override
 	protected RedstoneControl getRedstoneControl()
 	{
 		return redstone;
@@ -333,13 +348,18 @@ public class TileEntityArcFurnace extends TileEntityMachine implements ProcessCo
 	{
 		if(cell.equals(REDSTONE))
 			return inventory.getComparatorValue(0, INPUTS);
+		return MathHelper.ceiling_double_int(Math.max(getElectrodeIntegrity(), 0)*15);
+	}
+	/** What is left of the most used electrode, from 0 to 1 */
+	private double getElectrodeIntegrity()
+	{
 		double least = 1;
 		for(int i=0; i<3; i++)
 		{
 			ItemStack electrode = inventory.stacks[FIRST_ELECTRODE+i];
 			least = Math.min(least, electrode==null?0: 1-electrode.getItem().getDurabilityForDisplay(electrode));
 		}
-		return MathHelper.ceiling_double_int(Math.max(least, 0)*15);
+		return least;
 	}
 	@Override
 	protected int getGuiId()

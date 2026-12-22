@@ -21,9 +21,10 @@ import blusunrize.immersiveengineering.api.wires.LocalWireNetwork;
 import blusunrize.immersiveengineering.api.wires.WireType;
 import blusunrize.immersiveengineering.api.wires.utils.WireUtils;
 import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
 
 /** A tile that wires end at. By default, it has one point for them. */
-public abstract class TileEntityImmersiveConnectable extends TileEntityIEBase implements IImmersiveConnectable
+public abstract class TileEntityImmersiveConnectable extends TileEntityDevice implements IImmersiveConnectable
 {
 	public GlobalWireNetwork getNet()
 	{

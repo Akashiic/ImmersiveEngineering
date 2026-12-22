@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -113,6 +116,16 @@ public abstract class TileEntityExtractor<R extends DieselHandler.ExtractionReci
 	protected ItemPort getItemPort(Cell cell, Face side)
 	{
 		return cell.equals(ITEM_INPUT)?itemInput: cell.equals(ITEM_OUTPUT)?itemOutput: null;
+	}
+	@Override
+	protected MachineCheck<?>[] getChecks()
+	{
+		return MachineChecks.of(
+				MachineChecks.active(() -> active),
+				MachineChecks.items(MachineInterfaceHandler.ITEM_INPUT, inventory, 0, 8),
+				MachineChecks.items(MachineInterfaceHandler.ITEM_OUTPUT, inventory, 8, 1),
+				MachineChecks.tank(MachineInterfaceHandler.FLUID_OUTPUT, tank),
+				MachineChecks.energy(energyStorage));
 	}
 	@Override
 	protected RedstoneControl getRedstoneControl()

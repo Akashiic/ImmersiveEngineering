@@ -1,11 +1,6 @@
 package blusunrize.immersiveengineering.common;
 
-import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
-import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
-import net.minecraft.util.ChunkCoordinates;
 import java.util.Collection;
-import blusunrize.immersiveengineering.common.util.network.MessageWireSync;
-import blusunrize.immersiveengineering.api.wires.Connection;
 import java.util.UUID;
 
 import com.mojang.authlib.GameProfile;
@@ -15,22 +10,26 @@ import net.minecraft.inventory.Container;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.FluidStack;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorSorter;
+import blusunrize.immersiveengineering.api.wires.Connection;
+import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
-import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
+import blusunrize.immersiveengineering.common.entities.EntityMinecartCrate;
+import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
 import blusunrize.immersiveengineering.common.gui.ContainerCrate;
 import blusunrize.immersiveengineering.common.gui.ContainerGardenCloche;
 import blusunrize.immersiveengineering.common.gui.ContainerModWorkbench;
 import blusunrize.immersiveengineering.common.gui.ContainerRevolver;
-import blusunrize.immersiveengineering.common.gui.ContainerSorter;
 import blusunrize.immersiveengineering.common.gui.ContainerToolbox;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
 import blusunrize.immersiveengineering.common.items.ItemToolbox;
 import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
+import blusunrize.immersiveengineering.common.util.network.MessageWireSync;
 
 public class CommonProxy implements IGuiHandler
 {
@@ -48,16 +47,14 @@ public class CommonProxy implements IGuiHandler
 		}
 		if(ID==Lib.GUIID_Revolver && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemRevolver)
 			return new ContainerRevolver(player.inventory, world);
-		if(ID==Lib.GUIID_WoodenCrate && te instanceof TileEntityWoodenCrate)
-			return new ContainerCrate(player.inventory, (TileEntityWoodenCrate) te);
-		if(ID==Lib.GUIID_Sorter && te instanceof TileEntityConveyorSorter)
-			return new ContainerSorter(player.inventory, (TileEntityConveyorSorter) te);
+		if(ID==Lib.GUIID_Device && te instanceof TileEntityDevice)
+			return ((TileEntityDevice)te).createContainer(player.inventory);
+		if(ID==Lib.GUIID_CartCrate && world.getEntityByID(x) instanceof EntityMinecartCrate)
+			return new ContainerCrate(player.inventory, ((EntityMinecartCrate)world.getEntityByID(x)).getContents(), world.getEntityByID(x));
 		//		if(ID==Lib.GUIID_Workbench && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemDrill)
 		//			return new ContainerDrill(player.inventory, world);
-		if(ID==Lib.GUIID_Workbench && te instanceof TileEntityModWorkbench)
-			return new ContainerModWorkbench(player.inventory, (TileEntityModWorkbench) te);
 		if(ID==Lib.GUIID_Toolbox && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemToolbox)
-			return new ContainerToolbox(player.inventory, world);
+			return ContainerToolbox.ofHeld(player.inventory);
 		if(ID==Lib.GUIID_GardenCloche && te instanceof TileEntityGardenCloche)
 			return new ContainerGardenCloche(player.inventory, (TileEntityGardenCloche)te);
 		return null;
@@ -70,6 +67,9 @@ public class CommonProxy implements IGuiHandler
 	}
 
 	public void postInit()
+	{
+	}
+	public void setPlayerHidden(int entity, boolean hidden)
 	{
 	}
 	public void serverStarting()

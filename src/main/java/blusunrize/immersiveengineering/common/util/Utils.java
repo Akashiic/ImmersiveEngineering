@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.common.util.inventory.IItemRouter;
 import java.lang.reflect.Method;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -461,6 +462,8 @@ public class Utils
 	{
 		if (stack == null || inventory == null)
 			return null;
+		if (inventory instanceof IItemRouter)
+			return ((IItemRouter) inventory).routeItem(side, stack, false);
 		int stackSize = stack.stackSize;
 		if (inventory instanceof ISidedInventory)
 		{
@@ -531,6 +534,8 @@ public class Utils
 	{
 		if(stack == null || inventory == null)
 			return false;
+		if(inventory instanceof IItemRouter)
+			return ((IItemRouter)inventory).routeItem(side, stack.copy(), true)==null;
 		if(inventory instanceof ISidedInventory)
 		{
 			ISidedInventory sidedInv = (ISidedInventory) inventory;

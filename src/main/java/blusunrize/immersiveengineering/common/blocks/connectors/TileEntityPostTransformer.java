@@ -35,7 +35,7 @@ public class TileEntityPostTransformer extends TileEntityAbstractTransformer
 	}
 
 	/** @return the side with a post, the current one if possible, or -1 */
-	static int findPost(IBlockAccess world, int x, int y, int z, int preferred)
+	public static int findPost(IBlockAccess world, int x, int y, int z, int preferred)
 	{
 		int found = -1;
 		for(int side : new int[]{3, 4, 2, 5})
@@ -50,7 +50,7 @@ public class TileEntityPostTransformer extends TileEntityAbstractTransformer
 		}
 		return found;
 	}
-	static boolean isAttachablePost(IBlockAccess world, int x, int y, int z)
+	public static boolean isAttachablePost(IBlockAccess world, int x, int y, int z)
 	{
 		Block block = world.getBlock(x, y, z);
 		return block instanceof IPostBlock && ((IPostBlock)block).canConnectTransformer(world, x, y, z);

@@ -32,7 +32,7 @@ public abstract class GuiTile<T extends TileEntityIEBase> extends GuiScreen
 	private static final int TEXT = 0xe0e0e0;
 
 	protected final T tile;
-	protected final int xSize;
+	protected int xSize;
 	protected final int ySize;
 	protected int guiLeft;
 	protected int guiTop;
@@ -113,6 +113,12 @@ public abstract class GuiTile<T extends TileEntityIEBase> extends GuiScreen
 		drawDefaultBackground();
 		drawBackground(mouseX, mouseY);
 		super.drawScreen(mouseX, mouseY, partial);
+		SelectBox opened = getOpened();
+		if(opened!=null)
+		{
+			opened.drawButton(mc, mouseX, mouseY);
+			return;
+		}
 		List<String> tooltip = new ArrayList<String>();
 		drawForeground(mouseX, mouseY, tooltip);
 		for(Object button : buttonList)
@@ -122,6 +128,27 @@ public abstract class GuiTile<T extends TileEntityIEBase> extends GuiScreen
 		{
 			func_146283_a(tooltip, mouseX, mouseY);
 			GL11.glDisable(GL11.GL_LIGHTING);
+		}
+	}
+	/** @return the box that shows its options over everything else, or null */
+	private SelectBox getOpened()
+	{
+		for(Object button : buttonList)
+			if(button instanceof GuiTile.SelectBox && ((GuiTile<?>.SelectBox)button).opened)
+				return (SelectBox)button;
+		return null;
+	}
+	/** Only the opened box can be clicked, and anything else closes it */
+	@Override
+	protected void mouseClicked(int mouseX, int mouseY, int button)
+	{
+		SelectBox opened = getOpened();
+		if(opened==null)
+			super.mouseClicked(mouseX, mouseY, button);
+		else if(button==0)
+		{
+			opened.func_146113_a(mc.getSoundHandler());
+			opened.toggle();
 		}
 	}
 	protected void drawBackground(int mouseX, int mouseY)
@@ -343,7 +370,7 @@ public abstract class GuiTile<T extends TileEntityIEBase> extends GuiScreen
 		private int getHighlighted(int mouseX, int mouseY)
 		{
 			int line = Math.floorDiv(mouseY-yPosition-8, fontRendererObj.FONT_HEIGHT);
-			return mouseX<=xPosition+width-BUTTON_WIDTH && line>=0 && line<options.length?line: -1;
+			return mouseX>=xPosition && mouseX<=xPosition+width-BUTTON_WIDTH && line>=0 && line<options.length?line: -1;
 		}
 		private void toggle()
 		{

@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
 import java.util.List;
 
 import cofh.api.energy.IEnergyStorage;
@@ -88,6 +91,14 @@ public class TileEntityCrusher extends TileEntityMachine implements ProcessConte
 	protected ItemPort getItemPort(Cell cell, Face side)
 	{
 		return cell.y==2&&cell.x>0&&cell.x<4?intake: null;
+	}
+	@Override
+	protected MachineCheck<?>[] getChecks()
+	{
+		return MachineChecks.of(
+				MachineChecks.active(() -> active),
+				MachineChecks.fill(MachineInterfaceHandler.ITEM_INPUT, () -> processor.getQueueFill(true)),
+				MachineChecks.energy(energyStorage));
 	}
 	@Override
 	protected RedstoneControl getRedstoneControl()

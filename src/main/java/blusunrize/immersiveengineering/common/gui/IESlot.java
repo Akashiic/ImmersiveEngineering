@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.gui;
 
+import java.util.function.Predicate;
+import blusunrize.immersiveengineering.api.tool.IConfigurableTool;
+import net.minecraft.inventory.InventoryBasic;
 import java.util.List;
 
 import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
@@ -70,6 +73,21 @@ public abstract class IESlot extends Slot
 			super.onPickupFromSlot(player, stack);
 			if(player!=null && (this.container instanceof ContainerBlastFurnace || this.container instanceof ContainerArcFurnace) && OreDictionary.itemMatches(new ItemStack(IEContent.itemMetal,1,7), stack, true))
 				player.triggerAchievement(IEAchievements.makeSteel);
+		}
+	}
+	/** Takes only some items */
+	public static class Restricted extends IESlot
+	{
+		private final Predicate<ItemStack> filter;
+		public Restricted(Container container, IInventory inv, int id, int x, int y, Predicate<ItemStack> filter)
+		{
+			super(container, inv, id, x, y);
+			this.filter = filter;
+		}
+		@Override
+		public boolean isItemValid(ItemStack itemStack)
+		{
+			return itemStack!=null && filter.test(itemStack);
 		}
 	}
 	public static class FluidContainer extends IESlot
@@ -189,37 +207,39 @@ public abstract class IESlot extends Slot
 			return 1;
 		}
 	}
-	public static class UpgradeableItem extends IESlot
+	/** For the tool or blueprint in a workbench */
+	public static class ModWorkbench extends IESlot
 	{
-		int size;
-		public UpgradeableItem(Container container, IInventory inv, int id, int x, int y, int size)
+		public ModWorkbench(ContainerModWorkbench container, IInventory inv, int id, int x, int y)
 		{
 			super(container, inv, id, x, y);
-			this.size = size;
 		}
 		@Override
 		public boolean isItemValid(ItemStack itemStack)
 		{
-			return itemStack!=null && itemStack.getItem() instanceof IUpgradeableTool && ((IUpgradeableTool)itemStack.getItem()).canModify(itemStack);
+			if(itemStack==null)
+				return false;
+			if(itemStack.getItem() instanceof IUpgradeableTool)
+				return ((IUpgradeableTool)itemStack.getItem()).canModify(itemStack);
+			if(itemStack.getItem() instanceof IConfigurableTool)
+				return ((IConfigurableTool)itemStack.getItem()).canConfigure(itemStack);
+			return itemStack.getItem() instanceof ItemEngineersBlueprint;
 		}
 		@Override
 		public int getSlotStackLimit()
 		{
-			return size;
+			return 1;
 		}
 		@Override
 		public void onSlotChanged()
 		{
 			super.onSlotChanged();
-			if(container instanceof ContainerModWorkbench)
-				((ContainerModWorkbench)container).rebindSlots();
+			((ContainerModWorkbench)container).rebindSlots();
 		}
 		@Override
 		public boolean canTakeStack(EntityPlayer player)
 		{
-			if(this.getStack()!=null && getStack().getItem() instanceof IUpgradeableTool && !((IUpgradeableTool)getStack().getItem()).canTakeFromWorkbench(getStack()))
-				return false;
-			return true;
+			return getStack()==null || !(getStack().getItem() instanceof IUpgradeableTool) || ((IUpgradeableTool)getStack().getItem()).canTakeFromWorkbench(getStack());
 		}
 		@Override
 		public void onPickupFromSlot(EntityPlayer player, ItemStack stack)
@@ -227,14 +247,33 @@ public abstract class IESlot extends Slot
 			super.onPickupFromSlot(player, stack);
 			if(stack!=null && stack.getItem() instanceof IUpgradeableTool)
 				((IUpgradeableTool)stack.getItem()).removeFromWorkbench(player, stack);
-
 		}
 	}
+	/** Fills up lists of slots that must have a certain length */
+	public static class AlwaysEmpty extends IESlot
+	{
+		public AlwaysEmpty(Container container, int x, int y)
+		{
+			super(container, new InventoryBasic("", false, 1), 0, x, y);
+		}
+		@Override
+		public boolean isItemValid(ItemStack itemStack)
+		{
+			return false;
+		}
+	}
+	/** Only shows what a player clicked it with, see {@link ContainerMachine#slotClick} */
 	public static class Ghost extends IESlot
 	{
+		private final int limit;
 		public Ghost(Container container, IInventory inv, int id, int x, int y)
 		{
+			this(container, inv, id, x, y, 1);
+		}
+		public Ghost(Container container, IInventory inv, int id, int x, int y, int limit)
+		{
 			super(container, inv, id, x, y);
+			this.limit = limit;
 		}
 
 		@Override
@@ -250,7 +289,7 @@ public abstract class IESlot extends Slot
 		@Override
 		public int getSlotStackLimit()
 		{
-			return 1;
+			return limit;
 		}
 	}
 	public static class ItemDisplay extends IESlot
@@ -271,65 +310,59 @@ public abstract class IESlot extends Slot
 		}
 	}
 
+	/** For the materials in a workbench */
 	public static class BlueprintInput extends IESlot
 	{
-		ItemStack upgradeableTool;
-		public BlueprintInput(Container container, IInventory inv, int id, int x, int y, ItemStack upgradeableTool)
+		private final BlueprintInventory outputs;
+		/** @param outputs null if there is no blueprint */
+		public BlueprintInput(Container container, IInventory inv, BlueprintInventory outputs, int id, int x, int y)
 		{
 			super(container, inv, id, x, y);
-			this.upgradeableTool = upgradeableTool;
+			this.outputs = outputs;
 		}
 		@Override
 		public void onSlotChanged()
 		{
-			this.inventory.markDirty();
-			if(upgradeableTool!=null && upgradeableTool.getItem() instanceof ItemEngineersBlueprint)
-				((ItemEngineersBlueprint)upgradeableTool.getItem()).updateOutputs(upgradeableTool);
-			if(container instanceof ContainerModWorkbench)
-				((ContainerModWorkbench)container).rebindSlots();
+			if(outputs!=null)
+				outputs.updateOutputs(inventory);
 			super.onSlotChanged();
-		}
-		@Override
-		public int getSlotStackLimit()
-		{
-			return 64;
 		}
 	}
 	public static class BlueprintOutput extends IESlot
 	{
-		public BlueprintCraftingRecipe recipe;
-		ItemStack upgradeableTool;
-		public BlueprintOutput(Container container, IInventory inv, int id, int x, int y, ItemStack upgradeableTool, BlueprintCraftingRecipe recipe)
+		public final BlueprintCraftingRecipe recipe;
+		private final IInventory inputs;
+		public BlueprintOutput(ContainerModWorkbench container, BlueprintInventory inv, IInventory inputs, int id, int x, int y, BlueprintCraftingRecipe recipe)
 		{
 			super(container, inv, id, x, y);
-			this.upgradeableTool = upgradeableTool;
+			this.inputs = inputs;
 			this.recipe = recipe;
+		}
+		public boolean isOnPage()
+		{
+			return ((ContainerModWorkbench)container).isOnPage(getSlotIndex());
 		}
 		@Override
 		public boolean isItemValid(ItemStack itemStack)
 		{
 			return false;
 		}
-
-
+		@Override
+		public boolean canTakeStack(EntityPlayer player)
+		{
+			return isOnPage();
+		}
+		/**Determines whether to render slot-highlighting*/
 		@Override
 		@SideOnly(Side.CLIENT)
-		/**Determines whether to render slot-highlighting*/
 		public boolean func_111238_b()
 		{
-			return this.getHasStack();
+			return this.getHasStack() && isOnPage();
 		}
-
 		@Override
 		public void onPickupFromSlot(EntityPlayer player, ItemStack stack)
 		{
-			if(upgradeableTool!=null && upgradeableTool.getItem() instanceof ItemEngineersBlueprint)
-				((ItemEngineersBlueprint)upgradeableTool.getItem()).reduceInputs(recipe, upgradeableTool, stack, this.container);
-			if(container instanceof ContainerModWorkbench)
-			{
-				((ContainerModWorkbench)container).rebindSlots();
-				((ContainerModWorkbench)container).tile.markDirty();
-			}
+			((BlueprintInventory)inventory).reduceInputs(inputs, recipe);
 			for(IEAchievements.AchievementIE achievement : IEAchievements.blueprintCraftingAchievements)
 			{
 				if(achievement.triggerItems!=null && achievement.triggerItems.length>0)
@@ -344,7 +377,6 @@ public abstract class IESlot extends Slot
 				else if(OreDictionary.itemMatches(achievement.theItemStack, stack, true))
 					player.triggerAchievement(achievement);
 			}
-			this.inventory.markDirty();
 			super.onPickupFromSlot(player, stack);
 		}
 	}

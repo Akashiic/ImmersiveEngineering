@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
 import java.util.List;
 
 import cofh.api.energy.IEnergyStorage;
@@ -184,6 +187,15 @@ public class TileEntityMixer extends TileEntityMachine implements ProcessContext
 	protected ItemPort getItemPort(Cell cell, Face side)
 	{
 		return cell.equals(ITEMS)?items: null;
+	}
+	@Override
+	protected MachineCheck<?>[] getChecks()
+	{
+		return MachineChecks.of(
+				MachineChecks.active(() -> active),
+				MachineChecks.items(MachineInterfaceHandler.ITEM_INPUT, inventory, 0, SLOTS),
+				MachineChecks.fill("mixer/tank", () -> tank.getFluidAmount()/(double)tank.getCapacity()),
+				MachineChecks.energy(energyStorage));
 	}
 	@Override
 	protected RedstoneControl getRedstoneControl()

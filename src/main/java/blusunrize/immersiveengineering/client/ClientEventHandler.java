@@ -1,5 +1,10 @@
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.common.blocks.wooden.ItemBlockCrate;
+import net.minecraft.client.renderer.texture.TextureMap;
+import net.minecraft.client.renderer.entity.RendererLivingEntity;
+import net.minecraft.client.renderer.RenderBlocks;
+import net.minecraftforge.client.event.RenderPlayerEvent;
 import blusunrize.immersiveengineering.client.render.WireRenderer;
 import blusunrize.immersiveengineering.common.wires.WireLink;
 import blusunrize.immersiveengineering.api.wires.WireType;
@@ -785,6 +790,18 @@ public class ClientEventHandler
 	@SubscribeEvent()
 	public void onRenderLivingPre(RenderLivingEvent.Pre event)
 	{
+		ItemStack crate = getCrateOver(event.entity);
+		if(crate!=null)
+		{
+			if(!ItemBlockCrate.HIDDEN_PLAYERS.contains(event.entity.getEntityId()))
+				showUpperBody(event.renderer, false);
+			else
+			{
+				event.setCanceled(true);
+				renderHidingCrate(crate, event);
+				return;
+			}
+		}
 		if(event.entity.getEntityData().hasKey("headshot"))
 		{
 			ModelBase model = event.renderer.mainModel;
@@ -803,6 +820,8 @@ public class ClientEventHandler
 	@SubscribeEvent()
 	public void onRenderLivingPost(RenderLivingEvent.Post event)
 	{
+		if(getCrateOver(event.entity)!=null)
+			showUpperBody(event.renderer, true);
 		if(event.entity.getEntityData().hasKey("headshot"))
 		{
 			ModelBase model = event.renderer.mainModel;
@@ -811,5 +830,49 @@ public class ClientEventHandler
 			else if(model instanceof ModelVillager)
 				((ModelVillager)model).villagerHead.showModel=true;
 		}
+	}
+	/** @return the crate that someone crouches under */
+	private static ItemStack getCrateOver(EntityLivingBase entity)
+	{
+		ItemStack chest = entity instanceof EntityPlayer && entity.isSneaking()?((EntityPlayer)entity).getCurrentArmor(2): null;
+		return chest!=null && chest.getItem() instanceof ItemBlockCrate?chest: null;
+	}
+	private static void showUpperBody(RendererLivingEntity renderer, boolean show)
+	{
+		if(!(renderer.mainModel instanceof ModelBiped))
+			return;
+		ModelBiped model = (ModelBiped)renderer.mainModel;
+		model.bipedHead.showModel = show;
+		model.bipedHeadwear.showModel = show;
+		model.bipedLeftArm.showModel = show;
+		model.bipedRightArm.showModel = show;
+	}
+	/** Shows a crate that stands on the ground, as if it had been placed there */
+	private static void renderHidingCrate(ItemStack crate, RenderLivingEvent.Pre event)
+	{
+		double x = event.entity.posX, z = event.entity.posZ;
+		GL11.glPushMatrix();
+		GL11.glTranslated(event.x+Math.floor(x)-x+.5, event.y-event.entity.yOffset+.5, event.z+Math.floor(z)-z+.5);
+		renderCrate(crate);
+		GL11.glPopMatrix();
+	}
+	private static void renderCrate(ItemStack crate)
+	{
+		GL11.glColor4f(1, 1, 1, 1);
+		ClientUtils.bindTexture(TextureMap.locationBlocksTexture.toString());
+		RenderBlocks.getInstance().renderBlockAsItem(Block.getBlockFromItem(crate.getItem()), crate.getItemDamage(), 1);
+	}
+	/** The crate over someone who isn't hidden yet */
+	@SubscribeEvent
+	public void onRenderPlayerSpecials(RenderPlayerEvent.Specials.Pre event)
+	{
+		ItemStack crate = getCrateOver(event.entityPlayer);
+		if(crate==null)
+			return;
+		GL11.glPushMatrix();
+		GL11.glRotatef(180, 1, 0, 0);
+		GL11.glTranslatef(0, -.2f, -.125f);
+		renderCrate(crate);
+		GL11.glPopMatrix();
 	}
 }

@@ -3,19 +3,18 @@ package blusunrize.immersiveengineering.common.blocks.metal;
 import net.minecraftforge.fluids.FluidStack;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenBarrel;
 
+/** Holds any fluid and stops giving it away when it has a redstone signal */
 public class TileEntityMetalBarrel extends TileEntityWoodenBarrel
 {
 	@Override
 	public void updateEntity()
 	{
-		if(worldObj.isBlockIndirectlyGettingPowered(xCoord,yCoord,zCoord))
-			return;
-		super.updateEntity();
+		if(!worldObj.isRemote && !isPowered())
+			super.updateEntity();
 	}
-
 	@Override
-	public boolean isFluidValid(FluidStack fluid)
+	protected String getRefusal(FluidStack fluid)
 	{
-		return fluid!=null && fluid.getFluid()!=null;
+		return null;
 	}
 }

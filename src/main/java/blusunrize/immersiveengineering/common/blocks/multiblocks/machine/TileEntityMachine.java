@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.common.blocks.multiblocks.machine;
 
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.IMachineInterfaceConnection;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -33,13 +35,14 @@ import net.minecraftforge.fluids.IFluidHandler;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.ISoundTile;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMultiblockPart;
+import blusunrize.immersiveengineering.common.gui.IGuiState;
 import blusunrize.immersiveengineering.common.util.Utils;
 
 /**
  * One block of a machine that is made from a {@link MultiblockTemplate}. The master block holds everything that the machine has and does;
  * all methods with a {@link Cell} are only called there. The others hand on what comes to them.
  */
-public abstract class TileEntityMachine extends TileEntityMultiblockPart implements IEnergyReceiver, IFluidHandler, ISidedInventory, ItemPort.Holder, ISoundTile
+public abstract class TileEntityMachine extends TileEntityMultiblockPart implements IGuiState, IEnergyReceiver, IFluidHandler, ISidedInventory, ItemPort.Holder, ISoundTile, IMachineInterfaceConnection
 {
 	/** The index of the block that is about to be placed */
 	static int nextIndex = -1;
@@ -100,6 +103,19 @@ public abstract class TileEntityMachine extends TileEntityMultiblockPart impleme
 	{
 		return null;
 	}
+	/** What a machine interface at the redstone control can find out */
+	protected MachineCheck<?>[] getChecks()
+	{
+		return null;
+	}
+	@Override
+	public MachineCheck<?>[] getAvailableChecks()
+	{
+		TileEntityMachine master = master();
+		if(master==null||master.getRedstoneControl()==null||!getCell().isAnyOf(master.getRedstoneControl().cells))
+			return null;
+		return master.getChecks();
+	}
 	/** Where comparators can read something */
 	protected Cell[] getComparatorCells()
 	{
@@ -156,10 +172,11 @@ public abstract class TileEntityMachine extends TileEntityMultiblockPart impleme
 	protected void readSync(NBTTagCompound nbt)
 	{
 	}
-	/** What the client has to know while the GUI is open, besides the items */
+	@Override
 	public void writeGui(NBTTagCompound nbt)
 	{
 	}
+	@Override
 	public void readGui(NBTTagCompound nbt)
 	{
 	}
@@ -404,6 +421,7 @@ public abstract class TileEntityMachine extends TileEntityMultiblockPart impleme
 			player.openGui(ImmersiveEngineering.instance, master.getGuiId(), worldObj, master.xCoord, master.yCoord, master.zCoord);
 		return true;
 	}
+	@Override
 	public boolean canBeUsedBy(EntityPlayer player)
 	{
 		if(isInvalid()||worldObj==null||worldObj.getTileEntity(xCoord, yCoord, zCoord)!=this)

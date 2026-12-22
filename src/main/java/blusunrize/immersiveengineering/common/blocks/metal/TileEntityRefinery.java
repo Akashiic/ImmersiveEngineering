@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
 import java.util.List;
 
 import cofh.api.energy.IEnergyStorage;
@@ -90,6 +93,16 @@ public class TileEntityRefinery extends TileEntityMachine implements ProcessCont
 		if(cell.equals(RIGHT_INPUT)&&side==Face.RIGHT||cell.equals(LEFT_INPUT)&&side==Face.LEFT)
 			return fluidInput;
 		return cell.equals(FLUID_OUTPUT)&&side==Face.BACK?fluidOutput: null;
+	}
+	@Override
+	protected MachineCheck<?>[] getChecks()
+	{
+		return MachineChecks.of(
+				MachineChecks.active(() -> active),
+				MachineChecks.tank("refinery/tank_left", tanks[0]),
+				MachineChecks.tank("refinery/tank_right", tanks[1]),
+				MachineChecks.tank(MachineInterfaceHandler.FLUID_OUTPUT, tanks[2]),
+				MachineChecks.energy(energyStorage));
 	}
 	@Override
 	protected RedstoneControl getRedstoneControl()

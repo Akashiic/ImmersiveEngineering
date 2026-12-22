@@ -1,5 +1,9 @@
 package blusunrize.immersiveengineering.client.gui;
 
+import java.util.Locale;
+import net.minecraftforge.common.util.ForgeDirection;
+import blusunrize.immersiveengineering.common.util.RedstoneChannels;
+import java.util.function.IntSupplier;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -21,15 +25,16 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.client.ClientUtils;
+import blusunrize.immersiveengineering.common.blocks.TileEntityIEBase;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.FurnaceHandler;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.fluids.FluidPotion;
 import blusunrize.immersiveengineering.common.gui.ContainerMachine;
+import blusunrize.immersiveengineering.common.gui.IGuiState;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.network.MessageTileSync;
 
 /** The GUI of a machine with its tanks and energy */
-public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContainer
+public abstract class GuiMachine<T extends TileEntityIEBase & IGuiState> extends GuiContainer
 {
 	protected static final int ORANGE = 0xf78034;
 
@@ -166,9 +171,13 @@ public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContain
 	/** Makes a slot look like it could not be used */
 	protected static void shade(int x, int y)
 	{
+		shade(x, y, 0x77444444);
+	}
+	protected static void shade(int x, int y, int colour)
+	{
 		GL11.glDisable(GL11.GL_LIGHTING);
 		GL11.glDisable(GL11.GL_DEPTH_TEST);
-		drawRect(x, y, x+16, y+16, 0x77444444);
+		drawRect(x, y, x+16, y+16, colour);
 		GL11.glEnable(GL11.GL_DEPTH_TEST);
 		GL11.glColor4f(1, 1, 1, 1);
 	}
@@ -189,6 +198,24 @@ public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContain
 			boolean isHovered = mouseX>=xPosition&&mouseY>=yPosition&&mouseX<xPosition+width&&mouseY<yPosition+height;
 			GL11.glColor4f(1, 1, 1, 1);
 			drawSprite((isHovered?hovered: sprite).get(), xPosition, yPosition, width, height);
+		}
+	}
+	/** Shows one of the 16 colours */
+	protected class ColourButton extends SpriteButton
+	{
+		private final IntSupplier colour;
+
+		protected ColourButton(int id, int x, int y, int size, String sprite, IntSupplier colour)
+		{
+			super(id, x, y, size, size, () -> sprite, () -> sprite);
+			this.colour = colour;
+		}
+		@Override
+		public void drawButton(Minecraft mc, int mouseX, int mouseY)
+		{
+			super.drawButton(mc, mouseX, mouseY);
+			drawRect(xPosition+2, yPosition+2, xPosition+width-2, yPosition+height-2, 0xff000000|RedstoneChannels.getColour(colour.getAsInt()));
+			GL11.glColor4f(1, 1, 1, 1);
 		}
 	}
 	protected boolean isMouseIn(int mouseX, int mouseY, int x, int y, int width, int height)
@@ -212,6 +239,17 @@ public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContain
 	protected void drawMainTexture()
 	{
 		drawTexturedModalRect(guiLeft, guiTop, 0, 0, Math.min(xSize, getTextureWidth()), ySize);
+	}
+	/** The first letters of the sides, for sorters */
+	protected void drawSideNames()
+	{
+		for(ForgeDirection side : ForgeDirection.VALID_DIRECTIONS)
+		{
+			String name = StatCollector.translateToLocal(Lib.CANON_DESC+"info.blockSide."+side.name().toLowerCase(Locale.ROOT)).substring(0, 1);
+			fontRendererObj.drawStringWithShadow(name, guiLeft+30+side.ordinal()/2*58-fontRendererObj.getStringWidth(name)/2, guiTop+44+side.ordinal()%2*76, 0xaacccccc);
+		}
+		GL11.glColor4f(1, 1, 1, 1);
+		bindTexture();
 	}
 	/** Between the background and the tanks */
 	protected void drawBackground()

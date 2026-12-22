@@ -24,20 +24,6 @@ public class ContainerAssembler extends ContainerMachine<TileEntityAssembler>
 	}
 
 	@Override
-	public ItemStack slotClick(int id, int button, int modifier, EntityPlayer player)
-	{
-		Slot slot = id<0?null: getSlot(id);
-		if(!(slot instanceof IESlot.Ghost))
-			return super.slotClick(id, button, modifier, player);
-		ItemStack before = ItemStack.copyItemStack(slot.getStack());
-		ItemStack held = player.inventory.getItemStack();
-		if(button==2)
-			slot.putStack(null);
-		else if(button==0||button==1||button==5&&before==null)
-			slot.putStack(held==null?null: Utils.copyStackWithAmount(held, 1));
-		return before;
-	}
-	@Override
 	public ItemStack transferStackInSlot(EntityPlayer player, int index)
 	{
 		return getSlot(index) instanceof IESlot.Ghost?null: super.transferStackInSlot(player, index);

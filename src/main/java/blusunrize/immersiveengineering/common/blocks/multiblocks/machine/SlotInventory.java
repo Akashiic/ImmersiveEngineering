@@ -2,27 +2,35 @@ package blusunrize.immersiveengineering.common.blocks.multiblocks.machine;
 
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.tileentity.TileEntity;
 import blusunrize.immersiveengineering.common.util.Utils;
 
 /** The slots of a machine, as its GUI shows them. What pipes can reach is up to its {@link ItemPort}s. */
 public class SlotInventory implements IInventory
 {
-	private final TileEntityMachine machine;
+	private final TileEntity owner;
+	private final Supplier<String> name;
 	public ItemStack[] stacks;
 	private final Predicate<ItemStack>[] filters;
 	private int stackLimit = 64;
 
 	@SuppressWarnings("unchecked")
-	public SlotInventory(TileEntityMachine machine, int size)
+	public SlotInventory(TileEntity owner, Supplier<String> name, int size)
 	{
-		this.machine = machine;
+		this.owner = owner;
+		this.name = name;
 		this.stacks = new ItemStack[size];
 		this.filters = new Predicate[size];
+	}
+	public SlotInventory(TileEntityMachine machine, int size)
+	{
+		this(machine, () -> machine.getTemplate().getUniqueName(), size);
 	}
 	/** Decides what can go in, from the first to the last of these slots */
 	public SlotInventory filter(int first, int last, Predicate<ItemStack> filter)
@@ -93,7 +101,7 @@ public class SlotInventory implements IInventory
 	@Override
 	public String getInventoryName()
 	{
-		return machine.getTemplate().getUniqueName();
+		return name.get();
 	}
 	@Override
 	public boolean hasCustomInventoryName()
@@ -108,12 +116,15 @@ public class SlotInventory implements IInventory
 	@Override
 	public void markDirty()
 	{
-		machine.markDirty();
+		owner.markDirty();
 	}
 	@Override
 	public boolean isUseableByPlayer(EntityPlayer player)
 	{
-		return machine.canBeUsedBy(player);
+		if(owner instanceof TileEntityMachine)
+			return ((TileEntityMachine)owner).canBeUsedBy(player);
+		return owner.getWorldObj().getTileEntity(owner.xCoord, owner.yCoord, owner.zCoord)==owner
+				&& player.getDistanceSq(owner.xCoord+.5, owner.yCoord+.5, owner.zCoord+.5)<=64;
 	}
 	@Override
 	public void openInventory()

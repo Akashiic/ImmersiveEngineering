@@ -1,0 +1,1 @@
+{"item":"crate","parts":[{"when":[{}],"models":[{"name":"crate"}]}],"display":{"gui":{"translation":[0.0,0.0,0.0],"rotation":[30.0,225.0,0.0],"scale":[0.625,0.625,0.625]},"ground":0.25,"third_person":0.375,"first_person":0.4}}

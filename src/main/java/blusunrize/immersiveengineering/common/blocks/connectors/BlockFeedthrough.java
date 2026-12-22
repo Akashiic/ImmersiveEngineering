@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.connectors;
 
+import blusunrize.immersiveengineering.common.blocks.devices.Placement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,7 +33,7 @@ public class BlockFeedthrough extends BlockConnector
 		super("feedthrough", "feedthrough", TileEntityFeedthrough::new, Placement.LOOKED_AT_3D);
 	}
 
-	private static TileEntityFeedthrough getTile(IBlockAccess world, int x, int y, int z)
+	private static TileEntityFeedthrough getFeedthrough(IBlockAccess world, int x, int y, int z)
 	{
 		TileEntity tile = world.getTileEntity(x, y, z);
 		return tile instanceof TileEntityFeedthrough?(TileEntityFeedthrough)tile: null;
@@ -40,7 +41,7 @@ public class BlockFeedthrough extends BlockConnector
 	@Override
 	public float getPlayerRelativeBlockHardness(EntityPlayer player, World world, int x, int y, int z)
 	{
-		TileEntityFeedthrough tile = getTile(world, x, y, z);
+		TileEntityFeedthrough tile = getFeedthrough(world, x, y, z);
 		if(tile==null)
 			return super.getPlayerRelativeBlockHardness(player, world, x, y, z);
 		float hardness = tile.middle.getBlockHardness(world, x, y, z);
@@ -53,7 +54,7 @@ public class BlockFeedthrough extends BlockConnector
 	@Override
 	public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune)
 	{
-		TileEntityFeedthrough tile = getTile(world, x, y, z);
+		TileEntityFeedthrough tile = getFeedthrough(world, x, y, z);
 		ArrayList<ItemStack> drops = new ArrayList<ItemStack>();
 		if(tile==null)
 			return drops;
@@ -77,7 +78,7 @@ public class BlockFeedthrough extends BlockConnector
 	@Override
 	public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z, EntityPlayer player)
 	{
-		TileEntityFeedthrough tile = getTile(world, x, y, z);
+		TileEntityFeedthrough tile = getFeedthrough(world, x, y, z);
 		if(tile!=null && tile.offset==0)
 			return Item.getItemFromBlock(tile.middle)==null?null: new ItemStack(tile.middle, 1, tile.middle.damageDropped(tile.middleMeta));
 		return tile==null?null: new ItemStack(TileEntityFeedthrough.Info.of(tile.reference).getConnector());
@@ -85,7 +86,7 @@ public class BlockFeedthrough extends BlockConnector
 	@Override
 	public void breakBlock(World world, int x, int y, int z, Block block, int meta)
 	{
-		TileEntityFeedthrough tile = getTile(world, x, y, z);
+		TileEntityFeedthrough tile = getFeedthrough(world, x, y, z);
 		if(tile!=null && !tile.isDisassembling && !world.isRemote)
 			disassemble(world, x, y, z, tile);
 		super.breakBlock(world, x, y, z, block, meta);
@@ -95,14 +96,14 @@ public class BlockFeedthrough extends BlockConnector
 		int facing = broken.getFacing();
 		ForgeDirection dir = ForgeDirection.getOrientation(facing);
 		int centerX = x-dir.offsetX*broken.offset, centerY = y-dir.offsetY*broken.offset, centerZ = z-dir.offsetZ*broken.offset;
-		TileEntityFeedthrough center = getTile(world, centerX, centerY, centerZ);
+		TileEntityFeedthrough center = getFeedthrough(world, centerX, centerY, centerZ);
 		GlobalWireNetwork net = GlobalWireNetwork.getNetwork(world);
 		for(int offset : new int[]{-1, 1, 0})
 		{
 			if(offset==broken.offset)
 				continue;
 			int px = centerX+dir.offsetX*offset, py = centerY+dir.offsetY*offset, pz = centerZ+dir.offsetZ*offset;
-			TileEntityFeedthrough part = getTile(world, px, py, pz);
+			TileEntityFeedthrough part = getFeedthrough(world, px, py, pz);
 			if(part!=null)
 				part.isDisassembling = true;
 			if(offset==0)

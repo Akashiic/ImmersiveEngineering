@@ -1,193 +1,166 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import java.util.List;
+
+import cofh.api.energy.IEnergyContainerItem;
+import cofh.api.energy.IEnergyReceiver;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.common.util.ForgeDirection;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.blocks.TileEntityIEBase;
-import blusunrize.immersiveengineering.common.util.Lib;
-import blusunrize.immersiveengineering.common.util.compat.IC2Helper;
-import blusunrize.immersiveengineering.common.util.compat.ModCompatability;
-import cofh.api.energy.EnergyStorage;
-import cofh.api.energy.IEnergyContainerItem;
-import cofh.api.energy.IEnergyReceiver;
+import blusunrize.immersiveengineering.common.blocks.devices.TileEntityInventoryDevice;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.AveragingEnergyStorage;
 
-public class TileEntityChargingStation extends TileEntityIEBase implements IEnergyReceiver, IInventory
+/** Fills the item in it with energy that comes in from below and behind */
+public class TileEntityChargingStation extends TileEntityInventoryDevice implements IEnergyReceiver
 {
-	public EnergyStorage energyStorage = new EnergyStorage(32000);
-	public int facing = 2;
-	public ItemStack inventory;
-	private boolean charging = false;
-	public int comparatorOutput=0;
+	private final AveragingEnergyStorage energyStorage = new AveragingEnergyStorage(32000);
+	/** Whether there is enough energy; once it was empty, it has to fill up first */
+	private boolean charging = true;
+	private int comparatorOutput = 0;
 
-	/** Offered energy, averaged so that half of it is from the last tick */
-	private int averageInsertion;
-	private int tickInsertion;
-
-	private int getChargeRate()
+	public TileEntityChargingStation()
 	{
-		return Math.max(averageInsertion, Config.getInt("charger_consumption"));
+		super(1);
+		inventory.stackLimit(1).filter(0, 0, stack -> stack.getItem() instanceof IEnergyContainerItem);
 	}
 
+	public ItemStack getItem()
+	{
+		return inventory.stacks[0];
+	}
+	private float getCharge()
+	{
+		if(getItem()==null)
+			return 0;
+		IEnergyContainerItem item = (IEnergyContainerItem)getItem().getItem();
+		int max = item.getMaxEnergyStored(getItem());
+		return max>0?item.getEnergyStored(getItem())/(float)max: 0;
+	}
 	@Override
 	public void updateEntity()
 	{
-		averageInsertion = (int)Math.round(averageInsertion*.5+tickInsertion*.5);
-		tickInsertion = 0;
-		if(inventory!=null && (inventory.getItem() instanceof IEnergyContainerItem || (Lib.IC2 && IC2Helper.isElectricItem(inventory))))
+		if(worldObj.isRemote)
 		{
-			if(worldObj.isRemote&&charging)
-			{
-				float charge = 0;
-				if(inventory.getItem() instanceof IEnergyContainerItem)
-				{
-					IEnergyContainerItem container = (IEnergyContainerItem)inventory.getItem();
-					int max = container.getMaxEnergyStored(inventory);
-					if(max>0)
-						charge = container.getEnergyStored(inventory)/(float)max;
-				}
-				else
-				{
-					double max = IC2Helper.getMaxItemCharge(inventory);
-					if(max>0)
-						charge = (float)(IC2Helper.getCurrentItemCharge(inventory)/max);
-				}
-				int max = 3;//charge>.66?3: charge>.33?2: 1;
-				for(int i=0; i<max; i++)
-				{
-					long time = worldObj.getTotalWorldTime();
-					if(charge>=1 || (time%12>=i*4&&time%12<=i*4+2))
-					{
-						int shift = i-1;
-						double x = xCoord+.5+(facing==4?-.46875:facing==5?.46875: facing==2?(-.1875*shift): (.1875*shift));
-						double y = yCoord+.25;
-						double z = zCoord+.5+(facing==2?-.46875:facing==3?.46875: facing==5?(-.1875*shift): (.1875*shift));
-						ImmersiveEngineering.proxy.spawnRedstoneFX(worldObj, x,y,z, .25,.25,.25, .5f, 1-charge,charge,0);
-					}
-				}
-			}
-			else if (charging)
-			{
-				if (energyStorage.getEnergyStored()==0)
-				{
-					charging = false;
-					worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-					return;
-				}
-				if(inventory.getItem() instanceof IEnergyContainerItem)
-				{
-					IEnergyContainerItem container = (IEnergyContainerItem)inventory.getItem();
-					int max = container.getMaxEnergyStored(inventory);
-					int space = max-container.getEnergyStored(inventory);
-					if(max>0 && space>0)
-					{
-						int energyDec = (10*container.getEnergyStored(inventory))/max;
-						int insert = Math.min(space, getChargeRate());
-						int accepted = Math.min(container.receiveEnergy(inventory, insert, true), this.energyStorage.extractEnergy(insert, true));
-						if((accepted=this.energyStorage.extractEnergy(accepted, false))>0)
-							container.receiveEnergy(inventory, accepted, false);
-						int energyDecNew = (10*container.getEnergyStored(inventory))/max;
-						if (energyDec!=energyDecNew)
-							worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-					}
-				}
-				else
-				{
-					double max = IC2Helper.getMaxItemCharge(inventory);
-					double space = max-IC2Helper.getCurrentItemCharge(inventory);
-					if(max>0 && space>0)
-					{
-						int energyDec = (int) ((10*IC2Helper.getCurrentItemCharge(inventory))/max);
-						double insert = Math.min(space, ModCompatability.convertRFtoEU(getChargeRate(),5));
-						double accepted = IC2Helper.chargeItem(inventory, insert, true);
-						int rfAccepted = this.energyStorage.extractEnergy(ModCompatability.convertEUtoRF(accepted), false);
-						if(rfAccepted>0)
-							IC2Helper.chargeItem(inventory, ModCompatability.convertRFtoEU(rfAccepted,5), false);
-						int energyDecNew = (int) ((10*IC2Helper.getCurrentItemCharge(inventory))/max);
-						if (energyDec!=energyDecNew)
-							worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-					}
-				}
-			}
-			else if (energyStorage.getEnergyStored()>=energyStorage.getMaxEnergyStored()*.95)
-			{
-				charging = true;
-				worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-			}
+			if(getItem()!=null && charging)
+				showCharge(getCharge());
+			return;
 		}
-
-
-		if(!worldObj.isRemote && worldObj.getTotalWorldTime()%32==((xCoord^zCoord)&31))
+		energyStorage.updateAverage();
+		if(getItem()!=null)
+			charge((IEnergyContainerItem)getItem().getItem());
+		if(isTurnOf(32))
 		{
-			float charge = 0;
-			if(inventory!=null && (inventory.getItem() instanceof IEnergyContainerItem || (Lib.IC2 && IC2Helper.isElectricItem(inventory))))
-				if(inventory.getItem() instanceof IEnergyContainerItem)
-				{
-					IEnergyContainerItem container = (IEnergyContainerItem)inventory.getItem();
-					charge = container.getEnergyStored(inventory)/(float)container.getMaxEnergyStored(inventory);
-				}
-				else
-					charge = (float)(IC2Helper.getCurrentItemCharge(inventory)/IC2Helper.getMaxItemCharge(inventory));
-			int i = (int)(15*charge);
-			if(i!=this.comparatorOutput)
+			int output = (int)(15*getCharge());
+			if(output!=comparatorOutput)
 			{
-				this.comparatorOutput=i;
+				comparatorOutput = output;
+				worldObj.notifyBlocksOfNeighborChange(xCoord, yCoord, zCoord, getBlockType());
 				worldObj.func_147453_f(xCoord, yCoord, zCoord, getBlockType());
 			}
 		}
 	}
-
-	@Override
-	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	private void charge(IEnergyContainerItem item)
 	{
-		energyStorage.readFromNBT(nbt);
-		facing = nbt.getInteger("facing");
-		inventory = ItemStack.loadItemStackFromNBT(nbt.getCompoundTag("inventory"));
-		charging = nbt.getBoolean("charging");
-	}
-	@Override
-	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
-	{
-		energyStorage.writeToNBT(nbt);
-		nbt.setInteger("facing", facing);
-		nbt.setBoolean("charging", charging);
-		if(inventory!=null)
-			nbt.setTag("inventory", inventory.writeToNBT(new NBTTagCompound()));
-	}
-
-	@Override
-	public boolean receiveClientEvent(int id, int arg)
-	{
-		if(id==0)
+		if(!charging)
 		{
-			this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-			return true;
+			if(energyStorage.getEnergyStored()>=energyStorage.getMaxEnergyStored()*.95)
+			{
+				charging = true;
+				sendUpdate();
+			}
+			return;
 		}
-		return false;
+		if(energyStorage.getEnergyStored()==0)
+		{
+			charging = false;
+			sendUpdate();
+			return;
+		}
+		long stored = item.getEnergyStored(getItem());
+		int max = item.getMaxEnergyStored(getItem());
+		int space = (int)(max-stored);
+		if(space<=0)
+			return;
+		long before = 10*stored/max;
+		int insert = Math.min(space, Math.max(energyStorage.getAverageInsertion(), Config.getInt("charger_consumption")));
+		int accepted = Math.min(item.receiveEnergy(getItem(), insert, true), energyStorage.extractEnergy(insert, true));
+		accepted = energyStorage.extractEnergy(accepted, false);
+		if(accepted>0)
+			stored += item.receiveEnergy(getItem(), accepted, false);
+		if(before!=10*stored/max)
+			sendUpdate();
+	}
+	/** Three lamps in front, from red to green */
+	private void showCharge(float charge)
+	{
+		int facing = getFacing();
+		long time = worldObj.getTotalWorldTime()%12;
+		for(int i=0; i<3; i++)
+			if(charge>=1 || time>=i*4 && time<=i*4+2)
+			{
+				double shift = .1875*(i-1);
+				double x = xCoord+.5+(facing==4?-.46875: facing==5?.46875: facing==2?-shift: shift);
+				double z = zCoord+.5+(facing==2?-.46875: facing==3?.46875: facing==5?-shift: shift);
+				ImmersiveEngineering.proxy.spawnRedstoneFX(worldObj, x, yCoord+.25, z, 0, 0, 0, .5f, 1-charge, charge, 0);
+			}
+	}
+	@Override
+	public int getComparatorSignal()
+	{
+		return comparatorOutput;
+	}
+
+	@Override
+	public boolean activate(EntityPlayer player, int side, float hitX, float hitY, float hitZ)
+	{
+		ItemStack held = player.getCurrentEquippedItem(), stored = getItem();
+		boolean canCharge = held!=null && isItemValidForSlot(0, held);
+		if(!canCharge && stored==null)
+			return false;
+		if(worldObj.isRemote)
+			return true;
+		if(canCharge)
+		{
+			setInventorySlotContents(0, held.copy());
+			player.setCurrentItemOrArmor(0, stored);
+		}
+		else
+		{
+			player.entityDropItem(stored.copy(), .5f);
+			setInventorySlotContents(0, null);
+		}
+		return true;
+	}
+	@Override
+	protected void onInventoryChanged()
+	{
+		sendUpdate();
+	}
+	@Override
+	public void addShape(List<AxisAlignedBB> boxes)
+	{
+		boxes.add(getFacing()>=4?box(0, 0, .125, 1, 1, .875): box(.125, 0, 0, .875, 1, 1));
 	}
 
 	@Override
 	public boolean canConnectEnergy(ForgeDirection from)
 	{
-		return from==ForgeDirection.DOWN || (from!=null&&from.getOpposite().ordinal()==facing);
+		return from==ForgeDirection.DOWN || from.ordinal()==(getFacing()^1);
 	}
 	@Override
-	public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate)
+	public int receiveEnergy(ForgeDirection from, int amount, boolean simulate)
 	{
-		if(!simulate)
-			tickInsertion = (int)Math.min(Integer.MAX_VALUE, (long)tickInsertion+maxReceive);
-		return energyStorage.receiveEnergy(maxReceive, simulate);
+		return worldObj.isRemote || !canConnectEnergy(from)?0: energyStorage.receiveEnergy(amount, simulate);
 	}
-
 	@Override
 	public int getEnergyStored(ForgeDirection from)
 	{
 		return energyStorage.getEnergyStored();
 	}
-
 	@Override
 	public int getMaxEnergyStored(ForgeDirection from)
 	{
@@ -195,80 +168,17 @@ public class TileEntityChargingStation extends TileEntityIEBase implements IEner
 	}
 
 	@Override
-	public int getSizeInventory()
+	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
 	{
-		return 1;
+		super.readCustomNBT(nbt, descPacket);
+		energyStorage.readFromNBT(nbt);
+		charging = nbt.getBoolean("charging");
 	}
 	@Override
-	public ItemStack getStackInSlot(int slot)
+	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
 	{
-		return inventory;
-	}
-	@Override
-	public ItemStack decrStackSize(int slot, int amount)
-	{
-		ItemStack stack = getStackInSlot(slot);
-		if(stack != null)
-			if(stack.stackSize <= amount)
-				setInventorySlotContents(slot, null);
-			else
-			{
-				stack = stack.splitStack(amount);
-				if(stack.stackSize == 0)
-					setInventorySlotContents(slot, null);
-			}
-		this.markDirty();
-		worldObj.addBlockEvent(xCoord, yCoord, zCoord, getBlockType(), 0, 0);
-		return stack;
-	}
-	@Override
-	public ItemStack getStackInSlotOnClosing(int slot)
-	{
-		ItemStack stack = getStackInSlot(slot);
-		if (stack != null)
-			setInventorySlotContents(slot, null);
-		return stack;
-	}
-	@Override
-	public void setInventorySlotContents(int slot, ItemStack stack)
-	{
-		inventory = stack;
-		if(stack != null && stack.stackSize > getInventoryStackLimit())
-			stack.stackSize = getInventoryStackLimit();
-		this.markDirty();
-		worldObj.addBlockEvent(xCoord, yCoord, zCoord, getBlockType(), 0, 0);
-	}
-	@Override
-	public String getInventoryName()
-	{
-		return "IEChargingStation";
-	}
-	@Override
-	public boolean hasCustomInventoryName()
-	{
-		return false;
-	}
-	@Override
-	public int getInventoryStackLimit()
-	{
-		return 1;
-	}
-	@Override
-	public boolean isUseableByPlayer(EntityPlayer player)
-	{
-		return worldObj.getTileEntity(xCoord,yCoord,zCoord)!=this?false:player.getDistanceSq(xCoord+.5D,yCoord+.5D,zCoord+.5D)<=64;
-	}
-	@Override
-	public void openInventory()
-	{
-	}
-	@Override
-	public void closeInventory()
-	{
-	}
-	@Override
-	public boolean isItemValidForSlot(int slot, ItemStack stack)
-	{
-		return stack!=null && stack.getItem() instanceof IEnergyContainerItem;
+		super.writeCustomNBT(nbt, descPacket);
+		energyStorage.writeToNBT(nbt);
+		nbt.setBoolean("charging", charging);
 	}
 }

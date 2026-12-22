@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.common.util.Utils;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -9,12 +10,12 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.common.blocks.TileEntityIEBase;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.ItemPort;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.util.network.MessageGuiState;
 
-/** The GUI of a machine: its slots come first, then those of the player */
-public class ContainerMachine<T extends TileEntityMachine> extends Container
+/** The GUI of a machine or another device: its slots come first, then those of the player */
+public class ContainerMachine<T extends TileEntityIEBase & IGuiState> extends Container
 {
 	public final T machine;
 	protected int ownSlots;
@@ -32,6 +33,12 @@ public class ContainerMachine<T extends TileEntityMachine> extends Container
 			addSlotToContainer(new Slot(player, i+9, x+i%9*18, y+i/9*18));
 		for(int i=0; i<9; i++)
 			addSlotToContainer(new Slot(player, i, x+i*18, y+58));
+	}
+
+	/** @return how many slots do not belong to the player */
+	public int getOwnSlots()
+	{
+		return ownSlots;
 	}
 
 	@Override
@@ -70,6 +77,31 @@ public class ContainerMachine<T extends TileEntityMachine> extends Container
 	}
 
 	@Override
+	public ItemStack slotClick(int id, int button, int modifier, EntityPlayer player)
+	{
+		Slot slot = id<0?null: getSlot(id);
+		if(!(slot instanceof IESlot.Ghost))
+			return super.slotClick(id, button, modifier, player);
+		ItemStack before = ItemStack.copyItemStack(slot.getStack());
+		ItemStack held = player.inventory.getItemStack();
+		int limit = slot.getSlotStackLimit();
+		if(button==2)
+			slot.putStack(null);
+		else if(button==0||button==1)
+		{
+			int amount = held==null?0: Math.min(limit, button==1?1: held.stackSize);
+			if(held==null)
+				slot.putStack(null);
+			else if(before!=null&&ItemPort.areSame(before, held))
+				slot.putStack(Utils.copyStackWithAmount(before, Math.min(limit, before.stackSize+amount)));
+			else
+				slot.putStack(Utils.copyStackWithAmount(held, amount));
+		}
+		else if(button==5&&before==null&&held!=null)
+			slot.putStack(Utils.copyStackWithAmount(held, Math.min(limit, held.stackSize)));
+		return before;
+	}
+	@Override
 	public ItemStack transferStackInSlot(EntityPlayer player, int index)
 	{
 		Slot slot = (Slot)inventorySlots.get(index);
@@ -90,9 +122,13 @@ public class ContainerMachine<T extends TileEntityMachine> extends Container
 	/** Puts items into the slots of the machine that take them */
 	protected boolean moveIn(ItemStack stack)
 	{
+		return moveIn(stack, 0, ownSlots);
+	}
+	protected boolean moveIn(ItemStack stack, int first, int end)
+	{
 		boolean moved = false;
 		for(int pass=0; pass<2; pass++)
-			for(int i=0; i<ownSlots&&stack.stackSize>0; i++)
+			for(int i=first; i<end&&stack.stackSize>0; i++)
 			{
 				Slot slot = (Slot)inventorySlots.get(i);
 				ItemStack here = slot.getStack();

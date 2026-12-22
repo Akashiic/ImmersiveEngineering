@@ -1,146 +1,90 @@
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
-import blusunrize.immersiveengineering.common.blocks.TileEntityIEBase;
-import blusunrize.immersiveengineering.common.items.ItemUpgradeableTool;
-import blusunrize.immersiveengineering.common.util.Utils;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTBase;
+import net.minecraft.nbt.NBTTagByte;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagFloat;
 import net.minecraft.util.AxisAlignedBB;
+import blusunrize.immersiveengineering.api.tool.IConfigurableTool;
+import blusunrize.immersiveengineering.common.blocks.devices.TileEntityInventoryDevice;
+import blusunrize.immersiveengineering.common.gui.ContainerModWorkbench;
 
-public class TileEntityModWorkbench extends TileEntityIEBase implements IInventory
+/** Holds a tool or blueprint, and items to work with */
+public class TileEntityModWorkbench extends TileEntityInventoryDevice
 {
-	ItemStack[] inventory = new ItemStack[1];
-	public int facing=2;
-	public int dummyOffset=0;
-	public boolean dummy=false;
-	
-	@Override
-	public int getSizeInventory()
-	{
-		return inventory.length;
-	}
+	public static final int INPUTS = 6;
+	private static final int[] NO_SLOTS = {};
 
-	@Override
-	public ItemStack getStackInSlot(int slot)
+	public TileEntityModWorkbench()
 	{
-		if(slot<inventory.length)
-			return inventory[slot];
-		return null;
+		super(1+INPUTS);
+	}
+	public ItemStack getTool()
+	{
+		return inventory.stacks[0];
 	}
 	@Override
-	public ItemStack decrStackSize(int slot, int amount)
-	{
-		ItemStack stack = getStackInSlot(slot);
-		if(stack != null)
-			if(stack.stackSize <= amount)
-				setInventorySlotContents(slot, null);
-			else
-			{
-				stack = stack.splitStack(amount);
-				if(stack.stackSize == 0)
-					setInventorySlotContents(slot, null);
-			}
-		return stack;
-	}
-	@Override
-	public ItemStack getStackInSlotOnClosing(int slot)
-	{
-		ItemStack stack = getStackInSlot(slot);
-		if (stack != null)
-			setInventorySlotContents(slot, null);
-		return stack;
-	}
-	@Override
-	public void setInventorySlotContents(int slot, ItemStack stack)
-	{
-		inventory[slot] = stack;
-		if (stack != null && stack.stackSize > getInventoryStackLimit())
-			stack.stackSize = getInventoryStackLimit();
-		worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-	}
-
-	@Override
-	public String getInventoryName()
-	{
-		return "IEWorkbench";
-	}
-	@Override
-	public boolean hasCustomInventoryName()
+	public boolean canUpdate()
 	{
 		return false;
 	}
-
 	@Override
-	public int getInventoryStackLimit()
+	public int[] getAccessibleSlotsFromSide(int side)
 	{
-		return 64;
-	}
-
-	@Override
-	public boolean isUseableByPlayer(EntityPlayer player)
-	{
-		return worldObj.getTileEntity(xCoord,yCoord,zCoord)!=this?false:player.getDistanceSq(xCoord+.5D,yCoord+.5D,zCoord+.5D)<=64;
-	}
-
-	@Override
-	public void openInventory()
-	{
+		return NO_SLOTS;
 	}
 	@Override
-	public void closeInventory()
+	protected void onInventoryChanged()
 	{
+		sendUpdate();
 	}
-
 	@Override
-	public boolean isItemValidForSlot(int slot, ItemStack stack)
+	public boolean canHammerRotate(EntityPlayer player, int side)
 	{
-		if (dummy)
+		return false;
+	}
+	@Override
+	public boolean activate(EntityPlayer player, int side, float hitX, float hitY, float hitZ)
+	{
+		return openGui(player);
+	}
+	@Override
+	public Container createContainer(InventoryPlayer player)
+	{
+		return new ContainerModWorkbench(player, this);
+	}
+	@Override
+	public void receiveMessageFromClient(NBTTagCompound message)
+	{
+		if(applyConfig(getTool(), message))
+			markDirty();
+	}
+	/** @return whether the item has settings */
+	public static boolean applyConfig(ItemStack stack, NBTTagCompound message)
+	{
+		if(stack==null || !(stack.getItem() instanceof IConfigurableTool))
 			return false;
-		return stack!=null&&stack.getItem() instanceof ItemUpgradeableTool;
-	}
-	
-	@Override
-	public void invalidate()
-	{
-		
-	}
-
-	@Override
-	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
-	{
-		facing = nbt.getInteger("facing");
-		dummyOffset = nbt.getInteger("dummyOffset");
-		dummy = nbt.getBoolean("dummy");
-		//		if(!descPacket)
-		//		{
-		//read inv
-		inventory = Utils.readInventory(nbt.getTagList("inventory", 10), 1);
-		//		}
+		IConfigurableTool tool = (IConfigurableTool)stack.getItem();
+		for(Object key : message.func_150296_c())
+		{
+			NBTBase tag = message.getTag((String)key);
+			if(tag instanceof NBTTagByte)
+				tool.applyConfigOption(stack, (String)key, ((NBTTagByte)tag).func_150290_f()!=0);
+			else if(tag instanceof NBTTagFloat)
+				tool.applyConfigOption(stack, (String)key, ((NBTTagFloat)tag).func_150288_h());
+		}
+		return true;
 	}
 	@Override
-	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
-	{
-		nbt.setInteger("facing", facing);
-		nbt.setInteger("dummyOffset", dummyOffset);
-		nbt.setBoolean("dummy", dummy);
-		//		if(!descPacket)
-		//		{
-		nbt.setTag("inventory", Utils.writeInventory(inventory));
-		//		}
-	}
-
 	@SideOnly(Side.CLIENT)
-	private AxisAlignedBB renderAABB;
-	@SideOnly(Side.CLIENT)
-	@Override
 	public AxisAlignedBB getRenderBoundingBox()
 	{
-		if(renderAABB==null)
-			renderAABB = AxisAlignedBB.getBoundingBox(xCoord-1,yCoord,zCoord-1, xCoord+2,yCoord+2,zCoord+2);
-		return renderAABB;
+		return AxisAlignedBB.getBoundingBox(xCoord-1, yCoord, zCoord-1, xCoord+2, yCoord+2, zCoord+2);
 	}
 }

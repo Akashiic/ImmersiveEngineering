@@ -1,189 +1,82 @@
 package blusunrize.immersiveengineering.common.gui;
 
-import blusunrize.immersiveengineering.api.wires.IWireCoil;
-import blusunrize.immersiveengineering.api.wires.IImmersiveConnectable;
-import blusunrize.immersiveengineering.api.tool.ITool;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.gui.IESlot.ICallbackContainer;
-import blusunrize.immersiveengineering.common.items.ItemToolbox;
-import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.Container;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.Slot;
-import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.ItemTool;
-import net.minecraft.world.World;
+import blusunrize.immersiveengineering.api.tool.ToolboxHandler;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityToolbox;
+import blusunrize.immersiveengineering.common.items.ItemToolbox;
 
-public class ContainerToolbox extends Container implements ICallbackContainer
+public class ContainerToolbox extends ContainerMachine<TileEntityToolbox>
 {
-	private World worldObj;
-	private int blockedSlot;
-	public IInventory input;
-	ItemStack toolbox = null;
-	EntityPlayer player = null;
-	public final int internalSlots;
+	private static final int[][] SLOTS = {{48, 24}, {30, 42}, {48, 42}, {75, 24}, {93, 24}, {111, 24}, {75, 42}, {93, 42}, {111, 42}, {129, 42}};
 
-	public ContainerToolbox(InventoryPlayer iinventory, World world)
+	private final InventoryPlayer player;
+	/** Where the player holds the toolbox, or -1 for one on the ground */
+	private final int held;
+
+	public ContainerToolbox(InventoryPlayer player, TileEntityToolbox toolbox, boolean isHeld)
 	{
-		this.worldObj = world;
-		this.player = iinventory.player;
-		this.toolbox = iinventory.getCurrentItem();
-		this.internalSlots = ((ItemToolbox)this.toolbox.getItem()).getInternalSlots(toolbox);
-		this.input = new InventoryStorageItem(this, toolbox);
-		this.blockedSlot = (iinventory.currentItem + 27 + internalSlots);
-
-		int i=0;
-		this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++, 48, 24));
-		this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++, 30, 42));
-		this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++, 48, 42));
-
-		this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++, 75, 24));
-		this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++, 93, 24));
-		this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++,111, 24));
-		this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++, 75, 42));
-		this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++, 93, 42));
-		this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++,111, 42));
-		this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++,129, 42));
-
-		for(int j=0; j<6; j++)
-			this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++, 35+j*18, 77));
-		for(int j=0; j<7; j++)
-			this.addSlotToContainer(new IESlot.ContainerCallback(this, this.input, i++, 26+j*18, 112));
-
-		bindPlayerInventory(iinventory);
-
-		if (!world.isRemote)
-			try {
-				((InventoryStorageItem)this.input).stackList = ((ItemToolbox)this.toolbox.getItem()).getContainedItems(this.toolbox);
-			}
-		catch (Exception e)
-		{
-			e.printStackTrace();
-		}
-		this.onCraftMatrixChanged(this.input);
-	}
-
-	@Override
-	public boolean canInsert(ItemStack stack, int slotNumer, Slot slotObject)
-	{
-		if(stack==null)
-			return true;
-		if(IEContent.itemToolbox.equals(stack.getItem()))
-			return false;
-		if(slotNumer<3)
-			return stack.getItem() instanceof ItemFood;
-		else if(slotNumer<10)
-		{
-			if (stack.getItem() instanceof ITool)
-				return ((ITool)stack.getItem()).isTool(stack);
-			if(stack.getItem() instanceof ItemTool)
-				return true;
-		}
-		else if(slotNumer<16)
-		{
-			if(stack.getItem() instanceof IWireCoil)
-				return true;
-			if(Block.getBlockFromItem(stack.getItem())!=null && Block.getBlockFromItem(stack.getItem()).hasTileEntity(stack.getItemDamage()))
-				return Block.getBlockFromItem(stack.getItem()).createTileEntity(worldObj, stack.getItemDamage()) instanceof IImmersiveConnectable;
-		}
-		else
-		{
-			return true;
-		}
-		return false;
-	}
-	@Override
-	public boolean canTake(ItemStack stack, int slotNumer, Slot slotObject)
-	{
-		return true;
-	}
-
-	protected void bindPlayerInventory(InventoryPlayer inventoryPlayer) {
-		for (int i = 0; i < 3; i++)
-			for (int j = 0; j < 9; j++)
-				this.addSlotToContainer(new Slot(inventoryPlayer, j+i*9+9, 8+j*18, 157+i*18));
-
-		for (int i = 0; i < 9; i++)
-			this.addSlotToContainer(new Slot(inventoryPlayer, i, 8+i*18, 215));
-	}
-
-	@Override
-	public ItemStack transferStackInSlot(EntityPlayer par1EntityPlayer, int slot)
-	{
-		ItemStack stack = null;
-		Slot slotObject = (Slot) inventorySlots.get(slot);
-
-		if(slotObject != null && slotObject.getHasStack())
-		{
-			ItemStack stackInSlot = slotObject.getStack();
-			stack = stackInSlot.copy();
-
-			if(slot < internalSlots)
-			{
-				if(!this.mergeItemStack(stackInSlot, internalSlots, (internalSlots + 36), true))
-					return null;
-			}
-			else if(stackInSlot!=null)
-			{
-				boolean b = true;
-				for(int i=0; i<internalSlots; i++)
-				{
-					Slot s = (Slot)inventorySlots.get(i);
-					if(s!=null && s.isItemValid(stackInSlot))
-						if(this.mergeItemStack(stackInSlot, i, i+1, true))
-						{
-							b = false;
-							break;
-						}
-						else
-							continue;
-				}
-				if(b)
-					return null;
-			}
-
-			if (stackInSlot.stackSize == 0)
-				slotObject.putStack(null);
+		super(toolbox);
+		this.player = player;
+		for(int i=0; i<TileEntityToolbox.SLOTS; i++)
+			if(i<SLOTS.length)
+				addSlotToContainer(new ToolboxSlot(i, SLOTS[i][0], SLOTS[i][1]));
+			else if(i<16)
+				addSlotToContainer(new ToolboxSlot(i, 35+(i-10)*18, 77));
 			else
-				slotObject.onSlotChanged();
-
-			if (stackInSlot.stackSize == stack.stackSize)
-				return null;
-			slotObject.onPickupFromSlot(player, stack);
-		}
-		return stack;
+				addSlotToContainer(new ToolboxSlot(i, 26+(i-16)*18, 112));
+		addPlayerSlots(player, 8, 157);
+		held = isHeld?player.currentItem: -1;
+	}
+	public static ContainerToolbox ofHeld(InventoryPlayer player)
+	{
+		TileEntityToolbox toolbox = new TileEntityToolbox();
+		toolbox.load(player.getCurrentItem());
+		return new ContainerToolbox(player, toolbox, true);
 	}
 
-	@Override
-	public boolean canInteractWith(EntityPlayer entityplayer)
+	private class ToolboxSlot extends IESlot.Filtered
 	{
-		return true;
-	}
-
-	@Override
-	public ItemStack slotClick(int par1, int par2, int par3, EntityPlayer par4EntityPlayer)
-	{
-		if(par1 == this.blockedSlot || (par3!=0&&par2==par4EntityPlayer.inventory.currentItem))
-			return null;		
-		((ItemToolbox)this.toolbox.getItem()).setContainedItems(this.toolbox, ((InventoryStorageItem)this.input).stackList);
-
-		return super.slotClick(par1, par2, par3, par4EntityPlayer);
-	}
-
-	@Override
-	public void onContainerClosed(EntityPlayer par1EntityPlayer)
-	{
-		super.onContainerClosed(par1EntityPlayer);
-		if (!this.worldObj.isRemote)
+		private ToolboxSlot(int id, int x, int y)
 		{
-			((ItemToolbox)this.toolbox.getItem()).setContainedItems(this.toolbox, ((InventoryStorageItem)this.input).stackList);
-			ItemStack hand = this.player.getCurrentEquippedItem();
-			if(hand!=null&&!this.toolbox.equals(hand))
-				this.player.setCurrentItemOrArmor(0, this.toolbox);
-			this.player.inventory.markDirty();
+			super(ContainerToolbox.this, machine.inventory, id, x, y);
 		}
+		@Override
+		public boolean isItemValid(ItemStack stack)
+		{
+			return super.isItemValid(stack) && ToolboxHandler.ToolboxCategory.ofSlot(getSlotIndex()).accepts(stack);
+		}
+	}
+
+	private ItemStack getHeld()
+	{
+		ItemStack stack = player.getStackInSlot(held);
+		return stack!=null && stack.getItem() instanceof ItemToolbox?stack: null;
+	}
+	@Override
+	public boolean canInteractWith(EntityPlayer player)
+	{
+		return held<0?super.canInteractWith(player): player.inventory.currentItem==held && getHeld()!=null;
+	}
+	@Override
+	public ItemStack slotClick(int slot, int button, int mode, EntityPlayer player)
+	{
+		if(held>=0 && (slot==ownSlots+27+held || mode==2 && button==held || getHeld()==null))
+			return null;
+		ItemStack result = super.slotClick(slot, button, mode, player);
+		save();
+		return result;
+	}
+	private void save()
+	{
+		if(held>=0 && !player.player.worldObj.isRemote && getHeld()!=null)
+			machine.save(getHeld());
+	}
+	@Override
+	public void onContainerClosed(EntityPlayer player)
+	{
+		super.onContainerClosed(player);
+		save();
 	}
 }

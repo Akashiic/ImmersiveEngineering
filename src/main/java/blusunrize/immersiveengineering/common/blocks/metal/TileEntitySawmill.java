@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -191,6 +194,15 @@ public class TileEntitySawmill extends TileEntityMachine
 	protected ItemPort getItemPort(Cell cell, Face side)
 	{
 		return cell.equals(INPUT)&&side==Face.RIGHT?intake: null;
+	}
+	@Override
+	protected MachineCheck<?>[] getChecks()
+	{
+		return MachineChecks.of(
+				MachineChecks.active(() -> state==State.SAWING),
+				MachineChecks.fill(MachineInterfaceHandler.ITEM_INPUT, () -> processes.size()/(double)MAX_PROCESSES),
+				MachineChecks.energy(energyStorage),
+				MachineChecks.fill("sawmill/blade", () -> sawblade==null?0: 1-sawblade.getItemDamage()/(double)sawblade.getMaxDamage()));
 	}
 	@Override
 	protected RedstoneControl getRedstoneControl()

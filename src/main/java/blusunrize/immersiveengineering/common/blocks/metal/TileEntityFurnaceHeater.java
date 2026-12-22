@@ -1,138 +1,101 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
-import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler;
-import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler.IExternalHeatable;
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.blocks.TileEntityIEBase;
 import cofh.api.energy.EnergyStorage;
 import cofh.api.energy.IEnergyReceiver;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.FurnaceRecipes;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraftforge.common.util.ForgeDirection;
+import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler;
+import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler.HeatableAdapter;
+import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler.IExternalHeatable;
+import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
 
-public class TileEntityFurnaceHeater extends TileEntityIEBase implements IEnergyReceiver
+/** Heats furnaces on all sides; the energy comes in from the side it faces */
+public class TileEntityFurnaceHeater extends TileEntityDevice implements IEnergyReceiver
 {
-	public EnergyStorage energyStorage = new EnergyStorage(32000,Math.max(256, Math.max(Config.getInt("heater_consumption"),Config.getInt("heater_speedupConsumption"))));
-	public int[] sockets = new int[6];
-	public boolean active = false;
+	public final EnergyStorage energyStorage = new EnergyStorage(32000,
+			Math.max(256, Math.max(Config.getInt("heater_consumption"), Config.getInt("heater_speedupConsumption"))));
 
 	@Override
+	@SuppressWarnings("unchecked")
 	public void updateEntity()
 	{
-		if(!worldObj.isRemote)
-		{
-			boolean a = active;
-			if(active)
-				active=false;
-			for(ForgeDirection fd : ForgeDirection.VALID_DIRECTIONS)
+		if(worldObj.isRemote)
+			return;
+		boolean before = isActive();
+		boolean redstone = isPowered();
+		boolean active = before && redstone;
+		if(energyStorage.getEnergyStored()>3200 || before)
+			for(int side=0; side<6; side++)
 			{
-				TileEntity tileEntity = worldObj.getTileEntity(xCoord+fd.offsetX, yCoord+fd.offsetY, zCoord+fd.offsetZ);
+				TileEntity tile = getNeighbour(side);
 				int consumed = 0;
-				if(tileEntity!=null)
-					if(tileEntity instanceof ExternalHeaterHandler.IExternalHeatable)
-						consumed = ((IExternalHeatable)tileEntity).doHeatTick(energyStorage.getEnergyStored(), worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord));
-					else
-					{
-						ExternalHeaterHandler.HeatableAdapter adapter = ExternalHeaterHandler.getHeatableAdapter(tileEntity.getClass());
-						if(adapter!=null)
-							consumed = adapter.doHeatTick(tileEntity, energyStorage.getEnergyStored(), worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord));
-					}
+				if(tile instanceof IExternalHeatable)
+					consumed = ((IExternalHeatable)tile).doHeatTick(energyStorage.getEnergyStored(), redstone);
+				else if(tile!=null)
+				{
+					HeatableAdapter<TileEntity> adapter = ExternalHeaterHandler.getHeatableAdapter(tile.getClass());
+					if(adapter!=null)
+						consumed = adapter.doHeatTick(tile, energyStorage.getEnergyStored(), redstone);
+				}
 				if(consumed>0)
 				{
-					this.energyStorage.extractEnergy(consumed, false);
-					if(!active)
-						active = true;
+					energyStorage.extractEnergy(consumed, false);
+					active = true;
 				}
 			}
-			if(active!=a)
-			{
-				this.markDirty();
-				worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-				worldObj.addBlockEvent(xCoord, yCoord, zCoord, IEContent.blockMetalDevice, 1,active?1:0);
-			}
+		if(active!=before)
+		{
+			setActive(active);
+			markDirty();
 		}
 	}
-
-	public boolean canHeat(TileEntityFurnace furnace)
-	{
-		ItemStack input = furnace.getStackInSlot(0);
-		if(input == null)
-			return false;
-		ItemStack output = FurnaceRecipes.smelting().getSmeltingResult(input);
-		if(output == null)
-			return false;
-		ItemStack existingOutput = furnace.getStackInSlot(2);
-		if(existingOutput==null)
-			return true;
-		if(!existingOutput.isItemEqual(output))
-			return false;
-		int stackSize = existingOutput.stackSize+output.stackSize;
-		return stackSize<=furnace.getInventoryStackLimit() && stackSize<=output.getMaxStackSize();
-	}
-
-	public boolean showActiveTexture()
-	{
-		return active || worldObj.isBlockIndirectlyGettingPowered(xCoord,yCoord,zCoord);
-	}
-
-	public void toggleSide(int side)
-	{
-		sockets[side] = sockets[side]==1?0:1;
-		worldObj.addBlockEvent(xCoord, yCoord, zCoord, getBlockType(), 0, 0);
-	}
 	@Override
-	public boolean receiveClientEvent(int id, int arg)
+	public boolean useHammer(EntityPlayer player, int side)
 	{
-		if(id==1)
-			this.active = arg==1;
-		this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+		if(!worldObj.isRemote)
+			setFacing(side);
 		return true;
 	}
-
 	@Override
-	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	public boolean canConnectRedstone(int side)
 	{
-		energyStorage.readFromNBT(nbt);
-		sockets = nbt.getIntArray("sockets");
-		if(sockets.length<6)
-			sockets = new int[6];
-		active = nbt.getBoolean("active");
-	}
-	@Override
-	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
-	{
-		energyStorage.writeToNBT(nbt);
-		nbt.setIntArray("sockets", sockets);
-		nbt.setBoolean("active", active);
+		return true;
 	}
 
 	@Override
 	public boolean canConnectEnergy(ForgeDirection from)
 	{
-		return sockets[from.ordinal()]==1;
+		return from.ordinal()==getFacing();
 	}
 	@Override
-	public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate)
+	public int receiveEnergy(ForgeDirection from, int amount, boolean simulate)
 	{
-		if(sockets[from.ordinal()]==0)
-			return 0;
-		return energyStorage.receiveEnergy(maxReceive, simulate);
+		return worldObj.isRemote || !canConnectEnergy(from)?0: energyStorage.receiveEnergy(amount, simulate);
 	}
-
 	@Override
 	public int getEnergyStored(ForgeDirection from)
 	{
 		return energyStorage.getEnergyStored();
 	}
-
 	@Override
 	public int getMaxEnergyStored(ForgeDirection from)
 	{
 		return energyStorage.getMaxEnergyStored();
 	}
 
+	@Override
+	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	{
+		super.readCustomNBT(nbt, descPacket);
+		energyStorage.readFromNBT(nbt);
+	}
+	@Override
+	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	{
+		super.writeCustomNBT(nbt, descPacket);
+		energyStorage.writeToNBT(nbt);
+	}
 }

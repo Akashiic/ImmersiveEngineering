@@ -12,6 +12,7 @@ public class Lib
 	public static final String CHAT_INFO = CHAT+"info.";
 	/** The canonical name of the same */
 	public static final String CANON_CHAT_INFO = "chat.immersiveengineering.info.";
+	public static final String CANON_CHAT_WARNING = "chat.immersiveengineering.warning.";
 	public static final String CHAT_COMMAND = CHAT+"command.";
 	
 	public static final String DESC = "desc.ImmersiveEngineering.";
@@ -29,7 +30,6 @@ public class Lib
 	public static final int GUIID_WoodenCrate = 4;
 	public static final int GUIID_Squeezer = 5;
 	public static final int GUIID_Fermenter = 6;
-	public static final int GUIID_Sorter = 7;
 	public static final int GUIID_Refinery = 8;
 	public static final int GUIID_Workbench = 9;
 	public static final int GUIID_ArcFurnace = 10;
@@ -42,6 +42,8 @@ public class Lib
 	public static final int GUIID_Shelf = 17;
 	public static final int GUIID_ChunkLoader = 18;
 	public static final int GUIID_RadioTower = 19;
+	public static final int GUIID_Device = 20;
+	public static final int GUIID_CartCrate = 21;
 	
 	public static final int colour_nixieTubeText = 0xff9900;
 	

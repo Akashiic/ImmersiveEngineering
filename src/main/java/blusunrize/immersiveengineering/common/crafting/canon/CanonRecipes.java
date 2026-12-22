@@ -42,6 +42,7 @@ import blusunrize.immersiveengineering.api.crafting.MetalPressRecipe;
 import blusunrize.immersiveengineering.api.crafting.MixerRecipe;
 import blusunrize.immersiveengineering.api.crafting.SawmillRecipe;
 import blusunrize.immersiveengineering.api.energy.DieselHandler;
+import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.IERecipes;
@@ -57,7 +58,7 @@ public class CanonRecipes
 {
 	private static final String ROOT = "/assets/immersiveengineering/canon/";
 	private static final String[] FOLDERS = {"crafting", "misc", "smelting", "alloysmelter", "arcfurnace", "blastfurnace", "blueprint",
-			"bottling", "cokeoven", "crusher", "fermenter", "generator_fuel", "metalpress", "mixer", "sawmill", "refinery", "squeezer"};
+			"bottling", "cokeoven", "crusher", "fermenter", "generator_fuel", "metalpress", "mixer", "sawmill", "refinery", "squeezer", "thermoelectric"};
 	/** RF the squeezer and the fermenter are expected to use every tick; the canonical files only give the total */
 	private static final int PRESS_ENERGY_PER_TICK = 80;
 	/** The damage of its bottle */
@@ -177,6 +178,8 @@ public class CanonRecipes
 			return addSawmill(json);
 		case "refinery":
 			return addRefinery(json);
+		case "thermoelectric_source":
+			return addThermoelectricSource(json);
 		default:
 			return Outcome.NOT_HANDLED;
 		}
@@ -315,6 +318,22 @@ public class CanonRecipes
 	}
 
 	/* MACHINES */
+
+	private Outcome addThermoelectricSource(JsonObject json)
+	{
+		String source;
+		if(json.has("blockTag"))
+			source = names.oreName(json.get("blockTag").getAsString());
+		else
+		{
+			ItemStack block = names.item(json.get("singleBlock").getAsString());
+			source = block==null?null: ApiUtils.nameFromStack(block)+"::"+block.getItemDamage();
+		}
+		if(source==null)
+			return Outcome.UNAVAILABLE;
+		ThermoelectricHandler.registerSourceInKelvin(source, json.get("tempKelvin").getAsInt());
+		return Outcome.LOADED;
+	}
 
 	private Outcome addAlloy(JsonObject json)
 	{

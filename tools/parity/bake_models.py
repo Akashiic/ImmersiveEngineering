@@ -36,9 +36,14 @@ BLOCKS += ['connector_lv', 'connector_lv_relay', 'connector_mv', 'connector_mv_r
            'connector_redstone', 'connector_probe', 'connector_bundled', 'redstone_state_cell', 'redstone_timer', 'redstone_switchboard', 'siren',
            'breaker_switch', 'redstone_breaker', 'current_transformer', 'transformer', 'transformer_hv', 'post_transformer', 'electric_lantern',
            'floodlight']
+BLOCKS += ['capacitor_lv', 'capacitor_mv', 'capacitor_hv', 'capacitor_creative', 'dynamo', 'thermoelectric_generator', 'furnace_heater',
+           'blastfurnace_preheater', 'charging_station', 'wooden_barrel', 'metal_barrel', 'fluid_pump', 'fluid_placer', 'pipe_valve', 'turntable',
+           'crate', 'reinforced_crate', 'workbench', 'craftingtable', 'circuit_table', 'blueprint_shelf', 'toolbox_block', 'hatch', 'sorter',
+           'fluid_sorter', 'item_batcher', 'logic_unit', 'machine_interface', 'chute_iron', 'chute_steel', 'chute_aluminum', 'chute_copper',
+           'electromagnet', 'tesla_coil', 'turret_gun', 'turret_chem', 'cloche', 'sample_drill', 'coresample', 'fluid_pipe']
 
 # moving parts, which are drawn by the renderers of their blocks
-DYNAMIC = ['arc_furnace_electrodes', 'auto_workbench_animated', 'bottling_machine_dynamic', 'bucket_wheel', 'crusher_barrel_left',
+DYNAMIC = ['arc_furnace_electrodes', 'auto_workbench_animated', 'blastfurnace_preheater_fan', 'bottling_machine_dynamic', 'bucket_wheel', 'crusher_barrel_left',
            'crusher_barrel_right', 'diesel_gen_fan', 'metal_press_piston', 'mixer_agitator', 'sawmill_blade', 'squeezer_piston']
 
 # vanilla textures that 1.7.10 lacks -> (canonical texture to start from, its new average colour)
@@ -55,6 +60,7 @@ class Canon:
     def __init__(self, root, vanilla):
         self.roots = [f'{root}/src/{r}/resources/assets' for r in ('generated', 'main')]
         self.vanilla = vanilla
+        self.made = {}
 
     def path(self, name, ending=''):
         domain, path = name.split(':') if ':' in name else ('minecraft', name)
@@ -64,12 +70,16 @@ class Canon:
 
     def model(self, name):
         """The model with everything it inherits"""
+        if name in self.made:
+            return self.made[name]
         domain, _, path = name.rpartition(':')
         found = self.path(f'{domain or "minecraft"}:models/{path}', '.json')
         if not found:
             return {}
         with open(found) as f:
-            child = json.load(f)
+            return self.complete(json.load(f))
+
+    def complete(self, child):
         while 'inner_model' in child:
             inner = child.pop('inner_model')
             mirrored = child.get('mirrored', False) != (child['loader'] == 'immersiveengineering:mirror')
@@ -189,6 +199,15 @@ def bake(canon, name):
             used.append(tex)
         return used.index(tex)
 
+    if 'children' in model:
+        # What is see-through goes to the part "glass"
+        parts = {}
+        for child, inner in model['children'].items():
+            inner = canon.complete(inner)
+            quads_of = obj(canon, inner, use) if 'obj' in inner.get('loader', '') else elements(inner, use)
+            for part, quads in quads_of.items():
+                parts.setdefault('glass' if child == 'translucent' else part, []).extend(quads)
+        return {'textures': used, 'parts': {k: [[number(n) for n in q] for q in v] for k, v in parts.items()}}
     parts = obj(canon, model, use) if 'obj' in model.get('loader', '') else elements(model, use)
     if model.get('mirrored'):
         parts = {part: [mirror(quad) for quad in quads] for part, quads in parts.items()}
@@ -255,6 +274,32 @@ def short(name):
     return name.partition(':')[2].removeprefix('block/').replace('/', '_')
 
 
+def side_texture(model, side, config):
+    vertical, kind = side in ('down', 'up'), model['type']
+    if kind == 'vertical' and not vertical:
+        return f"{model['base_name']}_side"
+    name = 'side' if kind == 'all_same_texture' or not vertical else side if kind == 'side_top_bottom' else 'up'
+    return f"{model['base_name']}_{name}_{config}"
+
+
+def side_model(canon, name, model, sides):
+    """A whole block with the textures of the given sides, or a part of it"""
+    canon.made[name] = {**model, 'textures': {side: side_texture(model, side, config) for side, config in sides.items()},
+                        'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': {side: {'texture': f'#{side}', 'cullface': side} for side in sides}}]}
+    return name
+
+
+def side_parts(canon, name, model, when, models):
+    """The sides of a block that can be set to none, in or out, each of them a part with a model of its own"""
+    parts = []
+    for side in SIDES:
+        for config in ('none', 'in', 'out'):
+            own = f'{short(name)}_{side}_{config}'
+            models[own] = side_model(canon, own, model, {side: config})
+            parts.append({'when': [{**when, side: config}], 'models': [{'name': own}]})
+    return parts
+
+
 def state(canon, block, models):
     """The conditions and models of a block; adds the canonical names of its models to models"""
     with open(canon.path(f'immersiveengineering:blockstates/{block}', '.json')) as f:
@@ -271,13 +316,23 @@ def state(canon, block, models):
 
     parts = []
     for when, value in data.get('variants', {}).items():
-        parts.append({'when': [dict(pair.split('=') for pair in when.split(',') if pair)], 'models': applied(value)})
+        when = dict(pair.split('=') for pair in when.split(',') if pair)
+        model = canon.model(value['model']) if isinstance(value, dict) else {}
+        if model.get('loader') == 'immersiveengineering:conf_sides':
+            parts += side_parts(canon, value['model'], model, when, models)
+        else:
+            parts.append({'when': [when], 'models': applied(value)})
     for part in data.get('multipart', []):
         when = part.get('when', {})
         parts.append({'when': when['OR'] if 'OR' in when else [when], 'models': applied(part['apply'])})
     out = {'item': None, 'parts': parts}
-    item = canon.model(f'immersiveengineering:item/{block}')
-    if 'elements' in item or 'obj' in item.get('loader', ''):
+    item = canon.model(f'immersiveengineering:item/{block.removesuffix("_block")}')
+    if item.get('loader') == 'immersiveengineering:conf_sides':
+        name = f'{block}_item'
+        out['item'], models[name] = name, side_model(canon, name, item, {side: 'none' for side in SIDES})
+        out['display'] = {'gui': {'translation': [0] * 3, 'rotation': [30, 225, 0], 'scale': [.625] * 3}, 'ground': .25, 'third_person': .375, 'first_person': .4}
+    elif 'elements' in item or 'obj' in item.get('loader', '') or 'children' in item:
+        block = block.removesuffix('_block')
         with open(canon.path(f'immersiveengineering:models/item/{block}', '.json')) as f:
             own = json.load(f)
         name = own['parent'] if set(own) <= {'parent', 'display'} and 'parent' in own else f'immersiveengineering:item/{block}'

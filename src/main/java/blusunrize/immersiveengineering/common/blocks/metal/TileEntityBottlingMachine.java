@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -131,6 +134,14 @@ public class TileEntityBottlingMachine extends TileEntityMachine implements Proc
 	protected ItemPort getItemPort(Cell cell, Face side)
 	{
 		return cell.equals(ITEM_INPUT)&&side==Face.RIGHT?intake: null;
+	}
+	@Override
+	protected MachineCheck<?>[] getChecks()
+	{
+		return MachineChecks.of(
+				MachineChecks.active(() -> active),
+				MachineChecks.tank(MachineInterfaceHandler.FLUID_INPUT, tank),
+				MachineChecks.energy(energyStorage));
 	}
 	@Override
 	protected RedstoneControl getRedstoneControl()

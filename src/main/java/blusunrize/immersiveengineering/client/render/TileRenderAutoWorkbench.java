@@ -141,7 +141,7 @@ public class TileRenderAutoWorkbench extends MachineRenderer<TileEntityAutoWorkb
 				else if(!display.isEmpty())
 					drawItems(display, itemDisplays[i]);
 			}
-		AutoWorkbenchBlueprintRenderer.draw(workbench);
+		BlueprintRenderer.draw(workbench);
 		if(workbench.mirrored)
 			endMirror();
 	}

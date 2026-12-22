@@ -1,52 +1,33 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraftforge.common.util.ForgeDirection;
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.blocks.TileEntityIEBase;
 import cofh.api.energy.IEnergyConnection;
-import cofh.api.energy.IEnergyReceiver;
+import net.minecraftforge.common.util.ForgeDirection;
+import blusunrize.immersiveengineering.api.energy.IRotationAcceptor;
+import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
 
-public class TileEntityDynamo extends TileEntityIEBase implements IEnergyConnection
+/** Makes energy from the wheel in front of it */
+public class TileEntityDynamo extends TileEntityDevice implements IRotationAcceptor, IEnergyConnection
 {
-	public int facing = 2;
-
 	@Override
 	public boolean canUpdate()
 	{
 		return false;
 	}
-	public void inputRotation(double rotation, int side)
+	@Override
+	public boolean canAcceptRotation(ForgeDirection side)
 	{
-		if(side!=ForgeDirection.OPPOSITES[facing])
+		return side.ordinal()==getFacing();
+	}
+	@Override
+	public void inputRotation(double rotation, ForgeDirection side)
+	{
+		if(!canAcceptRotation(side))
 			return;
-		int output = (int) (Config.getDouble("dynamo_output") * rotation);
-		for(int i=0; i<6; i++)
-		{
-			ForgeDirection fd = ForgeDirection.VALID_DIRECTIONS[i];
-			TileEntity te = worldObj.getTileEntity(xCoord+fd.offsetX, yCoord+fd.offsetY, zCoord+fd.offsetZ);
-			if(te instanceof IEnergyReceiver)
-			{
-				IEnergyReceiver ier = (IEnergyReceiver)te;
-				output -= ier.receiveEnergy(fd.getOpposite(), output, false);
-			}
-		}
+		int output = (int)(Config.getDouble("dynamo_output")/3*rotation);
+		for(int i=0; i<6 && output>0; i++)
+			output -= sendEnergy(i, output);
 	}
-	
-	@Override
-	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
-	{
-		facing = nbt.getInteger("facing");
-		if(descPacket && worldObj!=null)
-			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-	}
-	@Override
-	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
-	{
-		nbt.setInteger("facing", facing);
-	}
-
 	@Override
 	public boolean canConnectEnergy(ForgeDirection from)
 	{

@@ -194,9 +194,9 @@ public class VillageEngineersHouse extends StructureVillagePieces.Village
 		int j1 = this.getYWithOffset(y);
 		int k1 = this.getZWithOffset(x, z);
 
-		if(box.isVecInside(i1, j1, k1) && (world.getBlock(i1, j1, k1)!=IEContent.blockWoodenDevice||world.getBlockMetadata(i1, j1, k1)!=4))
+		if(box.isVecInside(i1, j1, k1) && world.getBlock(i1, j1, k1)!=IEContent.blockCrate)
 		{
-			world.setBlock(i1, j1, k1, IEContent.blockWoodenDevice,4, 2);
+			world.setBlock(i1, j1, k1, IEContent.blockCrate, 2, 2);
 			TileEntity tile = world.getTileEntity(i1, j1, k1);
 			if(tile instanceof TileEntityWoodenCrate)
 				WeightedRandomChestContent.generateChestContents(rand, contents, ((TileEntityWoodenCrate)tile), amount);
