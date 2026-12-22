@@ -150,7 +150,8 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBlast
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBottlingMachine;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBucketWheel;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockCokeOven;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockCrusher;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockDieselGenerator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockExcavator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockExcavatorDemo;
@@ -205,6 +206,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
@@ -573,7 +575,7 @@ public class ClientProxy extends CommonProxy
 				new ManualPages.Text(ManualHelper.getManual(), "improvedBlastfurnace2"),
 				new ManualPages.Crafting(ManualHelper.getManual(), "improvedBlastfurnace3", new ItemStack(IEContent.blockMetalDevice2,1,BlockMetalDevices2.META_blastFurnacePreheater)));
 		ManualHelper.addEntry("crusher", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "crusher0", MultiblockCrusher.instance),
+				new ManualPageMultiblock(ManualHelper.getManual(), "crusher0", IEMultiblocks.CRUSHER),
 				new ManualPages.Text(ManualHelper.getManual(), "crusher1"));
 		ArrayList<ItemStack> stacks = new ArrayList<ItemStack>();
 		IEContent.itemMold.getSubItems(IEContent.itemMold,ImmersiveEngineering.creativeTab, stacks);
@@ -672,10 +674,14 @@ public class ClientProxy extends CommonProxy
 	@Override
 	public void handleTileSound(String soundName, TileEntity tile, boolean tileActive, float volume, float pitch)
 	{
+		handleSound(soundName, tile, tileActive, volume, pitch, tile.xCoord, tile.yCoord, tile.zCoord);
+	}
+	private void handleSound(String soundName, TileEntity tile, boolean tileActive, float volume, float pitch, double x, double y, double z)
+	{
 		EntityLivingBase viewer = ClientUtils.mc().renderViewEntity;
 		//Vanilla attenuates positioned sounds to silence at this distance; past it the loop would only hold a sound channel
 		double range = 16*Math.max(volume, 1);
-		if(!tileActive || viewer==null || viewer.getDistanceSq(tile.xCoord+.5, tile.yCoord+.5, tile.zCoord+.5)>range*range)
+		if(!tileActive || viewer==null || viewer.getDistanceSq(x, y, z)>range*range)
 		{
 			stopTileSound(soundName, tile);
 			return;
@@ -693,7 +699,7 @@ public class ClientProxy extends CommonProxy
 		while(it.hasNext())
 			if(it.next().isDonePlaying())
 				it.remove();
-		soundMap.put(key, ClientUtils.generatePositionedIESound("immersiveengineering:"+soundName, volume, pitch, true, 0, tile.xCoord, tile.yCoord, tile.zCoord));
+		soundMap.put(key, ClientUtils.generatePositionedIESound("immersiveengineering:"+soundName, volume, pitch, true, 0, x, y, z));
 	}
 	@Override
 	public void stopTileSound(String soundName, TileEntity tile)
@@ -706,24 +712,26 @@ public class ClientProxy extends CommonProxy
 		}
 	}
 	@Override
-	public void spawnCrusherFX(TileEntityCrusher tile, ItemStack stack)
+	public void handleMachineSound(String soundName, TileEntityMachine machine, boolean active, float volume, double x, double y, double z)
 	{
-		if(stack!=null)
-			for(int i=0; i<3; i++)
+		Vec3 place = machine.toWorld(x, y, z);
+		handleSound(soundName, machine, active, volume, 1, place.xCoord, place.yCoord, place.zCoord);
+	}
+	@Override
+	public void stopMachineSounds(TileEntityMachine machine)
+	{
+		String place = tileSoundKey("", machine);
+		Iterator<Map.Entry<String, IESound>> it = soundMap.entrySet().iterator();
+		while(it.hasNext())
+		{
+			Map.Entry<String, IESound> entry = it.next();
+			if(entry.getKey().endsWith(place))
 			{
-				double x = tile.xCoord+.5+.5*(tile.facing<4?tile.getWorldObj().rand.nextGaussian()-.5:0);
-				double y = tile.yCoord+2 + tile.getWorldObj().rand.nextGaussian()/2;
-				double z = tile.zCoord+.5+.5*(tile.facing>3?tile.getWorldObj().rand.nextGaussian()-.5:0);
-				double mX = tile.getWorldObj().rand.nextGaussian() * 0.01D;
-				double mY = tile.getWorldObj().rand.nextGaussian() * 0.05D;
-				double mZ = tile.getWorldObj().rand.nextGaussian() * 0.01D;
-				EntityFX particle = null;
-				if(stack.getItem().getSpriteNumber()==0)
-					particle = new EntityFXBlockParts(tile.getWorldObj(), stack, tile.getWorldObj().rand.nextInt(16), x,y,z, mX,mY,mZ);
-				else
-					particle = new EntityFXItemParts(tile.getWorldObj(), stack, tile.getWorldObj().rand.nextInt(16), x,y,z, mX,mY,mZ);
-				Minecraft.getMinecraft().effectRenderer.addEffect(particle);
+				entry.getValue().donePlaying = true;
+				ClientUtils.mc().getSoundHandler().stopSound(entry.getValue());
+				it.remove();
 			}
+		}
 	}
 	@Override
 	public void spawnBucketWheelFX(TileEntityBucketWheel tile, ItemStack stack)

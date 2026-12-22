@@ -12,6 +12,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -31,7 +32,6 @@ import blusunrize.immersiveengineering.client.models.ModelShaderMinecart;
 import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.ISpawnInterdiction;
 import blusunrize.immersiveengineering.common.blocks.TileEntityImmersiveConnectable;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMultiblockPart;
 import blusunrize.immersiveengineering.common.entities.EntityPropertiesShaderCart;
 import blusunrize.immersiveengineering.common.items.ItemDrill;
@@ -101,7 +101,6 @@ public class EventHandler
 	@SubscribeEvent
 	public void onLoad(WorldEvent.Load event)
 	{
-		TileEntityCrusher.recipeCache.clear();
 		//		if(event.world.provider.dimensionId==0)
 		//		{
 		/**
@@ -365,7 +364,8 @@ public class EventHandler
 			event.setCanceled(true);
 	}
 
-	public static HashMap<UUID, TileEntityCrusher> crusherMap = new HashMap<UUID, TileEntityCrusher>();
+	/** Where the things go that mobs drop when a machine kills them */
+	public static HashMap<UUID, Consumer<ItemStack>> crusherMap = new HashMap<UUID, Consumer<ItemStack>>();
 	public static HashSet<Class<? extends EntityLiving>> listOfBoringBosses = new HashSet();
 	static{
 		listOfBoringBosses.add(EntityWither.class);
@@ -375,14 +375,12 @@ public class EventHandler
 	{
 		if(!event.isCanceled() && Lib.DMG_Crusher.equals(event.source.getDamageType()))
 		{
-			TileEntityCrusher crusher = crusherMap.get(event.entityLiving.getUniqueID());
+			Consumer<ItemStack> crusher = crusherMap.get(event.entityLiving.getUniqueID());
 			if(crusher!=null)
 			{
-				ArrayList<ItemStack> out = new ArrayList<>();
 				for(EntityItem item: event.drops)
 					if(item!=null && item.getEntityItem()!=null)
-						out.add(item.getEntityItem());
-				crusher.outputItems(out);
+						crusher.accept(item.getEntityItem());
 				crusherMap.remove(event.entityLiving.getUniqueID());
 				event.setCanceled(true);
 			}

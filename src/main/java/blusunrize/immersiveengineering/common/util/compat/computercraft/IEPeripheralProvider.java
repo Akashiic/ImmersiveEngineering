@@ -38,7 +38,7 @@ public class IEPeripheralProvider implements IPeripheralProvider
 			if (te instanceof TileEntityCrusher)
 			{
 				TileEntityCrusher crush = (TileEntityCrusher) te;
-				if (crush.pos==9&&crush.facing==side)
+				if (crush.getCell().is(0, 1, 2)&&crush.facing==side)
 					return new PeripheralCrusher(world, x-crush.offset[0], y-crush.offset[1], z-crush.offset[2]);
 				else
 					return null;

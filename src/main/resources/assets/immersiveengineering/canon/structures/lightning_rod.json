@@ -1,0 +1,47 @@
+{
+	"size": [
+		3,
+		3,
+		3
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:coil_hv",
+			"axis": "y"
+		},
+		{
+			"block": "immersiveengineering:light_engineering"
+		},
+		{
+			"block": "immersiveengineering:coil_lv",
+			"axis": "y"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		},
+		{
+			"block": "immersiveengineering:treated_fence"
+		},
+		{
+			"block": "immersiveengineering:capacitor_hv"
+		}
+	],
+	"layers": [
+		[
+			"dfd",
+			"faf",
+			"dfd"
+		],
+		[
+			"ebe",
+			"bab",
+			"ebe"
+		],
+		[
+			"ccc",
+			"cac",
+			"ccc"
+		]
+	]
+}

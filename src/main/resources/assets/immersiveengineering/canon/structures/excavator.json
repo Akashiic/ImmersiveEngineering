@@ -1,0 +1,55 @@
+{
+	"size": [
+		3,
+		3,
+		6
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:sheetmetal_steel",
+			"tag": "c:sheetmetals/steel"
+		},
+		{
+			"block": "immersiveengineering:radiator"
+		},
+		{
+			"block": "immersiveengineering:light_engineering"
+		},
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "immersiveengineering:heavy_engineering"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		}
+	],
+	"layers": [
+		[
+			"f f",
+			"f f",
+			"f f",
+			"a a",
+			"a c",
+			"baa"
+		],
+		[
+			"c e",
+			"c e",
+			"c e",
+			"a a",
+			"a c",
+			"dea"
+		],
+		[
+			"c a",
+			"c a",
+			"c a",
+			"b a",
+			"b c",
+			"aaa"
+		]
+	]
+}

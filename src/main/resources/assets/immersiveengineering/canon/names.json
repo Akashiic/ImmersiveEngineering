@@ -86,7 +86,7 @@
 		"immersiveengineering:conveyor_dropper": "ImmersiveEngineering:metalDevice:15",
 		"immersiveengineering:crate": "ImmersiveEngineering:woodenDevice:4",
 		"immersiveengineering:creosote_bucket": "ImmersiveEngineering:fluidContainers:1",
-		"immersiveengineering:crusher": "ImmersiveEngineering:metalMultiblock:5",
+		"immersiveengineering:crusher": "ImmersiveEngineering:crusher:0",
 		"immersiveengineering:current_transformer": "ImmersiveEngineering:metalDevice2:2",
 		"immersiveengineering:cushion": "ImmersiveEngineering:cushion:0",
 		"immersiveengineering:deepslate_ore_aluminum": "ImmersiveEngineering:deepslateOre:0",

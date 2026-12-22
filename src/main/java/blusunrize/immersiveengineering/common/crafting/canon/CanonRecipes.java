@@ -87,7 +87,7 @@ public class CanonRecipes
 	/** @param replaceable crafting recipes that give way once every canonical recipe for the same result is loaded */
 	public static void load(List<IRecipe> replaceable)
 	{
-		CanonRecipes recipes = new CanonRecipes(new CanonNames(read("names")));
+		CanonRecipes recipes = new CanonRecipes(CanonNames.instance());
 		int loaded = 0;
 		for(String folder : FOLDERS)
 			for(Entry<String, JsonElement> e : read("recipes/"+folder).entrySet())

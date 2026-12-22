@@ -92,7 +92,6 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConnectorMV
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConnectorStructural;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorBelt;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorSorter;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityDieselGenerator;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityDynamo;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityElectricLantern;
@@ -128,7 +127,7 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBlast
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBottlingMachine;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBucketWheel;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockCokeOven;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockCrusher;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockDieselGenerator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockExcavator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockFermenter;
@@ -375,6 +374,7 @@ public class IEContent
 		blockMetalDecoration = new BlockMetalDecoration();
 		blockMetalDecoration2 = new BlockMetalDecoration2();
 		blockMetalMultiblocks = new BlockMetalMultiblocks();
+		IEMultiblocks.addBlocks();
 		blockWoodenDevice = new BlockWoodenDevices();
 		blockWoodenDecoration = new BlockWoodenDecoration();
 		blockTreatedWood = (BlockIEBase)new BlockIESimple("treatedWood",Material.wood,ItemBlockIEBase.class, "0","1","2").setHasFlavour(true).setStrength(2, 5);
@@ -720,7 +720,6 @@ public class IEContent
 		registerTile(TileEntitySqueezer.class);
 		registerTile(TileEntityFermenter.class);
 		registerTile(TileEntityRefinery.class);
-		registerTile(TileEntityCrusher.class);
 		registerTile(TileEntityBucketWheel.class);
 		registerTile(TileEntityExcavator.class);
 		registerTile(TileEntityArcFurnace.class);
@@ -880,7 +879,6 @@ public class IEContent
 		MultiblockHandler.registerMultiblock(MultiblockSqueezer.instance);
 		MultiblockHandler.registerMultiblock(MultiblockFermenter.instance);
 		MultiblockHandler.registerMultiblock(MultiblockRefinery.instance);
-		MultiblockHandler.registerMultiblock(MultiblockCrusher.instance);
 		MultiblockHandler.registerMultiblock(MultiblockLightningRod.instance);
 		MultiblockHandler.registerMultiblock(MultiblockExcavator.instance);
 		MultiblockHandler.registerMultiblock(MultiblockBucketWheel.instance);
@@ -891,6 +889,8 @@ public class IEContent
 		MultiblockHandler.registerMultiblock(MultiblockBottlingMachine.instance);
 		MultiblockHandler.registerMultiblock(MultiblockMetalPress.instance);
 		MultiblockHandler.registerMultiblock(MultiblockAutoWorkbench.instance);
+
+		IEMultiblocks.register();
 
 		IEAchievements.init();
 

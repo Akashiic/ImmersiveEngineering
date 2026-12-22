@@ -39,15 +39,12 @@ public class PeripheralCrusher extends IEPeripheral
 		switch (method)
 		{
 		case 0: //queue length
-			synchronized (te.inputs)
-			{
-				return new Object[]{te.inputs.size()};
-			}
+			return new Object[]{te.processor.getQueueSize()};
 		case 1: //set RS simulation
 			if (arguments.length!=1||!(arguments[0] instanceof Boolean))
 				throw new LuaException("Wrong amount of arguments, needs one boolean");
 			boolean param = (boolean)arguments[0];
-			te.computerOn = param;
+			te.redstone.setComputerEnabled(param);
 			return null;
 		case 2: //get active
 			return new Object[]{te.active};
@@ -56,24 +53,22 @@ public class PeripheralCrusher extends IEPeripheral
 				throw new LuaException("Wrong amount of arguments, needs one integer");
 			int id = (int) (double)arguments[0];
 			ItemStack stack;
-			synchronized (te.inputs) {
-				if (id<1||id>te.inputs.size())
-					throw new LuaException("The requested place in the queue does not exist");
-				stack = te.inputs.get(id-1);
-			}
+			if (id<1||id>te.processor.getQueueSize())
+				throw new LuaException("The requested place in the queue does not exist");
+			stack = te.processor.getQueue().get(id-1).inputItems.get(0);
 			return new Object[]{saveStack(stack)};
 		case 4://max progress
-			if (te.inputs.isEmpty())
+			if (te.processor.getQueue().isEmpty())
 				throw new LuaException("The crusher doesn't have any inputs");
-			int time = te.getRecipeTime(te.inputs.get(0));
-			if (time<=0)
+			int time = te.processor.getQueue().get(0).maxTicks*te.processor.getQueue().get(0).energyPerTick;
+			if (time<0)
 				throw new LuaException("The current crusher recipe is invalid");
 			return new Object[]{time};
 		case 5://current progress
-			if (te.inputs.isEmpty())
+			if (te.processor.getQueue().isEmpty())
 				throw new LuaException("The crusher doesn't have any inputs");
-			time = te.getRecipeTime(te.inputs.get(0))-te.process;
-			if (time<=0)
+			time = te.processor.getQueue().get(0).processTick*te.processor.getQueue().get(0).energyPerTick;
+			if (time<0)
 				throw new LuaException("The current crusher recipe is invalid");
 			return new Object[]{time};
 		case 6://max energy
@@ -90,8 +85,7 @@ public class PeripheralCrusher extends IEPeripheral
 		TileEntityCrusher te = (TileEntityCrusher) w.getTileEntity(x, y, z);
 		if (te==null)
 			return;
-		te.computerControlled = true;
-		te.computerOn = true;
+		te.redstone.attachComputer();
 	}
 
 	@Override
@@ -100,6 +94,6 @@ public class PeripheralCrusher extends IEPeripheral
 		TileEntityCrusher te = (TileEntityCrusher) w.getTileEntity(x, y, z);
 		if (te==null)
 			return;
-		te.computerControlled = false;
+		te.redstone.detachComputer();
 	}
 }

@@ -9,7 +9,7 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBucketWheel;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorSorter;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
@@ -106,7 +106,11 @@ public class CommonProxy implements IGuiHandler
 	public void stopTileSound(String soundName, TileEntity tile)
 	{
 	}
-	public void spawnCrusherFX(TileEntityCrusher tile, ItemStack stack)
+	/** Plays a sound at a place in a machine for as long as it is active; to be called every tick */
+	public void handleMachineSound(String soundName, TileEntityMachine machine, boolean active, float volume, double x, double y, double z)
+	{
+	}
+	public void stopMachineSounds(TileEntityMachine machine)
 	{
 	}
 	public void spawnBucketWheelFX(TileEntityBucketWheel tile, ItemStack stack)

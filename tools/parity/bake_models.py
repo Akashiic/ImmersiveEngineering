@@ -29,9 +29,17 @@ BLOCKS = ['reinforced_window', 'metal_ladder_none', 'metal_ladder_alu', 'metal_l
           'concrete_sheet', 'concrete_quarter', 'concrete_three_quarter']
 for metal in ('alu', 'steel', 'treated'):
     BLOCKS += [f'{metal}_{shape}' for shape in ('catwalk', 'catwalk_stairs', 'post', 'window', 'wallmount')]
+BLOCKS += ['alloy_smelter', 'coke_oven', 'blast_furnace', 'advanced_blast_furnace', 'arc_furnace', 'assembler', 'auto_workbench', 'bottling_machine',
+           'bucket_wheel', 'chunk_loader', 'crusher', 'diesel_generator', 'excavator', 'fermenter', 'lightning_rod', 'metal_press', 'mixer',
+           'radio_tower', 'refinery', 'sawmill', 'shelf', 'silo', 'squeezer', 'tank']
+
+# moving parts, which are drawn by the renderers of their blocks
+DYNAMIC = ['arc_furnace_electrodes', 'auto_workbench_animated', 'bottling_machine_dynamic', 'bucket_wheel', 'crusher_barrel_left',
+           'crusher_barrel_right', 'diesel_gen_fan', 'metal_press_piston', 'mixer_agitator', 'sawmill_blade', 'squeezer_piston']
 
 # vanilla textures that 1.7.10 lacks -> (canonical texture to start from, its new average colour)
-STAND_INS = {'minecraft:block/netherite_block': ('metal/storage_steel', (66, 61, 63))}
+STAND_INS = {'minecraft:block/netherite_block': ('metal/storage_steel', (66, 61, 63)),
+             'minecraft:block/calibrated_sculk_sensor_amethyst': ('metal/storage_silver', (165, 124, 214))}
 
 # vanilla textures that 1.7.10 has -> their names there
 VANILLA = {'minecraft:block/flower_pot': 'flower_pot', 'minecraft:block/dirt': 'dirt'}
@@ -58,8 +66,10 @@ class Canon:
             return {}
         with open(found) as f:
             child = json.load(f)
-        if 'inner_model' in child:
-            child = {**child, **child['inner_model'], 'textures': {**child.get('textures', {}), **child['inner_model'].get('textures', {})}}
+        while 'inner_model' in child:
+            inner = child.pop('inner_model')
+            mirrored = child.get('mirrored', False) != (child['loader'] == 'immersiveengineering:mirror')
+            child = {**child, **inner, 'mirrored': mirrored, 'textures': {**child.get('textures', {}), **inner.get('textures', {})}}
         parent = self.model(child['parent']) if 'parent' in child else {}
         return {**parent, **child, 'textures': {**parent.get('textures', {}), **child.get('textures', {})}}
 
@@ -150,11 +160,14 @@ def obj(canon, model, use):
                 points = [[int(i) if i else 0 for i in p.split('/')] for p in rest]
                 assert len(points) in (3, 4), (path, len(points))
                 points += points[-1:] * (4 - len(points))
-                quad = [use(texture(model, materials[material])), -1, -1, 1]
-                for p in points:
-                    uv = uvs[p[1] - 1 if p[1] > 0 else p[1]] if len(p) > 1 and p[1] else (0, 0)
-                    quad += list(vertices[p[0] - 1 if p[0] > 0 else p[0]]) + [uv[0], 1 - uv[1]]
-                parts.setdefault(part, []).append(quad)
+                parts.setdefault(part, []).append((use(texture(model, materials[material])), points))
+    # Only now, as a face may come before its vertices
+    for faces in parts.values():
+        for i, (icon, points) in enumerate(faces):
+            faces[i] = [icon, -1, -1, 1]
+            for p in points:
+                uv = uvs[p[1] - 1 if p[1] > 0 else p[1]] if len(p) > 1 and p[1] else (0, 0)
+                faces[i] += list(vertices[p[0] - 1 if p[0] > 0 else p[0]]) + [uv[0], 1 - uv[1]]
     return parts
 
 
@@ -173,9 +186,17 @@ def bake(canon, name):
         return used.index(tex)
 
     parts = obj(canon, model, use) if 'obj' in model.get('loader', '') else elements(model, use)
+    if model.get('mirrored'):
+        parts = {part: [mirror(quad) for quad in quads] for part, quads in parts.items()}
     if 'split_parts' in model:
         parts = split(parts, [tuple(cell) for cell in model['split_parts']])
     return {'textures': used, 'parts': {k: [[number(n) for n in q] for q in v] for k, v in parts.items()}}
+
+
+def mirror(quad):
+    """From left to right, with the corners in reverse order to keep the outside"""
+    points = [quad[4 + 5 * i:9 + 5 * i] for i in range(4)]
+    return quad[:4] + [c for x, y, z, u, v in reversed(points) for c in (1 - x, y, z, u, v)]
 
 
 def cut(polygon, axis, at, sign):
@@ -239,7 +260,9 @@ def state(canon, block, models):
         found = []
         for m in value if isinstance(value, list) else [value]:
             models[short(m['model'])] = m['model']
-            found.append({'name': short(m['model']), **{k: m[k] for k in ('x', 'y', 'uvlock') if m.get(k)}})
+            # the loader of OBJ models does not know uvlock
+            keys = ('x', 'y') if 'obj' in canon.model(m['model']).get('loader', '') else ('x', 'y', 'uvlock')
+            found.append({'name': short(m['model']), **{k: m[k] for k in keys if m.get(k)}})
         return found
 
     parts = []
@@ -282,6 +305,7 @@ def main(root, vanilla):
     blocks = sorted(BLOCKS + signs)
     for block in blocks:
         write(f'{out}/states/{block}.json', state(canon, block, models))
+    models.update({f'dynamic_{name}': f'immersiveengineering:dynamic/{name}' for name in DYNAMIC})
     for name, theirs in sorted(models.items()):
         baked = bake(canon, theirs)
         names = []
@@ -296,10 +320,16 @@ def main(root, vanilla):
             if domain != 'immersiveengineering':
                 sys.exit(f'{name}: {tex} is not a texture of this mod')
             path = path.removeprefix('block/')
-            source = canon.path(f'immersiveengineering:textures/block/{path}.png')
+            source = canon.path(f'{domain}:textures/{tex.partition(":")[2]}.png')
             target = f'{import_items.OURS}/textures/blocks/{path}.png'
             os.makedirs(os.path.dirname(target), exist_ok=True)
+            if not source:
+                sys.exit(f'{name}: {tex} is missing')
             textures.copy(source, target)
+            height = textures.make_square(target)
+            if height < 1:
+                for quad in (q for part in baked['parts'].values() for q in part if q[0] == len(names)):
+                    quad[8::5] = [number(v * height) for v in quad[8::5]]
             names.append('immersiveengineering:' + path)
         baked['textures'] = names
         write(f'{out}/models/{name}.json', baked)

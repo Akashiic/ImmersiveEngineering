@@ -1,0 +1,46 @@
+{
+	"size": [
+		3,
+		3,
+		3
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:light_engineering"
+		},
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "immersiveengineering:sheetmetal_iron",
+			"tag": "c:sheetmetals/iron"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		},
+		{
+			"block": "minecraft:cauldron"
+		},
+		{
+			"block": "immersiveengineering:fluid_pipe"
+		}
+	],
+	"layers": [
+		[
+			"ddd",
+			"dff",
+			"add"
+		],
+		[
+			"ee ",
+			"ee ",
+			"a b"
+		],
+		[
+			"cc ",
+			"cc ",
+			"   "
+		]
+	]
+}

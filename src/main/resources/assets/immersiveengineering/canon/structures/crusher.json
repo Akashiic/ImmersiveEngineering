@@ -1,0 +1,43 @@
+{
+	"size": [
+		5,
+		3,
+		3
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:light_engineering"
+		},
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		},
+		{
+			"block": "immersiveengineering:steel_fence",
+			"tag": "c:fences/steel"
+		},
+		{
+			"block": "minecraft:hopper"
+		}
+	],
+	"layers": [
+		[
+			"cccca",
+			"ccaca",
+			"ccaca"
+		],
+		[
+			" ddda",
+			"adada",
+			"bddda"
+		],
+		[
+			" eee ",
+			" eee ",
+			" eee "
+		]
+	]
+}

@@ -1,0 +1,48 @@
+{
+	"size": [
+		3,
+		3,
+		3
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "immersiveengineering:light_engineering"
+		},
+		{
+			"block": "immersiveengineering:sheetmetal_iron",
+			"tag": "c:sheetmetals/iron"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		},
+		{
+			"block": "immersiveengineering:slab_sheetmetal_iron",
+			"half": "bottom"
+		},
+		{
+			"block": "immersiveengineering:conveyor_basic",
+			"facing": "north"
+		}
+	],
+	"layers": [
+		[
+			"ddd",
+			"aba",
+			"ddd"
+		],
+		[
+			"cfc",
+			"cbc",
+			"cfc"
+		],
+		[
+			"ece",
+			"ece",
+			"ece"
+		]
+	]
+}

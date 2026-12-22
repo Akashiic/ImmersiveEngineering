@@ -25,7 +25,7 @@ public class CanonNames
 	private static final Map<String, String> TAG_PREFIXES = ImmutableMap.<String, String>builder()
 			.put("ingots", "ingot").put("nuggets", "nugget").put("dusts", "dust").put("plates", "plate").put("gears", "gear")
 			.put("rods", "stick").put("wires", "wire").put("ores", "ore").put("gems", "gem").put("raw_materials", "raw")
-			.put("storage_blocks", "block").put("sheetmetals", "blockSheetmetal").put("dyes", "dye").build();
+			.put("storage_blocks", "block").put("sheetmetals", "blockSheetmetal").put("dyes", "dye").put("fences", "fence").build();
 	private static final Map<String, String> MATERIALS = ImmutableMap.of("hop_graphite", "HOPGraphite", "coal_coke", "Coke");
 	/** Some mods register these under both spellings */
 	private static final Map<String, String> SPELLINGS = ImmutableMap.of("Aluminum", "Aluminium", "Tungsten", "Wolfram");
@@ -34,7 +34,20 @@ public class CanonNames
 	private final Map<String, List<String>> tags = new HashMap<String, List<String>>();
 	private final Map<String, String> standIns = new HashMap<String, String>();
 
-	public CanonNames(JsonObject names)
+	private static CanonNames instance;
+	public static CanonNames instance()
+	{
+		if(instance==null)
+			instance = new CanonNames(read("names"));
+		return instance;
+	}
+	/** A bundled file with something canonical */
+	public static JsonObject read(String file)
+	{
+		return CanonRecipes.read(file);
+	}
+
+	CanonNames(JsonObject names)
 	{
 		for(Entry<String, JsonElement> e : names.getAsJsonObject("items").entrySet())
 			items.put(e.getKey(), e.getValue().getAsString());
@@ -77,6 +90,14 @@ public class CanonNames
 					stacks.add(stack);
 			}
 		return stacks;
+	}
+
+	public boolean tagContains(String canonicalTag, ItemStack stack)
+	{
+		for(ItemStack entry : tag(canonicalTag))
+			if(OreDictionary.itemMatches(entry, stack, false))
+				return true;
+		return false;
 	}
 
 	/** @return the ore dictionary name that covers the whole tag, or null if it takes more than one entry */

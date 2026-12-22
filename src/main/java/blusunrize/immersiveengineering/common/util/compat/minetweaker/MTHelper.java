@@ -5,7 +5,6 @@ import static minetweaker.api.minecraft.MineTweakerMC.getLiquidStack;
 
 import blusunrize.immersiveengineering.api.ManualHelper;
 import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalPress;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
@@ -107,7 +106,6 @@ public class MTHelper extends IECompatModule
 			ExcavatorHandler.recalculateChances(false);
 			if (ManualHelper.ieManualInstance!=null)
 				ManualHelper.ieManualInstance.recalculateAllRecipes();
-			TileEntityCrusher.recipeCache.clear();
 			TileEntityMetalPress.minSizePerMold = null;
 		}
 	}

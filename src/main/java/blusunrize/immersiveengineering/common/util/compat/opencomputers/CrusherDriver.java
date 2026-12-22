@@ -20,8 +20,7 @@ public class CrusherDriver extends DriverTileEntity
 		TileEntity te = w.getTileEntity(x, y, z);
 		if (te instanceof TileEntityCrusher)
 		{
-			int pos = ((TileEntityCrusher)te).pos;
-			if (pos==9)
+			if (((TileEntityCrusher)te).getCell().is(0, 1, 2))
 			{
 				TileEntityCrusher crush = (TileEntityCrusher)te;
 				return new CrusherEnvironment(w, crush.xCoord-crush.offset[0], crush.yCoord-crush.offset[1], crush.zCoord-crush.offset[2], TileEntityCrusher.class);
@@ -47,7 +46,7 @@ public class CrusherDriver extends DriverTileEntity
 		@Callback(doc = "function(enable:boolean) -- enable or disable the crusher")
 		public Object[] setEnabled(Context context, Arguments args)
 		{
-			getTileEntity().computerOn = args.checkBoolean(0);
+			getTileEntity().redstone.setComputerEnabled(args.checkBoolean(0));
 			return null;
 		}
 
@@ -74,19 +73,19 @@ public class CrusherDriver extends DriverTileEntity
 		{
 			int slot = args.checkInteger(0);
 			TileEntityCrusher master = getTileEntity();
-			if (slot<1||slot>master.inputs.size())
+			if (slot<1||slot>master.processor.getQueueSize())
 				throw new IllegalArgumentException("The requested place in the queue does not exist");
-			return new Object[]{master.inputs.get(slot-1)};
+			return new Object[]{master.processor.getQueue().get(slot-1).inputItems.get(0)};
 		}
 
 		@Callback(doc = "function():int -- get the current grinding progress in RF")
 		public Object[] getCurrentProgress(Context context, Arguments args)
 		{
 			TileEntityCrusher master = getTileEntity();
-			if (master.inputs.isEmpty())
+			if (master.processor.getQueue().isEmpty())
 				throw new IllegalArgumentException("The crusher doesn't have any inputs");
-			int time = master.getRecipeTime(master.inputs.get(0))-master.process;
-			if (time<=0)
+			int time = master.processor.getQueue().get(0).processTick*master.processor.getQueue().get(0).energyPerTick;
+			if (time<0)
 				throw new IllegalArgumentException("The current crusher recipe is invalid");
 			return new Object[]{time};
 		}
@@ -95,10 +94,10 @@ public class CrusherDriver extends DriverTileEntity
 		public Object[] getCurrentMaxProgress(Context context, Arguments args)
 		{
 			TileEntityCrusher master = getTileEntity();
-			if (master.inputs.isEmpty())
+			if (master.processor.getQueue().isEmpty())
 				throw new IllegalArgumentException("The crusher doesn't have any inputs");
-			int time = master.getRecipeTime(master.inputs.get(0));
-			if (time<=0)
+			int time = master.processor.getQueue().get(0).maxTicks*master.processor.getQueue().get(0).energyPerTick;
+			if (time<0)
 				throw new IllegalArgumentException("The current crusher recipe is invalid");
 			return new Object[]{time};
 		}
@@ -106,7 +105,7 @@ public class CrusherDriver extends DriverTileEntity
 		@Callback(doc = "function():int -- get the length of the input queue")
 		public Object[] getQueueLength(Context context, Arguments args)
 		{
-			return new Object[]{getTileEntity().inputs.size()};
+			return new Object[]{getTileEntity().processor.getQueueSize()};
 		}
 		@Override
 		public String preferredName() {
@@ -124,8 +123,7 @@ public class CrusherDriver extends DriverTileEntity
 			TileEntityCrusher te = getTileEntity();
 			if (te!=null)
 			{
-				te.computerControlled = true;
-				te.computerOn = true;
+				te.redstone.attachComputer();
 			}
 		}
 
@@ -134,7 +132,7 @@ public class CrusherDriver extends DriverTileEntity
 		{
 			TileEntityCrusher te = getTileEntity();
 			if (te!=null)
-				te.computerControlled = false;
+				te.redstone.detachComputer();
 		}
 	}
 }

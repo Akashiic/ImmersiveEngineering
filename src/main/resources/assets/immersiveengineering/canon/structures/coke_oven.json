@@ -1,0 +1,29 @@
+{
+	"size": [
+		3,
+		3,
+		3
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:cokebrick"
+		}
+	],
+	"layers": [
+		[
+			"aaa",
+			"aaa",
+			"aaa"
+		],
+		[
+			"aaa",
+			"aaa",
+			"aaa"
+		],
+		[
+			"aaa",
+			"aaa",
+			"aaa"
+		]
+	]
+}

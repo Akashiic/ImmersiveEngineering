@@ -17,6 +17,7 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 
+import blusunrize.immersiveengineering.client.render.MachineRenderer;
 import blusunrize.immersiveengineering.common.blocks.ICanonBlock;
 import blusunrize.immersiveengineering.common.util.IELogger;
 
@@ -40,6 +41,7 @@ public class CanonModels
 		states.clear();
 		models.clear();
 		looks.clear();
+		MachineRenderer.clear();
 		try
 		{
 			JsonObject index = read("index");
@@ -114,7 +116,8 @@ public class CanonModels
 		split = rest.indexOf('[');
 		if(split<0)
 		{
-			JsonElement item = states.get(rest).get("item");
+			//Moving parts have no states
+			JsonElement item = states.containsKey(rest)?states.get(rest).get("item"): null;
 			Model model = models.get(item==null||item.isJsonNull()?rest: item.getAsString());
 			return new CanonQuad[][][]{{model.place(0, 0, false, visible, cell)}};
 		}

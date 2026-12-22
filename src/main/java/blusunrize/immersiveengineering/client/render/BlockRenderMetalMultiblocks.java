@@ -8,7 +8,6 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBottlingMachine;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityDieselGenerator;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityExcavator;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
@@ -18,7 +17,6 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockArcFurnace;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBucketWheel;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockCrusher;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockDieselGenerator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockExcavatorDemo;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockMetalPress;
@@ -139,14 +137,6 @@ public class BlockRenderMetalMultiblocks implements ISimpleBlockRenderingHandler
 				MultiblockRefinery.instance.renderFormedStructure();
 				GL11.glEnable(32826);
 			}
-			else if(metadata==BlockMetalMultiblocks.META_crusher)
-			{
-				GL11.glTranslatef(1.25f, 1.125F, 1.625f);
-				GL11.glScalef(.3125f, .3125f, .3125f);
-				GL11.glRotatef(180, 0, 1, 0);
-				MultiblockCrusher.instance.renderFormedStructure();
-				GL11.glEnable(32826);
-			}
 			else if(metadata==BlockMetalMultiblocks.META_bucketWheel)
 			{
 				GL11.glTranslatef(1.5f, 1.125F, 1.5f);
@@ -263,11 +253,6 @@ public class BlockRenderMetalMultiblocks implements ISimpleBlockRenderingHandler
 			return true;
 		}
 		else if(te instanceof TileEntityRefinery && ((TileEntityRefinery)te).pos==17)
-		{
-			ClientUtils.handleStaticTileRenderer(te);
-			return true;
-		}
-		else if(te instanceof TileEntityCrusher && ((TileEntityCrusher)te).pos==17)
 		{
 			ClientUtils.handleStaticTileRenderer(te);
 			return true;

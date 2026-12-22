@@ -1,0 +1,40 @@
+{
+	"size": [
+		7,
+		7,
+		1
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:storage_steel",
+			"tag": "c:storage_blocks/steel"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		}
+	],
+	"layers": [
+		[
+			"   a   "
+		],
+		[
+			" abbba "
+		],
+		[
+			" bbbbb "
+		],
+		[
+			"abbabba"
+		],
+		[
+			" bbbbb "
+		],
+		[
+			" abbba "
+		],
+		[
+			"   a   "
+		]
+	]
+}

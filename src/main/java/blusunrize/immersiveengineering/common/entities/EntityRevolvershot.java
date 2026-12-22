@@ -245,7 +245,7 @@ public class EntityRevolvershot extends Entity
 					if(this.worldObj.isRemote)
 					{
 						worldObj.makeFireworks(posX,posY,posZ, 0,0,0, Utils.getRandomFireworkExplosion(worldObj.rand, 4));
-						worldObj.playSound(posX,posY,posZ, "immersiveengineering:birthdayParty", 1.5f,1, false);
+						worldObj.playSound(posX,posY,posZ, "immersiveengineering:birthday_party", 1.5f,1, false);
 						mop.entityHit.getEntityData().setBoolean("headshot", true);
 					}
 					else if(this.shootingEntity instanceof EntityPlayer)

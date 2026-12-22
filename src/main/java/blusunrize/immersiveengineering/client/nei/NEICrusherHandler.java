@@ -13,13 +13,13 @@ import org.lwjgl.opengl.GL11;
 
 import blusunrize.immersiveengineering.api.crafting.CrusherRecipe;
 import blusunrize.immersiveengineering.client.ClientUtils;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
+import blusunrize.immersiveengineering.client.render.MachineRenderer;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.Utils;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.GuiRecipe;
 import codechicken.nei.recipe.TemplateRecipeHandler;
-import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 
@@ -86,7 +86,7 @@ public class NEICrusherHandler extends TemplateRecipeHandler
 	@Override
 	public String getRecipeName()
 	{
-		return StatCollector.translateToLocal("tile.ImmersiveEngineering.metalMultiblock.crusher.name");
+		return StatCollector.translateToLocal("tile.ImmersiveEngineering.crusher.crusher.name");
 	}
 	@Override
 	public String getGuiTexture()
@@ -150,14 +150,7 @@ public class NEICrusherHandler extends TemplateRecipeHandler
 			GL11.glRotatef(200, 0, 1, 0);
 			GL11.glScalef(10, -10, 10);
 
-			TileEntityCrusher gen = new TileEntityCrusher();
-			gen.pos=17;
-			gen.formed=true;
-			ClientUtils.bindAtlas(0);
-			ClientUtils.tes().startDrawingQuads();
-			ClientUtils.handleStaticTileRenderer(gen, false);
-			ClientUtils.tes().draw();
-			TileEntityRendererDispatcher.instance.renderTileEntityAt(gen, 0.0D, 0.0D, 0.0D, 0.0F);
+			MachineRenderer.renderInManual(IEMultiblocks.CRUSHER);
 		}
 		GL11.glPopMatrix();
 	}

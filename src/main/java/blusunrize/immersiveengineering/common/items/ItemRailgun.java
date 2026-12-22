@@ -162,9 +162,9 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 		if(this.extractEnergy(stack, energy, true)==energy && findAmmo(player)!=null)
 		{
 			player.setItemInUse(stack, this.getMaxItemUseDuration(stack));
-			String sound = "chargeSlow";
+			String sound = "charge_slow";
 			if(getChargeTime(stack)<=20)
-				sound = "chargeFast";
+				sound = "charge_fast";
 			player.playSound("immersiveengineering:"+sound, 1.5f, 1);
 		}
 		return stack;
@@ -195,7 +195,7 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 				float speed = 20;
 				EntityRailgunShot shot = new EntityRailgunShot(player.worldObj, player, vec.xCoord*speed,vec.yCoord*speed,vec.zCoord*speed, Utils.copyStackWithAmount(ammo, 1));
 				player.inventory.decrStackSize(ammoSlot, 1);
-				player.playSound("immersiveengineering:railgunFire", 1, .5f+(.5f*player.getRNG().nextFloat()));
+				player.playSound("immersiveengineering:railgun_fire", 1, .5f+(.5f*player.getRNG().nextFloat()));
 				this.extractEnergy(stack, energy, false);
 				if(!world.isRemote)
 					player.worldObj.spawnEntityInWorld(shot);

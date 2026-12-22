@@ -435,14 +435,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 			if(tile.pos==9 && side.ordinal()==tile.facing)
 				return true;
 		}
-		else if(te instanceof TileEntityCrusher)
-		{
-			TileEntityCrusher tile = (TileEntityCrusher)te;
-			if(tile.pos%5==0)
-				return true;
-			else if(tile.pos==9 && side.ordinal()==tile.facing)
-				return true;
-		}
 		else if(te instanceof TileEntityExcavator)
 		{
 			TileEntityExcavator tile = (TileEntityExcavator)te;
@@ -486,8 +478,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 			return ((TileEntityDieselGenerator)te).pos==21 || ((TileEntityDieselGenerator)te).pos==23;
 		if(te instanceof TileEntityRefinery)
 			return ((TileEntityRefinery)te).pos==9 && side==((TileEntityRefinery)te).facing;
-		if(te instanceof TileEntityCrusher)
-			return ((TileEntityCrusher)te).pos==9 && side==((TileEntityCrusher)te).facing;
 		if(te instanceof TileEntityExcavator)
 			return ((TileEntityExcavator)te).pos==3 || ((TileEntityExcavator)te).pos==5;
 		if(te instanceof TileEntityArcFurnace)
@@ -517,49 +507,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 	{
 		this.setBlockBoundsBasedOnState(world, x, y, z);
 		TileEntity tileEntity = world.getTileEntity(x, y, z);
-		if(tileEntity instanceof TileEntityCrusher)
-		{
-			TileEntityCrusher tile = (TileEntityCrusher)tileEntity;
-			if(tile.pos%15>=11&&tile.pos%15<=13)
-			{	
-				int pos = tile.pos;
-				int fl = tile.facing;
-				int fw = tile.facing;
-				if(tile.mirrored)
-					fw = ForgeDirection.OPPOSITES[fw];
-				if(pos/15==0 && (pos%5==1||pos%5==3))
-				{
-					if(pos%5==1)
-					{
-						this.setBlockBounds(fl==4||fw==3?.1875f:fw==2?.5625f:0, 0, fl==2||fw==4?.1875f:fw==5?.5625f:0, fl==5||fw==2?.8125f:fw==3?.4375f:1, 1, fl==3||fw==5?.8125f:fw==4?.4375f:1);
-						addCollisionBox(world, x, y, z, aabb, list, ent);
-						this.setBlockBounds(fl==4||fw==3?.1875f:fl==5?.5625f:0, 0, fl==2||fw==4?.1875f:fl==3?.5625f:0, fl==5||fw==2?.8125f:fl==4?.4375f:1, 1, fl==3||fw==5?.8125f:fl==2?.4375f:1);
-					}
-					else
-					{
-						this.setBlockBounds(fl==4||fw==2?.1875f:fw==3?.5625f:0, 0, fl==2||fw==5?.1875f:fw==4?.5625f:0, fl==5||fw==3?.8125f:fw==2?.4375f:1, 1, fl==3||fw==4?.8125f:fw==5?.4375f:1);
-						super.addCollisionBoxesToList(world, x, y, z, aabb, list, ent);
-						this.setBlockBounds(fl==4||fw==2?.1875f:fl==5?.5625f:0, 0, fl==2||fw==5?.1875f:fl==3?.5625f:0, fl==5||fw==3?.8125f:fl==4?.4375f:1, 1, fl==3||fw==4?.8125f:fl==2?.4375f:1);
-					}
-				}
-				else if(pos/15==2 && (pos%5==1||pos%5==3))
-				{
-					if(pos%5==1)
-					{
-						this.setBlockBounds(fl==5||fw==3?.1875f:fw==2?.5625f:0, 0, fl==3||fw==4?.1875f:fw==5?.5625f:0, fl==4||fw==2?.8125f:fw==3?.4375f:1, 1, fl==2||fw==5?.8125f:fw==4?.4375f:1);
-						addCollisionBox(world, x, y, z, aabb, list, ent);
-						this.setBlockBounds(fl==5||fw==3?.1875f:fl==4?.5625f:0, 0, fl==3||fw==4?.1875f:fl==2?.5625f:0, fl==4||fw==2?.8125f:fl==5?.4375f:1, 1, fl==2||fw==5?.8125f:fl==3?.4375f:1);
-					}
-					else
-					{
-						this.setBlockBounds(fl==5||fw==2?.1875f:fw==3?.5625f:0, 0, fl==3||fw==5?.1875f:fw==4?.5625f:0, fl==4||fw==3?.8125f:fw==2?.4375f:1, 1, fl==2||fw==4?.8125f:fw==5?.4375f:1);
-						addCollisionBox(world, x, y, z, aabb, list, ent);
-						this.setBlockBounds(fl==5||fw==2?.1875f:fl==4?.5625f:0, 0, fl==3||fw==5?.1875f:fl==2?.5625f:0, fl==4||fw==3?.8125f:fl==5?.4375f:1, 1, fl==2||fw==4?.8125f:fl==3?.4375f:1);
-					}
-				}
-
-			}
-		}
 		addCollisionBox(world, x, y, z, aabb, list, ent);
 	}
 	@Override
@@ -567,61 +514,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 	{
 		ArrayList<AxisAlignedBB> list = new ArrayList<AxisAlignedBB>();
 		TileEntity tileEntity = world.getTileEntity(x, y, z);
-		if(tileEntity instanceof TileEntityCrusher)
-		{
-			TileEntityCrusher tile = (TileEntityCrusher)tileEntity;
-			int pos = tile.pos;
-			if(pos%15>=11&&pos%15<=13)
-			{		
-				int fl = tile.facing;
-				int fw = tile.facing;
-				if(tile.mirrored)
-					fw = ForgeDirection.OPPOSITES[fw];
-				if(pos/15==0 && (pos%5==1||pos%5==3))
-				{
-					if(pos%5==1)
-					{	
-						list.add(AxisAlignedBB.getBoundingBox(fl==4?.4375f:fw==3?.1875f:fw==2?.5625f:0, 0, fl==2?.4375f:fw==4?.1875f:fw==5?.5625f:0, fl==5?.5625f:fw==2?.8125f:fw==3?.4375f:1, 1, fl==3?.5625f:fw==5?.8125f:fw==4?.4375f:1));
-						list.add(AxisAlignedBB.getBoundingBox(fl==4||fw==3?.1875f:fl==5?.5625f:0, 0, fl==2||fw==4?.1875f:fl==3?.5625f:0, fl==5||fw==2?.8125f:fl==4?.4375f:1, 1, fl==3||fw==5?.8125f:fl==2?.4375f:1));
-					}
-					else
-					{
-						list.add(AxisAlignedBB.getBoundingBox(fl==4?.4375f:fw==2?.1875f:fw==3?.5625f:0, 0, fl==2?.4375f:fw==5?.1875f:fw==4?.5625f:0, fl==5?.5625f:fw==3?.8125f:fw==2?.4375f:1, 1, fl==3?.5625f:fw==4?.8125f:fw==5?.4375f:1));
-						list.add(AxisAlignedBB.getBoundingBox(fl==4||fw==2?.1875f:fl==5?.5625f:0, 0, fl==2||fw==5?.1875f:fl==3?.5625f:0, fl==5||fw==3?.8125f:fl==4?.4375f:1, 1, fl==3||fw==4?.8125f:fl==2?.4375f:1));
-					}
-				}
-				else if(pos/15==2 && (pos%5==1||pos%5==3))
-				{
-					if(pos%5==1)
-					{
-						list.add(AxisAlignedBB.getBoundingBox(fl==5?.4375f:fw==3?.1875f:fw==2?.5625f:0, 0, fl==3?.4375f:fw==4?.1875f:fw==5?.5625f:0, fl==4?.5625f:fw==2?.8125f:fw==3?.4375f:1, 1, fl==2?.5625f:fw==5?.8125f:fw==4?.4375f:1));
-						list.add(AxisAlignedBB.getBoundingBox(fl==5||fw==3?.1875f:fl==4?.5625f:0, 0, fl==3||fw==4?.1875f:fl==2?.5625f:0, fl==4||fw==2?.8125f:fl==5?.4375f:1, 1, fl==2||fw==5?.8125f:fl==3?.4375f:1));
-					}
-					else
-					{
-						list.add(AxisAlignedBB.getBoundingBox(fl==5?.4375f:fw==2?.1875f:fw==3?.5625f:0, 0, fl==3?.4375f:fw==5?.1875f:fw==4?.5625f:0, fl==4?.5625f:fw==3?.8125f:fw==2?.4375f:1, 1, fl==2?.5625f:fw==4?.8125f:fw==5?.4375f:1));
-						list.add(AxisAlignedBB.getBoundingBox(fl==5||fw==2?.1875f:fl==4?.5625f:0, 0, fl==3||fw==5?.1875f:fl==2?.5625f:0, fl==4||fw==3?.8125f:fl==5?.4375f:1, 1, fl==2||fw==4?.8125f:fl==3?.4375f:1));
-					}
-				}
-			}
-			else if(pos==1 || pos==3 || pos==31 || pos==33)
-			{
-				int fl = tile.facing;
-				int fw = tile.facing;
-				if(tile.mirrored)
-					fw = ForgeDirection.OPPOSITES[fw];
-				list.add(AxisAlignedBB.getBoundingBox(0,0,0, 1,.5,1));
-				list.add(AxisAlignedBB.getBoundingBox(fw==(pos%30==1?2:3)||fl==(pos<30?5:4)?.5:.25,  .5,  fl==(pos<30?3:2)||fw==(pos%30==1?5:4)?.5:.25,    fw==(pos%30==1?2:3)||fl==(pos<30?5:4)?.75:.5,  1.5,  fl==(pos<30?3:2)||fw==(pos%30==1?5:4)?.75:.5));
-			}
-			else
-			{
-				float[] bounds = ((TileEntityMultiblockPart)tileEntity).getBlockBounds();
-				if(bounds!=null && bounds.length>5)
-					list.add(AxisAlignedBB.getBoundingBox(bounds[0],bounds[1],bounds[2], bounds[3],bounds[4],bounds[5]));
-				else
-					list.add(AxisAlignedBB.getBoundingBox(0,0,0, 1,1,1));
-			}
-		}
 		return list;
 	}
 	@Override
@@ -659,8 +551,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 			return new TileEntityFermenter();
 		case META_refinery:
 			return new TileEntityRefinery();
-		case META_crusher:
-			return new TileEntityCrusher();
 		case META_bucketWheel:
 			return new TileEntityBucketWheel();
 		case META_excavator:

@@ -1,0 +1,53 @@
+{
+	"size": [
+		3,
+		7,
+		3
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:sheetmetal_iron",
+			"tag": "c:sheetmetals/iron"
+		},
+		{
+			"block": "immersiveengineering:treated_fence"
+		}
+	],
+	"layers": [
+		[
+			"b b",
+			" a ",
+			"b b"
+		],
+		[
+			"aaa",
+			"a a",
+			"aaa"
+		],
+		[
+			"aaa",
+			"a a",
+			"aaa"
+		],
+		[
+			"aaa",
+			"a a",
+			"aaa"
+		],
+		[
+			"aaa",
+			"a a",
+			"aaa"
+		],
+		[
+			"aaa",
+			"a a",
+			"aaa"
+		],
+		[
+			"aaa",
+			"aaa",
+			"aaa"
+		]
+	]
+}
