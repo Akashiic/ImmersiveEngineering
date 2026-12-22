@@ -29,8 +29,8 @@ import net.minecraftforge.oredict.OreDictionary;
 public class TileEntitySqueezer extends TileEntityMultiblockPart implements IFluidHandler, ISidedInventory, IEnergyReceiver
 {
 	public int facing = 2;
-	public FluidTank tank = new FluidTank(12000);
-	public EnergyStorage energyStorage = new EnergyStorage(32000,Math.max(256, Config.getInt("squeezer_consumption")));
+	public FluidTank tank = new FluidTank(24000);
+	public EnergyStorage energyStorage = new EnergyStorage(16000,Math.max(256, Config.getInt("squeezer_consumption")));
 	ItemStack[] inventory = new ItemStack[12];
 	public int tick=0;
 	int processMaxTime = 0;

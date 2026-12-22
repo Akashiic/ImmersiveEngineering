@@ -38,6 +38,7 @@ public class BlockStoneDevices extends BlockIEBase
 		super("stoneDevice", Material.rock, 1, ItemBlockStoneDevices.class, "hempcrete","cokeOven","blastFurnace","coalCoke","insulatorGlass","blastFurnaceAdvanced");
 		setHardness(2.0F);
 		setResistance(20f);
+		setMetaStrength(4, .5f, .5f);
 	}
 
 	@Override

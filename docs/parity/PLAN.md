@@ -27,4 +27,14 @@ Sons e texturas de uma máquina entram na fase da máquina; a fase 10 cobre o qu
 - [x] Reciclagem do Arc Furnace: uma receita com OreDict vazio derrubava a thread e perdia parte das receitas (confirmado em jogo).
 - [x] JAR reobfuscado abre num cliente 1.7.10 com mods do TEOF-7.3 (IP, Arcane Engineering, Thaumcraft, NEI, Angelica, Et Futurum) e cria um mundo.
 - [x] ImmersivePetroleum compila contra o JAR sem mudança no código dele.
-- [ ] Servidor dedicado 1.7.10 sobe com o JAR reobfuscado (precisa do aceite da EULA pelo dono do servidor).
+- [x] Servidor dedicado 1.7.10 sobe com o JAR reobfuscado (32 mods; sem Et Futurum, que cai no servidor vanilla por usar um commons-lang3 mais novo).
+
+## Fase 1, em detalhe
+
+- [x] Perda nos fios .0125/.003/.0008, composta ao longo do caminho e sem depender da vazão.
+- [x] Danos e voo das balas e do railgun; projéteis contam para Projectile Protection; prata 1,5x contra mortos-vivos.
+- [x] Tanques e buffers de refinaria, squeezer, fermenter, bottling, gerador a diesel e assembler; vazão de barris, tanque e bomba.
+- [x] Tempo da broca de amostra, depleção da escavadeira, carga da charging station, durabilidade das brocas, poção sticky.
+- [x] Dureza e resistência por meta nos blocos de pedra, armazenamento e lajes.
+- [x] Configs antigas são refeitas uma vez para os valores que mudaram (versão .73).
+- Ciclos presos à animação (metal press, bottling) e custos por receita ficam na fase 4.

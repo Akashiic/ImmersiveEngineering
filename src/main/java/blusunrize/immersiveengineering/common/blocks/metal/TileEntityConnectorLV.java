@@ -27,7 +27,6 @@ import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
-import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraftforge.common.util.ForgeDirection;
 
@@ -295,13 +294,10 @@ public class TileEntityConnectorLV extends TileEntityImmersiveConnectable implem
 						tempR -= (int) Math.max(0, Math.floor(tempR*con.getPreciseLossRate(tempR,maxInput)));
 						end.outputEnergy(tempR, simulate, energyType);
 						HashSet<IImmersiveConnectable> passedConnectors = new HashSet<IImmersiveConnectable>();
-						float intermediaryLoss = 0;
+						double available = 1;
 						for(Connection sub : con.subConnections)
 						{
-							float length = sub.length/(float)sub.cableType.getMaxLength();
-							float baseLoss = (float)sub.cableType.getLossRatio();
-							float mod = (((maxInput-tempR)/(float)maxInput)/.25f)*.1f;
-							intermediaryLoss = MathHelper.clamp_float(intermediaryLoss+length*(baseLoss+baseLoss*mod), 0,1);
+							available *= 1-sub.getBasicLossRate();
 
 							int transferredPerCon = ImmersiveNetHandler.INSTANCE.getTransferedRates(worldObj.provider.dimensionId).containsKey(sub)?ImmersiveNetHandler.INSTANCE.getTransferedRates(worldObj.provider.dimensionId).get(sub):0;
 							transferredPerCon += r;
@@ -311,9 +307,9 @@ public class TileEntityConnectorLV extends TileEntityImmersiveConnectable implem
 								IImmersiveConnectable subStart = toIIC(sub.start,worldObj);
 								IImmersiveConnectable subEnd = toIIC(sub.end,worldObj);
 								if(subStart!=null && passedConnectors.add(subStart))
-									subStart.onEnergyPassthrough((int)(r-r*intermediaryLoss));
+									subStart.onEnergyPassthrough((int)(r*available));
 								if(subEnd!=null && passedConnectors.add(subEnd))
-									subEnd.onEnergyPassthrough((int)(r-r*intermediaryLoss));
+									subEnd.onEnergyPassthrough((int)(r*available));
 							}
 						}
 						received += r;

@@ -73,7 +73,7 @@ public class TileEntitySheetmetalTank extends TileEntityMultiblockPart implement
 				if(i!=1 && tank.getFluidAmount()>0)
 				{
 					ForgeDirection f = ForgeDirection.getOrientation(i);
-					int out = Math.min(144,tank.getFluidAmount());
+					int out = Math.min(1000,tank.getFluidAmount());
 					TileEntity te = this.worldObj.getTileEntity(xCoord+(i==4?-1:i==5?1:0),yCoord+(i==0?-1:0),zCoord+(i==2?-1:i==3?1:0));
 					if(te!=null && te instanceof IFluidHandler && ((IFluidHandler)te).canFill(f.getOpposite(), tank.getFluid().getFluid()))
 					{

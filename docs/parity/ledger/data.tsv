@@ -27,12 +27,12 @@ config	IEServerConfig.?.retrogen_enable	MISSING	-	S	needs retrogen; per ore, def
 config	IEServerConfig.?.storage	PRESENT	common/Config.java	S	100000/1000000/4000000
 config	IEServerConfig.?.timeModifier	PARTIAL	common/Config.java	M	same machines as energyModifier; ours only auto workbench
 config	IEServerConfig.?.vein_size	PARTIAL	common/Config.java	S	bauxite 4/6, lead 6/8, silver 8/9, nickel 6/5 (ours/canon); canon also deep_nickel 6, uranium 4; ours also copper 8
-config	IEServerConfig.distanceLoss	PARTIAL	common/Config.java	M	LV/MV/HV .05/.025/.025 linear over the wire max length; canon .0125/.003/.0008 per 16 blocks, exponential
+config	IEServerConfig.distanceLoss	PRESENT	common/Config.java	M	.0125/.003/.0008 over the full wire length, compounding along the path
 config	IEServerConfig.excavator.chance	PARTIAL	common/Config.java	S	same key name, different meaning: ours .05 extra dig fail chance; canon .9 noise threshold for a vein. Must not be read as the new option from an old config
 config	IEServerConfig.excavator.initial_depletion	MISSING	-	S	.2; random starting depletion up to 20%
 config	IEServerConfig.excavator.particles	PRESENT	common/Config.java	S	true
 config	IEServerConfig.excavator.speed	PRESENT	common/Config.java	S	1
-config	IEServerConfig.excavator.yield	PARTIAL	common/Config.java	S	excavator_depletion 76800 per chunk vs canon 38400 per vein
+config	IEServerConfig.excavator.yield	PARTIAL	common/Config.java	S	38400 equal, but ours is per chunk and canon per vein
 config	IEServerConfig.machines.dieselGen_output	PRESENT	common/Config.java	S	4096
 config	IEServerConfig.machines.dynamo_output	PRESENT	common/Config.java	S	3
 config	IEServerConfig.machines.external_heater.consumption	PRESENT	common/Config.java	S	8
@@ -1329,10 +1329,10 @@ recipe	stonecutting/stairs_slag_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 slag
 recipe	stonecutting/wall_clinker_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 clinker_brick -> 1 wall_clinker_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs wall_clinker_brick, clinker_brick
 recipe	stonecutting/wall_slag_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 slag_brick -> 1 wall_slag_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs wall_slag_brick, slag_brick
 recipe	thermoelectric/blue_ice	ADAPT	-	S	no blue ice in 1.7.10; register 200K if a mod provides it
-recipe	thermoelectric/ice	PARTIAL	common/IEContent.java	S	blockIce 273K vs canon 260K
+recipe	thermoelectric/ice	PRESENT	common/IEContent.java	S	blockIce 260K
 recipe	thermoelectric/magma	ADAPT	-	S	no magma block in 1.7.10; register 1300K if a mod provides it
-recipe	thermoelectric/packed_ice	PARTIAL	common/IEContent.java	S	blockPackedIce 200K vs canon 240K
-recipe	thermoelectric/snow	MISSING	-	S	snow block/layer 273K, only the entry is absent
+recipe	thermoelectric/packed_ice	PRESENT	common/IEContent.java	S	blockPackedIce 240K
+recipe	thermoelectric/snow	PRESENT	-	S	snow block and layers 273K
 recipe	thermoelectric/uranium	PRESENT	common/IEContent.java	S	blockUranium 2000K
 recipe	windmill/ocean	MISSING	-	S	no biome modifier in TileEntityWindmill; ocean biomes x1.15 (BiomeDictionary OCEAN)
 worldgen	configured_feature/mineral_veins	PARTIAL	api/tool/ExcavatorHandler.java	L	ours one mix per chunk (12.5% of chunks, seed 940610, lazily rolled, 76800 yield); canon simplex noise > .9 per chunk, circular veins radius 12-43 at a block position, overlap-weighted, spoils, biome filter, 0-20% initial depletion, 38400 yield

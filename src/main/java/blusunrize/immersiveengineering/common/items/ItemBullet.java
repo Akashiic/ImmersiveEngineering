@@ -182,7 +182,7 @@ public class ItemBullet extends ItemIEBase implements IBullet
 	@Override
 	public ItemStack getCasing(ItemStack stack)
 	{
-		return new ItemStack(this, 1, stack.getItemDamage()==1||stack.getItemDamage()==4||stack.getItemDamage()==6?1:0);
+		return new ItemStack(this, 1, stack.getItemDamage()==1||stack.getItemDamage()==4||stack.getItemDamage()==5||stack.getItemDamage()==6||stack.getItemDamage()==8?1:0);
 	}
 	@Override
 	public boolean canSpawnBullet(ItemStack bulletStack)
@@ -223,9 +223,7 @@ public class ItemBullet extends ItemIEBase implements IBullet
 			break;
 		case 5://homing
 			EntityRevolvershotHoming bullet = new EntityRevolvershotHoming(player.worldObj, player, vec.xCoord*1.5,vec.yCoord*1.5,vec.zCoord*1.5, type, bulletStack);
-			bullet.motionX = vec.xCoord;
-			bullet.motionY = vec.yCoord;
-			bullet.motionZ = vec.zCoord;
+			bullet.setFlightDirection(vec);
 			bullet.bulletElectro = electro;
 			player.worldObj.spawnEntityInWorld(bullet);
 			break;
@@ -245,9 +243,7 @@ public class ItemBullet extends ItemIEBase implements IBullet
 	EntityRevolvershot doSpawnBullet(EntityPlayer player, Vec3 vecSpawn, Vec3 vecDir, int type, ItemStack stack, boolean electro)
 	{
 		EntityRevolvershot bullet = new EntityRevolvershot(player.worldObj, player, vecDir.xCoord*1.5,vecDir.yCoord*1.5,vecDir.zCoord*1.5, type, stack);
-		bullet.motionX = vecDir.xCoord;
-		bullet.motionY = vecDir.yCoord;
-		bullet.motionZ = vecDir.zCoord;
+		bullet.setFlightDirection(vecDir);
 		bullet.bulletElectro = electro;
 		player.worldObj.spawnEntityInWorld(bullet);
 		return bullet;

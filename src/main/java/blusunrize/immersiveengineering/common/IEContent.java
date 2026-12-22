@@ -247,7 +247,11 @@ public class IEContent
 		blockOres = (BlockIEBase) new BlockIESimple("ore",Material.rock,ItemBlockIEBase.class, "Copper","Aluminum","Lead","Silver","Nickel").setHardness(3f).setResistance(5f);
 		blockStorage = (BlockIEBase) new BlockStorage("Copper","Aluminum","Lead","Silver","Nickel","Constantan","Electrum","Steel", "CoilCopper","CoilElectrum","CoilHV").setHardness(4f).setResistance(5f);
 		blockStorageSlabs = (BlockIEBase) new BlockIESlabs("storageSlab","storage_",Material.iron,"Copper","Aluminum","Lead","Silver","Nickel","Constantan","Electrum","Steel").setHardness(4f).setResistance(5f);
+		for(int i=0; i<8; i++)
+			blockStorageSlabs.setMetaStrength(i, 5, 10);
 		blockStoneSlabs = (BlockIEBase) new BlockIESlabs("stoneSlab", "stoneDecoration_", Material.rock, "hempcrete", "concrete", "concreteTile").setHardness(4f).setResistance(5f);
+		for(int i=0; i<3; i++)
+			blockStoneSlabs.setMetaStrength(i, 2, 10);
 		blockMetalDevice = new BlockMetalDevices();
 		blockMetalDevice2 = new BlockMetalDevices2();
 		blockMetalDecoration = new BlockMetalDecoration();
@@ -336,28 +340,28 @@ public class IEContent
 		fluidCreosote = FluidRegistry.getFluid("creosote");
 		if(fluidCreosote==null)
 		{
-			fluidCreosote = new Fluid("creosote").setDensity(800).setViscosity(3000);
+			fluidCreosote = new Fluid("creosote").setDensity(1230).setViscosity(2000);
 			FluidRegistry.registerFluid(fluidCreosote);
 			IECreosote=true;
 		}
 		fluidPlantoil = FluidRegistry.getFluid("plantoil");
 		if(fluidPlantoil==null)
 		{
-			fluidPlantoil = new Fluid("plantoil").setDensity(925).setViscosity(2000);
+			fluidPlantoil = new Fluid("plantoil").setDensity(920).setViscosity(1000);
 			FluidRegistry.registerFluid(fluidPlantoil);
 			IEPlantoil=true;
 		}
 		fluidEthanol = FluidRegistry.getFluid("ethanol");
 		if(fluidEthanol==null)
 		{
-			fluidEthanol = new Fluid("ethanol").setDensity(789).setViscosity(1000);
+			fluidEthanol = new Fluid("ethanol").setDensity(790).setViscosity(1000);
 			FluidRegistry.registerFluid(fluidEthanol);
 			IEEthanol=true;
 		}
 		fluidBiodiesel = FluidRegistry.getFluid("biodiesel");
 		if(fluidBiodiesel==null)
 		{
-			fluidBiodiesel = new Fluid("biodiesel").setDensity(789).setViscosity(1000);
+			fluidBiodiesel = new Fluid("biodiesel").setDensity(880).setViscosity(1000);
 			FluidRegistry.registerFluid(fluidBiodiesel);
 			IEBiodiesel=true;
 		}
@@ -606,10 +610,10 @@ public class IEContent
 		ChemthrowerHandler.registerEffect("rocket_fuel", new ChemthrowerEffect_Potion(null,0, IEPotions.flammable,60,2));
 		ChemthrowerHandler.registerFlammable("rocket_fuel");
 
-		RailgunHandler.registerProjectileProperties(new ComparableItemStack("stickIron"), 7, 1.25).setColourMap(new int[][]{{0xd8d8d8,0xd8d8d8,0xd8d8d8,0xa8a8a8,0x686868,0x686868}});
-		RailgunHandler.registerProjectileProperties(new ComparableItemStack("stickSteel"), 9, 1.25).setColourMap(new int[][]{{0xb4b4b4,0xb4b4b4,0xb4b4b4,0x7a7a7a,0x555555,0x555555}});
-		RailgunHandler.registerProjectileProperties(new ComparableItemStack("stickAluminum"), 6, 1.0625).setColourMap(new int[][]{{0xd9ecea,0xd9ecea,0xd9ecea,0xaebebc,0x9aa7a6,0x9aa7a6}});
-		RailgunHandler.registerProjectileProperties(new ComparableItemStack(new ItemStack(itemGraphiteElectrode)), 12, .9).setColourMap(new int[][]{{0x242424,0x242424,0x242424,0x171717,0x171717,0x0a0a0a}});
+		RailgunHandler.registerProjectileProperties(new ComparableItemStack("stickIron"), 16, 1.25).setColourMap(new int[][]{{0xd8d8d8,0xd8d8d8,0xd8d8d8,0xa8a8a8,0x686868,0x686868}});
+		RailgunHandler.registerProjectileProperties(new ComparableItemStack("stickSteel"), 24, 1.25).setColourMap(new int[][]{{0xb4b4b4,0xb4b4b4,0xb4b4b4,0x7a7a7a,0x555555,0x555555}});
+		RailgunHandler.registerProjectileProperties(new ComparableItemStack("stickAluminum"), 10, 1.05).setColourMap(new int[][]{{0xd9ecea,0xd9ecea,0xd9ecea,0xaebebc,0x9aa7a6,0x9aa7a6}});
+		RailgunHandler.registerProjectileProperties(new ComparableItemStack(new ItemStack(itemGraphiteElectrode)), 30, .9).setColourMap(new int[][]{{0x242424,0x242424,0x242424,0x171717,0x171717,0x0a0a0a}});
 
 		ExternalHeaterHandler.defaultFurnaceEnergyCost = Config.getInt("heater_consumption");
 		ExternalHeaterHandler.defaultFurnaceSpeedupCost= Config.getInt("heater_speedupConsumption");
@@ -629,8 +633,11 @@ public class IEContent
 
 		DieselHandler.addRefineryRecipe(new FluidStack(fluidPlantoil,8), new FluidStack(fluidEthanol,8), new FluidStack(fluidBiodiesel,16));
 
-		ThermoelectricHandler.registerSourceInKelvin("blockIce", 273);
-		ThermoelectricHandler.registerSourceInKelvin("blockPackedIce", 200);
+		ThermoelectricHandler.registerSourceInKelvin("blockIce", 260);
+		ThermoelectricHandler.registerSourceInKelvin("blockPackedIce", 240);
+		ThermoelectricHandler.registerSourceInKelvin("minecraft:snow::0", 273);
+		for(int i=0; i<8; i++)
+			ThermoelectricHandler.registerSourceInKelvin("minecraft:snow_layer::"+i, 273);
 		ThermoelectricHandler.registerSourceInKelvin("blockPlutonium", 4000);
 		ThermoelectricHandler.registerSourceInKelvin("blockBlutonium", 4000);
 		ThermoelectricHandler.registerSourceInKelvin("blockUranium", 2000);

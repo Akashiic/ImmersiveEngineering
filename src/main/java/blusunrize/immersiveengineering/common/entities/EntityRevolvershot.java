@@ -37,6 +37,9 @@ public class EntityRevolvershot extends Entity
 	private int field_145794_g = -1;
 	private Block field_145796_h;
 	private boolean inGround;
+	private static final double SPEED = 3;
+	private static final double INACCURACY = 0.0172275;
+
 	public EntityLivingBase shootingEntity;
 	private int ticksAlive;
 	private int ticksInAir;
@@ -72,6 +75,17 @@ public class EntityRevolvershot extends Entity
 		this.bulletType = type;
 	}
 	protected void entityInit() {}
+
+	/**
+	 * Sends the bullet off at 3 blocks per tick with a slight inaccuracy
+	 */
+	public void setFlightDirection(Vec3 direction)
+	{
+		Vec3 dir = direction.normalize();
+		this.motionX = (dir.xCoord+(rand.nextDouble()-rand.nextDouble())*INACCURACY)*SPEED;
+		this.motionY = (dir.yCoord+(rand.nextDouble()-rand.nextDouble())*INACCURACY)*SPEED;
+		this.motionZ = (dir.zCoord+(rand.nextDouble()-rand.nextDouble())*INACCURACY)*SPEED;
+	}
 
 	public void setTickLimit(int limit)
 	{
@@ -196,6 +210,12 @@ public class EntityRevolvershot extends Entity
 
 			if(ticksExisted%4==0)
 				this.worldObj.spawnParticle("smoke", this.posX, this.posY, this.posZ, 0.0D, 0.0D, 0.0D);
+			if(bulletType==3)//HE rounds are heavy and slow down
+			{
+				this.motionX *= .9;
+				this.motionY = this.motionY*.9-.05;
+				this.motionZ *= .9;
+			}
 			this.setPosition(this.posX, this.posY, this.posZ);
 		}
 	}
@@ -214,6 +234,8 @@ public class EntityRevolvershot extends Entity
 					bulletType==5?"Homing" :bulletType==6?"Wolfpack":
 						bulletType==7?"Silver" :bulletType==8?"Potion": "";
 			double damage = Config.getDouble("BulletDamage-"+dmgKey);
+			if(bulletType==7 && mop.entityHit instanceof EntityLivingBase && ((EntityLivingBase)mop.entityHit).isEntityUndead())
+				damage *= 1.5;
 			if(headshot)
 			{
 				damage *= 1.5;

@@ -3,29 +3,29 @@ bullet	FlareBullet	MISSING	-	S	coloured flare, sets fire 8 s, 400 ticks life, fa
 bullet	HomingBullet	PARTIAL	EntityRevolvershotHoming.java	S	canon skips allies; otherwise equal steering
 bullet	IEBullets	PARTIAL	ItemBullet.java, EntityRevolvershot.java	M	ours is a meta switch, canon a registry with IBullet; damage differences in item bullet_*
 bullet	PotionBullet	PARTIAL	EntityRevolvershot.java	S	same splash; lingering only with EtFuturum
-bullet	WolfpackBullet	PARTIAL	EntityRevolvershot.java	S	6 parts both; damage 6 vs 4; no wolf buff; casing ours 0, canon shell
-bullet	WolfpackPartBullet	PARTIAL	EntityWolfpackShot.java	S	damage ours 4, canon 8
+bullet	WolfpackBullet	PARTIAL	EntityRevolvershot.java	S	6 parts both; damage 4 equal; no wolf buff
+bullet	WolfpackPartBullet	PRESENT	EntityWolfpackShot.java	S	damage 8 equal
 damage	acid	PRESENT	IEDamageSources.causeAcidDamage	S	exists
 damage	crushed	PRESENT	IEDamageSources.causeCrusherDamage	S	same death message role
-damage	railgun	PARTIAL	IEDamageSources.causeRailgunDamage	S	bypasses armour both; missing setProjectile()
+damage	railgun	PRESENT	IEDamageSources.causeRailgunDamage	S	bypasses armour, projectile
 damage	railgun_turret	MISSING	-	S	own death message when the shooter is a turret
 damage	razor_shock	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
 damage	razor_wire	MISSING	-	S	with the razor wire block
-damage	revolver_armorpiercing	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_armorpiercing	PRESENT	IEDamageSources	S	same key, projectile
 damage	revolver_armorpiercing_turret	MISSING	-	S	own death message when the shooter is a turret
-damage	revolver_buckshot	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_buckshot	PRESENT	IEDamageSources	S	same key, projectile
 damage	revolver_buckshot_turret	MISSING	-	S	own death message when the shooter is a turret
-damage	revolver_casull	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_casull	PRESENT	IEDamageSources	S	same key, projectile
 damage	revolver_casull_turret	MISSING	-	S	own death message when the shooter is a turret
-damage	revolver_dragonsbreath	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_dragonsbreath	PRESENT	IEDamageSources	S	same key, projectile
 damage	revolver_dragonsbreath_turret	MISSING	-	S	own death message when the shooter is a turret
-damage	revolver_homing	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_homing	PRESENT	IEDamageSources	S	same key, projectile
 damage	revolver_homing_turret	MISSING	-	S	own death message when the shooter is a turret
-damage	revolver_potion	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_potion	PRESENT	IEDamageSources	S	same key, projectile
 damage	revolver_potion_turret	MISSING	-	S	own death message when the shooter is a turret
 damage	revolver_silver	PRESENT	IEDamageSources.causeSilverDamage	S	projectile flag set; the undead bonus is in item bullet_silver
 damage	revolver_silver_turret	MISSING	-	S	own death message when the shooter is a turret
-damage	revolver_wolfpack	PARTIAL	IEDamageSources	S	same key; missing setProjectile() (Projectile Protection)
+damage	revolver_wolfpack	PRESENT	IEDamageSources	S	same key, projectile
 damage	revolver_wolfpack_turret	MISSING	-	S	own death message when the shooter is a turret
 damage	sawblade	MISSING	-	S	projectile, bypasses armour
 damage	sawblade_turret	MISSING	-	S	own death message when the shooter is a turret
@@ -39,7 +39,7 @@ effect	flammable	PRESENT	IEPotions.flammable	S	colour 8f3f1f, fire damage x(1.5+
 effect	flashed	MISSING	-	S	speed -.15, white overlay; needs shield
 effect	incognito	MISSING	-	S	crouching still 60 t with a crate in the chest slot: visibility x0.125, then 0 and mobs cannot target (CrateItem.java); knockback resistance 1
 effect	slippery	PRESENT	IEPotions.slippery	S	push .005 and 1/300 item drop both (canon random hand)
-effect	sticky	PARTIAL	IEPotions.sticky	S	speed ours -.5, canon -.2; jump ours -.3, canon -.2 per level
+effect	sticky	PARTIAL	IEPotions.sticky	S	speed -.2 per level equal; jump ours -.3, canon -.2 per level
 effect	stunned	MISSING	-	S	marker effect: blocks enderman teleport (SpawnInterdictionHandler.java); given by tesla coil 128 t, powerpack tesla 60 t, end rod shot 200 t
 entity	bulwark	ADAPT	-	M	24 HP, armour 17, toughness 4 (no toughness in 1.7.10), speed .25, ignited ethanol chemthrower + shield; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
 entity	cart_metalbarrel	MISSING	-	S	EntityMinecart with FluidTank (block capacity), bucket interaction, renders the block; metal version accepts hot and gas fluids
@@ -51,8 +51,8 @@ entity	commando	ADAPT	-	M	24 HP, speed .35, revolver + shield, 4 rounds (8 buffe
 entity	explosive	MISSING	-	S	GunpowderBarrelEntity: EntityTNTPrimed clone, fuse 80, size 8 (barrel), flaming and drop mode flags
 entity	fluorescentTube	MISSING	-	S	placed tube, length 1.5, rotates, lit 35 ticks
 entity	fusilier	ADAPT	-	M	24 HP, speed .35, railgun + powerpack, steel rod shot at speed 3; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
-entity	railgun_shot	PARTIAL	EntityRailgunShot	M	speed 3 vs 20; damage iron 7/16, steel 9/24, aluminium 6/10, graphite 12/30 (ours/canon); 25% break on block; missing blaze rod, sawblade, ender pearl, end rod, netherite; trident and breeze rod NA
-entity	revolver_shot	PARTIAL	EntityRevolvershot	S	speed ours 1, canon 3 blocks/tick; no inaccuracy 1.0; both live 40 ticks (range 40 vs about 120)
+entity	railgun_shot	PARTIAL	EntityRailgunShot	M	speed 20 and rod damages equal; 25% break on block; missing blaze rod, sawblade, ender pearl, end rod, netherite; trident and breeze rod NA
+entity	revolver_shot	PARTIAL	EntityRevolvershot	S	speed 3, inaccuracy and 40 tick life equal
 entity	revolver_shot_flare	MISSING	-	S	extends the revolver shot; colour in data watcher
 entity	revolver_shot_homing	PARTIAL	EntityRevolvershotHoming	S	see bullet HomingBullet
 entity	revolver_shot_wolfpack	PARTIAL	EntityWolfpackShot	S	see bullet WolfpackPartBullet
@@ -79,17 +79,17 @@ item	bannerpattern_wirecutter	ADAPT	-	S	no banners in 1.7.10; only meaningful wi
 item	bannerpattern_wolf	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
 item	biodiesel_bucket	PRESENT	fluidContainers:7	S	1000 mB, stack 1, returns bucket
 item	blueprint	PARTIAL	blueprint	S	ours categories bullet, specialBullet, electrode; canon components, molds, bullet, specialBullet, automatons, bannerpatterns (electrode category gone). NBT key "blueprint" must keep reading old values
-item	bullet_armor_piercing	PARTIAL	bullet:3	S	damage 10/10, ignores armour in both; flight differs, see entity revolver_shot
+item	bullet_armor_piercing	PRESENT	bullet:3	S	damage 10/10, ignores armour in both
 item	bullet_buckshot	PARTIAL	bullet:4	S	10 pellets x 2 in both; canon has 15% chance to disable shields and 3 b/t spread
-item	bullet_casull	PARTIAL	bullet:2	S	damage 10/10; flight differs, see entity revolver_shot
-item	bullet_dragons_breath	PARTIAL	bullet:6	S	30 pellets, 10 ticks, 3 s fire in both; pellet damage ours 3, canon 1
+item	bullet_casull	PRESENT	bullet:2	S	damage 10/10
+item	bullet_dragons_breath	PRESENT	bullet:6	S	30 pellets, 10 ticks, 3 s fire in both; pellet damage 1 equal
 item	bullet_firework	MISSING	-	S	append bullet:12; firework NBT copied to the shot; texture bullet_firework.png already in our assets
 item	bullet_flare	MISSING	-	S	append bullet:11; coloured NBT, shell casing; see bullet FlareBullet
-item	bullet_he	PARTIAL	bullet:5	S	ours returns casing (meta 0), canon returns shell; canon round falls (gravity 0.05, decay 0.9)
+item	bullet_he	PARTIAL	bullet:5	S	casing and falling flight equal; thump sound missing
 item	bullet_homing	PARTIAL	bullet:7	S	damage 10/10; ours listed only with Botania, canon always; canon ignores allies
-item	bullet_potion	PARTIAL	bullet:10	S	damage 1/1 and same splash logic; lingering only through EtFuturum; flight differs
-item	bullet_silver	PARTIAL	bullet:9	S	damage 10/10; canon x1.5 against undead missing
-item	bullet_wolfpack	PARTIAL	bullet:8	S	ours 6 + 6x4, canon 4 + 6x8; casing ours 0, canon shell; canon buffs owner wolves within 32 (Speed, Strength II, 200 t); ours listed only with Botania
+item	bullet_potion	PARTIAL	bullet:10	S	damage 1/1 and same splash logic; lingering only through EtFuturum
+item	bullet_silver	PRESENT	bullet:9	S	damage 10/10; x1.5 against undead equal
+item	bullet_wolfpack	PARTIAL	bullet:8	S	4 + 6x8 and casing equal; canon buffs owner wolves within 32 (Speed, Strength II, 200 t); ours listed only with Botania
 item	bulwark_spawn_egg	MISSING	-	S	via EntityRegistry egg colours once the entity exists
 item	buzzsaw	MISSING	-	L	2000 mB, 5 slots (blade, 2 upgrades, 2 quiver), fells trees (3+ logs, max 256 logs/512 blocks, 5 per tick), shader slot; OBJ model + render as drill (BuzzsawItem)
 item	chemthrower	PARTIAL	chemthrower	M	2000 mB +2000, 10 mB/t both; scatter ours .15 gas/.05 liquid (focus -.025), canon .25/.15 (focus .025); canon adds shooter motion, recoil, multitank; ours 3 upgrade slots, canon 2
@@ -103,8 +103,8 @@ item	component_steel	PRESENT	material:12	S	plain ingredient, stack 64
 item	concrete_bucket	MISSING	-	S	fluid exists (IEContent.fluidConcrete), no bucket item registered; append from fluidContainers:9 (keep even=bottle, odd=bucket)
 item	creosote_bucket	PRESENT	fluidContainers:1	S	1000 mB, stack 1, returns bucket
 item	drill	PARTIAL	drill:0	M	2000 mB both; missing DRILL_LUBE and DRILL_FORTUNE, single-block mode toggle, melee fuel/head wear; ours upgrade slots differ and our extra block hardness limit is .8 not .4
-item	drillhead_iron	PARTIAL	drillhead:1	S	2x2, level 2, speed 9, damage 6 both; durability ours 4000, canon 6000
-item	drillhead_steel	PARTIAL	drillhead:0	S	3x3, level 3, speed 10, damage 7 both; durability ours 8000, canon 10000
+item	drillhead_iron	PRESENT	drillhead:1	S	2x2, level 2, speed 9, damage 6 both; durability 6000 equal
+item	drillhead_steel	PRESENT	drillhead:0	S	3x3, level 3, speed 10, damage 7 both; durability 10000 equal
 item	dust_aluminum	PRESENT	metal:11	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	dust_coke	PRESENT	metal:17	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	dust_constantan	PRESENT	metal:15	S	plain ingredient, stack 64, ore dictionary name; meta fixed
@@ -201,7 +201,7 @@ item	plate_steel	PRESENT	metal:38	S	plain ingredient, stack 64, ore dictionary n
 item	plate_uranium	MISSING	-	S	uranium metal set (EnumMetals.URANIUM); append metas after metal:38, ore dict *Uranium
 item	potion_bucket	MISSING	-	S	1000 mB of potion fluid with potion in NBT (PotionBucketItem); needs potion fluid
 item	powerpack	MISSING	-	L	chest slot, 4 slots (capacitor block sets capacity, banner/shader, 2 upgrades), 256 FE/t to held and worn items (PowerpackItem); attachable to chestplates
-item	railgun	PARTIAL	railgun	M	800 FE/shot and charge time equal; ours shot speed 3 with spread, canon 20 with none; capacitors add 4000 FE in ours, canon stays at 8000; no ammo selection
+item	railgun	PARTIAL	railgun	M	800 FE/shot and charge time equal; shot speed 20 equal; capacitors add 4000 FE in ours, canon stays at 8000; no ammo selection
 item	raw_aluminum	MISSING	-	S	raw ore drop; append metas to metal; ores must drop it (Fortune applies) instead of the block, decision belongs to the ore area
 item	raw_lead	MISSING	-	S	raw ore drop; append metas to metal; ores must drop it (Fortune applies) instead of the block, decision belongs to the ore area
 item	raw_nickel	MISSING	-	S	raw ore drop; append metas to metal; ores must drop it (Fortune applies) instead of the block, decision belongs to the ore area

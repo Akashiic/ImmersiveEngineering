@@ -13,7 +13,13 @@ public class BlockStorage extends BlockIEBase
 	{
 		super("storage",Material.iron,2,ItemBlockIEBase.class, subNames);
 		for(int i=0; i<subNames.length; i++)
+		{
 			this.setMetaLightOpacity(i, 255);
+			if(subNames[i].startsWith("Coil"))
+				this.setMetaStrength(i, 3, 15);
+			else
+				this.setMetaStrength(i, 5, 10);
+		}
 	}
 
 	@Override

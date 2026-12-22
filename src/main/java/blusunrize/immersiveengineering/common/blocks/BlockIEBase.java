@@ -38,6 +38,8 @@ public abstract class BlockIEBase extends BlockContainer
 	public boolean hasFlavour = false;
 	public boolean isFlammable = false;
 	public int[] lightOpacities;
+	private Float[] metaHardness;
+	private Float[] metaResistance;
 
 	protected BlockIEBase(String name, Material mat, int iconDimensions, Class<? extends ItemBlockIEBase> itemBlock, String... subNames)
 	{
@@ -72,6 +74,35 @@ public abstract class BlockIEBase extends BlockContainer
 		return this;
 	}
 	
+	/**
+	 * @param resistance the final explosion resistance, unlike the scaled value of setResistance
+	 */
+	public BlockIEBase setMetaStrength(int meta, float hardness, float resistance)
+	{
+		if(this.metaHardness==null)
+		{
+			this.metaHardness = new Float[16];
+			this.metaResistance = new Float[16];
+		}
+		this.metaHardness[meta] = hardness;
+		this.metaResistance[meta] = resistance;
+		return this;
+	}
+
+	@Override
+	public float getBlockHardness(World world, int x, int y, int z)
+	{
+		Float f = metaHardness==null?null: metaHardness[world.getBlockMetadata(x, y, z)];
+		return f!=null?f: super.getBlockHardness(world, x, y, z);
+	}
+
+	@Override
+	public float getExplosionResistance(Entity entity, World world, int x, int y, int z, double explosionX, double explosionY, double explosionZ)
+	{
+		Float f = metaResistance==null?null: metaResistance[world.getBlockMetadata(x, y, z)];
+		return f!=null?f: super.getExplosionResistance(entity, world, x, y, z, explosionX, explosionY, explosionZ);
+	}
+
 	void adjustSound()
 	{
 		if(this.blockMaterial==Material.anvil)

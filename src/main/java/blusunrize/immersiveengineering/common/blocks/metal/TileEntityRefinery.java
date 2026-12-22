@@ -30,10 +30,10 @@ import net.minecraftforge.oredict.OreDictionary;
 public class TileEntityRefinery extends TileEntityMultiblockPart implements IFluidHandler, IEnergyReceiver, ISidedInventory
 {
 	public int facing = 2;
-	public FluidTank tank0 = new FluidTank(12000);
-	public FluidTank tank1 = new FluidTank(12000);
-	public FluidTank tank2 = new FluidTank(12000);
-	public EnergyStorage energyStorage = new EnergyStorage(32000,Math.max(256, Config.getInt("refinery_consumption")));
+	public FluidTank tank0 = new FluidTank(24000);
+	public FluidTank tank1 = new FluidTank(24000);
+	public FluidTank tank2 = new FluidTank(24000);
+	public EnergyStorage energyStorage = new EnergyStorage(16000,Math.max(256, Config.getInt("refinery_consumption")));
 	public ItemStack[] inventory = new ItemStack[6];
 	public boolean computerControlled;
 	public boolean computerOn;

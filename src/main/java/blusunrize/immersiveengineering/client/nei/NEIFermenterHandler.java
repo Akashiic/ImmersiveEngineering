@@ -215,7 +215,7 @@ public class NEIFermenterHandler extends TemplateRecipeHandler
 
 			if(r.fluid!=null)
 			{
-				int max = 12000/r.fluid.amount;
+				int max = 24000/r.fluid.amount;
 				h = (int)Math.max(1,47*( ((this.cycleticks/2)%max)/(float)max ));
 				ClientUtils.drawRepeatedFluidIcon(r.fluid.getFluid(), 106,13+47-h, 16, h);
 				ClientUtils.bindTexture(getGuiTexture());

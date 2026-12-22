@@ -27,7 +27,7 @@ import net.minecraftforge.fluids.IFluidHandler;
 public class TileEntityDieselGenerator extends TileEntityMultiblockPart implements IFluidHandler, ISoundTile, IEnergyConnection
 {
 	public int facing = 2;
-	public FluidTank tank = new FluidTank(8000);
+	public FluidTank tank = new FluidTank(24000);
 	public boolean active = false;
 
 	public float fanRotationStep=0;

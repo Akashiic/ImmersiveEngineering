@@ -20,6 +20,13 @@ public class BlockStoneDecoration extends BlockIEBase
 		this.setResistance(20.0F);
 		for(int i=0; i<this.subNames.length; i++)
 			this.setMetaLightOpacity(i, 255);
+		this.setMetaStrength(0, 2, 10);
+		this.setMetaStrength(1, 2, 8);
+		this.setMetaStrength(2, 2, 8);
+		this.setMetaStrength(3, 5, 6);
+		this.setMetaStrength(4, 2, 10);
+		this.setMetaStrength(5, 2, 10);
+		this.setMetaStrength(6, 2.5f, 12);
 	}
 
 	@Override

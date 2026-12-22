@@ -20,6 +20,7 @@ public class BlockStoneDecoration2 extends BlockIEBase
 		setHardness(2.0F);
 		setResistance(20.0F);
 		setMetaLightOpacity(META_alloyBrick, 255);
+		setMetaStrength(META_alloyBrick, 2, 8);
 	}
 
 	@Override

@@ -55,7 +55,7 @@ public class TileEntityFluidPump extends TileEntityIEBase implements IFluidHandl
 					TileEntity tile = worldObj.getTileEntity(xCoord+fd.offsetX,yCoord+fd.offsetY,zCoord+fd.offsetZ);
 					if(tile instanceof IFluidHandler)
 					{
-						FluidStack drain = ((IFluidHandler)tile).drain(fd.getOpposite(), 500, false);
+						FluidStack drain = ((IFluidHandler)tile).drain(fd.getOpposite(), energyStorage.getEnergyStored()>=Config.getInt("pump_consumption_accelerate")?1000: 50, false);
 						if(drain==null || drain.amount<=0)
 							continue;
 						if(((IFluidHandler)tile).canDrain(fd.getOpposite(), drain.getFluid()))

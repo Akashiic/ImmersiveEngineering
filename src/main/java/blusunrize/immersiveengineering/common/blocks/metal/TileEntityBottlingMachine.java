@@ -34,7 +34,7 @@ public class TileEntityBottlingMachine extends TileEntityMultiblockPart implemen
 	public EnergyStorage energyStorage = new EnergyStorage(16000);
 	public ItemStack[] inventory = new ItemStack[5];
 	public int[] process = new int[5];
-	public FluidTank tank = new FluidTank(32000);
+	public FluidTank tank = new FluidTank(8000);
 	public ItemStack[] predictedOutput = new ItemStack[5];
 	public boolean computerControlled = false;
 	public boolean computerOn = false;

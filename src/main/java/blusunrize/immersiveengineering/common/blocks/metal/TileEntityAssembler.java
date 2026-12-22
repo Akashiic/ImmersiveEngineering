@@ -38,7 +38,7 @@ import net.minecraftforge.oredict.ShapelessOreRecipe;
 public class TileEntityAssembler extends TileEntityMultiblockPart implements ISidedInventory, IEnergyReceiver, IFluidHandler
 {
 	public int facing = 2;
-	public EnergyStorage energyStorage = new EnergyStorage(16000);
+	public EnergyStorage energyStorage = new EnergyStorage(32000);
 	public ItemStack[] inventory = new ItemStack[18+3];
 	public CrafterPatternInventory[] patterns = {new CrafterPatternInventory(this),new CrafterPatternInventory(this),new CrafterPatternInventory(this)};
 	public FluidTank[] tanks = {new FluidTank(8000),new FluidTank(8000),new FluidTank(8000)};

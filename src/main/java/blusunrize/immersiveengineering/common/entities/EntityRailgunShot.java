@@ -33,6 +33,10 @@ public class EntityRailgunShot extends EntityIEProjectile
 	{
 		super(world, living, ax, ay, az);
 		this.setSize(.5f, .5f);
+		//the parent constructor slows every projectile to 3 blocks per tick and adds spread
+		this.motionX = ax;
+		this.motionY = ay;
+		this.motionZ = az;
 		this.ammo = ammo;
 		this.setAmmoSynced();
 	}

@@ -17,15 +17,26 @@ import cofh.api.energy.IEnergyReceiver;
 
 public class TileEntityChargingStation extends TileEntityIEBase implements IEnergyReceiver, IInventory
 {
-	public EnergyStorage energyStorage = new EnergyStorage(32000,Math.max(1024, Config.getInt("charger_consumption")));
+	public EnergyStorage energyStorage = new EnergyStorage(32000);
 	public int facing = 2;
 	public ItemStack inventory;
 	private boolean charging = false;
 	public int comparatorOutput=0;
 
+	/** Offered energy, averaged so that half of it is from the last tick */
+	private int averageInsertion;
+	private int tickInsertion;
+
+	private int getChargeRate()
+	{
+		return Math.max(averageInsertion, Config.getInt("charger_consumption"));
+	}
+
 	@Override
 	public void updateEntity()
 	{
+		averageInsertion = (int)Math.round(averageInsertion*.5+tickInsertion*.5);
+		tickInsertion = 0;
 		if(inventory!=null && (inventory.getItem() instanceof IEnergyContainerItem || (Lib.IC2 && IC2Helper.isElectricItem(inventory))))
 		{
 			if(worldObj.isRemote&&charging)
@@ -74,7 +85,7 @@ public class TileEntityChargingStation extends TileEntityIEBase implements IEner
 					if(max>0 && space>0)
 					{
 						int energyDec = (10*container.getEnergyStored(inventory))/max;
-						int insert = Math.min(space, Config.getInt("charger_consumption"));
+						int insert = Math.min(space, getChargeRate());
 						int accepted = Math.min(container.receiveEnergy(inventory, insert, true), this.energyStorage.extractEnergy(insert, true));
 						if((accepted=this.energyStorage.extractEnergy(accepted, false))>0)
 							container.receiveEnergy(inventory, accepted, false);
@@ -90,7 +101,7 @@ public class TileEntityChargingStation extends TileEntityIEBase implements IEner
 					if(max>0 && space>0)
 					{
 						int energyDec = (int) ((10*IC2Helper.getCurrentItemCharge(inventory))/max);
-						double insert = Math.min(space, ModCompatability.convertRFtoEU(Config.getInt("charger_consumption"),5));
+						double insert = Math.min(space, ModCompatability.convertRFtoEU(getChargeRate(),5));
 						double accepted = IC2Helper.chargeItem(inventory, insert, true);
 						int rfAccepted = this.energyStorage.extractEnergy(ModCompatability.convertEUtoRF(accepted), false);
 						if(rfAccepted>0)
@@ -166,6 +177,8 @@ public class TileEntityChargingStation extends TileEntityIEBase implements IEner
 	@Override
 	public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate)
 	{
+		if(!simulate)
+			tickInsertion = (int)Math.min(Integer.MAX_VALUE, (long)tickInsertion+maxReceive);
 		return energyStorage.receiveEnergy(maxReceive, simulate);
 	}
 

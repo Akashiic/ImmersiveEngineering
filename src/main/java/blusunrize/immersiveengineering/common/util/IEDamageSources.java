@@ -36,27 +36,27 @@ public class IEDamageSources
 
 	public static DamageSource causeCasullDamage(EntityRevolvershot shot, Entity shooter)
 	{
-		return new IEDamageSource_Indirect(Lib.DMG_RevolverCasull, shot, shooter);
+		return new IEDamageSource_Indirect(Lib.DMG_RevolverCasull, shot, shooter).setProjectile();
 	}
 	public static DamageSource causePiercingDamage(EntityRevolvershot shot, Entity shooter)
 	{
-		return new IEDamageSource_Indirect(Lib.DMG_RevolverAP, shot, shooter).setDamageBypassesArmor();
+		return new IEDamageSource_Indirect(Lib.DMG_RevolverAP, shot, shooter).setProjectile().setDamageBypassesArmor();
 	}
 	public static DamageSource causeBuckshotDamage(EntityRevolvershot shot, Entity shooter)
 	{
-		return new IEDamageSource_Indirect(Lib.DMG_RevolverBuck, shot, shooter);
+		return new IEDamageSource_Indirect(Lib.DMG_RevolverBuck, shot, shooter).setProjectile();
 	}
 	public static DamageSource causeDragonsbreathDamage(EntityRevolvershot shot, Entity shooter)
 	{
-		return new IEDamageSource_Indirect(Lib.DMG_RevolverDragon, shot, shooter).setFireDamage();
+		return new IEDamageSource_Indirect(Lib.DMG_RevolverDragon, shot, shooter).setProjectile().setFireDamage();
 	}
 	public static DamageSource causeHomingDamage(EntityRevolvershot shot, Entity shooter)
 	{
-		return new IEDamageSource_Indirect(Lib.DMG_RevolverHoming, shot, shooter);
+		return new IEDamageSource_Indirect(Lib.DMG_RevolverHoming, shot, shooter).setProjectile();
 	}
 	public static DamageSource causeWolfpackDamage(EntityRevolvershot shot, Entity shooter)
 	{
-		return new IEDamageSource_Indirect(Lib.DMG_RevolverWolfpack, shot, shooter);
+		return new IEDamageSource_Indirect(Lib.DMG_RevolverWolfpack, shot, shooter).setProjectile();
 	}
 	public static DamageSource causeSilverDamage(EntityRevolvershot shot, Entity shooter)
 	{
@@ -67,7 +67,7 @@ public class IEDamageSources
 	}
 	public static DamageSource causePotionDamage(EntityRevolvershot shot, EntityLivingBase shooter)
 	{
-		return new IEDamageSource_Indirect(Lib.DMG_RevolverPotion, shot, shooter);
+		return new IEDamageSource_Indirect(Lib.DMG_RevolverPotion, shot, shooter).setProjectile();
 	}
 
 	public static DamageSource causeAcidDamage()
@@ -82,6 +82,6 @@ public class IEDamageSources
 	
 	public static DamageSource causeRailgunDamage(EntityRailgunShot shot, Entity shooter)
 	{
-		return new IEDamageSource_Indirect(Lib.DMG_Railgun, shot, shooter).setDamageBypassesArmor();
+		return new IEDamageSource_Indirect(Lib.DMG_Railgun, shot, shooter).setProjectile().setDamageBypassesArmor();
 	}
 }

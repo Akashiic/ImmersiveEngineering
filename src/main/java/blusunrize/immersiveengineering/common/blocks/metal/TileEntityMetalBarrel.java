@@ -6,6 +6,14 @@ import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenBarr
 public class TileEntityMetalBarrel extends TileEntityWoodenBarrel
 {
 	@Override
+	public void updateEntity()
+	{
+		if(worldObj.isBlockIndirectlyGettingPowered(xCoord,yCoord,zCoord))
+			return;
+		super.updateEntity();
+	}
+
+	@Override
 	public boolean isFluidValid(FluidStack fluid)
 	{
 		return fluid!=null && fluid.getFluid()!=null;

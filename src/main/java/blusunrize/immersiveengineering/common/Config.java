@@ -59,6 +59,17 @@ public class Config
 				config.getCategory("tools").remove("BulletDamage-Silver");
 				config.getCategory("tools").remove("BulletDamage-Potion");
 			}
+			if(lastVersion<.73)
+			{
+				IELogger.info("Values that now follow modern Immersive Engineering will be reset to the default.");
+				config.getCategory("general").remove("Cable loss");
+				config.getCategory("machines").remove("Core Sample Drill: Evaluation Time");
+				config.getCategory("machines").remove("Excavator: Mineral Depletion");
+				config.getCategory("machines").remove("ChargingStation: Charge");
+				config.getCategory("tools").remove("BulletDamage-Dragon");
+				config.getCategory("tools").remove("BulletDamage-Wolfpack");
+				config.getCategory("tools").remove("BulletDamage-WolfpackPart");
+			}
 			config.getCategory("general").remove("Show Update News");
 		}
 
@@ -74,9 +85,9 @@ public class Config
 			cableProperty.set(new int[]{2048,8192,32768,0,0});
 		setIntArray("cableTransferRate", cableProperty.getIntList());
 
-		cableProperty = config.get("general", "Cable loss", new double[]{.05,.025,.025,1,1}, "The percentage of power lost every 16 blocks of distance for the cable tiers (copper, electrum, HV, Structural Rope & Cable(no transfer) )");
+		cableProperty = config.get("general", "Cable loss", new double[]{.0125,.003,.0008,1,1}, "The share of received power lost over the full length of a wire, compounding along the path, for the cable tiers (copper, electrum, HV, Structural Rope & Cable(no transfer) )");
 		if(cableProperty.getDoubleList().length<5)
-			cableProperty.set(new double[]{.05,.025,.025,1,1});
+			cableProperty.set(new double[]{.0125,.003,.0008,1,1});
 		setDoubleArray("cableLossRatio", cableProperty.getDoubleList());
 
 		cableProperty = config.get("general", "Cable colouration", new int[]{0xd4804a,0xedad62,0x6f6f6f, 0x967e6d,0x6f6f6f}, "");
@@ -149,10 +160,10 @@ public class Config
 		setDouble("excavator_speed", config.get("machines", "Excavator: Speed", 1d, "The speed of the Excavator. Basically translates to how many degrees per tick it will turn.").getDouble());
 		setDouble("excavator_chance", config.get("machines", "Excavator: Chance", .05d, "The chance that the Excavator will not dig up an ore with the currently downward-facing bucket.").getDouble());
 		setBoolean("excavator_particles", config.get("machines", "Excavator: Particles", true, "Set this to false to disable the ridiculous amounts of particles the Excavator spawns").getBoolean());
-		setInt("excavator_depletion", config.get("machines", "Excavator: Mineral Depletion", 76800, "The maximum amount of yield one can get out of a chunk with the excavator. Set a number smaller than zero to make it infinite").getInt());
+		setInt("excavator_depletion", config.get("machines", "Excavator: Mineral Depletion", 38400, "The maximum amount of yield one can get out of a chunk with the excavator. Set a number smaller than zero to make it infinite").getInt());
 		setInt("excavator_depletion_days", getInt("excavator_depletion")*45/24000);
 
-		setInt("coredrill_time", config.get("machines", "Core Sample Drill: Evaluation Time", 600, "The length in ticks it takes for the Core Sample Drill to figure out which mineral is found in a chunk").getInt());
+		setInt("coredrill_time", config.get("machines", "Core Sample Drill: Evaluation Time", 200, "The length in ticks it takes for the Core Sample Drill to figure out which mineral is found in a chunk").getInt());
 		setInt("coredrill_consumption", config.get("machines", "Core Sample Drill: Consumption", 40, "The RF per tick consumed by the Core Sample Drill").getInt());
 
 		setInt("arcfurnace_electrodeDamage", config.get("machines", "Arc Furnace: Graphite Electrodes", 96000, "The maximum amount of damage Graphite Electrodes can take. While the furnace is working, electrodes sustain 1 damage per tick, so this is effectively the lifetime in ticks. The default value of 96000 makes them last for 8 consecutive ingame days").getInt());
@@ -168,7 +179,7 @@ public class Config
 		setBoolean("pump_placeCobble", config.get("machines", "Fluid Pump: Cobble", true, "If this is set to true (default) the pump will replace fluids it picks up with cobblestone in order to reduce lag caused by flowing fluids.").getBoolean());
 		setInt("assembler_consumption", config.get("machines", "Assembler: Consumed", 80, "The RF the Assembler will consume to craft an item from a recipe").getInt());
 		setInt("bottlingMachine_consumption", config.get("machines", "Bottling: Consumed", 8, "The RF the Bottling Machine will consume per tick, when filling items").getInt());
-		setInt("charger_consumption", config.get("machines", "ChargingStation: Charge", 4000, "The RF per tick the Charging Station can insert into an item").getInt());
+		setInt("charger_consumption", config.get("machines", "ChargingStation: Charge", 256, "The RF per tick the Charging Station can insert into an item. It goes faster while more than this is being supplied").getInt());
 		setInt("preheater_consumption", config.get("machines", "BlastFurnacePreheater: Charge", 32, "The RF per tick the Blast Furnace Preheater will consume to speed up the Blast Furnace").getInt());
 		setDouble("autoWorkbench_energyModifier", config.get("machines", "Auto Workbench: Energy Modifier", 1d, "Multiplier applied to the Automated Workbench's default 23040 RF energy cost per craft").getDouble());
 		setDouble("autoWorkbench_timeModifier", config.get("machines", "Auto Workbench: Time Modifier", 1d, "Multiplier applied to the Automated Workbench's default 180 tick process time per craft").getDouble());
@@ -193,10 +204,10 @@ public class Config
 		setDouble("BulletDamage-Casull", config.get("tools", "BulletDamage-Casull", 10d, "The amount of base damage a Casull Cartridge inflicts").getDouble());
 		setDouble("BulletDamage-AP", config.get("tools", "BulletDamage-AP", 10d, "The amount of base damage an ArmorPiercing Cartridge inflicts").getDouble());
 		setDouble("BulletDamage-Buck", config.get("tools", "BulletDamage-Buck", 2d, "The amount of base damage a single part of Buckshot inflicts").getDouble());
-		setDouble("BulletDamage-Dragon", config.get("tools", "BulletDamage-Dragon", 3d, "The amount of base damage a DragonsBreath Cartridge inflicts").getDouble());
+		setDouble("BulletDamage-Dragon", config.get("tools", "BulletDamage-Dragon", 1d, "The amount of base damage a DragonsBreath Cartridge inflicts").getDouble());
 		setDouble("BulletDamage-Homing", config.get("tools", "BulletDamage-Homing", 10d, "The amount of base damage a Homing Cartridge inflicts").getDouble());
-		setDouble("BulletDamage-Wolfpack", config.get("tools", "BulletDamage-Wolfpack", 6d, "The amount of base damage a Wolfpack Cartridge inflicts").getDouble());
-		setDouble("BulletDamage-WolfpackPart", config.get("tools", "BulletDamage-WolfpackPart", 4d, "The amount of damage the sub-projectiles of the Wolfpack Cartridge inflict").getDouble());
+		setDouble("BulletDamage-Wolfpack", config.get("tools", "BulletDamage-Wolfpack", 4d, "The amount of base damage a Wolfpack Cartridge inflicts").getDouble());
+		setDouble("BulletDamage-WolfpackPart", config.get("tools", "BulletDamage-WolfpackPart", 8d, "The amount of damage the sub-projectiles of the Wolfpack Cartridge inflict").getDouble());
 		setDouble("BulletDamage-Silver", config.get("tools", "BulletDamage-Silver", 10d, "The amount of damage a silver bullet inflicts").getDouble());
 		setDouble("BulletDamage-Potion", config.get("tools", "BulletDamage-Potion", 1d, "The amount of base damage a Phial Cartridge inflicts").getDouble());
 		

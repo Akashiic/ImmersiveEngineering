@@ -52,7 +52,7 @@ public class TileEntityWoodenBarrel extends TileEntityIEBase implements IFluidHa
 			if(tank.getFluidAmount()>0 && sideConfig[i]==1)
 			{
 				ForgeDirection f = ForgeDirection.getOrientation(i);
-				int out = Math.min(40,tank.getFluidAmount());
+				int out = Math.min(1000,tank.getFluidAmount());
 				TileEntity te = worldObj.getTileEntity(xCoord,yCoord+f.offsetY,zCoord);
 				if(te!=null && te instanceof IFluidHandler && ((IFluidHandler)te).canFill(f.getOpposite(), tank.getFluid().getFluid()))
 				{

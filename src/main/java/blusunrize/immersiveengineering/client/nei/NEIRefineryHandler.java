@@ -212,17 +212,17 @@ public class NEIRefineryHandler extends TemplateRecipeHandler
 		{
 			if(r.fluid0!=null)
 			{
-				int h = (int)Math.max(1,47*(r.fluid0.amount/(float)12000));
+				int h = (int)Math.max(1,47*(r.fluid0.amount/(float)24000));
 				ClientUtils.drawRepeatedFluidIcon(r.fluid0.getFluid(), 8,12+47-h, 16, h);
 			}
 			if(r.fluid1!=null)
 			{
-				int h = (int)Math.max(1,47*(r.fluid1.amount/(float)12000));
+				int h = (int)Math.max(1,47*(r.fluid1.amount/(float)24000));
 				ClientUtils.drawRepeatedFluidIcon(r.fluid1.getFluid(), 56,12+47-h, 16, h);
 			}
 			if(r.fluidOut!=null)
 			{
-				int h = (int)Math.max(1,47*(r.fluidOut.amount/(float)12000));
+				int h = (int)Math.max(1,47*(r.fluidOut.amount/(float)24000));
 				ClientUtils.drawRepeatedFluidIcon(r.fluidOut.getFluid(), 104,12+47-h, 16, h);
 			}
 		}

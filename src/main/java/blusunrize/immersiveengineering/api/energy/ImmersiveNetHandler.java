@@ -454,6 +454,14 @@ public class ImmersiveNetHandler
 			this.length=length;
 		}
 
+		/**
+		 * @return the share of the energy passing through this wire that is lost
+		 */
+		public double getBasicLossRate()
+		{
+			return Math.min(1, cableType.getLossRatio()*length/cableType.getMaxLength());
+		}
+
 		public boolean hasSameConnectors(Connection o) {
 			if(!(o instanceof Connection))
 				return false;
@@ -544,29 +552,23 @@ public class ImmersiveNetHandler
 			this.subConnections=subConnections;
 		}
 
+		/**
+		 * The loss no longer depends on the amount of energy, both parameters are ignored
+		 */
 		public float getPreciseLossRate(int energyInput, int connectorMaxInput)
 		{
-			float f = 0;
-			for(Connection c : subConnections)
-			{
-				float length = c.length/(float)c.cableType.getMaxLength();
-				float baseLoss = (float)c.cableType.getLossRatio();
-				float mod = ((connectorMaxInput-energyInput)/(float)connectorMaxInput)*.4f;
-				f += length*(baseLoss+baseLoss*mod);
-			}
-			return Math.min(f,1);
+			return getAverageLossRate();
 		}
 
+		/**
+		 * @return the share of energy lost over the whole path. Each segment takes its part of what the previous ones left over
+		 */
 		public float getAverageLossRate()
 		{
-			float f = 0;
+			double available = 1;
 			for(Connection c : subConnections)
-			{
-				float length = c.length/(float)c.cableType.getMaxLength();
-				float baseLoss = (float)c.cableType.getLossRatio();
-				f += length*baseLoss;
-			}
-			return Math.min(f,1);
+				available *= 1-c.getBasicLossRate();
+			return (float)(1-available);
 		}
 	}
 }
