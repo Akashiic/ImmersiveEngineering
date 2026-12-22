@@ -7,7 +7,6 @@ import java.util.Random;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDecoration;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityLantern;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
 import cpw.mods.fml.common.registry.VillagerRegistry.IVillageCreationHandler;
 import net.minecraft.entity.EntityHanging;
@@ -215,10 +214,7 @@ public class VillageEngineersHouse extends StructureVillagePieces.Village
 
 		if(box.isVecInside(i1, j1, k1))
 		{
-			world.setBlock(i1, j1, k1, IEContent.blockMetalDecoration,BlockMetalDecoration.META_lantern, 2);
-			TileEntity tile = world.getTileEntity(i1, j1, k1);
-			if(tile instanceof TileEntityLantern)
-				((TileEntityLantern)tile).facing = facing;
+			world.setBlock(i1, j1, k1, IEContent.blockLantern, facing, 2);
 			return true;
 		}
 		else

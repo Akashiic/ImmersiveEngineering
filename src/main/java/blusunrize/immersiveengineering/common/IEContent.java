@@ -27,6 +27,30 @@ import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
 import blusunrize.immersiveengineering.api.tool.BelljarHandler;
 import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockCatwalk;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockCatwalkStairs;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockGunpowderBarrel;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockIEDoor;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockIEFenceGate;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockIESign;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockIETrapdoor;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockLantern;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockMetalLadder;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockPlainShape;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockPost;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockPottedHemp;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockRazorWire;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockSawdust;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockStripCurtain;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockWallmount;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockWarningSign;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockWindow;
+import blusunrize.immersiveengineering.common.blocks.shaped.ItemIESign;
+import blusunrize.immersiveengineering.common.blocks.shaped.TileEntityIESign;
+import blusunrize.immersiveengineering.common.blocks.shaped.TileEntityRazorWire;
+import blusunrize.immersiveengineering.common.blocks.shaped.TileEntityShaped;
+import blusunrize.immersiveengineering.common.blocks.shaped.TileEntityStripCurtain;
+import blusunrize.immersiveengineering.common.entities.EntityGunpowderBarrel;
 import blusunrize.immersiveengineering.common.blocks.BlockFakeLight;
 import blusunrize.immersiveengineering.common.blocks.BlockFakeLight.TileEntityFakeLight;
 import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
@@ -80,7 +104,6 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPump;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFurnaceHeater;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityLantern;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityLightningRod;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalBarrel;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalPress;
@@ -96,7 +119,6 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityStructuralA
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityThermoelectricGen;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTransformer;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTransformerHV;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityWallmountMetal;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockAlloySmelter;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockArcFurnace;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockAssembler;
@@ -131,13 +153,11 @@ import blusunrize.immersiveengineering.common.blocks.stone.TileEntityCokeOven;
 import blusunrize.immersiveengineering.common.blocks.wooden.BlockWoodenDecoration;
 import blusunrize.immersiveengineering.common.blocks.wooden.BlockWoodenDevices;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
-import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWallmount;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWatermill;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWindmill;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWindmillAdvanced;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenBarrel;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
-import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenPost;
 import blusunrize.immersiveengineering.common.util.compat.EtFuturumHelper;
 import blusunrize.immersiveengineering.common.crafting.IEFuelHandler;
 import blusunrize.immersiveengineering.common.crafting.canon.CanonRecipes;
@@ -225,6 +245,54 @@ public class IEContent
 	public static BlockIEBase blockTreatedWoodSlabs;
 	public static BlockIEBase blockGlassSlabs;
 	public static Block blockWalls;
+
+	public static Block blockTreatedPost;
+	public static Block blockSteelPost;
+	public static Block blockAluminumPost;
+	public static Block blockTreatedWallmount;
+	public static Block blockSteelWallmount;
+	public static Block blockAluminumWallmount;
+	public static Block blockTreatedCatwalk;
+	public static Block blockSteelCatwalk;
+	public static Block blockAluminumCatwalk;
+	public static Block blockTreatedCatwalkStairs;
+	public static Block blockSteelCatwalkStairs;
+	public static Block blockAluminumCatwalkStairs;
+	public static Block blockTreatedWindow;
+	public static Block blockSteelWindow;
+	public static Block blockAluminumWindow;
+	public static Block blockReinforcedWindow;
+	public static Block blockTreatedFenceGate;
+	public static Block blockSteelFenceGate;
+	public static Block blockAluminumFenceGate;
+	public static Block blockTreatedDoor;
+	public static Block blockTreatedDoorFramed;
+	public static Block blockSteelDoor;
+	public static Block blockTreatedTrapdoor;
+	public static Block blockTreatedTrapdoorFramed;
+	public static Block blockSteelTrapdoor;
+	public static Block blockMetalLadder;
+	public static Block blockMetalLadderSteel;
+	public static Block blockMetalLadderAluminum;
+	public static Block blockLantern;
+	public static Block blockCagelamp;
+	public static Block blockWarningSign;
+	public static Block blockConcreteSprayed;
+	public static Block blockConcreteSheet;
+	public static Block blockConcreteQuarter;
+	public static Block blockConcreteThreeQuarter;
+	public static Block blockSawdust;
+	public static Block blockCushion;
+	public static Block blockStripCurtain;
+	public static Block blockGunpowderBarrel;
+	public static Block blockPottedHemp;
+	public static Block blockRazorWire;
+	public static Item itemTreatedSign;
+	public static Item itemSteelSign;
+	public static Item itemAluminumSign;
+	public static Item itemTreatedHangingSign;
+	public static Item itemSteelHangingSign;
+	public static Item itemAluminumHangingSign;
 	/** The stairs of stone bricks, by metadata of {@link #blockStoneBricks}, and those of hempcrete */
 	public static final Map<String, Block> blockStairs = new LinkedHashMap<String, Block>();
 	public static BlockIEBase blockMetalDevice;
@@ -318,6 +386,7 @@ public class IEContent
 		blockStoneDecoration2 = new BlockStoneDecoration2();
 		blockStoneDevice2 = new BlockStoneDevices2();
 		addDecoration();
+		addShapedBlocks();
 		blockConcreteStair = new BlockIEStairs("concreteStairs",blockStoneDecoration,4);
 		blockConcreteTileStair = new BlockIEStairs("concreteTileStairs",blockStoneDecoration,5);
 		blockCrop = new BlockIECrop("hemp", "0B","1B","2B","3B","4B","0T");
@@ -331,7 +400,7 @@ public class IEContent
 				"nuggetIron","nuggetCopper","nuggetAluminum","nuggetLead","nuggetSilver","nuggetNickel","nuggetConstantan","nuggetElectrum","nuggetSteel",
 				"plateIron","plateCopper","plateAluminum","plateLead","plateSilver","plateNickel","plateConstantan","plateElectrum","plateSteel",
 				"dustSteel","plateGold","ingotUranium","dustUranium","nuggetUranium","plateUranium",
-				"rawAluminum","rawLead","rawSilver","rawNickel","rawUranium","plateHOPGraphite");
+				"rawAluminum","rawLead","rawSilver","rawNickel","rawUranium","plateHOPGraphite","nuggetNetherite");
 
 		itemMaterial = new ItemIEBase("material", 64,
 				"treatedStick","waterwheelSegment","windmillBlade","hempFiber","fabric","windmillBladeAdvanced",
@@ -340,7 +409,7 @@ public class IEContent
 				"componentIron","componentSteel","slag", "stickIron","stickSteel","stickAluminum",
 				"dustSaltpeter","dustSulfur","dustWood","ersatzLeather","plateDuroplast",
 				"electronTube","circuitBoard","componentElectronic","componentElectronicAdv","lightBulb",
-				"wireCopper","wireElectrum","wireAluminum","wireSteel","wireLead");
+				"wireCopper","wireElectrum","wireAluminum","wireSteel","wireLead","stickNetherite");
 
 		itemSeeds = new ItemIESeed(blockCrop,"hemp");
 		MinecraftForge.addGrassSeed(new ItemStack(itemSeeds), 5);
@@ -418,6 +487,8 @@ public class IEContent
 		OreDictionary.registerOre("fenceAluminum", new ItemStack(blockMetalDecoration,1,BlockMetalDecoration.META_aluminiumFence));
 		OreDictionary.registerOre("itemSlag", new ItemStack(itemMaterial,1,13));
 		OreDictionary.registerOre("stickIron", new ItemStack(itemMaterial,1,14));
+		OreDictionary.registerOre("stickNetherite", new ItemStack(itemMaterial,1,32));
+		OreDictionary.registerOre("nuggetNetherite", new ItemStack(itemMetal,1,51));
 		OreDictionary.registerOre("stickSteel", new ItemStack(itemMaterial,1,15));
 		OreDictionary.registerOre("stickAluminum", new ItemStack(itemMaterial,1,16));
 		registerToOreDict("", itemMaterial, 17,18,19, 27,28,29,30,31);
@@ -456,6 +527,65 @@ public class IEContent
 	}
 
 	/** The canonical building blocks, which exist only as cubes, slabs, stairs and walls */
+	private static void addShapedBlocks()
+	{
+		SoundType stone = Block.soundTypeStone;
+		SoundType metal = Block.soundTypeMetal;
+		SoundType wood = Block.soundTypeWood;
+		blockTreatedPost = new BlockPost("treatedPost", "treated_post", Material.wood, wood, 2, 5);
+		blockTreatedWallmount = new BlockWallmount("treatedWallmount", "treated_wallmount", Material.wood, wood, 2, 5);
+		blockTreatedCatwalk = new BlockCatwalk("treatedCatwalk", "treated_catwalk", Material.wood, wood, 2, 5);
+		blockTreatedCatwalkStairs = new BlockCatwalkStairs("treatedCatwalkStairs", "treated_catwalk_stairs", Material.wood, wood, 2, 5);
+		blockTreatedWindow = new BlockWindow("treatedWindow", "treated_window", Material.wood, wood, 2, 5);
+		blockTreatedFenceGate = new BlockIEFenceGate("treatedFenceGate", "treated_fence_gate", Material.wood, wood, 2, 5);
+		blockSteelPost = new BlockPost("steelPost", "steel_post", Material.iron, metal, 3, 15);
+		blockSteelWallmount = new BlockWallmount("steelWallmount", "steel_wallmount", Material.iron, metal, 3, 15);
+		blockSteelCatwalk = new BlockCatwalk("steelCatwalk", "steel_catwalk", Material.iron, metal, 3, 15);
+		blockSteelCatwalkStairs = new BlockCatwalkStairs("steelCatwalkStairs", "steel_catwalk_stairs", Material.iron, metal, 3, 15);
+		blockSteelWindow = new BlockWindow("steelWindow", "steel_window", Material.iron, metal, 3, 15);
+		blockSteelFenceGate = new BlockIEFenceGate("steelFenceGate", "steel_fence_gate", Material.iron, metal, 3, 15);
+		blockAluminumPost = new BlockPost("aluminumPost", "alu_post", Material.iron, metal, 3, 15);
+		blockAluminumWallmount = new BlockWallmount("aluminumWallmount", "alu_wallmount", Material.iron, metal, 3, 15);
+		blockAluminumCatwalk = new BlockCatwalk("aluminumCatwalk", "alu_catwalk", Material.iron, metal, 3, 15);
+		blockAluminumCatwalkStairs = new BlockCatwalkStairs("aluminumCatwalkStairs", "alu_catwalk_stairs", Material.iron, metal, 3, 15);
+		blockAluminumWindow = new BlockWindow("aluminumWindow", "alu_window", Material.iron, metal, 3, 15);
+		blockAluminumFenceGate = new BlockIEFenceGate("aluminumFenceGate", "alu_fence_gate", Material.iron, metal, 3, 15);
+		blockReinforcedWindow = new BlockWindow("reinforcedWindow", "reinforced_window", Material.iron, metal, 20, 1200);
+		blockTreatedDoor = new BlockIEDoor("treatedDoor", "treated_door", "door_treated", Material.wood, wood, 2, 5);
+		blockTreatedDoorFramed = new BlockIEDoor("treatedDoorFramed", "treated_door_framed", "door_treated_framed", Material.wood, wood, 2, 5);
+		blockSteelDoor = new BlockIEDoor("steelDoor", "steel_door", "door_steel", Material.iron, metal, 3, 15);
+		blockTreatedTrapdoor = new BlockIETrapdoor("treatedTrapdoor", "treated_trapdoor", Material.wood, wood, 2, 5);
+		blockTreatedTrapdoorFramed = new BlockIETrapdoor("treatedTrapdoorFramed", "treated_trapdoor_framed", Material.wood, wood, 2, 5);
+		blockSteelTrapdoor = new BlockIETrapdoor("steelTrapdoor", "steel_trapdoor", Material.iron, metal, 3, 15);
+		blockMetalLadder = new BlockMetalLadder("metalLadder", "metal_ladder_none", false);
+		blockMetalLadderSteel = new BlockMetalLadder("metalLadderSteel", "metal_ladder_steel", true);
+		blockMetalLadderAluminum = new BlockMetalLadder("metalLadderAluminum", "metal_ladder_alu", true);
+		blockLantern = new BlockLantern("lantern", "lantern");
+		blockCagelamp = new BlockLantern.Cagelamp("cagelamp", "cagelamp");
+		blockWarningSign = new BlockWarningSign();
+		blockConcreteSprayed = new BlockPlainShape.SprayedConcrete();
+		blockConcreteSheet = new BlockPlainShape("concreteSheet", "concrete_sheet", Material.rock, stone, 2, 20, .0625);
+		blockConcreteQuarter = new BlockPlainShape("concreteQuarter", "concrete_quarter", Material.rock, stone, 2, 20, .25);
+		blockConcreteThreeQuarter = new BlockPlainShape("concreteThreeQuarter", "concrete_three_quarter", Material.rock, stone, 2, 20, .75);
+		blockSawdust = new BlockSawdust();
+		blockCushion = new BlockPlainShape.Cushion();
+		blockStripCurtain = new BlockStripCurtain();
+		blockGunpowderBarrel = new BlockGunpowderBarrel();
+		blockPottedHemp = new BlockPottedHemp();
+		blockRazorWire = new BlockRazorWire();
+		itemTreatedSign = addSign("treatedSign", "treated_wood", "sign_treated", false);
+		itemSteelSign = addSign("steelSign", "steel", "sign_steel", false);
+		itemAluminumSign = addSign("aluminumSign", "aluminum", "sign_aluminum", false);
+		itemTreatedHangingSign = addSign("treatedHangingSign", "treated_wood", "sign_treated_hanging", true);
+		itemSteelHangingSign = addSign("steelHangingSign", "steel", "sign_steel_hanging", true);
+		itemAluminumHangingSign = addSign("aluminumHangingSign", "aluminum", "sign_aluminum_hanging", true);
+	}
+	private static Item addSign(String name, String texture, String icon, boolean hanging)
+	{
+		boolean wood = texture.equals("treated_wood");
+		return new ItemIESign(name, new BlockIESign(name+"Standing", texture, hanging, false, wood), new BlockIESign(name+"Wall", texture, hanging, true, wood), icon);
+	}
+
 	private static void addDecoration()
 	{
 		SoundType stone = Block.soundTypeStone;
@@ -562,14 +692,12 @@ public class IEContent
 		/**TILEENTITIES*/
 		registerTile(TileEntityIESlab.class);
 
-		registerTile(TileEntityWoodenPost.class);
 		registerTile(TileEntityWatermill.class);
 		registerTile(TileEntityWindmill.class);
 		registerTile(TileEntityWindmillAdvanced.class);
 		registerTile(TileEntityWoodenCrate.class);
 		registerTile(TileEntityModWorkbench.class);
 		registerTile(TileEntityWoodenBarrel.class);
-		registerTile(TileEntityWallmount.class);
 
 		registerTile(TileEntityConnectorLV.class);
 		registerTile(TileEntityCapacitorLV.class);
@@ -604,9 +732,11 @@ public class IEContent
 		registerTile(TileEntityAutoWorkbench.class);
 
 		registerTile(TileEntityStructuralArm.class);
+		registerTile(TileEntityShaped.class);
+		registerTile(TileEntityStripCurtain.class);
+		registerTile(TileEntityRazorWire.class);
+		registerTile(TileEntityIESign.class);
 		registerTile(TileEntityConnectorStructural.class);
-		registerTile(TileEntityWallmountMetal.class);
-		registerTile(TileEntityLantern.class);
 
 		registerTile(TileEntityBreakerSwitch.class);
 		registerTile(TileEntitySkycrateDispenser.class);
@@ -635,6 +765,7 @@ public class IEContent
 		EntityRegistry.registerModEntity(EntityRevolvershot.class, "revolverShot", 0, ImmersiveEngineering.instance, 64, 1, true);
 		EntityRegistry.registerModEntity(EntitySkylineHook.class, "skylineHook", 1, ImmersiveEngineering.instance, 64, 1, true);
 		EntityRegistry.registerModEntity(EntitySkycrate.class, "skylineCrate", 2, ImmersiveEngineering.instance, 64, 1, true);
+		EntityRegistry.registerModEntity(EntityGunpowderBarrel.class, "gunpowderBarrel", 20, ImmersiveEngineering.instance, 64, 10, true);
 		EntityRegistry.registerModEntity(EntityRevolvershotHoming.class, "revolverShotHoming", 3, ImmersiveEngineering.instance, 64, 1, true);
 		EntityRegistry.registerModEntity(EntityWolfpackShot.class, "revolverShotWolfpack", 4, ImmersiveEngineering.instance, 64, 1, true);		
 		EntityRegistry.registerModEntity(EntityChemthrowerShot.class, "chemthrowerShot", 5, ImmersiveEngineering.instance, 64, 1, true);

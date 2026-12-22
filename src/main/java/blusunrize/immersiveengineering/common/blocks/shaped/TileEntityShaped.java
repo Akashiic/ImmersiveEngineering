@@ -68,7 +68,7 @@ public class TileEntityShaped extends TileEntityIEBase implements IBlockOverlayT
 	public String[] getOverlayText(EntityPlayer player, MovingObjectPosition mop, boolean hammer)
 	{
 		if(getBlockType() instanceof BlockLantern && Utils.isScrewdriver(player.getCurrentEquippedItem()))
-			return new String[]{StatCollector.translateToLocalFormatted(Lib.CHAT_INFO+"lightLevel", value)};
+			return new String[]{StatCollector.translateToLocalFormatted(Lib.CHAT_INFO+"light_level", value)};
 		return null;
 	}
 	@Override

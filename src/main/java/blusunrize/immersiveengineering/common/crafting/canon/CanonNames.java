@@ -32,6 +32,7 @@ public class CanonNames
 
 	private final Map<String, String> items = new HashMap<String, String>();
 	private final Map<String, List<String>> tags = new HashMap<String, List<String>>();
+	private final Map<String, String> standIns = new HashMap<String, String>();
 
 	public CanonNames(JsonObject names)
 	{
@@ -44,12 +45,21 @@ public class CanonNames
 				values.add(value.getAsString());
 			tags.put(e.getKey(), values);
 		}
+		for(Entry<String, JsonElement> e : names.getAsJsonObject("stand_ins").entrySet())
+			standIns.put(e.getKey(), e.getValue().getAsString());
 	}
 
 	/** @return one of the item, or null if this game does not have it */
 	public ItemStack item(String canonicalName)
 	{
 		String name = items.get(canonicalName);
+		return name==null?null: stack(name);
+	}
+
+	/** @return what an ingredient that this game does not have is replaced with, or null if there is nothing for it */
+	public ItemStack standIn(String canonicalName)
+	{
+		String name = standIns.get(canonicalName);
 		return name==null?null: stack(name);
 	}
 

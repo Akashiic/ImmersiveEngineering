@@ -171,7 +171,7 @@ recipe	blueprint/banner_windmill	ADAPT	-	S	needs bannerpattern item; 1.7.10 vani
 recipe	blueprint/banner_wirecutter	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|wirecutter] result=bannerpattern_wirecutter
 recipe	blueprint/banner_wolf	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|bullet_wolfpack] result=bannerpattern_wolf
 recipe	blueprint/bullet_armorpiercing	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	blueprint/bullet_armorpiercing_netherite	ADAPT	-	S	netherite not in 1.7.10; ours uses the legacy Tungsten/Cyanite variants instead
+recipe	blueprint/bullet_armorpiercing_netherite	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_buckshot	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_casull	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_dragonsbreath	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -199,29 +199,29 @@ recipe	blueprint/mold_rod	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/mold_unpacking	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/mold_wire	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/robot_wolf	MISSING	-	S	needs robot_wolf; canon inputs=[thermoelectric_generator|radiator|3x#ingots/uranium|2x#plates/steel|component_electronic_adv|2xcomponent_steel] result=robot_wolf
-recipe	blueprint/warning_sign_arrow_double_down	MISSING	-	S	needs warning_sign_arrow_double_down block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_arrow_double_left	MISSING	-	S	needs warning_sign_arrow_double_left block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_arrow_double_right	MISSING	-	S	needs warning_sign_arrow_double_right block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_arrow_double_up	MISSING	-	S	needs warning_sign_arrow_double_up block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_arrow_down	MISSING	-	S	needs warning_sign_arrow_down block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_arrow_left	MISSING	-	S	needs warning_sign_arrow_left block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_arrow_right	MISSING	-	S	needs warning_sign_arrow_right block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_arrow_up	MISSING	-	S	needs warning_sign_arrow_up block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_attention	MISSING	-	S	needs warning_sign_attention block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_cat	MISSING	-	S	needs warning_sign_cat block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_cold	MISSING	-	S	needs warning_sign_cold block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_creeper	MISSING	-	S	needs warning_sign_creeper block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_ear_defenders	MISSING	-	S	needs warning_sign_ear_defenders block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_electric	MISSING	-	S	needs warning_sign_electric block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_falling	MISSING	-	S	needs warning_sign_falling block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_fire	MISSING	-	S	needs warning_sign_fire block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_hot	MISSING	-	S	needs warning_sign_hot block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_magnet	MISSING	-	S	needs warning_sign_magnet block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_shrieker	MISSING	-	S	needs warning_sign_shrieker block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_sound	MISSING	-	S	needs warning_sign_sound block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_turret	MISSING	-	S	needs warning_sign_turret block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_villager	MISSING	-	S	needs warning_sign_villager block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	blueprint/warning_sign_warden	MISSING	-	S	needs warning_sign_warden block and blueprint category warning_sign; any plate + yellow dye -> 1
+recipe	blueprint/warning_sign_arrow_double_down	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_double_left	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_double_right	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_double_up	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_down	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_left	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_right	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_up	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_attention	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_cat	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_cold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_creeper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_ear_defenders	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_electric	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_falling	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_fire	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_hot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_magnet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_shrieker	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_sound	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_turret	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_villager	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_warden	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/black_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/blue_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/brown_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -299,8 +299,8 @@ recipe	crafting/alloybrick_to_slab	PRESENT	canon/recipes	S	loaded from the canon
 recipe	crafting/alu_catwalk	MISSING	-	S	needs alu_catwalk; canon rrr/r r/sss r=#rods/aluminum s=#scaffolding_slabs/aluminum -> 6xalu_catwalk
 recipe	crafting/alu_catwalk_stairs	MISSING	-	S	needs alu_catwalk_stairs; canon s  /rs / rs r=#rods/aluminum s=#scaffolding_slabs/aluminum -> 4xalu_catwalk_stairs
 recipe	crafting/alu_fence	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/alu_fence_gate	MISSING	-	S	needs alu_fence_gate; canon sis/sis i=#ingots/aluminum s=#rods/aluminum -> alu_fence_gate
-recipe	crafting/alu_post	MISSING	-	S	needs alu post block (ours has only the wooden post); canon f/f/s f=alu_fence s=stone_bricks -> alu_post
+recipe	crafting/alu_fence_gate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_post	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_scaffolding_grate_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_scaffolding_grate_top_from_standard	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_scaffolding_grate_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -312,10 +312,10 @@ recipe	crafting/alu_scaffolding_wooden_top_from_grate_top	PRESENT	canon/recipes	
 recipe	crafting/alu_scaffolding_wooden_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_scaffolding_wooden_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_slope	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/alu_wallmount	MISSING	-	S	needs aluminium wallmount block; canon ii/is i=#ingots/aluminum s=#rods/aluminum -> 4xalu_wallmount
-recipe	crafting/alu_window	MISSING	-	S	needs alu_window; canon rgr/ggg/rgr g=#glass_panes r=#sheetmetals/aluminum -> 8xalu_window
-recipe	crafting/aluminum_hanging_sign	MISSING	-	S	needs aluminum_hanging_sign; canon c c/www/www c=chain w=#ingots/aluminum -> 6xaluminum_hanging_sign
-recipe	crafting/aluminum_sign	MISSING	-	S	needs aluminum_sign; canon www/www/ s  s=#rods/aluminum w=#ingots/aluminum -> 3xaluminum_sign
+recipe	crafting/alu_wallmount	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_window	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/aluminum_hanging_sign	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/aluminum_sign	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/armor_faraday_boots	MISSING	-	S	needs armor_faraday_boots; canon x x/x x x=#plates/aluminum -> armor_faraday_boots
 recipe	crafting/armor_faraday_chestplate	MISSING	-	S	needs armor_faraday_chestplate; canon x x/xxx/xxx x=#plates/aluminum -> armor_faraday_chestplate
 recipe	crafting/armor_faraday_helmet	MISSING	-	S	needs armor_faraday_helmet; canon xxx/x x x=#plates/aluminum -> armor_faraday_helmet
@@ -343,7 +343,7 @@ recipe	crafting/blueprint_warning_sign	PRESENT	canon/recipes	S	loaded from the c
 recipe	crafting/breaker_switch	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/bullet_firework	MISSING	-	S	needs bullet_firework; canon f/c c=empty_shell f=firework_rocket -> bullet_firework {copyNBT=[0]}
 recipe	crafting/buzzsaw	MISSING	-	S	needs buzzsaw; canon   g/rhg/r   g=wooden_grip h=heavy_engineering r=#rods/steel -> buzzsaw
-recipe	crafting/cagelamp	MISSING	-	S	needs cagelamp; canon  c /crc/igi c=#wires/copper g=#dusts/glowstone i=#nuggets/iron r={type=neoforge:intersection,children=[#glass_blocks|#dyed/red]} -> cagelamp
+recipe	crafting/cagelamp	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/capacitor_hv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/capacitor_lv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/capacitor_mv	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -412,7 +412,7 @@ recipe	crafting/concrete_leaded	PRESENT	canon/recipes	S	loaded from the canonica
 recipe	crafting/concrete_leaded_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_leaded_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_pillar	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/concrete_reinforced	ADAPT	-	S	needs the block; netherite rods not in 1.7.10: use rods of a provided netherite, else steel rods; canon rrr/rcr/rrr c=#concrete{type=fluid_stack,amount=1000} r=#rods/netherite -> 4xconcrete_reinforced
+recipe	crafting/concrete_reinforced	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_reinforced_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_reinforced_tile	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_reinforced_tile_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -449,7 +449,7 @@ recipe	crafting/craftingtable	MISSING	-	S	needs craftingtable; canon sss/rcr/r r
 recipe	crafting/crate	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/current_transformer	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/curtain_colour	MISSING	-	S	needs strip_curtain/earmuffs item and an RGB dye recipe class
-recipe	crafting/cushion	MISSING	-	S	needs cushion; canon fff/f f/fff f=hemp_fabric -> 3xcushion
+recipe	crafting/cushion	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/drill	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/drillhead_iron	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/drillhead_steel	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -477,7 +477,7 @@ recipe	crafting/grit_sand	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/gunpart_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/gunpart_drum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/gunpart_hammer	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/gunpowder_barrel	MISSING	-	S	needs gunpowder_barrel; canon gfg/gbg b=wooden_barrel f=hemp_fiber g=#gunpowders -> gunpowder_barrel
+recipe	crafting/gunpowder_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/gunpowder_from_dusts	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hammer	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hammercrushing_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -534,20 +534,20 @@ recipe	crafting/machine_interface	MISSING	-	S	needs machine_interface; canon  r 
 recipe	crafting/maintenance_kit	MISSING	-	S	needs maintenance_kit; canon baseRecipe={type=crafting_shaped,category=misc,key={c=wirecutter,f=#fabric_hemp,s=screwdriver},pattern=[sc |fff],result=maintenance_kit}
 recipe	crafting/manual	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/metal_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/metal_ladder_alu	MISSING	-	S	needs metal_ladder_alu; canon s/l l=metal_ladder_none s=#scaffoldings/aluminum -> 3xmetal_ladder_alu
-recipe	crafting/metal_ladder_none	MISSING	-	S	needs metal_ladder_none; canon s s/sss/s s s=#rods/all_metal -> 3xmetal_ladder_none
-recipe	crafting/metal_ladder_steel	MISSING	-	S	needs metal_ladder_steel; canon s/l l=metal_ladder_none s=#scaffoldings/steel -> 3xmetal_ladder_steel
+recipe	crafting/metal_ladder_alu	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/metal_ladder_none	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/metal_ladder_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/minecart_metalbarrel	MISSING	-	M	needs the IE minecart item and entity
 recipe	crafting/minecart_reinforcedcrate	MISSING	-	M	needs the IE minecart item and entity
 recipe	crafting/minecart_woodenbarrel	MISSING	-	M	needs the IE minecart item and entity
 recipe	crafting/minecart_woodencrate	MISSING	-	M	needs the IE minecart item and entity
-recipe	crafting/netherite_ingot_to_nugget_netherite	ADAPT	-	S	netherite not in 1.7.10; only if a mod provides it; canon ingredients=[netherite_ingot] result=9xnugget_netherite
+recipe	crafting/netherite_ingot_to_nugget_netherite	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_aluminum_to_ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_constantan_to_ingot_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_copper_to_copper_ingot	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_electrum_to_ingot_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_lead_to_ingot_lead	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/nugget_netherite_to_netherite_ingot	ADAPT	-	S	netherite not in 1.7.10; only if a mod provides it; canon sss/sis/sss i=nugget_netherite s=#nuggets/netherite -> netherite_ingot
+recipe	crafting/nugget_netherite_to_netherite_ingot	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_nickel_to_ingot_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_silver_to_ingot_silver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_steel_to_ingot_steel	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -594,22 +594,22 @@ recipe	crafting/raw_lead_to_raw_block_lead	PRESENT	canon/recipes	S	loaded from t
 recipe	crafting/raw_nickel_to_raw_block_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/raw_silver_to_raw_block_silver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/raw_uranium_to_raw_block_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/razor_wire	MISSING	-	S	needs razor_wire; canon sps/fsf f=treated_fence p=#plates/steel s=wire_steel -> 3xrazor_wire
+recipe	crafting/razor_wire	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/redstone_acid	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/redstone_breaker	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/redstone_state_cell	MISSING	-	S	needs redstone_state_cell; canon c/t c=connector_redstone t=electron_tube -> redstone_state_cell
 recipe	crafting/redstone_switchboard	MISSING	-	S	needs redstone_switchboard; canon c c/sws/ses c=connector_redstone e=component_electronic s=#plates/steel w=wirecoil_redstone -> redstone_switchboard
 recipe	crafting/redstone_timer	MISSING	-	S	needs redstone_timer; canon  t /te /  c c=connector_redstone e=component_electronic t=electron_tube -> redstone_timer
 recipe	crafting/reinforced_crate	MISSING	-	S	needs reinforced_crate; canon wpw/rcr/wpw c=crate p=#plates/steel r=#rods/steel w=#treated_wood -> reinforced_crate {copyNBT=[4],quarter_turn=True}
-recipe	crafting/reinforced_window	ADAPT	-	S	needs the block; netherite rods not in 1.7.10: use rods of a provided netherite, else steel rods; canon rgr/ddd/rgr d=#plates/plastic g=#glass_panes r=#rods/netherite -> 4xreinforced_window
-recipe	crafting/resonanz_engineering	ADAPT	-	S	needs the block; echo shard not in 1.7.10: use a mod echo shard, else ender pearl; canon igi/geg/igi e=echo_shard g=component_electronic_adv i=#sheetmetals/lead -> 4xresonanz_engineering
+recipe	crafting/reinforced_window	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/resonanz_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/revolver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/rockcutter	MISSING	-	S	needs rockcutter; canon ipi/p p/ipi i=#gems/diamond p=#plates/steel -> rockcutter
 recipe	crafting/rs_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sample_drill	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sawblade	MISSING	-	S	needs sawblade; canon ipi/p p/ipi i=#ingots/steel p=#plates/steel -> sawblade
-recipe	crafting/sawdust	MISSING	-	S	needs sawdust; canon sss/sss/sss s=#dusts/wood -> 9xsawdust
-recipe	crafting/screwdriver	MISSING	-	S	needs screwdriver; canon  i/s  i=#rods/iron s=#rods/wooden -> screwdriver
+recipe	crafting/sawdust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/screwdriver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_aluminum_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_aluminum_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -719,11 +719,11 @@ recipe	crafting/stairs_treated_wood_packaged	PRESENT	canon/recipes	S	loaded from
 recipe	crafting/stairs_treated_wood_vertical	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_catwalk	MISSING	-	S	needs steel_catwalk; canon rrr/r r/sss r=#rods/steel s=#scaffolding_slabs/steel -> 6xsteel_catwalk
 recipe	crafting/steel_catwalk_stairs	MISSING	-	S	needs steel_catwalk_stairs; canon s  /rs / rs r=#rods/steel s=#scaffolding_slabs/steel -> 4xsteel_catwalk_stairs
-recipe	crafting/steel_door	MISSING	-	S	needs steel_door; canon ii/ii/ii i=#ingots/steel -> 3xsteel_door
+recipe	crafting/steel_door	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_fence	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/steel_fence_gate	MISSING	-	S	needs steel_fence_gate; canon sis/sis i=#ingots/steel s=#rods/steel -> steel_fence_gate
-recipe	crafting/steel_hanging_sign	MISSING	-	S	needs steel_hanging_sign; canon c c/www/www c=chain w=#ingots/steel -> 6xsteel_hanging_sign
-recipe	crafting/steel_post	MISSING	-	S	needs steel post block (ours has only the wooden post); canon f/f/s f=steel_fence s=stone_bricks -> steel_post
+recipe	crafting/steel_fence_gate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_hanging_sign	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_post	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_scaffolding_grate_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_scaffolding_grate_top_from_standard	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_scaffolding_grate_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -734,14 +734,14 @@ recipe	crafting/steel_scaffolding_standard_to_slab	PRESENT	canon/recipes	S	loade
 recipe	crafting/steel_scaffolding_wooden_top_from_grate_top	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_scaffolding_wooden_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_scaffolding_wooden_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/steel_sign	MISSING	-	S	needs steel_sign; canon www/www/ s  s=#rods/steel w=#ingots/steel -> 3xsteel_sign
+recipe	crafting/steel_sign	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_slope	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/steel_trapdoor	MISSING	-	S	needs steel_trapdoor; canon iii/iii i=#ingots/steel -> 3xsteel_trapdoor
+recipe	crafting/steel_trapdoor	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_wallmount	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/steel_window	MISSING	-	S	needs steel_window; canon rgr/ggg/rgr g=#glass_panes r=#sheetmetals/steel -> 8xsteel_window
+recipe	crafting/steel_window	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stick_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stick_iron	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/stick_netherite	ADAPT	-	S	netherite not in 1.7.10; only if a mod provides it; canon i/i i=#ingots/netherite -> 4xstick_netherite
+recipe	crafting/stick_netherite	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stick_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stick_treated	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/storage_aluminum_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -769,7 +769,7 @@ recipe	crafting/storage_uranium_from_slab	PRESENT	canon/recipes	S	loaded from th
 recipe	crafting/storage_uranium_to_ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/storage_uranium_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/string	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/strip_curtain	MISSING	-	S	needs strip_curtain; canon sss/fff/fff f=hemp_fabric s=#rods/all_metal -> 3xstrip_curtain
+recipe	crafting/strip_curtain	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/strip_lv	MISSING	-	S	needs wirecoil_copper; canon ingredients=[wirecoil_copper_ins|wirecutter] result=wirecoil_copper
 recipe	crafting/strip_mv	MISSING	-	S	needs wirecoil_electrum; canon ingredients=[wirecoil_electrum_ins|wirecutter] result=wirecoil_electrum
 recipe	crafting/survey_tools	MISSING	-	S	needs survey_tools; canon baseRecipe={type=crafting_shaped,category=misc,key={b=glass_bottle,c=writable_book,f=#fabric_hemp,h=hammer},pattern=[cbh|fff],result=survey_tools}
@@ -791,7 +791,7 @@ recipe	crafting/toolupgrade_powerpack_induction	MISSING	-	S	needs toolupgrade_po
 recipe	crafting/toolupgrade_powerpack_magnet	MISSING	-	S	needs toolupgrade_powerpack_magnet; canon rer/wiw/ w  e=component_electronic_adv i=#ingots/iron r=#rods/steel w=wirecoil_copper -> toolupgrade_powerpack_magnet
 recipe	crafting/toolupgrade_powerpack_tesla	MISSING	-	S	needs toolupgrade_powerpack_tesla; canon iii/wfw/wew e=component_electronic_adv f=treated_fence i=#plates/aluminum w=wirecoil_electrum -> toolupgrade_powerpack_tesla
 recipe	crafting/toolupgrade_railgun_capacitors	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/toolupgrade_railgun_scope	PARTIAL	common/IERecipes.java	S	ours glass panes + copper ingots; spyglass not in 1.7.10, keep pane/copper lens; canon   p/ si/pi  i=#rods/steel p=#glass_panes s=spyglass -> toolupgrade_railgun_scope
+recipe	crafting/toolupgrade_railgun_scope	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_revolver_bayonet	PARTIAL	common/IERecipes.java	S	ours iron sword, steel ingots, treated plank; canon ws/iw i=#ingots/steel s=sword_steel w=#wires/copper -> toolupgrade_revolver_bayonet
 recipe	crafting/toolupgrade_revolver_electro	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_revolver_magazine	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -804,21 +804,21 @@ recipe	crafting/toolupgrade_skyhook_slope	MISSING	-	S	needs toolupgrade_skyhook_
 recipe	crafting/torch	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/transformer	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/transformer_hv	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/treated_catwalk	MISSING	-	S	needs treated_catwalk; canon rrr/r r/sss r=#rods/treated_wood s=#treated_wood_slab -> 6xtreated_catwalk
-recipe	crafting/treated_catwalk_stairs	MISSING	-	S	needs treated_catwalk_stairs; canon s  /rs / rs r=#rods/treated_wood s=#treated_wood_slab -> 4xtreated_catwalk_stairs
-recipe	crafting/treated_door	MISSING	-	S	needs treated_door; canon ww/ww/ww w=#treated_wood -> 3xtreated_door
-recipe	crafting/treated_door_framed_from_treated_door	MISSING	-	S	needs treated_door_framed; canon ingredients=[treated_door] result=treated_door_framed
-recipe	crafting/treated_door_from_treated_door_framed	MISSING	-	S	needs treated_door; canon ingredients=[treated_door_framed] result=treated_door
+recipe	crafting/treated_catwalk	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_catwalk_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_door_framed_from_treated_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_door_from_treated_door_framed	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_fence	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/treated_fence_gate	MISSING	-	S	needs treated_fence_gate; canon sis/sis i=#treated_wood s=#rods/treated_wood -> treated_fence_gate
+recipe	crafting/treated_fence_gate	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_post	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_scaffold	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/treated_trapdoor	MISSING	-	S	needs treated_trapdoor; canon www/www w=#treated_wood -> 3xtreated_trapdoor
-recipe	crafting/treated_trapdoor_framed_from_treated_trapdoor	MISSING	-	S	needs treated_trapdoor_framed; canon ingredients=[treated_trapdoor] result=treated_trapdoor_framed
-recipe	crafting/treated_trapdoor_from_treated_trapdoor_framed	MISSING	-	S	needs treated_trapdoor; canon ingredients=[treated_trapdoor_framed] result=treated_trapdoor
+recipe	crafting/treated_trapdoor	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_trapdoor_framed_from_treated_trapdoor	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_trapdoor_from_treated_trapdoor_framed	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wallmount	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/treated_window	MISSING	-	S	needs treated_window; canon wgw/ggg/wgw g=#glass_panes w=#treated_wood_slab -> 8xtreated_window
-recipe	crafting/treated_wood_hanging_sign	MISSING	-	S	needs treated_wood_hanging_sign; canon c c/www/www c=chain w=#treated_wood -> 6xtreated_wood_hanging_sign
+recipe	crafting/treated_window	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_hanging_sign	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wood_horizontal	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wood_horizontal_from_packaged	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wood_horizontal_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -826,7 +826,7 @@ recipe	crafting/treated_wood_horizontal_to_slab	PRESENT	canon/recipes	S	loaded f
 recipe	crafting/treated_wood_packaged_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wood_packaged_from_vertical	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wood_packaged_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/treated_wood_sign	MISSING	-	S	needs treated_wood_sign; canon www/www/ s  s=#rods/wooden w=#treated_wood -> 3xtreated_wood_sign
+recipe	crafting/treated_wood_sign	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wood_vertical_from_horizontal	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wood_vertical_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wood_vertical_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -1052,7 +1052,7 @@ recipe	metalpress/rod_invar	PRESENT	canon/recipes	S	loaded from the canonical fi
 recipe	metalpress/rod_iron	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	metalpress/rod_lead	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	metalpress/rod_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	metalpress/rod_netherite	ADAPT	-	S	netherite not in 1.7.10; only if a mod provides ingotNetherite
+recipe	metalpress/rod_netherite	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	metalpress/rod_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	metalpress/rod_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	metalpress/rod_platinum	PRESENT	canon/recipes	S	loaded from the canonical file

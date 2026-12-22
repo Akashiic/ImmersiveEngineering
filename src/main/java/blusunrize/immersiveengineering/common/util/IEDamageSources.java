@@ -75,6 +75,15 @@ public class IEDamageSources
 		return new IEDamageSource(Lib.DMG_Acid);
 	}
 
+	public static DamageSource causeRazorWireDamage()
+	{
+		return new IEDamageSource(Lib.DMG_RazorWire);
+	}
+	public static DamageSource causeRazorShockDamage()
+	{
+		return new IEDamageSource(Lib.DMG_RazorShock);
+	}
+
 	public static DamageSource causeCrusherDamage()
 	{
 		return new IEDamageSource(Lib.DMG_Crusher);

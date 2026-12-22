@@ -7,7 +7,6 @@ import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkben
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWatermill;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWindmill;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWindmillAdvanced;
-import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenPost;
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import net.minecraft.block.Block;
@@ -19,7 +18,6 @@ import net.minecraft.world.IBlockAccess;
 public class BlockRenderWoodenDevices implements ISimpleBlockRenderingHandler
 {
 	public static int renderID = RenderingRegistry.getNextAvailableRenderId();
-	private static final TileEntityWoodenPost woodenPost = new TileEntityWoodenPost();
 	private static final TileEntityWatermill waterMill = new TileEntityWatermill();
 	private static final TileEntityWindmill windMill = new TileEntityWindmill();
 	private static final TileEntityWindmillAdvanced windMillAdv = new TileEntityWindmillAdvanced();
@@ -33,15 +31,7 @@ public class BlockRenderWoodenDevices implements ISimpleBlockRenderingHandler
 	{
 		GL11.glPushMatrix();
 		try{
-			if(metadata==0)
-			{
-				GL11.glScalef(.5f, .33f, .5f);
-				GL11.glTranslatef(-.5f, -2F, -.5f);
-				Tessellator.instance.startDrawingQuads();
-				ClientUtils.handleStaticTileRenderer(woodenPost);
-				Tessellator.instance.draw();
-			}
-			else if(metadata==1)
+			if(metadata==1)
 			{
 				GL11.glScalef(.25f, .25f, .25f);
 				TileEntityRendererDispatcher.instance.renderTileEntityAt(waterMill, 0.0D, 0.0D, 0.0D, 0.0F);
@@ -86,16 +76,7 @@ public class BlockRenderWoodenDevices implements ISimpleBlockRenderingHandler
 	@Override
 	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer)
 	{
-		if(world.getBlockMetadata(x, y, z) == 0)
-		{
-			TileEntityWoodenPost tile = (TileEntityWoodenPost)world.getTileEntity(x, y, z);
-			if(tile.type==0)
-			{
-				ClientUtils.handleStaticTileRenderer(tile);
-				return true;
-			}
-		}
-		else if(world.getBlockMetadata(x, y, z) == 4)
+		if(world.getBlockMetadata(x, y, z) == 4)
 		{
 			renderer.setRenderBoundsFromBlock(block);
 			return renderer.renderStandardBlock(block, x, y, z);

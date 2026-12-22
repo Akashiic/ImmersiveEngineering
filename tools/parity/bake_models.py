@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turns canonical block models (JSON elements or OBJ) into the quads that CanonModel draws on 1.7.10.
 
-Usage: tools/parity/bake_models.py <canonical checkout>
+Usage: tools/parity/bake_models.py <canonical checkout> <assets directory of the vanilla 1.21.1 client, for the shapes that models inherit>
 Writes assets/immersiveengineering/canon/{states,models}/*.json and copies the textures they show.
 
 A state is {"item": model or null, "gui": its display settings, "parts": [{"when": [{property: "a|b"}], "models": [{"name", "x", "y", "uvlock"}]}]}.
@@ -24,28 +24,34 @@ import textures
 
 # canonical blocks whose looks are baked, with every model their states show
 BLOCKS = ['reinforced_window', 'metal_ladder_none', 'metal_ladder_alu', 'metal_ladder_steel', 'cagelamp', 'concrete_sprayed', 'strip_curtain',
-          'lantern', 'razor_wire', 'balloon']
+          'lantern', 'razor_wire', 'balloon', 'treated_door', 'treated_door_framed', 'steel_door', 'treated_trapdoor', 'treated_trapdoor_framed',
+          'steel_trapdoor', 'treated_fence_gate', 'steel_fence_gate', 'alu_fence_gate', 'potted_hemp', 'sawdust', 'cushion', 'gunpowder_barrel',
+          'concrete_sheet', 'concrete_quarter', 'concrete_three_quarter']
 for metal in ('alu', 'steel', 'treated'):
     BLOCKS += [f'{metal}_{shape}' for shape in ('catwalk', 'catwalk_stairs', 'post', 'window', 'wallmount')]
 
 # vanilla textures that 1.7.10 lacks -> (canonical texture to start from, its new average colour)
 STAND_INS = {'minecraft:block/netherite_block': ('metal/storage_steel', (66, 61, 63))}
 
+# vanilla textures that 1.7.10 has -> their names there
+VANILLA = {'minecraft:block/flower_pot': 'flower_pot', 'minecraft:block/dirt': 'dirt'}
+
 SIDES = ['down', 'up', 'north', 'south', 'west', 'east']
 
 
 class Canon:
-    def __init__(self, root):
+    def __init__(self, root, vanilla):
         self.roots = [f'{root}/src/{r}/resources/assets' for r in ('generated', 'main')]
+        self.vanilla = vanilla
 
     def path(self, name, ending=''):
         domain, path = name.split(':') if ':' in name else ('minecraft', name)
-        for root in self.roots:
+        for root in self.roots + [self.vanilla]:
             if os.path.exists(f'{root}/{domain}/{path}{ending}'):
                 return f'{root}/{domain}/{path}{ending}'
 
     def model(self, name):
-        """The model with everything it inherits, except from the vanilla models"""
+        """The model with everything it inherits"""
         domain, _, path = name.rpartition(':')
         found = self.path(f'{domain or "minecraft"}:models/{path}', '.json')
         if not found:
@@ -63,7 +69,7 @@ def texture(model, name):
         if not name.startswith('#'):
             break
         name = model['textures'].get(name[1:], 'minecraft:missingno')
-    return name
+    return name if ':' in name else 'minecraft:' + name
 
 
 def corners(side, a, b):
@@ -265,8 +271,8 @@ def stand_in(canon, tex):
     return f'immersiveengineering:{name}'
 
 
-def main(root):
-    canon = Canon(root)
+def main(root, vanilla):
+    canon = Canon(root, vanilla)
     out = f'{import_items.OURS}/canon'
     for kind in ('models', 'states'):
         shutil.rmtree(f'{out}/{kind}', ignore_errors=True)
@@ -283,6 +289,9 @@ def main(root):
             domain, _, path = tex.partition(':')
             if tex in STAND_INS:
                 names.append(stand_in(canon, tex))
+                continue
+            if tex in VANILLA:
+                names.append('minecraft:' + VANILLA[tex])
                 continue
             if domain != 'immersiveengineering':
                 sys.exit(f'{name}: {tex} is not a texture of this mod')
@@ -303,4 +312,4 @@ def write(path, data):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(*sys.argv[1:])

@@ -59,13 +59,7 @@ public class ItemBlockWoodenDevices extends ItemBlockIEBase
 		if(meta>=1&&meta<=3)
 			f = side;
 		
-		if(meta==0)
-		{
-			for(int i=0;i<=3;i++)
-				if(!player.canPlayerEdit(x,y+1,z, side, stack) || !world.getBlock(x,y+i,z).isReplaceable(world, x,y+i,z) )
-					return false;
-		}
-		else if(meta==1)
+		if(meta==1)
 			for(int yy=-2;yy<=2;yy++)
 			{
 				int r=yy<-1||yy>1?1:2;
@@ -100,18 +94,7 @@ public class ItemBlockWoodenDevices extends ItemBlockIEBase
 			return false;
 		
 		TileEntity tileEntity = world.getTileEntity(x, y, z);
-		if(tileEntity instanceof TileEntityWoodenPost)
-		{
-			TileEntity tileEntityWoodenPost;
-			for(int i=1; i<=3; i++)
-			{
-				world.setBlock(x, y+i, z, field_150939_a, meta, 0x3);
-				tileEntityWoodenPost = world.getTileEntity(x, y+i, z);
-				if(tileEntityWoodenPost instanceof TileEntityWoodenPost)
-					((TileEntityWoodenPost)tileEntityWoodenPost).type=(byte) i;
-			}
-		}
-		else if(tileEntity instanceof TileEntityWatermill)
+		if(tileEntity instanceof TileEntityWatermill)
 		{
 			((TileEntityWatermill)tileEntity).facing=f;
 			TileEntity tileEntityWatermill;

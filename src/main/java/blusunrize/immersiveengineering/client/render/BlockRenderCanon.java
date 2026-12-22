@@ -30,6 +30,11 @@ public class BlockRenderCanon implements ISimpleBlockRenderingHandler
 
 	public static void renderItem(ICanonBlock block, ItemStack stack, int damage)
 	{
+		renderItem(block, stack, damage, -1);
+	}
+	/** @param whiteAlpha to draw everything in white instead of its colours, from 0 to 255, or -1 */
+	public static void renderItem(ICanonBlock block, ItemStack stack, int damage, int whiteAlpha)
+	{
 		String look = block.getItemLook(damage);
 		if(look==null)
 			return;
@@ -42,7 +47,10 @@ public class BlockRenderCanon implements ISimpleBlockRenderingHandler
 		for(CanonQuad[][] part : CanonModels.getParts(look))
 			for(CanonQuad quad : part[0])
 			{
-				tes.setColorOpaque_I(block.getItemTint(stack, damage, quad.tint, quad.part));
+				if(whiteAlpha>=0)
+					tes.setColorRGBA(255, 255, 255, whiteAlpha);
+				else
+					tes.setColorOpaque_I(block.getItemTint(stack, damage, quad.tint, quad.part));
 				tes.setNormal(quad.normalX, quad.normalY, quad.normalZ);
 				for(int i=0; i<20; i+=5)
 					addCorner(tes, 0, 0, 0, quad, quad.icon, i);

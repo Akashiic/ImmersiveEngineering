@@ -20,6 +20,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockIEFenceGate;
 import blusunrize.immersiveengineering.client.render.BlockRenderWoodenDecoration;
 import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
 import blusunrize.immersiveengineering.common.blocks.BlockIEScaffolding;
@@ -35,7 +36,7 @@ public class BlockWoodenDecoration extends BlockIEBase implements blusunrize.aqu
 		super("woodenDecoration", Material.wood,2, ItemBlockWoodenDecoration.class, 
 				"treatedWood","fence",
 				"slab0","slab1","doubleSlab",
-				"scaffolding","wallMount");
+				"scaffolding");
 		setStrength(2, 5);
 	}
 
@@ -81,16 +82,6 @@ public class BlockWoodenDecoration extends BlockIEBase implements blusunrize.aqu
 			return side==DOWN;
 		if(meta==3)
 			return side==UP;
-		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityWallmount)
-		{
-			if(side==UP)
-				return ((TileEntityWallmount)te).inverted;
-			else if(side==DOWN)
-				return !((TileEntityWallmount)te).inverted;
-			else
-				return true;
-		}
 		return true;
 	}
 
@@ -122,11 +113,6 @@ public class BlockWoodenDecoration extends BlockIEBase implements blusunrize.aqu
 				icons[i][0] = iconRegister.registerIcon("immersiveengineering:scaffolding_top");
 				icons[i][1] = iconRegister.registerIcon("immersiveengineering:scaffolding_side");
 			}
-			else if(i==6)
-			{
-				icons[i][0] = iconRegister.registerIcon("immersiveengineering:wood_wallmount");
-				icons[i][1] = iconRegister.registerIcon("immersiveengineering:wood_wallmount");
-			}
 			else
 			{
 				icons[i][0] = iconRegister.registerIcon("immersiveengineering:treatedWood");
@@ -138,29 +124,17 @@ public class BlockWoodenDecoration extends BlockIEBase implements blusunrize.aqu
 	public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z)
 	{
 		if(world.getBlockMetadata(x, y, z)==1)
-			this.setBlockBounds(canConnectFenceTo(world,x-1,y,z)?0:.375f,0,canConnectFenceTo(world,x,y,z-1)?0:.375f, canConnectFenceTo(world,x+1,y,z)?1:.625f,1,canConnectFenceTo(world,x,y,z+1)?1:.625f);
+			this.setBlockBounds(canConnectFenceTo(world,x-1,y,z, 4)?0:.375f,0,canConnectFenceTo(world,x,y,z-1, 2)?0:.375f, canConnectFenceTo(world,x+1,y,z, 5)?1:.625f,1,canConnectFenceTo(world,x,y,z+1, 3)?1:.625f);
 		else if(world.getBlockMetadata(x, y, z)==2)
 			this.setBlockBounds(0,0,0, 1,.5f,1);
 		else if(world.getBlockMetadata(x, y, z)==3)
 			this.setBlockBounds(0,.5f,0, 1,1,1);
-		else if(world.getTileEntity(x, y, z) instanceof TileEntityWallmount)
-		{
-			TileEntityWallmount arm = (TileEntityWallmount)world.getTileEntity(x, y, z);
-			int f = arm.facing;
-			if(arm.sideAttached>0)
-				this.setBlockBounds(f==4?0:f==5?.375f:.3125f,arm.inverted?.3125f:0,f==2?0:f==3?.375f:.3125f, f==5?1:f==4?.625f:.6875f,arm.inverted?1:.6875f,f==3?1:f==2?.625f:.6875f);
-			else
-				this.setBlockBounds(f==5?0:.3125f,arm.inverted?.375f:0,f==3?0:.3125f, f==4?1:.6875f,arm.inverted?1:.625f,f==2?1:.6875f);
-		}
 		else
 			this.setBlockBounds(0,0,0,1,1,1);
 	}
-	public boolean canConnectFenceTo(IBlockAccess world, int x, int y, int z)
+	public boolean canConnectFenceTo(IBlockAccess world, int x, int y, int z, int side)
 	{
-		Block block = world.getBlock(x, y, z);
-		if(block==this && world.getBlockMetadata(x, y, z)==1)
-			return true;
-		return block != Blocks.fence_gate ? (block.getMaterial().isOpaque() && block.renderAsNormalBlock() ? block.getMaterial() != Material.gourd : false) : true;
+		return BlockIEFenceGate.isFenceConnectedTo(world, x, y, z, true, side);
 	}
 
 	@Override
@@ -172,7 +146,7 @@ public class BlockWoodenDecoration extends BlockIEBase implements blusunrize.aqu
 	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z)
 	{
 		if(world.getBlockMetadata(x, y, z)==1)
-			this.setBlockBounds(canConnectFenceTo(world,x-1,y,z)?0:.375f,0,canConnectFenceTo(world,x,y,z-1)?0:.375f, canConnectFenceTo(world,x+1,y,z)?1:.625f,1.5f,canConnectFenceTo(world,x,y,z+1)?1:.625f);
+			this.setBlockBounds(canConnectFenceTo(world,x-1,y,z, 4)?0:.375f,0,canConnectFenceTo(world,x,y,z-1, 2)?0:.375f, canConnectFenceTo(world,x+1,y,z, 5)?1:.625f,1.5f,canConnectFenceTo(world,x,y,z+1, 3)?1:.625f);
 		else if(world.getBlockMetadata(x, y, z)==5)
 			this.setBlockBounds(.0625f,0,.0625f, .9375f,1,.9375f);
 		else
@@ -196,16 +170,11 @@ public class BlockWoodenDecoration extends BlockIEBase implements blusunrize.aqu
 	@Override
 	public boolean hasTileEntity(int meta)
 	{
-		return meta==6;
+		return false;
 	}
 	@Override
 	public TileEntity createNewTileEntity(World world, int meta)
 	{
-		switch(meta)
-		{
-		case 6:
-			return new TileEntityWallmount();
-		}
 		return null;
 	}
 	@Override
@@ -218,14 +187,12 @@ public class BlockWoodenDecoration extends BlockIEBase implements blusunrize.aqu
 	public boolean shouldRenderFluid(IBlockAccess world, int x, int y, int z)
 	{
 		int meta = world.getBlockMetadata(x, y, z);
-		return meta==1
-				|| meta==6;
+		return meta==1;
 	}
 	@Optional.Method(modid = "AquaTweaks")
 	public boolean canConnectTo(IBlockAccess world, int x, int y, int z, int side)
 	{
 		int meta = world.getBlockMetadata(x, y, z);
-		return meta==1
-				|| meta==6;
+		return meta==1;
 	}
 }

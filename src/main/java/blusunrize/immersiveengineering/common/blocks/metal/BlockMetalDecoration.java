@@ -18,10 +18,10 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockIEFenceGate;
 import blusunrize.immersiveengineering.client.render.BlockRenderMetalDecoration;
 import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
 import blusunrize.immersiveengineering.common.blocks.BlockIEScaffolding;
-import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWallmount;
 import blusunrize.immersiveengineering.common.util.Utils;
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
@@ -32,14 +32,12 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 {
 	public static final int META_fence=0;
 	public static final int META_scaffolding=1;
-	public static final int META_lantern=2;
 	public static final int META_structuralArm=3;
 	public static final int META_radiator=4;
 	public static final int META_heavyEngineering=5;
 	public static final int META_generator=6;
 	public static final int META_lightEngineering=7;
 	public static final int META_connectorStructural=8;
-	public static final int META_wallMount=9;
 	public static final int META_sheetMetal=10;
 
 	public static final int META_scaffolding2=11;
@@ -93,14 +91,6 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 	}
 
 	@Override
-	public int getLightValue(IBlockAccess world, int x, int y, int z)
-	{
-		if(world.getBlockMetadata(x, y, z)==META_lantern)
-			return 15;
-		return 0;
-	}
-
-	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity ent)
 	{
 		if(BlockIEScaffolding.isScaffolding(world, x, y, z))
@@ -127,15 +117,6 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 		}
 		if(meta==META_radiator||meta==META_heavyEngineering||meta==META_generator||meta==META_lightEngineering||meta==META_sheetMetal)
 			return true;
-		if(te instanceof TileEntityWallmount)
-		{
-			if(side==UP)
-				return ((TileEntityWallmount)te).inverted;
-			else if(side==DOWN)
-				return !((TileEntityWallmount)te).inverted;
-			else
-				return true;
-		}
 		return super.isSideSolid(world, x, y, z, side);
 	}
 
@@ -166,10 +147,6 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 		icons[META_scaffolding][1] = iconRegister.registerIcon("immersiveengineering:metalDeco_scaffolding_top");
 		icons[META_scaffolding][2] = iconRegister.registerIcon("immersiveengineering:metalDeco_scaffolding_side");
 		//Lantern
-		icons[META_lantern][0] = iconRegister.registerIcon("immersiveengineering:lantern_0");
-		//		icons[META_lantern][0] = iconRegister.registerIcon("immersiveengineering:metalDeco_lantern_bottom");
-		icons[META_lantern][1] = iconRegister.registerIcon("immersiveengineering:metalDeco_lantern_top");
-		icons[META_lantern][2] = iconRegister.registerIcon("immersiveengineering:metalDeco_lantern_side");
 		//Arm
 		icons[META_structuralArm][0] = iconRegister.registerIcon("immersiveengineering:metalDeco_scaffolding_top");
 		icons[META_structuralArm][1] = iconRegister.registerIcon("immersiveengineering:metalDeco_scaffolding_top");
@@ -181,7 +158,6 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 			icons[META_generator][i] = iconRegister.registerIcon("immersiveengineering:metalDeco_generator");
 			icons[META_lightEngineering][i] = iconRegister.registerIcon("immersiveengineering:metalDeco_electricMachine");
 			icons[META_connectorStructural][i] = iconRegister.registerIcon("immersiveengineering:metalDeco_connectorStructural");
-			icons[META_wallMount][i] = iconRegister.registerIcon("immersiveengineering:metalDeco_wallmount");
 			icons[META_sheetMetal][i] = iconRegister.registerIcon("immersiveengineering:metalDeco_sheetMetal");
 		}
 
@@ -212,15 +188,7 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 	{
 		TileEntity tileEntity = world.getTileEntity(x, y, z);
 		if(world.getBlockMetadata(x, y, z)==META_fence||world.getBlockMetadata(x, y, z)==META_aluminiumFence)
-			this.setBlockBounds(canConnectFenceTo(world,x-1,y,z)?0:.375f,0,canConnectFenceTo(world,x,y,z-1)?0:.375f, canConnectFenceTo(world,x+1,y,z)?1:.625f,1,canConnectFenceTo(world,x,y,z+1)?1:.625f);
-		else if(tileEntity instanceof TileEntityLantern)
-		{
-			int f = ((TileEntityLantern)tileEntity).facing ;
-			if(f<2)
-				this.setBlockBounds(.25f,f==1?0:.125f,.25f, .75f,f==1?.875f:1f,.75f);
-			else
-				this.setBlockBounds(f==5?0:.25f,0,f==3?0:.25f, f==4?1:.75f,.875f,f==2?1:.75f);
-		}
+			this.setBlockBounds(canConnectFenceTo(world,x-1,y,z, 4)?0:.375f,0,canConnectFenceTo(world,x,y,z-1, 2)?0:.375f, canConnectFenceTo(world,x+1,y,z, 5)?1:.625f,1,canConnectFenceTo(world,x,y,z+1, 3)?1:.625f);
 		else if(tileEntity instanceof TileEntityConnectorStructural)
 		{
 			float length = .5f;
@@ -246,28 +214,33 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 				break;
 			}
 		}
-		else if(tileEntity instanceof TileEntityWallmount)
-		{
-			TileEntityWallmount arm = (TileEntityWallmount)tileEntity;
-			int f = arm.facing;
-			if(arm.sideAttached>0)
-				this.setBlockBounds(f==4?0:f==5?.375f:.3125f,arm.inverted?.3125f:0,f==2?0:f==3?.375f:.3125f, f==5?1:f==4?.625f:.6875f,arm.inverted?1:.6875f,f==3?1:f==2?.625f:.6875f);
-			else
-				this.setBlockBounds(f==5?0:.3125f,arm.inverted?.375f:0,f==3?0:.3125f, f==4?1:.6875f,arm.inverted?1:.625f,f==2?1:.6875f);
-		}
 		else
 			this.setBlockBounds(0,0,0,1,1,1);
 	}
-	public boolean canConnectFenceTo(IBlockAccess world, int x, int y, int z)
+	public boolean canConnectFenceTo(IBlockAccess world, int x, int y, int z, int side)
 	{
-		Block block = world.getBlock(x, y, z);
-		return block != this && block != Blocks.fence_gate ? (block.getMaterial().isOpaque() && block.renderAsNormalBlock() ? block.getMaterial() != Material.gourd : false) : true;
+		return BlockIEFenceGate.isFenceConnectedTo(world, x, y, z, false, side);
 	}
 
 	@Override
 	public void addCollisionBoxesToList(World world, int x, int y, int z, AxisAlignedBB aabb, List list, Entity ent)
 	{
-		super.addCollisionBoxesToList(world, x, y, z, aabb, list, ent);
+		TileEntity te = world.getTileEntity(x, y, z);
+		if(!(te instanceof TileEntityStructuralArm))
+		{
+			super.addCollisionBoxesToList(world, x, y, z, aabb, list, ent);
+			return;
+		}
+		for(AxisAlignedBB step : ((TileEntityStructuralArm)te).getSteps())
+			if(step.offset(x, y, z).intersectsWith(aabb))
+				list.add(step);
+	}
+	@Override
+	public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor)
+	{
+		TileEntity te = world.getTileEntity(x, y, z);
+		if(te instanceof TileEntityStructuralArm)
+			((TileEntityStructuralArm)te).updateSlope();
 	}
 	@Override
 	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z)
@@ -275,7 +248,7 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 		if (world.getBlock(x, y, z) == this) {
 			int meta = world.getBlockMetadata(x, y, z);
 			if(meta==META_fence||meta==META_aluminiumFence)
-				this.setBlockBounds(canConnectFenceTo(world, x - 1, y, z) ? 0 : .375f, 0, canConnectFenceTo(world, x, y, z - 1) ? 0 : .375f, canConnectFenceTo(world, x + 1, y, z) ? 1 : .625f, 1.5f, canConnectFenceTo(world, x, y, z + 1) ? 1 : .625f);
+				this.setBlockBounds(canConnectFenceTo(world, x - 1, y, z, 4) ? 0 : .375f, 0, canConnectFenceTo(world, x, y, z - 1, 2) ? 0 : .375f, canConnectFenceTo(world, x + 1, y, z, 5) ? 1 : .625f, 1.5f, canConnectFenceTo(world, x, y, z + 1, 3) ? 1 : .625f);
 			else if(meta==META_scaffolding||meta==META_scaffolding2||meta==META_aluminiumScaffolding||meta==META_aluminiumScaffolding2)
 				this.setBlockBounds(.0625f, 0, .0625f, .9375f, 1, .9375f);
 			else
@@ -295,19 +268,15 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 	@Override
 	public boolean hasTileEntity(int meta)
 	{
-		return meta==META_lantern||meta==META_structuralArm||meta==META_aluminiumStructuralArm||meta==META_connectorStructural||meta==META_wallMount;
+		return meta==META_structuralArm||meta==META_aluminiumStructuralArm||meta==META_connectorStructural;
 	}
 	@Override
 	public TileEntity createNewTileEntity(World world, int meta)
 	{
-		if(meta==META_lantern)
-			return new TileEntityLantern();
 		if(meta==META_structuralArm||meta==META_aluminiumStructuralArm)
 			return new TileEntityStructuralArm();
 		if(meta==META_connectorStructural)
 			return new TileEntityConnectorStructural();
-		if(meta==META_wallMount)
-			return new TileEntityWallmountMetal();
 		return null;
 	}
 	@Override
@@ -339,9 +308,7 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 	{
 		int meta = world.getBlockMetadata(x, y, z);
 		return meta==META_fence
-				|| meta==META_lantern
 				|| meta==META_connectorStructural
-				|| meta==META_wallMount
 				|| meta==META_aluminiumFence;
 	}
 
@@ -350,9 +317,7 @@ public class BlockMetalDecoration extends BlockIEBase implements blusunrize.aqua
 	{
 		int meta = world.getBlockMetadata(x, y, z);
 		return meta==META_fence
-				|| meta==META_lantern
 				|| meta==META_connectorStructural
-				|| meta==META_wallMount
 				|| meta==META_aluminiumFence;
 	}
 }

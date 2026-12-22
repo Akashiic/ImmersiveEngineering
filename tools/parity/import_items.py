@@ -34,6 +34,8 @@ for i in ('circuit_board', 'component_electronic', 'component_electronic_adv', '
     ITEMS[i] = ('material', re.sub(r'_(.)', lambda x: x[1].upper(), i), 'material_' + i)
 for i in ('bullet_casing', 'packing_4', 'packing_9', 'unpacking', 'wire'):
     ITEMS['mold_' + i] = ('mold', re.sub(r'_(.)', lambda x: x[1].upper(), i), 'mold_' + i)
+ITEMS['nugget_netherite'] = ('metal', 'nuggetNetherite', 'metal_nugget_netherite')
+ITEMS['stick_netherite'] = ('material', 'stickNetherite', 'material_stick_netherite')
 ITEMS['fertilizer'] = ('fertilizer', None, 'fertilizer')
 
 # canonical fluid -> (sub name, texture)

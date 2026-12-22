@@ -38,3 +38,19 @@ Sons e texturas de uma máquina entram na fase da máquina; a fase 10 cobre o qu
 - [x] Dureza e resistência por meta nos blocos de pedra, armazenamento e lajes.
 - [x] Configs antigas são refeitas uma vez para os valores que mudaram (versão .73).
 - Ciclos presos à animação (metal press, bottling) e custos por receita ficam na fase 4.
+
+## Fase 2, em detalhe
+
+- [x] Metais, minérios brutos, pós, chapas, componentes eletrônicos, moldes, fios, fertilizante, baldes e fluidos novos.
+- [x] `canon/names.json` liga cada nome canônico ao nosso; as receitas são lidas dos arquivos canônicos (`tools/parity/import_recipes.py`).
+- [x] Receita canônica carregada substitui a antiga de mesmo resultado. Receita sem conteúdo correspondente fica de fora e aparece no log.
+- [x] Ingrediente que só existe em versões novas usa o Et Futurum; sem ele, usa o substituto de `stand_ins` (corrente vira barras de ferro, por exemplo).
+
+## Fase 3, em detalhe
+
+- [x] Cubos, pilares, vidros, minérios (também os de ardósia), blocos brutos, lajes, escadas, muros e andaimes canônicos.
+- [x] Modelos canônicos assados por `tools/parity/bake_models.py` e desenhados por `BlockRenderCanon`.
+- [x] Passarelas, janelas, portas, alçapões, cercas e portões, postes, suportes de parede, escadas de mão, lanternas, placas de aviso, letreiros, concreto projetado, serragem, cortina de tiras, arame farpado, almofada, barril de pólvora e cânhamo em vaso.
+- [x] Vistos e usados no jogo com o pacote de teste; servidor dedicado sobe; ImmersivePetroleum compila.
+- Limites da 1.7.10: texto só de um lado do letreiro; aldeões e zumbis só reconhecem a porta de madeira do jogo.
+- Fica para depois: choque do arame farpado ligado à rede (fase 6), estandartes (fase 8), arte do balão (fase 7), tela de edição do letreiro com a nossa textura (fase 10).

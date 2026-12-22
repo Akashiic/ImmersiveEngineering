@@ -37,7 +37,7 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidContainerItem;
 
 @Optional.Interface(iface = "blusunrize.aquatweaks.api.IAquaConnectable", modid = "AquaTweaks")
-public class BlockWoodenDevices extends BlockIEBase implements IPostBlock, blusunrize.aquatweaks.api.IAquaConnectable
+public class BlockWoodenDevices extends BlockIEBase implements blusunrize.aquatweaks.api.IAquaConnectable
 {
 	IIcon[] iconBarrel = new IIcon[3];
 
@@ -56,7 +56,7 @@ public class BlockWoodenDevices extends BlockIEBase implements IPostBlock, blusu
 	@Override
 	public void getSubBlocks(Item item, CreativeTabs tab, List list)
 	{
-		for(int i=0; i<subNames.length; i++)
+		for(int i=1; i<subNames.length; i++)
 			list.add(new ItemStack(item, 1, i));
 	}
 
@@ -66,7 +66,6 @@ public class BlockWoodenDevices extends BlockIEBase implements IPostBlock, blusu
 	{
 		for(int i=0; i<this.iconDimensions; i++)
 		{
-			icons[0][i] = iconRegister.registerIcon("immersiveengineering:woodenPost");
 			icons[1][i] = iconRegister.registerIcon("immersiveengineering:treatedWood");
 			icons[2][i] = iconRegister.registerIcon("immersiveengineering:treatedWood");
 			icons[3][i] = iconRegister.registerIcon("immersiveengineering:treatedWood");
@@ -117,58 +116,8 @@ public class BlockWoodenDevices extends BlockIEBase implements IPostBlock, blusu
 	@Override
 	public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z)
 	{
-		TileEntity tileEntity = world.getTileEntity(x, y, z);
-		if(tileEntity instanceof TileEntityWoodenPost)
-		{
-			byte type = ((TileEntityWoodenPost) tileEntity).type;
-			switch(type)
-			{
-			case 0:
-				this.setBlockBounds(.25f,0,.25f,  .75f,1f,.75f);
-				break;
-			case 4:
-			case 5:
-			case 6:
-			case 7:
-				float fd = .4375f;
-				float fu = 1f;
-				if(canArmConnectToBlock(world, x,y-1,z, true))
-				{
-					fd = 0;
-					if(!canArmConnectToBlock(world, x,y+1,z, false))
-						fu = .5625f;
-				}
-				this.setBlockBounds(type==7?0:.3125f,fd,type==5?0:.3125f,  type==6?1:.6875f,fu,type==4?1:.6875f);
-				break;
-			default:
-				this.setBlockBounds(isPost(world,x-1,y,z,6)?0:.3125f,0,isPost(world,x,y,z-1,4)?0:.3125f,  isPost(world,x+1,y,z,7)?1:.6875f,1f,isPost(world,x,y,z+1,5)?1:.6875f);
-				break;
-			}
-		}
-		else
-			this.setBlockBounds(0,0,0,1,1,1);
+		this.setBlockBounds(0,0,0,1,1,1);
 	}
-	boolean isPost(IBlockAccess world, int x, int y, int z, int type)
-	{
-		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityWoodenPost)
-			return ((TileEntityWoodenPost)te).type == type;
-		return world.getBlock(x,y,z)==this && world.getBlockMetadata(x, y, z)==0;
-	}
-	boolean canArmConnectToBlock(IBlockAccess world, int x, int y, int z, boolean down)
-	{
-		if(world.isAirBlock(x,y,z))
-			return false;
-		world.getBlock(x,y,z).setBlockBoundsBasedOnState(world, x, y, z);
-		return down?world.getBlock(x,y,z).getBlockBoundsMaxY()>=1: world.getBlock(x,y,z).getBlockBoundsMinY()<=0;
-	}
-
-	@Override
-	public boolean isLadder(IBlockAccess world, int x, int y, int z, EntityLivingBase entity)
-	{
-		return (world.getTileEntity(x, y, z) instanceof TileEntityWoodenPost);
-	}
-
 	@Override
 	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z)
 	{
@@ -187,37 +136,6 @@ public class BlockWoodenDevices extends BlockIEBase implements IPostBlock, blusu
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ)
 	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityWoodenPost && Utils.isHammer(player.getCurrentEquippedItem()))
-		{
-			byte type = ((TileEntityWoodenPost)te).type;
-			if(type==3)
-			{
-				ForgeDirection fd = ForgeDirection.getOrientation(side);
-				ForgeDirection rot0 = fd.getRotation(ForgeDirection.UP);
-				ForgeDirection rot1 = rot0.getOpposite();
-				if(!world.isAirBlock(x+fd.offsetX,y+fd.offsetY,z+fd.offsetZ))
-					return false;
-				te = world.getTileEntity(x+rot0.offsetX,y+rot0.offsetY,z+rot0.offsetZ);
-				if(te instanceof TileEntityWoodenPost && ((TileEntityWoodenPost)te).type-2==rot0.ordinal())
-					return false;
-				te = world.getTileEntity(x+rot1.offsetX,y+rot1.offsetY,z+rot1.offsetZ);
-				if(te instanceof TileEntityWoodenPost && ((TileEntityWoodenPost)te).type-2==rot1.ordinal())
-					return false;
-				world.setBlock(x+fd.offsetX, y, z+fd.offsetZ, this, 0, 0x3);
-				TileEntity tileEntity = world.getTileEntity(x+fd.offsetX, y, z+fd.offsetZ);
-				if(tileEntity instanceof TileEntityWoodenPost)
-					((TileEntityWoodenPost)tileEntity).type=(byte)(2+side);
-				world.markBlockForUpdate(x, y-3, z);
-			}
-			else if(type==4||type==5||type==6||type==7)
-			{
-				world.setBlockToAir(x, y, z);
-				ForgeDirection fd = ForgeDirection.getOrientation(type-2);
-				world.markBlockForUpdate(x-fd.offsetX, y-3, z-fd.offsetZ);
-			}
-
-			return true;
-		}
 		if(te instanceof TileEntityWindmillAdvanced && Utils.getDye(player.getCurrentEquippedItem())>=0 && ((TileEntityWindmillAdvanced)te).facing==side)
 		{
 			int f = ((TileEntityWindmillAdvanced)te).facing;
@@ -440,39 +358,6 @@ public class BlockWoodenDevices extends BlockIEBase implements IPostBlock, blusu
 	public void breakBlock(World world, int x, int y, int z, Block par5, int par6)
 	{
 		TileEntity tileEntity = world.getTileEntity(x, y, z);
-		if(tileEntity instanceof TileEntityWoodenPost)
-		{
-			int yy=y;
-			byte type = ((TileEntityWoodenPost)tileEntity).type;
-			switch(type)
-			{
-			case 4:
-			case 5:
-			case 6:
-			case 7:
-				return;
-			default:
-				yy-= ((TileEntityWoodenPost)tileEntity).type;
-				break;
-			}
-
-			for(int i=0;i<=3;i++)
-			{
-				world.setBlockToAir(x,yy+i,z);
-				if(i==3)
-				{
-					TileEntity te;
-					for(ForgeDirection fd : new ForgeDirection[]{ForgeDirection.NORTH, ForgeDirection.SOUTH, ForgeDirection.EAST, ForgeDirection.WEST})
-					{
-						te = world.getTileEntity(x+fd.offsetX, yy+i, z+fd.offsetZ);
-						if(te instanceof TileEntityWoodenPost && ((TileEntityWoodenPost) te).type==(2+fd.ordinal()))
-							world.setBlockToAir(x+fd.offsetX, yy+i, z+fd.offsetZ);
-					}
-				}
-			}
-			if(type==0 && !world.isRemote && world.getGameRules().getGameRuleBooleanValue("doTileDrops") && !world.restoringBlockSnapshots)
-				world.spawnEntityInWorld(new EntityItem(world, x+.5,y+.5,z+.5, new ItemStack(this,1,0)));
-		}
 		if(tileEntity instanceof TileEntityWatermill)
 		{
 			int[] off = ((TileEntityWatermill)tileEntity).offset;
@@ -531,8 +416,6 @@ public class BlockWoodenDevices extends BlockIEBase implements IPostBlock, blusu
 	{
 		switch(meta)
 		{
-		case 0:
-			return new TileEntityWoodenPost();
 		case 1:
 			return new TileEntityWatermill();
 		case 2:
@@ -547,13 +430,6 @@ public class BlockWoodenDevices extends BlockIEBase implements IPostBlock, blusu
 			return new TileEntityWoodenBarrel();
 		}
 		return null;
-	}
-
-	@Override
-	public boolean canConnectTransformer(IBlockAccess world, int x, int y, int z)
-	{
-		TileEntity tileEntity = world.getTileEntity(x, y, z);
-		return tileEntity instanceof TileEntityWoodenPost && ((TileEntityWoodenPost) tileEntity).type > 0;
 	}
 
 	@Optional.Method(modid = "AquaTweaks")

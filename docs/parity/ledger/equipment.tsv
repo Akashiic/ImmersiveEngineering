@@ -48,7 +48,7 @@ entity	cart_woodenbarrel	MISSING	-	S	EntityMinecart with FluidTank (block capaci
 entity	cart_woodencrate	MISSING	-	S	EntityMinecartContainer, 27 slots, keeps contents when broken
 entity	chemthrower_shot	PARTIAL	EntityChemthrowerShot	M	missing effects: potion, concrete, herbicide, high-power biodiesel, acetaldehyde, phenolic resin (sticky), redstone acid (conductive)
 entity	commando	ADAPT	-	M	24 HP, speed .35, revolver + shield, 4 rounds (8 buffed), 10% dragon breath, 2% firework; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
-entity	explosive	MISSING	-	S	GunpowderBarrelEntity: EntityTNTPrimed clone, fuse 80, size 8 (barrel), flaming and drop mode flags
+entity	explosive	PRESENT	EntityGunpowderBarrel	S	GunpowderBarrelEntity: EntityTNTPrimed clone, fuse 80, size 8 (barrel), flaming and drop mode flags
 entity	fluorescentTube	MISSING	-	S	placed tube, length 1.5, rotates, lit 35 ticks
 entity	fusilier	ADAPT	-	M	24 HP, speed .35, railgun + powerpack, steel rod shot at speed 3; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
 entity	railgun_shot	PARTIAL	EntityRailgunShot	M	speed 20 and rod damages equal; 25% break on block; missing blaze rod, sawblade, ender pearl, end rod, netherite; trident and breeze rod NA
@@ -178,7 +178,7 @@ item	nugget_constantan	PRESENT	metal:27	S	plain ingredient, stack 64, ore dictio
 item	nugget_copper	PRESENT	metal:22	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	nugget_electrum	PRESENT	metal:28	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	nugget_lead	PRESENT	metal:24	S	plain ingredient, stack 64, ore dictionary name; meta fixed
-item	nugget_netherite	ADAPT	-	S	no netherite in 1.7.10; register only when a mod provides ingotNetherite in the ore dictionary (EtFuturum), otherwise omit
+item	nugget_netherite	PRESENT	metal:51	S	no netherite in 1.7.10; register only when a mod provides ingotNetherite in the ore dictionary (EtFuturum), otherwise omit
 item	nugget_nickel	PRESENT	metal:26	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	nugget_silver	PRESENT	metal:25	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	nugget_steel	PRESENT	metal:29	S	plain ingredient, stack 64, ore dictionary name; meta fixed
@@ -284,7 +284,7 @@ item	slag	PRESENT	material:13	S	plain ingredient, stack 64
 item	speedloader	PARTIAL	revolver:1	S	8 rounds both; ours is a revolver meta. Keep the meta, canon keeps extra-magazine offset on reload
 item	stick_aluminum	PRESENT	material:16	S	plain ingredient, stack 64
 item	stick_iron	PRESENT	material:14	S	plain ingredient, stack 64
-item	stick_netherite	ADAPT	-	S	no netherite in 1.7.10; register only when a mod provides ingotNetherite in the ore dictionary (EtFuturum), otherwise omit
+item	stick_netherite	PRESENT	material:32	S	no netherite in 1.7.10; register only when a mod provides ingotNetherite in the ore dictionary (EtFuturum), otherwise omit
 item	stick_steel	PRESENT	material:15	S	plain ingredient, stack 64
 item	stick_treated	PRESENT	material:0	S	plain ingredient, stack 64
 item	survey_tools	MISSING	-	M	300 uses, 50 tick use on surveyToolTargets, 3 samples at least 4 blocks apart give type, direction, distance (SurveyToolsItem); depends on vein worldgen

@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common;
 
+import net.minecraft.init.Blocks;
+import net.minecraft.tileentity.TileEntityFlowerPot;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -333,6 +336,23 @@ public class EventHandler
 					event.success=true;
 		}
 
+	}
+	@SubscribeEvent
+	public void onFlowerPotUsed(PlayerInteractEvent event)
+	{
+		if(event.action!=PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || event.world.isRemote)
+			return;
+		ItemStack stack = event.entityPlayer.getCurrentEquippedItem();
+		if(stack==null || stack.getItem()!=IEContent.itemSeeds || event.world.getBlock(event.x, event.y, event.z)!=Blocks.flower_pot)
+			return;
+		TileEntity pot = event.world.getTileEntity(event.x, event.y, event.z);
+		if(event.world.getBlockMetadata(event.x, event.y, event.z)!=0 || pot instanceof TileEntityFlowerPot&&((TileEntityFlowerPot)pot).getFlowerPotItem()!=null)
+			return;
+		event.world.setBlock(event.x, event.y, event.z, IEContent.blockPottedHemp, 0, 3);
+		if(!event.entityPlayer.capabilities.isCreativeMode && --stack.stackSize<=0)
+			event.entityPlayer.setCurrentItemOrArmor(0, null);
+		event.useBlock = Event.Result.DENY;
+		event.useItem = Event.Result.DENY;
 	}
 	@SubscribeEvent
 	public void bloodMagicTeleposer(TeleposeEvent event)

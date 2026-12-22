@@ -36,6 +36,7 @@ def add(block, subs, texture=None, key='{}'):
 
 METALS = ['copper', 'aluminum', 'lead', 'silver', 'nickel', 'constantan', 'electrum', 'steel', 'uranium']
 ORES = ['aluminum', 'lead', 'silver', 'nickel', 'uranium']
+SINGLES = {}  # canonical id -> our block, for those with a block of their own
 DYES = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black']
 OUR_DYES = ['white', 'orange', 'magenta', 'lightBlue', 'yellow', 'lime', 'pink', 'gray', 'silver', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black']
 SHEETS = ['copper', 'constantan', 'electrum', 'gold', 'nickel', 'silver', 'uranium']
@@ -96,6 +97,27 @@ for c, o in STAIRS.items():
     BLOCKS['stairs_' + c] = (o, 0, f'tile.ImmersiveEngineering.{o}.name')
 add('wall', [(f'wall_{b}', camel(b)) for b in ('slag_brick', 'clinker_brick', 'hempcrete', 'hempcrete_brick', 'concrete', 'concrete_brick', 'concrete_tile', 'concrete_leaded')])
 
+for ours, theirs in (('treated', 'treated'), ('steel', 'steel'), ('aluminum', 'alu')):
+    for shape in ('post', 'wallmount', 'catwalk', 'catwalk_stairs', 'window', 'fence_gate'):
+        SINGLES[f'{theirs}_{shape}'] = f'{ours}{camel("_" + shape)}'
+for b in ('reinforced_window', 'treated_door', 'treated_door_framed', 'steel_door', 'treated_trapdoor', 'treated_trapdoor_framed', 'steel_trapdoor',
+          'lantern', 'cagelamp', 'concrete_sprayed', 'concrete_sheet', 'concrete_quarter', 'concrete_three_quarter', 'sawdust', 'cushion',
+          'strip_curtain', 'gunpowder_barrel', 'potted_hemp', 'razor_wire'):
+    SINGLES[b] = camel(b)
+SINGLES.update(metal_ladder_none='metalLadder', metal_ladder_steel='metalLadderSteel', metal_ladder_alu='metalLadderAluminum')
+for c, o in SINGLES.items():
+    BLOCKS[c] = (o, 0, f'tile.ImmersiveEngineering.{o}.{c}.name')
+BLOCKS['strip_curtain'] = ('stripCurtain', 0, 'tile.ImmersiveEngineering.stripCurtain.stripCurtain.name')
+SIGN_ICONS = ['attention', 'magnet', 'cold', 'electric', 'hot', 'fire', 'falling', 'sound', 'ear_defenders', 'cat', 'villager',
+              'turret', 'creeper', 'shrieker', 'warden', 'arrow_up', 'arrow_down', 'arrow_left', 'arrow_right',
+              'arrow_double_up', 'arrow_double_down', 'arrow_double_left', 'arrow_double_right']
+add('warningSign', [(f'warning_sign_{i}', i) for i in SIGN_ICONS])
+# signs are items of their own: canonical name of the material -> ours
+for theirs, ours in (('treated_wood', 'treated'), ('steel', 'steel'), ('aluminum', 'aluminum')):
+    BLOCKS[f'{theirs}_sign'] = (f'{ours}Sign', 0, f'item.ImmersiveEngineering.{ours}Sign.name')
+    BLOCKS[f'{theirs}_hanging_sign'] = (f'{ours}HangingSign', 0, f'item.ImmersiveEngineering.{ours}HangingSign.name')
+ITEM_ICONS = [f'door_{d}' for d in ('treated', 'treated_framed', 'steel')] + [f'sign_{m}{h}' for m in ('treated', 'steel', 'aluminum') for h in ('', '_hanging')]
+
 
 def quoins(source, target):
     """The canonical quoin is two layers; one texture per facing and side saves the second one here."""
@@ -125,6 +147,12 @@ def main(canon):
                 textures.shutil.copyfile(path + '.mcmeta', out + '.mcmeta')
     for old, texture in REPLACED.items():
         textures.copy(f'{source}/{texture}.png', f'{target}/{old}.png')
+    for icon in ITEM_ICONS + ['tool_screwdriver']:
+        textures.copy(f'{res}/textures/item/{icon}.png', f'{import_items.OURS}/textures/items/{icon}.png')
+    for folder in ('signs', 'signs/hanging'):
+        os.makedirs(f'{import_items.OURS}/textures/entity/{folder}', exist_ok=True)
+        for path in glob.glob(f'{res}/textures/entity/{folder}/*.png'):
+            textures.copy(path, f'{import_items.OURS}/textures/entity/{folder}/{os.path.basename(path)}')
     quoins(f'{source}/stone_decoration/clinker_brick', f'{target}/stone_decoration/clinker_brick')
 
     path = f'{import_items.OURS}/canon/names.json'
@@ -132,11 +160,17 @@ def main(canon):
         ids = json.load(f)
     for cid, (block, meta, _) in BLOCKS.items():
         ids['items'][f'immersiveengineering:{cid}'] = f'ImmersiveEngineering:{block}:{meta}'
+    ids['items']['immersiveengineering:screwdriver'] = 'ImmersiveEngineering:tool:4'
     ids['items'] = dict(sorted(ids['items'].items()))
     with open(path, 'w', encoding='utf-8') as f:
         f.write(json.dumps(ids, indent='\t', ensure_ascii=False) + '\n')
 
-    import_items.add_names(canon, res, [(key, f'block.immersiveengineering.{cid}') for cid, (_, _, key) in BLOCKS.items()])
+    import_items.add_names(canon, res, [(key, f'block.immersiveengineering.{cid}') for cid, (_, _, key) in BLOCKS.items() if cid != 'potted_hemp']
+                           + [('item.ImmersiveEngineering.tool.screwdriver.name', 'item.immersiveengineering.screwdriver'),
+                              ('desc.ImmersiveEngineering.info.colour', 'desc.immersiveengineering.info.colour'),
+                              ('chat.ImmersiveEngineering.info.rsControl.strongSignal.true', 'chat.immersiveengineering.info.rsControl.strongSignal.true'),
+                              ('chat.ImmersiveEngineering.info.rsControl.strongSignal.false', 'chat.immersiveengineering.info.rsControl.strongSignal.false'),
+                              ('chat.ImmersiveEngineering.info.light_level', 'chat.immersiveengineering.info.light_level'), ('death.attack.ieRazorWire', 'death.attack.ieRazorWire'), ('death.attack.ieRazorShock', 'death.attack.ieRazorShock')])
 
 
 if __name__ == '__main__':

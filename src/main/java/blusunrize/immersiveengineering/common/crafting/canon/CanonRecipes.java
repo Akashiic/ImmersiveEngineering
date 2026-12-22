@@ -527,12 +527,21 @@ public class CanonRecipes
 		}
 		else if(object.has("item"))
 		{
-			ItemStack stack = names.item(object.get("item").getAsString());
+			String name = object.get("item").getAsString();
+			ItemStack stack = names.item(name);
+			if(stack==null)
+				stack = names.standIn(name);
 			if(stack!=null)
 				stacks.add(stack);
 		}
 		else if(object.has("tag"))
-			stacks.addAll(names.tag(object.get("tag").getAsString()));
+		{
+			String name = object.get("tag").getAsString();
+			stacks.addAll(names.tag(name));
+			ItemStack standIn = stacks.isEmpty()?names.standIn(name): null;
+			if(standIn!=null)
+				stacks.add(standIn);
+		}
 		return stacks;
 	}
 
