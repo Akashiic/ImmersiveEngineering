@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.stone;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.crafting.CokeOvenRecipe;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMultiblockPart;
@@ -91,7 +92,7 @@ public class TileEntityCokeOven extends TileEntityMultiblockPart implements ISid
 					CokeOvenRecipe recipe = getRecipe();
 					if(recipe!=null)
 					{
-						this.decrStackSize(0, 1);
+						this.decrStackSize(0, ApiUtils.getInputSize(recipe.input));
 						if(inventory[1]!=null)
 							inventory[1].stackSize+=recipe.output.copy().stackSize;
 						else if(inventory[1]==null)
@@ -148,7 +149,7 @@ public class TileEntityCokeOven extends TileEntityMultiblockPart implements ISid
 	public CokeOvenRecipe getRecipe()
 	{
 		CokeOvenRecipe recipe = CokeOvenRecipe.findRecipe(inventory[0]);
-		if(recipe==null)
+		if(recipe==null||inventory[0].stackSize<ApiUtils.getInputSize(recipe.input))
 			return null;
 
 		if(inventory[1]==null || (OreDictionary.itemMatches(inventory[1],recipe.output,false) && inventory[1].stackSize+recipe.output.stackSize<=getInventoryStackLimit()) )

@@ -3,6 +3,7 @@ package blusunrize.immersiveengineering.client;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.Set;
 
 import org.lwjgl.opengl.GL11;
@@ -82,6 +83,7 @@ import net.minecraftforge.client.model.obj.WavefrontObject;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidContainerItem;
 import net.minecraftforge.oredict.OreDictionary;
@@ -97,16 +99,8 @@ public class ClientEventHandler
 	{
 		if(event.map.getTextureType()==0)
 		{
-			if(IEContent.IECreosote)
-				IEContent.fluidCreosote.setIcons(event.map.registerIcon("immersiveengineering:fluid/creosote_still"), event.map.registerIcon("immersiveengineering:fluid/creosote_flow"));
-			if(IEContent.IEPlantoil)
-				IEContent.fluidPlantoil.setIcons(event.map.registerIcon("immersiveengineering:fluid/plantoil_still"), event.map.registerIcon("immersiveengineering:fluid/plantoil_flow"));
-			if(IEContent.IEEthanol)
-				IEContent.fluidEthanol.setIcons(event.map.registerIcon("immersiveengineering:fluid/ethanol_still"), event.map.registerIcon("immersiveengineering:fluid/ethanol_flow"));
-			if(IEContent.IEBiodiesel)
-				IEContent.fluidBiodiesel.setIcons(event.map.registerIcon("immersiveengineering:fluid/biodiesel_still"), event.map.registerIcon("immersiveengineering:fluid/biodiesel_flow"));
-			if(IEContent.IEConcrete)
-				IEContent.fluidConcrete.setIcons(event.map.registerIcon("immersiveengineering:fluid/concrete_still"), event.map.registerIcon("immersiveengineering:fluid/concrete_flow"));
+			for(Map.Entry<Fluid, String> own : IEContent.ownFluids.entrySet())
+				own.getKey().setIcons(event.map.registerIcon("immersiveengineering:fluid/"+own.getValue()+"_still"), event.map.registerIcon("immersiveengineering:fluid/"+own.getValue()+"_flow"));
 			WireType.iconDefaultWire = event.map.registerIcon("immersiveengineering:wire");
 			TileRenderArcFurnace.hotMetal_flow = event.map.registerIcon("immersiveengineering:fluid/hotMetal_flow");
 			TileRenderArcFurnace.hotMetal_still = event.map.registerIcon("immersiveengineering:fluid/hotMetal_still");

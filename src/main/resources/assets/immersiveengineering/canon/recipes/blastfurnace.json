@@ -1,0 +1,8 @@
+{
+"blastfurnace/fuel_charcoal": {"type":"immersiveengineering:blast_furnace_fuel","input":{"tag":"c:charcoal"},"time":300},
+"blastfurnace/fuel_charcoal_block": {"neoforge:conditions":[{"type":"neoforge:not","value":{"type":"neoforge:tag_empty","tag":"c:storage_blocks/charcoal"}}],"type":"immersiveengineering:blast_furnace_fuel","input":{"tag":"c:storage_blocks/charcoal"},"time":3000},
+"blastfurnace/fuel_coke": {"type":"immersiveengineering:blast_furnace_fuel","input":{"tag":"c:coal_coke"},"time":1200},
+"blastfurnace/fuel_coke_block": {"type":"immersiveengineering:blast_furnace_fuel","input":{"tag":"c:storage_blocks/coal_coke"},"time":12000},
+"blastfurnace/steel": {"type":"immersiveengineering:blast_furnace","input":{"tag":"c:ingots/iron"},"result":{"tag":"c:ingots/steel"},"slag":{"tag":"c:slag"},"time":1200},
+"blastfurnace/steel_block": {"type":"immersiveengineering:blast_furnace","input":{"tag":"c:storage_blocks/iron"},"result":{"tag":"c:storage_blocks/steel"},"slag":{"basePredicate":{"tag":"c:slag"},"count":9},"time":10800}
+}

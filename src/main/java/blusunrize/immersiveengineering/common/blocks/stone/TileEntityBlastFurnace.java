@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.stone;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.crafting.BlastFurnaceRecipe;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMultiblockPart;
@@ -83,7 +84,7 @@ public class TileEntityBlastFurnace extends TileEntityMultiblockPart implements 
 						BlastFurnaceRecipe recipe = getRecipe();
 						if(recipe!=null)
 						{
-							this.decrStackSize(0, recipe.input instanceof ItemStack?((ItemStack)recipe.input).stackSize:1);
+							this.decrStackSize(0, ApiUtils.getInputSize(recipe.input));
 							if(inventory[2]!=null)
 								inventory[2].stackSize+=recipe.output.copy().stackSize;
 							else
@@ -153,7 +154,7 @@ public class TileEntityBlastFurnace extends TileEntityMultiblockPart implements 
 		BlastFurnaceRecipe recipe = BlastFurnaceRecipe.findRecipe(inventory[0]);
 		if(recipe==null)
 			return null;
-		if (recipe.input instanceof ItemStack&&((ItemStack)recipe.input).stackSize>inventory[0].stackSize)
+		if (ApiUtils.getInputSize(recipe.input)>inventory[0].stackSize)
 			return null;
 		if(inventory[2]!=null && (!OreDictionary.itemMatches(inventory[2],recipe.output,true) || inventory[2].stackSize+recipe.output.stackSize>getInventoryStackLimit()) )
 			return null;

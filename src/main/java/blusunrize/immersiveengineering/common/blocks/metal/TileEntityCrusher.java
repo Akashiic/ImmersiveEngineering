@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -185,7 +186,7 @@ public class TileEntityCrusher extends TileEntityMultiblockPart implements IEner
 						CrusherRecipe recipe = getRecipe(inputStack);
 						if(recipe!=null)
 						{
-							if(inputStack.stackSize>=(recipe.input instanceof ItemStack?((ItemStack)recipe.input).stackSize:1))
+							if(inputStack.stackSize>=ApiUtils.getInputSize(recipe.input))
 							{
 								ArrayList<ItemStack> out = new ArrayList<>();
 								ItemStack outputStack = recipe.output;
@@ -196,7 +197,7 @@ public class TileEntityCrusher extends TileEntityMultiblockPart implements IEner
 										if(worldObj.rand.nextFloat()<recipe.secondaryChance[i])
 											out.add(recipe.secondaryOutput[i]);
 								outputItems(out);
-								inputStack.stackSize-= (recipe.input instanceof ItemStack)? ((ItemStack)recipe.input).stackSize: 1;
+								inputStack.stackSize-= ApiUtils.getInputSize(recipe.input);
 								if(inputStack.stackSize>0)
 									inputs.set(0, inputStack);
 								else
@@ -251,7 +252,7 @@ public class TileEntityCrusher extends TileEntityMultiblockPart implements IEner
 	{
 		CrusherRecipe recipe = getRecipe(in);
 		if(recipe!=null)
-			if(in.stackSize>=(recipe.input instanceof ItemStack?((ItemStack)recipe.input).stackSize:1))
+			if(in.stackSize>=ApiUtils.getInputSize(recipe.input))
 				return recipe.energy;
 		return -1;
 	}

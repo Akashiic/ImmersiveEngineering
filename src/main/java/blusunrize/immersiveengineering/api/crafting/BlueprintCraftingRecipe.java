@@ -161,7 +161,7 @@ public class BlueprintCraftingRecipe
 		while(inputIt.hasNext())
 		{
 			Object o = inputIt.next();
-			int inputSize = (o instanceof ItemStack?((ItemStack)o).stackSize:1)*crafted;
+			int inputSize = ApiUtils.getInputSize(o)*crafted;
 
 			for(int i=0; i<query.length; i++)
 				if(query[i]!=null)
@@ -170,7 +170,7 @@ public class BlueprintCraftingRecipe
 						int taken = Math.min(query[i].stackSize, inputSize);
 						query[i].stackSize-=taken;
 						if(query[i].stackSize<=0)
-							query[i] = null;
+							query[i] = query[i].getItem().hasContainerItem(query[i])?query[i].getItem().getContainerItem(Utils.copyStackWithAmount(query[i], taken)): null;
 						inputSize-=taken;
 						if(inputSize<=0)
 						{
@@ -194,7 +194,7 @@ public class BlueprintCraftingRecipe
 		for(Object input : inputs)
 			if(input!=null)
 			{
-				int remaining = (input instanceof ItemStack?((ItemStack)input).stackSize:1)*crafted;
+				int remaining = ApiUtils.getInputSize(input)*crafted;
 				for(int i=0; i<query.length && remaining>0; i++)
 				{
 					ItemStack stack = query[i];
@@ -237,10 +237,10 @@ public class BlueprintCraftingRecipe
 					else if(ss.equals(o))
 					{
 						isNew = false;
-						sumMap.put(ss, sumMap.get(ss)+1);
+						sumMap.put(ss, sumMap.get(ss)+ApiUtils.getInputSize(o));
 					}
 				if(isNew)
-					sumMap.put(o, (o instanceof ItemStack)?((ItemStack)o).stackSize: 1);
+					sumMap.put(o, ApiUtils.getInputSize(o));
 			}
 		ArrayList<Object> formattedInputs = new ArrayList<Object>();  
 		for(Map.Entry<Object,Integer> e : sumMap.entrySet())
@@ -262,6 +262,11 @@ public class BlueprintCraftingRecipe
 	public static void addRecipe(String blueprintCategory, ItemStack output, Object... inputs)
 	{
 		recipeList.put(blueprintCategory, new BlueprintCraftingRecipe(output, inputs));
+		addCategory(blueprintCategory);
+	}
+	/** The place of a category in the list is the damage value of its blueprint item, so categories have to be added in a fixed order */
+	public static void addCategory(String blueprintCategory)
+	{
 		if(!blueprintCategories.contains(blueprintCategory))
 			blueprintCategories.add(blueprintCategory);
 	}

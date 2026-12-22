@@ -277,6 +277,14 @@ public class ApiUtils
 			throw new RuntimeException("Recipe Inputs must always be ItemStack, Item, Block or String (OreDictionary name), "+input+" is invalid");
 	}
 
+	/** @return how many items a recipe input takes: the size of the stack, or of the first one in a list of alternatives */
+	public static int getInputSize(Object input)
+	{
+		if(input instanceof ArrayList)
+			return ((ArrayList)input).isEmpty()?1: getInputSize(((ArrayList)input).get(0));
+		return input instanceof ItemStack?Math.max(1, ((ItemStack)input).stackSize): 1;
+	}
+
 	public static ItemStack getItemStackFromObject(Object o)
 	{
 		if(o instanceof ItemStack)

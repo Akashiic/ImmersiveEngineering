@@ -2,7 +2,9 @@ package blusunrize.immersiveengineering.common;
 
 import static blusunrize.immersiveengineering.common.world.VillageEngineersHouse.crate;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.ComparableItemStack;
@@ -33,6 +35,7 @@ import blusunrize.immersiveengineering.common.blocks.BlockIEStairs;
 import blusunrize.immersiveengineering.common.blocks.BlockStorage;
 import blusunrize.immersiveengineering.common.blocks.ItemBlockIEBase;
 import blusunrize.immersiveengineering.common.fluids.BlockIEFluidConcreteLegacy;
+import blusunrize.immersiveengineering.common.fluids.BlockIEFluidLegacy;
 import blusunrize.immersiveengineering.common.blocks.TileEntityIESlab;
 import blusunrize.immersiveengineering.common.blocks.cloth.BlockClothDevices;
 import blusunrize.immersiveengineering.common.blocks.cloth.TileEntityBalloon;
@@ -127,6 +130,7 @@ import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenBarr
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenPost;
 import blusunrize.immersiveengineering.common.crafting.IEFuelHandler;
+import blusunrize.immersiveengineering.common.crafting.canon.CanonRecipes;
 import blusunrize.immersiveengineering.common.entities.EntityChemthrowerShot;
 import blusunrize.immersiveengineering.common.entities.EntityRailgunShot;
 import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
@@ -139,6 +143,8 @@ import blusunrize.immersiveengineering.common.items.ItemChemthrower;
 import blusunrize.immersiveengineering.common.items.ItemDrill;
 import blusunrize.immersiveengineering.common.items.ItemDrillhead;
 import blusunrize.immersiveengineering.common.items.ItemEngineersBlueprint;
+import blusunrize.immersiveengineering.common.items.ItemFertilizer;
+import blusunrize.immersiveengineering.common.items.ItemFluidContainers;
 import blusunrize.immersiveengineering.common.items.ItemGraphiteElectrode;
 import blusunrize.immersiveengineering.common.items.ItemIEBase;
 import blusunrize.immersiveengineering.common.items.ItemIESeed;
@@ -229,18 +235,21 @@ public class IEContent
 	public static ItemIEBase itemJerrycan;
 	public static ItemIEBase itemChemthrower;
 	public static ItemIEBase itemRailgun;
+	public static ItemIEBase itemFertilizer;
 	public static ItemIEBase itemMold;
 	public static Fluid fluidCreosote;
-	public static boolean IECreosote=false;
 	public static Fluid fluidPlantoil;
-	public static boolean IEPlantoil=false;
 	public static Fluid fluidEthanol;
-	public static boolean IEEthanol=false;
 	public static Fluid fluidBiodiesel;
-	public static boolean IEBiodiesel=false;
 	public static Fluid fluidConcrete;
-	public static boolean IEConcrete=false;
 	public static BlockIEFluidConcreteLegacy blockFluidConcrete;
+	public static Fluid fluidRedstoneAcid;
+	public static Fluid fluidAcetaldehyde;
+	public static Fluid fluidPhenolicResin;
+	public static Fluid fluidHerbicide;
+	public static Fluid fluidHighPowerBiodiesel;
+	/** Fluids this mod registered itself, with the name of their textures */
+	public static final Map<Fluid, String> ownFluids = new LinkedHashMap<Fluid, String>();
 
 	public static void preInit()
 	{
@@ -278,13 +287,18 @@ public class IEContent
 				"dustIron","dustGold","dustCopper","dustAluminum","dustLead","dustSilver","dustNickel","dustConstantan","dustElectrum",
 				"dustCoke","dustQuartz","dustHOPGraphite","ingotHOPGraphite",
 				"nuggetIron","nuggetCopper","nuggetAluminum","nuggetLead","nuggetSilver","nuggetNickel","nuggetConstantan","nuggetElectrum","nuggetSteel",
-				"plateIron","plateCopper","plateAluminum","plateLead","plateSilver","plateNickel","plateConstantan","plateElectrum","plateSteel").setMetaHidden(31,34,35,37);
+				"plateIron","plateCopper","plateAluminum","plateLead","plateSilver","plateNickel","plateConstantan","plateElectrum","plateSteel",
+				"dustSteel","plateGold","ingotUranium","dustUranium","nuggetUranium","plateUranium",
+				"rawAluminum","rawLead","rawSilver","rawNickel","rawUranium","plateHOPGraphite");
 
 		itemMaterial = new ItemIEBase("material", 64,
 				"treatedStick","waterwheelSegment","windmillBlade","hempFiber","fabric","windmillBladeAdvanced",
 				"coalCoke",
 				"gunpartBarrel","gunpartDrum","gunpartGrip","gunpartHammer",
-				"componentIron","componentSteel","slag", "stickIron","stickSteel","stickAluminum");
+				"componentIron","componentSteel","slag", "stickIron","stickSteel","stickAluminum",
+				"dustSaltpeter","dustSulfur","dustWood","ersatzLeather","plateDuroplast",
+				"electronTube","circuitBoard","componentElectronic","componentElectronicAdv","lightBulb",
+				"wireCopper","wireElectrum","wireAluminum","wireSteel","wireLead");
 
 		itemSeeds = new ItemIESeed(blockCrop,"hemp");
 		MinecraftForge.addGrassSeed(new ItemStack(itemSeeds), 5);
@@ -294,29 +308,7 @@ public class IEContent
 		itemToolbox = new ItemToolbox();
 		itemRevolver = new ItemRevolver();
 		itemBullet = new ItemBullet();
-		itemFluidContainers = new ItemIEBase("fluidContainers", 64, "bottleCreosote","bucketCreosote",  "bottlePlantoil","bucketPlantoil",  "bottleEthanol","bucketEthanol", "bottleBiodiesel","bucketBiodiesel")
-		{
-			@Override
-			public boolean hasContainerItem(ItemStack stack)
-			{
-				return true;
-			}
-			@Override
-			public boolean hasContainerItem()
-			{
-				return true;
-			}
-			@Override
-			public ItemStack getContainerItem(ItemStack stack)
-			{
-				return stack.getItemDamage()%2==0?new ItemStack(Items.glass_bottle): new ItemStack(Items.bucket);
-			}
-			@Override
-			public int getItemStackLimit(ItemStack stack)
-			{
-				return stack.getItemDamage()%2==0?16:1;
-			}
-		};
+		itemFluidContainers = new ItemFluidContainers();
 		itemDrill = new ItemDrill();
 		itemDrillhead = new ItemDrillhead();
 		itemToolUpgrades = new ItemToolUpgrade();
@@ -335,45 +327,23 @@ public class IEContent
 		itemJerrycan = new ItemJerrycan();
 		itemChemthrower = new ItemChemthrower();
 		itemRailgun= new ItemRailgun();
-		itemMold = new ItemIEBase("mold", 1, "plate","gear","rod").setMetaHidden(1);
+		itemFertilizer = new ItemFertilizer();
+		itemMold = new ItemIEBase("mold", 1, "plate","gear","rod","packing4","packing9","unpacking","wire","bulletCasing");
 
-		fluidCreosote = FluidRegistry.getFluid("creosote");
-		if(fluidCreosote==null)
-		{
-			fluidCreosote = new Fluid("creosote").setDensity(1230).setViscosity(2000);
-			FluidRegistry.registerFluid(fluidCreosote);
-			IECreosote=true;
-		}
-		fluidPlantoil = FluidRegistry.getFluid("plantoil");
-		if(fluidPlantoil==null)
-		{
-			fluidPlantoil = new Fluid("plantoil").setDensity(920).setViscosity(1000);
-			FluidRegistry.registerFluid(fluidPlantoil);
-			IEPlantoil=true;
-		}
-		fluidEthanol = FluidRegistry.getFluid("ethanol");
-		if(fluidEthanol==null)
-		{
-			fluidEthanol = new Fluid("ethanol").setDensity(790).setViscosity(1000);
-			FluidRegistry.registerFluid(fluidEthanol);
-			IEEthanol=true;
-		}
-		fluidBiodiesel = FluidRegistry.getFluid("biodiesel");
-		if(fluidBiodiesel==null)
-		{
-			fluidBiodiesel = new Fluid("biodiesel").setDensity(880).setViscosity(1000);
-			FluidRegistry.registerFluid(fluidBiodiesel);
-			IEBiodiesel=true;
-		}
-		fluidConcrete = FluidRegistry.getFluid("concrete");
-		if(fluidConcrete==null)
-		{
-			fluidConcrete = new Fluid("concrete").setDensity(2400).setViscosity(4000);
-			FluidRegistry.registerFluid(fluidConcrete);
-			IEConcrete=true;
-		}
+		fluidCreosote = registerFluid("creosote", 1230, 2000, "creosote");
+		fluidPlantoil = registerFluid("plantoil", 920, 1000, "plantoil");
+		fluidEthanol = registerFluid("ethanol", 790, 1000, "ethanol");
+		fluidBiodiesel = registerFluid("biodiesel", 880, 1000, "biodiesel");
+		fluidConcrete = registerFluid("concrete", 2400, 4000, "concrete");
+		fluidRedstoneAcid = registerFluid("redstone_acid", 1200, 1000, "redstone_acid");
+		fluidAcetaldehyde = registerFluid("acetaldehyde", 788, 210, "acetaldehyde");
+		fluidPhenolicResin = registerFluid("phenolic_resin", 1100, 2800, "resin");
+		fluidHerbicide = registerFluid("herbicide", 1100, 1000, "herbicide");
+		fluidHighPowerBiodiesel = registerFluid("high_power_biodiesel", 910, 1000, "biodiesel");
+		for(Fluid fluid : new Fluid[]{fluidCreosote,fluidPlantoil,fluidEthanol,fluidBiodiesel,fluidRedstoneAcid,fluidAcetaldehyde,fluidPhenolicResin,fluidHerbicide,fluidHighPowerBiodiesel})
+			if(!fluid.canBePlacedInWorld())
+				new BlockIEFluidLegacy("fluid_"+fluid.getName(), fluid, Material.water);
 		blockFluidConcrete = new BlockIEFluidConcreteLegacy("fluidConcrete", fluidConcrete);
-		blockFluidConcrete.setPotionEffects(new PotionEffect(Potion.moveSlowdown.id, 20, 3));
 
 		//Ore Dict
 		registerToOreDict("ore", blockOres);
@@ -398,6 +368,10 @@ public class IEContent
 		OreDictionary.registerOre("stickIron", new ItemStack(itemMaterial,1,14));
 		OreDictionary.registerOre("stickSteel", new ItemStack(itemMaterial,1,15));
 		OreDictionary.registerOre("stickAluminum", new ItemStack(itemMaterial,1,16));
+		registerToOreDict("", itemMaterial, 17,18,19, 27,28,29,30,31);
+		OreDictionary.registerOre("itemLeather", new ItemStack(itemMaterial,1,20));
+		OreDictionary.registerOre("itemLeather", new ItemStack(Items.leather));
+		OreDictionary.registerOre("platePlastic", new ItemStack(itemMaterial,1,21));
 		//Vanilla OreDict
 		OreDictionary.registerOre("bricksStone", new ItemStack(Blocks.stonebrick));
 		OreDictionary.registerOre("blockIce", new ItemStack(Blocks.ice));
@@ -406,14 +380,7 @@ public class IEContent
 		OreDictionary.registerOre("rodBlaze", new ItemStack(Items.blaze_rod));
 		OreDictionary.registerOre("charcoal", new ItemStack(Items.coal,1,1));
 		//Fluid Containers
-		FluidContainerRegistry.registerFluidContainer(fluidCreosote, new ItemStack(itemFluidContainers,1,0), new ItemStack(Items.glass_bottle));
-		FluidContainerRegistry.registerFluidContainer(fluidCreosote, new ItemStack(itemFluidContainers,1,1), new ItemStack(Items.bucket));
-		FluidContainerRegistry.registerFluidContainer(fluidPlantoil, new ItemStack(itemFluidContainers,1,2), new ItemStack(Items.glass_bottle));
-		FluidContainerRegistry.registerFluidContainer(fluidPlantoil, new ItemStack(itemFluidContainers,1,3), new ItemStack(Items.bucket));
-		FluidContainerRegistry.registerFluidContainer(fluidEthanol, new ItemStack(itemFluidContainers,1,4), new ItemStack(Items.glass_bottle));
-		FluidContainerRegistry.registerFluidContainer(fluidEthanol, new ItemStack(itemFluidContainers,1,5), new ItemStack(Items.bucket));
-		FluidContainerRegistry.registerFluidContainer(fluidBiodiesel, new ItemStack(itemFluidContainers,1,6), new ItemStack(Items.glass_bottle));
-		FluidContainerRegistry.registerFluidContainer(fluidBiodiesel, new ItemStack(itemFluidContainers,1,7), new ItemStack(Items.bucket));
+		ItemFluidContainers.registerContainers();
 		//Mining
 		blockOres.setHarvestLevel("pickaxe", 1, 0);//Copper
 		blockOres.setHarvestLevel("pickaxe", 1, 1);//Bauxite
@@ -533,50 +500,22 @@ public class IEContent
 			}
 		}
 
-		/**SMELTING*/
-		IERecipes.initFurnaceRecipes();
-
 		/**CRAFTING*/
 		IERecipes.initCraftingRecipes();
 
 		/**POTIONS*/
 		IEPotions.init();
+		blockFluidConcrete.setPotionEffects(new PotionEffect(Potion.moveSlowdown.id, 20, 3));
+		setFluidEffect(fluidCreosote, IEPotions.flammable, 100, 0);
+		setFluidEffect(fluidEthanol, Potion.confusion, 70, 0);
+		setFluidEffect(fluidBiodiesel, IEPotions.flammable, 100, 1);
+		setFluidEffect(fluidHighPowerBiodiesel, IEPotions.flammable, 100, 2);
+		setFluidEffect(fluidRedstoneAcid, IEPotions.conductive, 100, 1);
+		setFluidEffect(fluidAcetaldehyde, Potion.confusion, 70, 0);
+		setFluidEffect(fluidPhenolicResin, IEPotions.sticky, 40, 1);
 
-		CokeOvenRecipe.addRecipe(new ItemStack(itemMaterial,1,6), new ItemStack(Items.coal), 1800, 500);
-		CokeOvenRecipe.addRecipe(new ItemStack(blockStoneDecoration,1,3), "blockCoal", 1800*9, 5000);
-		CokeOvenRecipe.addRecipe(new ItemStack(Items.coal,1,1), "logWood", 900, 250);
-		BlastFurnaceRecipe.addRecipe(new ItemStack(itemMetal,1,7), "ingotIron", 1200, new ItemStack(IEContent.itemMaterial,1,13));
-		BlastFurnaceRecipe.addRecipe(new ItemStack(blockStorage,1,7), "blockIron", 1200*9, new ItemStack(IEContent.itemMaterial,9,13));
-
-		AlloyRecipe.addRecipe(new ItemStack(itemMetal,2,5), new IngredientStack("ingotCopper"), new IngredientStack("ingotNickel"), 200);
-		AlloyRecipe.addRecipe(new ItemStack(itemMetal,2,6), new IngredientStack("ingotGold"), new IngredientStack("ingotSilver"), 200);
-		AlloyRecipe.addRecipe(new ItemStack(blockStoneDevice,2,4), new IngredientStack("blockGlass", 2), new IngredientStack("dustIron"), 200);
-		addConditionalAlloy("ingotBrass", 2, "ingotCopper", 1, "ingotZinc", 1);
-		addConditionalAlloy("ingotBronze", 4, "ingotCopper", 3, "ingotTin", 1);
-		addConditionalAlloy("ingotInvar", 3, "ingotIron", 2, "ingotNickel", 1);
-		addConditionalAlloy("ingotRoseGold", 4, "ingotCopper", 3, "ingotGold", 1);
-
-		BlastFurnaceRecipe.addBlastFuel("fuelCoke", 1200);
-		BlastFurnaceRecipe.addBlastFuel("blockFuelCoke", 1200*10);
-		BlastFurnaceRecipe.addBlastFuel("charcoal", 300);
-		BlastFurnaceRecipe.addBlastFuel("blockCharcoal", 300*10);
 		GameRegistry.registerFuelHandler(new IEFuelHandler());
 
-
-		ItemStack plateMold = new ItemStack(itemMold,1,0);
-		MetalPressRecipe.addRecipe(new ItemStack(itemMetal,1,30), "ingotIron", plateMold, 2400);
-		//MetalPressRecipe.addRecipe(new ItemStack(itemMetal,1,31), "ingotCopper", plateMould, 2400);
-		MetalPressRecipe.addRecipe(new ItemStack(itemMetal,1,32), "ingotAluminum", plateMold, 2400);
-		MetalPressRecipe.addRecipe(new ItemStack(itemMetal,1,33), "ingotLead", plateMold, 2400);
-		//MetalPressRecipe.addRecipe(new ItemStack(itemMetal,1,34), "ingotSilver", plateMould, 2400, 200);
-		//MetalPressRecipe.addRecipe(new ItemStack(itemMetal,1,35), "ingotNickel", plateMould, 2400);
-		MetalPressRecipe.addRecipe(new ItemStack(itemMetal,1,36), "ingotConstantan", plateMold, 2400);
-		//MetalPressRecipe.addRecipe(new ItemStack(itemMetal,1,37), "ingotElectrum", plateMould, 2400);
-		MetalPressRecipe.addRecipe(new ItemStack(itemMetal,1,38), "ingotSteel", plateMold, 2400);
-		ItemStack rodMold = new ItemStack(itemMold,1,2);
-		MetalPressRecipe.addRecipe(new ItemStack(itemMaterial,2,14), "ingotIron", rodMold, 2400);
-		MetalPressRecipe.addRecipe(new ItemStack(itemMaterial,2,15), "ingotSteel", rodMold, 2400);
-		MetalPressRecipe.addRecipe(new ItemStack(itemMaterial,2,16), "ingotAluminum", rodMold, 2400);
 
 		IERecipes.initCrusherRecipes();
 
@@ -587,7 +526,6 @@ public class IEContent
 		DieselHandler.registerDrillFuel(FluidRegistry.getFluid("biofuel"));
 		DieselHandler.registerDrillFuel(FluidRegistry.getFluid("diesel"));
 
-		DieselHandler.registerFuel(fluidBiodiesel, 125);
 		DieselHandler.registerFuel(FluidRegistry.getFluid("fuel"), 375);
 		DieselHandler.registerFuel(FluidRegistry.getFluid("diesel"), 175);
 
@@ -619,17 +557,6 @@ public class IEContent
 		ExternalHeaterHandler.defaultFurnaceSpeedupCost= Config.getInt("heater_speedupConsumption");
 		ExternalHeaterHandler.registerHeatableAdapter(TileEntityFurnace.class, new ExternalHeaterHandler.DefaultFurnaceAdapter());
 
-
-		DieselHandler.addSqueezerRecipe(new ItemStack(itemMetal,8,17), 240, null, new ItemStack(itemMetal,1,19));
-		DieselHandler.addSqueezerRecipe(Items.wheat_seeds, 80, new FluidStack(fluidPlantoil, 80), null);
-		DieselHandler.addSqueezerRecipe(Items.pumpkin_seeds, 80, new FluidStack(fluidPlantoil, 80), null);
-		DieselHandler.addSqueezerRecipe(Items.melon_seeds, 80, new FluidStack(fluidPlantoil, 80), null);
-		DieselHandler.addSqueezerRecipe(itemSeeds, 80, new FluidStack(fluidPlantoil, 120), null);
-
-		DieselHandler.addFermenterRecipe(Items.reeds, 80, new FluidStack(fluidEthanol,80), null);
-		DieselHandler.addFermenterRecipe(Items.melon, 80, new FluidStack(fluidEthanol,80), null);
-		DieselHandler.addFermenterRecipe(Items.apple, 80, new FluidStack(fluidEthanol,80), null);
-		DieselHandler.addFermenterRecipe("cropPotato", 80, new FluidStack(fluidEthanol,80), null);
 
 		DieselHandler.addRefineryRecipe(new FluidStack(fluidPlantoil,8), new FluidStack(fluidEthanol,8), new FluidStack(fluidBiodiesel,16));
 
@@ -714,6 +641,7 @@ public class IEContent
 	{
 		BelljarHandler.init();
 		registerGardenClocheHemp();
+		CanonRecipes.load(IERecipes.ownCrafting);
 		IERecipes.postInitCrusherAndArcRecipes();
 		//Villager Trades
 		//These are done so late to account for Blueprints added by addons
@@ -765,20 +693,21 @@ public class IEContent
 		});
 	}
 
-	private static void addConditionalAlloy(String outputOre, int outputCount,
-			String input0Ore, int input0Count, String input1Ore, int input1Count)
+	private static Fluid registerFluid(String name, int density, int viscosity, String texture)
 	{
-		if(!OreDictionary.doesOreNameExist(outputOre)||OreDictionary.getOres(outputOre).isEmpty()
-				||!OreDictionary.doesOreNameExist(input0Ore)||OreDictionary.getOres(input0Ore).isEmpty()
-				||!OreDictionary.doesOreNameExist(input1Ore)||OreDictionary.getOres(input1Ore).isEmpty())
-			return;
-		ItemStack output = IEApi.getPreferredOreStack(outputOre);
-		if(output==null)
-			return;
-		output.stackSize = outputCount;
-		AlloyRecipe.addRecipe(output,
-				new IngredientStack(input0Ore, input0Count),
-				new IngredientStack(input1Ore, input1Count), 200);
+		Fluid fluid = FluidRegistry.getFluid(name);
+		if(fluid==null)
+		{
+			fluid = new Fluid(name).setDensity(density).setViscosity(viscosity);
+			FluidRegistry.registerFluid(fluid);
+			ownFluids.put(fluid, texture);
+		}
+		return fluid;
+	}
+	private static void setFluidEffect(Fluid fluid, Potion potion, int duration, int amplifier)
+	{
+		if(fluid.getBlock() instanceof BlockIEFluidLegacy)
+			((BlockIEFluidLegacy)fluid.getBlock()).setPotionEffects(new PotionEffect(potion.id, duration, amplifier));
 	}
 
 	public static void registerToOreDict(String type, ItemIEBase item, int... metas)

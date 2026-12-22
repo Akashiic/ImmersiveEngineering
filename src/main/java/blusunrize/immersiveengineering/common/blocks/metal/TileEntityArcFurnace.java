@@ -135,7 +135,7 @@ public class TileEntityArcFurnace extends TileEntityMultiblockPart implements IE
 					ArcFurnaceRecipe recipe = ArcFurnaceRecipe.findRecipe(this.getStackInSlot(i), additives);
 					if(recipe!=null)
 					{
-						int inputSize = recipe.input instanceof ItemStack?((ItemStack)recipe.input).stackSize: 1;
+						int inputSize = ApiUtils.getInputSize(recipe.input);
 						if (this.getStackInSlot(i).stackSize<inputSize)
 							continue;
 						int[] outputSlots = null;
@@ -220,7 +220,7 @@ public class TileEntityArcFurnace extends TileEntityMultiblockPart implements IE
 								this.decrStackSize(i, inputSize);
 								for(Object add : recipe.additives)
 								{
-									int takenAdd = 	add instanceof ItemStack?((ItemStack)add).stackSize: 1;
+									int takenAdd = 	ApiUtils.getInputSize(add);
 									for(int j=12; j<16; j++)
 										if(this.getStackInSlot(j)!=null && ApiUtils.stackMatchesObject(this.getStackInSlot(j), add))
 										{

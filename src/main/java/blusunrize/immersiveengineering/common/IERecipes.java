@@ -3,8 +3,7 @@ package blusunrize.immersiveengineering.common;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-
-import com.google.common.collect.ArrayListMultimap;
+import java.util.List;
 
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.ApiUtils;
@@ -22,7 +21,6 @@ import blusunrize.immersiveengineering.common.crafting.RecipeJerrycan;
 import blusunrize.immersiveengineering.common.crafting.RecipePotionBullets;
 import blusunrize.immersiveengineering.common.crafting.RecipeRevolver;
 import blusunrize.immersiveengineering.common.crafting.RecipeShaderBags;
-import blusunrize.immersiveengineering.common.crafting.RecipeShapedArrayList;
 import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.compat.NetherOresHelper;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -30,7 +28,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.FurnaceRecipes;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.fluids.FluidStack;
@@ -43,7 +42,18 @@ import net.minecraftforge.oredict.ShapelessOreRecipe;
 public class IERecipes
 {
 
+	/** The crafting recipes registered here. Each of them gives way to the canonical recipes for the same result. */
+	public static final List<IRecipe> ownCrafting = new ArrayList<IRecipe>();
+
 	public static void initCraftingRecipes()
+	{
+		int existing = CraftingManager.getInstance().getRecipeList().size();
+		addCraftingRecipes();
+		List<IRecipe> recipes = CraftingManager.getInstance().getRecipeList();
+		ownCrafting.addAll(recipes.subList(existing, recipes.size()));
+	}
+
+	private static void addCraftingRecipes()
 	{
 		ItemStack copperCoil = new ItemStack(IEContent.blockStorage,1,8);
 		ItemStack electrumCoil = new ItemStack(IEContent.blockStorage,1,9);
@@ -66,38 +76,13 @@ public class IERecipes
 		addOredictRecipe(new ItemStack(IEContent.itemBullet,3,1), "PDP","PDP"," I ", 'I',"ingotCopper",'P',Items.paper,'D',"dyeRed");
 
 
-		boolean hardmodeBullets = Config.getBoolean("hardmodeBulletRecipes");
-		if(hardmodeBullets)
-		{
-			BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,2), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"ingotLead");
-			BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,3), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"ingotSteel","ingotConstantan");
-			if(ApiUtils.isExistingOreName("ingotTungsten"))
-				BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,3), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"ingotTungsten");
-			if(ApiUtils.isExistingOreName("ingotCyanite"))
-				BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,3), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"ingotCyanite");
-			BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,9), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"ingotLead","nuggetSilver","nuggetSilver","nuggetSilver");
-		}
-		else
-		{
-			BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,2), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"nuggetLead","nuggetLead");
-			BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,3), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"nuggetSteel","nuggetSteel","nuggetConstantan","nuggetConstantan");
-			if(ApiUtils.isExistingOreName("nuggetTungsten"))
-				BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,3), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"nuggetTungsten","nuggetTungsten");
-			else if(ApiUtils.isExistingOreName("ingotTungsten"))
-				BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,3,3), new ItemStack(IEContent.itemBullet,3,0),new ItemStack(Items.gunpowder,3),"ingotTungsten");
-			if(ApiUtils.isExistingOreName("nuggetCyanite"))
-				BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,3), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"nuggetCyanite","nuggetCyanite");
-			else if(ApiUtils.isExistingOreName("ingotCyanite"))
-				BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,3,3), new ItemStack(IEContent.itemBullet,3,0),new ItemStack(Items.gunpowder,3),"ingotCyanite");
-			BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,9), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"nuggetLead","nuggetLead","nuggetSilver");
-		}
-		BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,4), new ItemStack(IEContent.itemBullet,1,1),Items.gunpowder,"dustIron");
-		BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,5), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,Blocks.tnt);
-
-		BlueprintCraftingRecipe.addRecipe("specialBullet", new ItemStack(IEContent.itemBullet,1,6), new ItemStack(IEContent.itemBullet,1,1),Items.gunpowder,"dustAluminum","dustAluminum");
-		if(OreDictionary.doesOreNameExist("dustAluminium"))
-			BlueprintCraftingRecipe.addRecipe("specialBullet", new ItemStack(IEContent.itemBullet,1,6), new ItemStack(IEContent.itemBullet,1,1),Items.gunpowder,"dustAluminium","dustAluminium");
-		BlueprintCraftingRecipe.addRecipe("specialBullet", new ItemStack(IEContent.itemBullet,1,10), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"dustQuartz",Items.glass_bottle);
+		// The order gives the damage values of the blueprints
+		for(String category : new String[]{"bullet","specialBullet","electrode","components","molds","warning_sign","bannerpatterns","automatons"})
+			BlueprintCraftingRecipe.addCategory(category);
+		if(ApiUtils.isExistingOreName("nuggetCyanite"))
+			BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,3), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"nuggetCyanite","nuggetCyanite");
+		else if(ApiUtils.isExistingOreName("ingotCyanite"))
+			BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,3,3), new ItemStack(IEContent.itemBullet,3,0),new ItemStack(Items.gunpowder,3),"ingotCyanite");
 
 		BlueprintCraftingRecipe.addVillagerTrade("bullet", new ItemStack(Items.emerald,2));
 		BlueprintCraftingRecipe.addVillagerTrade("specialBullet", new ItemStack(Items.emerald,7));
@@ -327,27 +312,6 @@ public class IERecipes
 	}
 
 
-	public static void initFurnaceRecipes()
-	{
-		//Ores
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.blockOres,1,0), new ItemStack(IEContent.itemMetal,1,0), 0.3F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.blockOres,1,1), new ItemStack(IEContent.itemMetal,1,1), 0.3F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.blockOres,1,2), new ItemStack(IEContent.itemMetal,1,2), 0.7F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.blockOres,1,3), new ItemStack(IEContent.itemMetal,1,3), 1.0F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.blockOres,1,4), new ItemStack(IEContent.itemMetal,1,4), 1.0F);
-		//Dusts
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.itemMetal,1,8), new ItemStack(Items.iron_ingot), 0.7F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.itemMetal,1,9), new ItemStack(Items.gold_ingot), 1.0F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.itemMetal,1,10), new ItemStack(IEContent.itemMetal,1,0), 0.3F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.itemMetal,1,11), new ItemStack(IEContent.itemMetal,1,1), 0.3F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.itemMetal,1,12), new ItemStack(IEContent.itemMetal,1,2), 0.7F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.itemMetal,1,13), new ItemStack(IEContent.itemMetal,1,3), 1.0F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.itemMetal,1,14), new ItemStack(IEContent.itemMetal,1,4), 0.5F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.itemMetal,1,15), new ItemStack(IEContent.itemMetal,1,5), 0.5F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.itemMetal,1,16), new ItemStack(IEContent.itemMetal,1,6), 0.5F);
-		FurnaceRecipes.smelting().func_151394_a(new ItemStack(IEContent.itemMetal,1,19), new ItemStack(IEContent.itemMetal,1,20), 0F);
-	}
-
 	public static HashMap<String, ItemStack> oreOutputModifier = new HashMap<String, ItemStack>();
 	public static HashMap<String, Object[]> oreOutputSecondaries = new HashMap<String, Object[]>();
 	public static ArrayList<String> hammerCrushingList = new ArrayList<String>();
@@ -374,12 +338,6 @@ public class IERecipes
 		oreOutputModifier.put("Nickel", new ItemStack(IEContent.itemMetal,2,14));
 		oreOutputSecondaries.put("Nickel", new Object[]{"dustPlatinum",.1f});
 
-		addCrusherRecipe(new ItemStack(IEContent.itemMetal,1,15), "ingotConstantan", 3600, null,0);
-		addCrusherRecipe(new ItemStack(IEContent.itemMetal,1,16), "ingotElectrum", 3600, null,0);
-		addCrusherRecipe(new ItemStack(IEContent.itemMetal,1,19), "ingotHOPGraphite", 3600, null,0);
-		CrusherRecipe.addRecipe(new ItemStack(IEContent.itemMetal,1,17), "fuelCoke", 4800);
-		CrusherRecipe.addRecipe(new ItemStack(IEContent.itemMetal,1,18), "gemQuartz", 4800);
-
 		oreOutputModifier.put("Lapis", new ItemStack(Items.dye,9,4));
 		oreOutputModifier.put("Diamond", new ItemStack(Items.diamond,2));
 		oreOutputModifier.put("Redstone", new ItemStack(Items.redstone,6));
@@ -403,26 +361,10 @@ public class IERecipes
 			oreOutputModifier.put("Firestone", new ItemStack(item));
 		oreOutputSecondaries.put("Nikolite", new Object[]{Items.diamond,.025f});
 
-		CrusherRecipe.addRecipe(new ItemStack(Blocks.gravel), "cobblestone", 1600);
-		CrusherRecipe.addRecipe(new ItemStack(Blocks.sand), Blocks.gravel, 1600);
-		CrusherRecipe.addRecipe(new ItemStack(Blocks.sand), "blockGlass", 3200);
-		CrusherRecipe.addRecipe(new ItemStack(Items.quartz,4), "blockQuartz", 3200);
-		CrusherRecipe.addRecipe(new ItemStack(Items.glowstone_dust,4), "glowstone", 3200);
-		addCrusherRecipe(new ItemStack(Items.blaze_powder,4), "rodBlaze", 3200, "dustSulfur",.5f);
-		addCrusherRecipe(new ItemStack(Items.dye,6,15), Items.bone, 3200);
-		addItemToOreDictCrusherRecipe("dustCoal",1, new ItemStack(Items.coal), 2400);
-		addItemToOreDictCrusherRecipe("dustObsidian",4, Blocks.obsidian, 6000);
-		for(int i=0; i<16; i++)
-		{
-			CrusherRecipe r = CrusherRecipe.addRecipe(new ItemStack(Items.string,4), new ItemStack(Blocks.wool,1,i), 3200);
-			if(i!=0)
-				r.addToSecondaryOutput(new ItemStack(Items.dye,1,15-i), .05f);
-		}
 	}
 	public static void postInitCrusherAndArcRecipes()
 	{
 		final boolean allowHammerCrushing = !Config.getBoolean("disableHammerCrushing");
-		ArrayListMultimap<String, ItemStack> registeredMoldBases = ArrayListMultimap.create();
 		for(String name : OreDictionary.getOreNames())
 			if(ApiUtils.isExistingOreName(name))
 				if(name.startsWith("ore"))
@@ -450,7 +392,7 @@ public class IERecipes
 						Object s = secondaries!=null&&secondaries.length>1?secondaries[0]: null;
 						Float f = secondaries!=null&&secondaries.length>1&&secondaries[1] instanceof Float?(Float)secondaries[1]: 0;
 						addOreProcessingRecipe(out, ore, 6000, true, s, f);
-						if(allowHammerCrushing)
+						if(allowHammerCrushing&&ApiUtils.isExistingOreName("ingot"+ore)&&!hammerCrushingList.contains(ore))
 						{
 							addShapelessOredictRecipe(Utils.copyStackWithAmount(out, 1), name,new ItemStack(IEContent.itemTool));
 							hammerCrushingList.add(ore);
@@ -485,7 +427,7 @@ public class IERecipes
 					}
 					else
 						out = Utils.copyStackWithAmount(out, out.stackSize/2);
-					if(out!=null && !arcBlacklist.contains(ore))
+					if(out!=null && !arcBlacklist.contains(ore) && !isArcSmeltable(name))
 						addArcRecipe(out, "dust"+ore, 100,512, null);
 
 					if(OreDictionary.doesOreNameExist("ingot"+ore))
@@ -496,18 +438,17 @@ public class IERecipes
 					String ore = name.substring("plate".length());
 					if(ApiUtils.isExistingOreName("ingot"+ore))
 					{
-						registeredMoldBases.putAll("plate",OreDictionary.getOres(name));
-						MetalPressRecipe.addRecipe(IEApi.getPreferredOreStack(name), "ingot"+ore, new ItemStack(IEContent.itemMold,1,0), 2400);
+						if(!isPressable("ingot"+ore, 0))
+							MetalPressRecipe.addRecipe(IEApi.getPreferredOreStack(name), "ingot"+ore, new ItemStack(IEContent.itemMold,1,0), 2400);
 					}
 				}
 				else if(name.startsWith("gear"))
 				{
-					IEContent.itemMold.setMetaUnhidden(1);
 					String ore = name.substring("gear".length());
 					if(ApiUtils.isExistingOreName("ingot"+ore))
 					{
-						registeredMoldBases.putAll("gear",OreDictionary.getOres(name));
-						MetalPressRecipe.addRecipe(IEApi.getPreferredOreStack(name), "ingot"+ore, new ItemStack(IEContent.itemMold,1,1), 2400).setInputSize(4);
+						if(!isPressable("ingot"+ore, 1))
+							MetalPressRecipe.addRecipe(IEApi.getPreferredOreStack(name), "ingot"+ore, new ItemStack(IEContent.itemMold,1,1), 2400).setInputSize(4);
 					}
 				}
 				else if(name.startsWith("stick")||name.startsWith("rod"))
@@ -515,38 +456,47 @@ public class IERecipes
 					String ore = name.startsWith("stick")?name.substring("stick".length()):name.substring("rod".length());
 					if(ApiUtils.isExistingOreName("ingot"+ore))
 					{
-						registeredMoldBases.putAll("rod",OreDictionary.getOres(name));
-						MetalPressRecipe.addRecipe(Utils.copyStackWithAmount(IEApi.getPreferredOreStack(name),2), "ingot"+ore, new ItemStack(IEContent.itemMold,1,2), 2400);
+						if(!isPressable("ingot"+ore, 2))
+							MetalPressRecipe.addRecipe(Utils.copyStackWithAmount(IEApi.getPreferredOreStack(name),2), "ingot"+ore, new ItemStack(IEContent.itemMold,1,2), 2400);
 					}
 				}
-		boolean addedAny = false;
-		if(registeredMoldBases.containsKey("plate"))
-		{
-			GameRegistry.addRecipe(new RecipeShapedArrayList(new ItemStack(IEContent.itemMold,1,0), " P ","PCP"," P ", 'P',"plateSteel",'C',registeredMoldBases.get("plate")));
-			addedAny = true;
-		}
-		if(registeredMoldBases.containsKey("gear"))
-		{
-			GameRegistry.addRecipe(new RecipeShapedArrayList(new ItemStack(IEContent.itemMold,1,1), " P ","PCP"," P ", 'P',"plateSteel",'C',registeredMoldBases.get("gear")));
-			addedAny = true;
-		}
-		if(registeredMoldBases.containsKey("rod"))
-		{
-			GameRegistry.addRecipe(new RecipeShapedArrayList(new ItemStack(IEContent.itemMold,1,2), " P ","PCP"," P ", 'P',"plateSteel",'C',registeredMoldBases.get("rod")));
-			addedAny = true;
-		}
-		if (addedAny)
-			RecipeSorter.register(ImmersiveEngineering.MODID.toLowerCase()+":ArrayListShaped", RecipeShapedArrayList.class, Category.SHAPED, "after:forge:shapedore");
 		RecipeSorter.register(ImmersiveEngineering.MODID.toLowerCase()+":ShaderBags", RecipeShaderBags.class, Category.SHAPELESS, "after:forge:shapedore");
 		Config.setBoolean("crushingOreRecipe", !hammerCrushingList.isEmpty());
 	}
 
 	public static CrusherRecipe addCrusherRecipe(ItemStack output, Object input, int energy, Object... secondary)
 	{
-		CrusherRecipe r = CrusherRecipe.addRecipe(output, input, energy);
+		CrusherRecipe r = new CrusherRecipe(output, input, energy);
+		if(r.input==null||r.output==null||isCrushable(r.input))
+			return r;
+		CrusherRecipe.recipeList.add(r);
 		if(secondary!=null && secondary.length>0)
 			r.addToSecondaryOutput(secondary);
 		return r;
+	}
+	/** @return whether every stack of the input already has a recipe */
+	private static boolean isCrushable(Object input)
+	{
+		if(input instanceof ItemStack)
+			return CrusherRecipe.findRecipe((ItemStack)input)!=null;
+		for(ItemStack stack : (List<ItemStack>)input)
+			if(CrusherRecipe.findRecipe(stack)==null)
+				return false;
+		return true;
+	}
+	private static boolean isPressable(String oreName, int mold)
+	{
+		for(ItemStack stack : OreDictionary.getOres(oreName))
+			if(MetalPressRecipe.findRecipe(new ItemStack(IEContent.itemMold,1,mold), stack, false)==null)
+				return false;
+		return true;
+	}
+	private static boolean isArcSmeltable(String oreName)
+	{
+		for(ItemStack stack : OreDictionary.getOres(oreName))
+			if(ArcFurnaceRecipe.findRecipe(stack, new ItemStack[0])==null)
+				return false;
+		return true;
 	}
 	public static void addOreProcessingRecipe(ItemStack output, String ore, int energy, boolean ingot, Object secondary, float secChance)
 	{
@@ -606,9 +556,6 @@ public class IERecipes
 	public static HashSet<String> arcBlacklist = new HashSet<String>();
 	public static void initArcSmeltingRecipes()
 	{
-		//Steel
-		ArcFurnaceRecipe.addRecipe(new ItemStack(IEContent.itemMetal,1,7), "ingotIron", new ItemStack(IEContent.itemMaterial,1,13), 400,512, "dustCoke");
-		ArcFurnaceRecipe.addRecipe(new ItemStack(IEContent.itemMetal,1,7), "dustIron", new ItemStack(IEContent.itemMaterial,1,13), 400,512, "dustCoke");
 		//Vanilla+IE Ores
 		arcOutputModifier.put("Iron", new ItemStack(Items.iron_ingot,2));
 		arcOutputModifier.put("Gold", new ItemStack(Items.gold_ingot,2));
@@ -618,16 +565,7 @@ public class IERecipes
 		arcOutputModifier.put("Lead", new ItemStack(IEContent.itemMetal,2,2));
 		arcOutputModifier.put("Silver", new ItemStack(IEContent.itemMetal,2,3));
 		arcOutputModifier.put("Nickel", new ItemStack(IEContent.itemMetal,2,4));
-		//IE Alloys
-		addOreDictAlloyingRecipe(new ItemStack(IEContent.itemMetal,1,5), "Copper", 100,512, "dustNickel");
-		addOreDictAlloyingRecipe(new ItemStack(IEContent.itemMetal,1,5), "Nickel", 100,512, "dustCopper");
-		addOreDictAlloyingRecipe(new ItemStack(IEContent.itemMetal,1,6), "Gold", 100,512, "dustSilver");
-		addOreDictAlloyingRecipe(new ItemStack(IEContent.itemMetal,1,6), "Silver", 100,512, "dustGold");
-		//Common Alloys
-		addOreDictAlloyingRecipe("ingotInvar",3, "Nickel", 200,512, "dustIron","dustIron");
-		addOreDictAlloyingRecipe("ingotBronze",4, "Tin", 200,512, "dustCopper","dustCopper","dustCopper");
-
-		addOreDictAlloyingRecipe("ingotBrass",4, "Zinc", 200,512, "dustCopper","dustCopper","dustCopper");
+		//Alloys of other mods
 		addOreDictAlloyingRecipe("ingotBlueAlloy",1, "Silver", 100,512, "dustNikolite","dustNikolite","dustNikolite","dustNikolite");
 		addOreDictAlloyingRecipe("ingotRedAlloy",1, "Copper", 100,512, "dustRedstone","dustRedstone","dustRedstone","dustRedstone");
 
@@ -641,7 +579,7 @@ public class IERecipes
 	}
 	public static void addArcOreSmelting(ItemStack output, String ore)
 	{
-		if(ApiUtils.isExistingOreName("ore"+ore))
+		if(ApiUtils.isExistingOreName("ore"+ore)&&!isArcSmeltable("ore"+ore))
 			addArcRecipe(output, "ore"+ore, 200,512, new ItemStack(IEContent.itemMaterial,1,13)).setSpecialRecipeType("Ores");
 		if(ApiUtils.isExistingOreName("oreNether"+ore))
 			addArcRecipe(Utils.copyStackWithAmount(output, NetherOresHelper.getCrushingResult(ore)), "oreNether"+ore, 200,512, new ItemStack(IEContent.itemMaterial,1,13)).setSpecialRecipeType("Ores");

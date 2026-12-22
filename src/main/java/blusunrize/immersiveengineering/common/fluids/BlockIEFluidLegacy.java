@@ -4,11 +4,15 @@ import java.util.List;
 
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import cpw.mods.fml.common.registry.GameRegistry;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.material.Material;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 import net.minecraft.item.Item;
 import net.minecraftforge.fluids.BlockFluidClassic;
@@ -42,6 +46,20 @@ public class BlockIEFluidLegacy extends BlockFluidClassic
 			for(PotionEffect effect : potionEffects)
 				if(effect!=null)
 					((EntityLivingBase)entity).addPotionEffect(new PotionEffect(effect));
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public void registerBlockIcons(IIconRegister ir)
+	{
+		// the fluid owns the icons
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public IIcon getIcon(int side, int meta)
+	{
+		return side<2?getFluid().getStillIcon(): getFluid().getFlowingIcon();
 	}
 
 	@Override

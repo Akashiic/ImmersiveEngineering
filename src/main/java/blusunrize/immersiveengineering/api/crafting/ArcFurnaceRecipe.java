@@ -59,7 +59,7 @@ public class ArcFurnaceRecipe
 			for(Object add : this.additives)
 				if(add!=null)
 				{
-					int addAmount = add instanceof ItemStack?((ItemStack)add).stackSize:1;
+					int addAmount = ApiUtils.getInputSize(add);
 					Iterator<ItemStack> it = qAdd.iterator();
 					while(it.hasNext())
 					{

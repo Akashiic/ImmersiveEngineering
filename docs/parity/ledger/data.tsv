@@ -68,99 +68,99 @@ loot	gameplay/hero_of_the_village/engineer	ADAPT	-	S	no raids/Hero of the Villag
 loot	gameplay/hero_of_the_village/gunsmith	ADAPT	-	S	no raids/Hero of the Village in 1.7.10; drop, or use as a rare gift from the gunsmith villager
 loot	gameplay/hero_of_the_village/machinist	ADAPT	-	S	no raids/Hero of the Village in 1.7.10; drop, or use as a rare gift from the machinist villager
 loot	gameplay/hero_of_the_village/outfitter	ADAPT	-	S	no raids/Hero of the Village in 1.7.10; drop, or use as a rare gift from the outfitter villager
-recipe	alloysmelter/brass	PRESENT	common/IEContent.java	S	same inputs, counts and 200t (conditional on the ore names existing)
-recipe	alloysmelter/bronze	PRESENT	common/IEContent.java	S	same inputs, counts and 200t (conditional on the ore names existing)
-recipe	alloysmelter/constantan	PRESENT	common/IEContent.java	S	same inputs, counts and 200t
-recipe	alloysmelter/electrum	PRESENT	common/IEContent.java	S	same inputs, counts and 200t
-recipe	alloysmelter/insulating_glass	PRESENT	common/IEContent.java	S	same inputs, counts and 200t
-recipe	alloysmelter/invar	PRESENT	common/IEContent.java	S	same inputs, counts and 200t (conditional on the ore names existing)
-recipe	alloysmelter/manyullyn	ADAPT	-	S	netherite scrap not in 1.7.10; only if a mod provides it
-recipe	alloysmelter/rose_gold	PRESENT	common/IEContent.java	S	same inputs, counts and 200t (conditional on the ore names existing)
+recipe	alloysmelter/brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/insulating_glass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	arc_recycling_list	PRESENT	ArcRecyclingThreadHandler.java	S	generated list, 100t/51200, output scaled by durability; config-gated in both
-recipe	arcfurnace/alloy_brass	PARTIAL	common/IERecipes.java	S	ours 1 zinc + 3 dustCopper -> 4 in 200t/102400; canon 1 copper + 1 zinc -> 2 in 100t/51200
-recipe	arcfurnace/alloy_bronze	PARTIAL	common/IERecipes.java	S	ours 1 tin + 3 dustCopper -> 4 in 200t/102400; canon 3 copper ingots + 1 tin ingot in 100t/51200; main input needs a count (canon 2x/3x)
-recipe	arcfurnace/alloy_constantan	PARTIAL	common/IERecipes.java	S	output 1 per 1 copper + 1 nickel DUST (ingot or dust main input) vs canon 2 per 1+1 ingots; same 100t/51200
-recipe	arcfurnace/alloy_electrum	PARTIAL	common/IERecipes.java	S	output 1 per 1 gold + 1 silver DUST vs canon 2 per 1+1 ingots; same 100t/51200
-recipe	arcfurnace/alloy_invar	PARTIAL	common/IERecipes.java	S	ours 1 nickel + 2 dustIron -> 3 in 200t/102400; canon ingots in 100t/51200; main input needs a count (canon 2x/3x)
-recipe	arcfurnace/alloy_manyullyn	ADAPT	-	S	netherite/ancient debris not in 1.7.10; register only if a mod provides them; canon additives=[netherite_scrap] energy=51200 input=3x#ingots/cobalt results=[4x#ingots/manyullyn] time=100
-recipe	arcfurnace/alloy_rose_gold	MISSING	-	S	no arc recipe (alloy smelter only); canon additives=[#ingots/gold] energy=51200 input=3x#ingots/copper results=[4x#ingots/rose_gold] time=100
-recipe	arcfurnace/dust_aluminum	PRESENT	common/IERecipes.java	S	100t, 51200
-recipe	arcfurnace/dust_ardite	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/dust_brass	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/dust_bronze	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/dust_cobalt	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/dust_constantan	PRESENT	common/IERecipes.java	S	100t, 51200
-recipe	arcfurnace/dust_copper	PRESENT	common/IERecipes.java	S	100t, 51200
-recipe	arcfurnace/dust_electrum	PRESENT	common/IERecipes.java	S	100t, 51200
-recipe	arcfurnace/dust_gold	PRESENT	common/IERecipes.java	S	100t, 51200
-recipe	arcfurnace/dust_invar	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/dust_iron	PRESENT	common/IERecipes.java	S	100t, 51200
-recipe	arcfurnace/dust_lead	PRESENT	common/IERecipes.java	S	100t, 51200
-recipe	arcfurnace/dust_manyullyn	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/dust_nickel	PRESENT	common/IERecipes.java	S	100t, 51200
-recipe	arcfurnace/dust_osmium	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/dust_platinum	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/dust_rose_gold	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/dust_silver	PRESENT	common/IERecipes.java	S	100t, 51200
-recipe	arcfurnace/dust_steel	PARTIAL	common/IERecipes.java	S	needs dustSteel; 100t/51200 matches when another mod adds it
-recipe	arcfurnace/dust_tin	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/dust_tungsten	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/dust_uranium	PARTIAL	common/IERecipes.java	S	needs uranium ore/ingot/dust/nugget/plate/storage items; until then only works if another mod registers them; time/energy/slag already match
-recipe	arcfurnace/dust_zinc	PRESENT	common/IERecipes.java	S	100t, 51200 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/insulating_glass	MISSING	-	S	no arc recipe; canon 2 glass + dustIron -> 2 insulatorGlass, 100t/51200
-recipe	arcfurnace/netherite_scrap	ADAPT	-	S	netherite/ancient debris not in 1.7.10; register only if a mod provides them; canon additives=[] energy=512000 input=ancient_debris results=[2xnetherite_scrap] slag=#slag time=100
-recipe	arcfurnace/ore_aluminum	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag
-recipe	arcfurnace/ore_ardite	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/ore_cobalt	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/ore_copper	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag
-recipe	arcfurnace/ore_gold	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag
-recipe	arcfurnace/ore_iron	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag
-recipe	arcfurnace/ore_lead	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag
-recipe	arcfurnace/ore_nickel	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag
-recipe	arcfurnace/ore_osmium	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/ore_platinum	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/ore_silver	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag
-recipe	arcfurnace/ore_tin	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	arcfurnace/ore_tungsten	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
+recipe	arcfurnace/alloy_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/insulating_glass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/netherite_scrap	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	arcfurnace/ore_uranium	PARTIAL	common/IERecipes.java	S	needs uranium ore/ingot/dust/nugget/plate/storage items; until then only works if another mod registers them; time/energy/slag already match
-recipe	arcfurnace/ore_zinc	PRESENT	common/IERecipes.java	S	200t, 102400, 2 ingots, 1 slag (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
+recipe	arcfurnace/ore_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	arcfurnace/raw_block_aluminum	MISSING	-	S	needs raw aluminum storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_block_ardite	MISSING	-	S	needs raw ardite storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_block_cobalt	MISSING	-	S	needs raw cobalt storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_block_copper	MISSING	-	S	needs raw copper storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_block_gold	MISSING	-	S	needs raw gold storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_block_iron	MISSING	-	S	needs raw iron storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
+recipe	arcfurnace/raw_block_ardite	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_block_cobalt	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_block_copper	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_block_gold	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_block_iron	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_lead	MISSING	-	S	needs raw lead storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
 recipe	arcfurnace/raw_block_nickel	MISSING	-	S	needs raw nickel storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_block_osmium	MISSING	-	S	needs raw osmium storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_block_platinum	MISSING	-	S	needs raw platinum storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
+recipe	arcfurnace/raw_block_osmium	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_block_platinum	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_silver	MISSING	-	S	needs raw silver storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_block_tin	MISSING	-	S	needs raw tin storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_block_tungsten	MISSING	-	S	needs raw tungsten storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
+recipe	arcfurnace/raw_block_tin	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_block_tungsten	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
 recipe	arcfurnace/raw_block_uranium	MISSING	-	S	needs raw uranium storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_block_zinc	MISSING	-	S	needs raw zinc storage block; canon 900t/230400, 13 ingots + 50% 1, no slag
-recipe	arcfurnace/raw_ore_aluminum	MISSING	-	S	needs raw aluminum ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_ardite	MISSING	-	S	needs raw ardite ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_cobalt	MISSING	-	S	needs raw cobalt ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_copper	MISSING	-	S	needs raw copper ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_gold	MISSING	-	S	needs raw gold ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_iron	MISSING	-	S	needs raw iron ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_lead	MISSING	-	S	needs raw lead ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_nickel	MISSING	-	S	needs raw nickel ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_osmium	MISSING	-	S	needs raw osmium ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_platinum	MISSING	-	S	needs raw platinum ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_silver	MISSING	-	S	needs raw silver ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_tin	MISSING	-	S	needs raw tin ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_tungsten	MISSING	-	S	needs raw tungsten ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_uranium	MISSING	-	S	needs raw uranium ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/raw_ore_zinc	MISSING	-	S	needs raw zinc ore item; canon 100t/25600, 1 ingot + 50% 1, no slag; recipe class needs secondaries
-recipe	arcfurnace/steel	PRESENT	common/IERecipes.java	S	ingotIron + dustCoke -> 1 steel + 1 slag, 400t, 204800; ours also accepts dustIron as extra
-recipe	blastfurnace/fuel_charcoal	PRESENT	common/IEContent.java	S	input=#charcoal time=300 = ours
-recipe	blastfurnace/fuel_charcoal_block	PRESENT	common/IEContent.java	S	input=#storage_blocks/charcoal time=3000 = ours
-recipe	blastfurnace/fuel_coke	PRESENT	common/IEContent.java	S	input=#coal_coke time=1200 = ours
-recipe	blastfurnace/fuel_coke_block	PRESENT	common/IEContent.java	S	input=#storage_blocks/coal_coke time=12000 = ours
-recipe	blastfurnace/steel	PRESENT	common/IEContent.java	S	input=#ingots/iron result=#ingots/steel slag=#slag time=1200 = ours
-recipe	blastfurnace/steel_block	PRESENT	common/IEContent.java	S	input=#storage_blocks/iron result=#storage_blocks/steel slag=9x#slag time=10800 = ours
+recipe	arcfurnace/raw_block_zinc	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_aluminum	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_ardite	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_cobalt	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_copper	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_gold	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_iron	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_lead	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_nickel	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_osmium	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_platinum	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_silver	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_tin	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_tungsten	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_uranium	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/raw_ore_zinc	PARTIAL	canon/recipes	S	loaded from the canonical file; chance output still missing
+recipe	arcfurnace/steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/fuel_charcoal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/fuel_charcoal_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/fuel_coke	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/fuel_coke_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/steel_block	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/banner_bevels	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|#plates] result=bannerpattern_bevels
 recipe	blueprint/banner_hammer	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|hammer] result=bannerpattern_hammer
 recipe	blueprint/banner_ornate	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|#dusts/silver] result=bannerpattern_ornate
@@ -170,34 +170,34 @@ recipe	blueprint/banner_warning	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanil
 recipe	blueprint/banner_windmill	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|windmill] result=bannerpattern_windmill
 recipe	blueprint/banner_wirecutter	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|wirecutter] result=bannerpattern_wirecutter
 recipe	blueprint/banner_wolf	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|bullet_wolfpack] result=bannerpattern_wolf
-recipe	blueprint/bullet_armorpiercing	PARTIAL	common/IERecipes.java	S	ours 1 casing + gunpowder + 2 nuggetSteel + 2 nuggetConstantan -> 1; canon 4 casings + 1 gunpowder + 1 nuggetSteel + 2 nuggetConstantan -> 4
+recipe	blueprint/bullet_armorpiercing	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_armorpiercing_netherite	ADAPT	-	S	netherite not in 1.7.10; ours uses the legacy Tungsten/Cyanite variants instead
-recipe	blueprint/bullet_buckshot	PARTIAL	common/IERecipes.java	S	ours 1 shell + gunpowder + dustIron -> 1; canon 4 shells + 1 gunpowder + 1 dustSteel -> 4 (needs dustSteel)
-recipe	blueprint/bullet_casull	PARTIAL	common/IERecipes.java	S	ours 1 casing + gunpowder + 2 nuggetLead -> 1; canon 4 casings + 1 gunpowder + 1 nuggetLead -> 4
-recipe	blueprint/bullet_dragonsbreath	PARTIAL	common/IERecipes.java	S	ours 1 shell + gunpowder + 2 dustAluminum -> 1; canon 4 shells + 1 gunpowder + 2 dustAluminum -> 4
-recipe	blueprint/bullet_explosive	PARTIAL	common/IERecipes.java	S	ours 1 casing + gunpowder + TNT -> 1, category bullet; canon 4 casings + 1 gunpowder + 1 TNT -> 4, category specialBullet
+recipe	blueprint/bullet_buckshot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_casull	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_dragonsbreath	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_explosive	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_flare_green	MISSING	-	S	needs flare bullet; canon inputs=[4xempty_shell|#gunpowders|#dusts/aluminum|#dyes/green] result=4xbullet_flare{components={immersiveengineering:flare={a=1.0,b=0.043137256,g=0.6392157,r=0.17254902}}}
 recipe	blueprint/bullet_flare_red	MISSING	-	S	needs flare bullet; canon inputs=[4xempty_shell|#gunpowders|#dusts/aluminum|#dyes/red] result=4xbullet_flare
 recipe	blueprint/bullet_flare_yellow	MISSING	-	S	needs flare bullet; canon inputs=[4xempty_shell|#gunpowders|#dusts/aluminum|#dyes/yellow] result=4xbullet_flare{components={immersiveengineering:flare={a=1.0,b=0.50980395,g=1.0,r=1.0}}}
-recipe	blueprint/bullet_homing	MISSING	ImmersiveEngineering:bullet:7	S	bullet item exists but is loot/creative only: no blueprint recipe; canon inputs=[4xempty_casing|#gunpowders|#nuggets/lead|ender_eye] result=4xbullet_homing
-recipe	blueprint/bullet_potion	PARTIAL	common/IERecipes.java	S	ours 1 CASING + gunpowder + dustQuartz + glass bottle -> 1; canon 4 SHELLS + 1 gunpowder + 4 glass bottles -> 4
-recipe	blueprint/bullet_silver	PARTIAL	common/IERecipes.java	S	ours 1 casing + gunpowder + 2 nuggetLead + 1 nuggetSilver -> 1; canon 4 casings + 1 gunpowder + 1 nuggetLead + 1 nuggetSilver -> 4
-recipe	blueprint/bullet_wolfpack	MISSING	ImmersiveEngineering:bullet:8	S	bullet item exists but is loot/creative only: no blueprint recipe; canon inputs=[empty_shell|#gunpowders|4xbullet_homing] result=bullet_wolfpack
-recipe	blueprint/circuit_board	MISSING	-	S	needs circuit_board; canon inputs=[#plates/plastic|#plates/copper] result=circuit_board
-recipe	blueprint/component_electronic	MISSING	-	S	needs component_electronic; canon inputs=[#treated_wood_slab|#gems/quartz|#dusts/redstone|#wires/electrum] result=component_electronic
-recipe	blueprint/component_electronic_adv	MISSING	-	S	needs component_electronic_adv; canon inputs=[#plates/plastic|2xelectron_tube|#wires/aluminum] result=component_electronic_adv
-recipe	blueprint/component_iron	MISSING	-	S	component exists, but not as blueprint recipe; needs category components; canon inputs=[2x#plates/iron|#ingots/copper] result=component_iron
-recipe	blueprint/component_steel	MISSING	-	S	component exists, but not as blueprint recipe; needs category components; canon inputs=[2x#plates/steel|#ingots/copper] result=component_steel
-recipe	blueprint/electron_tube	MISSING	-	S	needs electron_tube; canon inputs=[#glass_blocks|#plates/nickel|#wires/copper|#dusts/redstone] result=3xelectron_tube
-recipe	blueprint/light_bulb	MISSING	-	S	needs light_bulb; canon inputs=[#glass_blocks|3x[#paper|bamboo]|#ingots/copper] result=3xlight_bulb
-recipe	blueprint/mold_bullet_casing	MISSING	-	S	needs mold_bullet_casing item and blueprint category molds; 3 plateSteel + wirecutter
-recipe	blueprint/mold_gear	PARTIAL	common/IERecipes.java / itemMold	S	ours shaped crafting 4 plateSteel around a plate/gear/rod; canon blueprint category molds: 3 plateSteel + wirecutter (not consumed)
-recipe	blueprint/mold_packing_4	MISSING	-	S	needs mold_packing_4 item and blueprint category molds; 3 plateSteel + wirecutter
-recipe	blueprint/mold_packing_9	MISSING	-	S	needs mold_packing_9 item and blueprint category molds; 3 plateSteel + wirecutter
-recipe	blueprint/mold_plate	PARTIAL	common/IERecipes.java / itemMold	S	ours shaped crafting 4 plateSteel around a plate/gear/rod; canon blueprint category molds: 3 plateSteel + wirecutter (not consumed)
-recipe	blueprint/mold_rod	PARTIAL	common/IERecipes.java / itemMold	S	ours shaped crafting 4 plateSteel around a plate/gear/rod; canon blueprint category molds: 3 plateSteel + wirecutter (not consumed)
-recipe	blueprint/mold_unpacking	MISSING	-	S	needs mold_unpacking item and blueprint category molds; 3 plateSteel + wirecutter
-recipe	blueprint/mold_wire	MISSING	-	S	needs mold_wire item and blueprint category molds; 3 plateSteel + wirecutter
+recipe	blueprint/bullet_homing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_potion	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_wolfpack	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/circuit_board	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/component_electronic	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/component_electronic_adv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/component_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/component_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/electron_tube	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/light_bulb	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_bullet_casing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_gear	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_packing_4	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_packing_9	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_plate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_rod	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_unpacking	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_wire	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/robot_wolf	MISSING	-	S	needs robot_wolf; canon inputs=[thermoelectric_generator|radiator|3x#ingots/uranium|2x#plates/steel|component_electronic_adv|2xcomponent_steel] result=robot_wolf
 recipe	blueprint/warning_sign_arrow_double_down	MISSING	-	S	needs warning_sign_arrow_double_down block and blueprint category warning_sign; any plate + yellow dye -> 1
 recipe	blueprint/warning_sign_arrow_double_left	MISSING	-	S	needs warning_sign_arrow_double_left block and blueprint category warning_sign; any plate + yellow dye -> 1
@@ -222,34 +222,34 @@ recipe	blueprint/warning_sign_sound	MISSING	-	S	needs warning_sign_sound block a
 recipe	blueprint/warning_sign_turret	MISSING	-	S	needs warning_sign_turret block and blueprint category warning_sign; any plate + yellow dye -> 1
 recipe	blueprint/warning_sign_villager	MISSING	-	S	needs warning_sign_villager block and blueprint category warning_sign; any plate + yellow dye -> 1
 recipe	blueprint/warning_sign_warden	MISSING	-	S	needs warning_sign_warden block and blueprint category warning_sign; any plate + yellow dye -> 1
-recipe	bottling/black_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=black_concrete_powder results=[black_concrete]
-recipe	bottling/blue_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=blue_concrete_powder results=[blue_concrete]
-recipe	bottling/brown_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=brown_concrete_powder results=[brown_concrete]
-recipe	bottling/copper_aging	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#redstone_acid{amount=125} input=copper_block results=[exposed_copper]
-recipe	bottling/copper_aging2	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#redstone_acid{amount=125} input=exposed_copper results=[weathered_copper]
-recipe	bottling/copper_aging3	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#redstone_acid{amount=125} input=weathered_copper results=[oxidized_copper]
-recipe	bottling/cyan_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=cyan_concrete_powder results=[cyan_concrete]
+recipe	bottling/black_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/blue_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/brown_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/copper_aging	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/copper_aging2	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/copper_aging3	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/cyan_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/duroplast_block	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and phenolic resin, mold_packing_4, duroplast; 4000mB -> 4; canon 60t/480 energy
 recipe	bottling/duroplast_plate	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and phenolic resin, plate_duroplast; 250mB; canon 60t/480 energy
 recipe	bottling/empty_shell	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and phenolic resin, mold_bullet_casing; ours makes shells by crafting; canon 60t/480 energy
 recipe	bottling/ersatz_leather	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and ersatz_leather; 125mB plant oil + fabric; canon 60t/480 energy
 recipe	bottling/graphite_electrode	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and nothing new but multi-input bottling: mold_rod + 4 dustHOPGraphite + 1000mB creosote (ours makes it by blueprint from 4 graphite ingots); canon 60t/480 energy
-recipe	bottling/gray_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=gray_concrete_powder results=[gray_concrete]
-recipe	bottling/green_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=green_concrete_powder results=[green_concrete]
+recipe	bottling/gray_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/green_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/grindingdisk	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and phenolic resin, grindingdisk, mold_gear; canon 60t/480 energy
-recipe	bottling/light_blue_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=light_blue_concrete_powder results=[light_blue_concrete]
-recipe	bottling/light_gray_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=light_gray_concrete_powder results=[light_gray_concrete]
-recipe	bottling/lime_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=lime_concrete_powder results=[lime_concrete]
-recipe	bottling/magenta_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=magenta_concrete_powder results=[magenta_concrete]
-recipe	bottling/mud	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=250} input=dirt results=[mud]
-recipe	bottling/orange_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=orange_concrete_powder results=[orange_concrete]
-recipe	bottling/pink_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=pink_concrete_powder results=[pink_concrete]
+recipe	bottling/light_blue_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/light_gray_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/lime_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/magenta_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/mud	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/orange_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/pink_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/plate_hop_graphite	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and plate_hop_graphite; 250mB creosote; canon 60t/480 energy
-recipe	bottling/purple_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=purple_concrete_powder results=[purple_concrete]
-recipe	bottling/red_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=red_concrete_powder results=[red_concrete]
-recipe	bottling/sponge	ADAPT	-	S	no wet sponge in 1.7.10; only if a mod provides it
-recipe	bottling/white_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=white_concrete_powder results=[white_concrete]
-recipe	bottling/yellow_concrete_powder	ADAPT	-	S	concrete powder/mud/copper ageing blocks not in 1.7.10; register if Et Futurum provides them; canon fluid=#water{amount=125} input=yellow_concrete_powder results=[yellow_concrete]
+recipe	bottling/purple_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/red_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/sponge	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/white_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/yellow_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	cloche/allium	MISSING	-	S	plant exists in 1.7.10 (red_flower:2) but has no cloche recipe; canon 480t, 1 output, soil dirt
 recipe	cloche/azure_bluet	MISSING	-	S	plant exists in 1.7.10 (red_flower:3) but has no cloche recipe; canon 480t, 1 output, soil dirt
 recipe	cloche/bamboo	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=bamboo render={type=stacking,block=bamboo} results=[bamboo] soil=dirt time=560
@@ -290,28 +290,28 @@ recipe	cloche/warped_fungus	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod
 recipe	cloche/wheat	PARTIAL	BelljarHandler.java	S	ours 320t, 2 wheat + 100% seed; canon 640t, 2 wheat + 25% seed
 recipe	cloche/white_tulip	MISSING	-	S	plant exists in 1.7.10 (red_flower:6) but has no cloche recipe; canon 480t, 1 output, soil dirt
 recipe	cloche/wither_rose	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=wither_rose render={type=generic,block=wither_rose} results=[wither_rose] soil=soul_soil time=480
-recipe	cokeoven/charcoal	PARTIAL	common/IEContent.java	S	1 log per 900t (250mB); canon batches up to 8 per 3000t = 375t each
-recipe	cokeoven/coke	PARTIAL	common/IEContent.java	S	1 coal per 1800t (500mB); canon batches up to 16 coal per 6000t = 375t each, same 500mB and 1:1 yield
-recipe	cokeoven/coke_block	PARTIAL	common/IEContent.java	S	1 block per 16200t (5000mB); canon batches up to 2 per 6000t
-recipe	crafting/alloybrick	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	cokeoven/charcoal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cokeoven/coke	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cokeoven/coke_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alloybrick	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alloybrick_from_slab	MISSING	-	S	needs alloybrick slab
 recipe	crafting/alloybrick_to_slab	MISSING	-	S	needs alloybrick slab
 recipe	crafting/alu_catwalk	MISSING	-	S	needs alu_catwalk; canon rrr/r r/sss r=#rods/aluminum s=#scaffolding_slabs/aluminum -> 6xalu_catwalk
 recipe	crafting/alu_catwalk_stairs	MISSING	-	S	needs alu_catwalk_stairs; canon s  /rs / rs r=#rods/aluminum s=#scaffolding_slabs/aluminum -> 4xalu_catwalk_stairs
-recipe	crafting/alu_fence	PARTIAL	common/IERecipes.java	S	ours III/III rods -> 2; canon isi/isi i=#ingots/aluminum s=#rods/aluminum -> 3xalu_fence
+recipe	crafting/alu_fence	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_fence_gate	MISSING	-	S	needs alu_fence_gate; canon sis/sis i=#ingots/aluminum s=#rods/aluminum -> alu_fence_gate
 recipe	crafting/alu_post	MISSING	-	S	needs alu post block (ours has only the wooden post); canon f/f/s f=alu_fence s=stone_bricks -> alu_post
 recipe	crafting/alu_scaffolding_grate_top_from_slab	MISSING	-	S	needs alu_scaffolding_grate_top slab
 recipe	crafting/alu_scaffolding_grate_top_from_standard	MISSING	-	S	needs grate-top scaffolding (ours has 2 of the 3 variants)
 recipe	crafting/alu_scaffolding_grate_top_to_slab	MISSING	-	S	needs alu_scaffolding_grate_top slab
-recipe	crafting/alu_scaffolding_standard	PARTIAL	common/IERecipes.java	S	ours same shape with aluminium FENCE as post -> 6; canon iii/ s /s s i=#ingots/aluminum s=#rods/aluminum -> 6xalu_scaffolding_standard
+recipe	crafting/alu_scaffolding_standard	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_scaffolding_standard_from_slab	MISSING	-	S	needs alu_scaffolding_standard slab
-recipe	crafting/alu_scaffolding_standard_from_wooden_top	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/alu_scaffolding_standard_from_wooden_top	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_scaffolding_standard_to_slab	MISSING	-	S	needs alu_scaffolding_standard slab
 recipe	crafting/alu_scaffolding_wooden_top_from_grate_top	PARTIAL	common/IERecipes.java	S	ours converts standard -> wooden directly; canon cycles standard -> grate -> wooden
 recipe	crafting/alu_scaffolding_wooden_top_from_slab	MISSING	-	S	needs alu_scaffolding_wooden_top slab
 recipe	crafting/alu_scaffolding_wooden_top_to_slab	MISSING	-	S	needs alu_scaffolding_wooden_top slab
-recipe	crafting/alu_slope	PARTIAL	common/IERecipes.java	S	ours same 6 scaffolding -> 4 as an upright staircase shape (structuralArm); canon sss/ss /s   s=alu_scaffolding_standard -> 4xalu_slope
+recipe	crafting/alu_slope	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/alu_wallmount	MISSING	-	S	needs aluminium wallmount block; canon ii/is i=#ingots/aluminum s=#rods/aluminum -> 4xalu_wallmount
 recipe	crafting/alu_window	MISSING	-	S	needs alu_window; canon rgr/ggg/rgr g=#glass_panes r=#sheetmetals/aluminum -> 8xalu_window
 recipe	crafting/aluminum_hanging_sign	MISSING	-	S	needs aluminum_hanging_sign; canon c c/www/www c=chain w=#ingots/aluminum -> 6xaluminum_hanging_sign
@@ -325,30 +325,30 @@ recipe	crafting/armor_steel_chestplate	MISSING	-	S	needs armor_steel_chestplate;
 recipe	crafting/armor_steel_helmet	MISSING	-	S	needs armor_steel_helmet; canon xxx/x x x=#plates/steel -> armor_steel_helmet
 recipe	crafting/armor_steel_leggings	MISSING	-	S	needs armor_steel_leggings; canon xxx/x x/x x x=#plates/steel -> armor_steel_leggings
 recipe	crafting/axe_steel	MISSING	-	S	needs axe_steel; canon ii/is/ s i=#ingots/steel s=#rods/treated_wood -> axe_steel
-recipe	crafting/balloon	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/balloon	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/basic_engineering	MISSING	-	S	needs basic_engineering; canon iwi/w w/iwi i=#ingots/iron w=#treated_wood -> 4xbasic_engineering
-recipe	crafting/blastbrick	PARTIAL	common/IERecipes.java	S	ours blaze powder in the centre, output 2 vs canon 3 (magma block not in 1.7.10: keep blaze powder or Et Futurum magma, fix the count); canon csc/sms/csc c=#bricks/nether m=magma_block s=#bricks -> 3xblastbrick
+recipe	crafting/blastbrick	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blastbrick_from_slab	MISSING	-	S	needs blastbrick slab
-recipe	crafting/blastbrick_reinforced	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/blastbrick_reinforced	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blastbrick_reinforced_from_slab	MISSING	-	S	needs blastbrick_reinforced slab
 recipe	crafting/blastbrick_reinforced_to_slab	MISSING	-	S	needs blastbrick_reinforced slab
 recipe	crafting/blastbrick_to_slab	MISSING	-	S	needs blastbrick slab
 recipe	crafting/blastfurnace_preheater	PARTIAL	common/IERecipes.java	S	ours 2 iron sheetmetal in one column (canon 4); canon ss/ss/ph h=furnace_heater p=fluid_pipe s=#sheetmetals/iron -> blastfurnace_preheater
-recipe	crafting/blueprint_bannerpatterns	MISSING	-	S	needs blueprint; canon  b /ddd/ppp b=#banners d=#dyes/blue p=#paper -> blueprint{components={immersiveengineering:blueprint=bannerpatterns}}
-recipe	crafting/blueprint_bullets	PARTIAL	common/IERecipes.java	S	ours copper INGOT instead of empty casing in the top slot; canon gcg/ddd/ppp c=empty_casing d=#dyes/blue g=#gunpowders p=#paper -> blueprint{components={immersiveengineering:blueprint=bullet}}
-recipe	crafting/blueprint_components	MISSING	-	S	needs blueprint; canon jkl/ddd/ppp d=#dyes/blue j=#ingots/copper k=#ingots/lead l=#ingots/iron p=#paper -> blueprint{components={immersiveengineering:blueprint=components}}
-recipe	crafting/blueprint_molds	MISSING	-	S	needs blueprint; canon  P /ddd/ppp P=#plates/iron d=#dyes/blue p=#paper -> blueprint{components={immersiveengineering:blueprint=molds}}
+recipe	crafting/blueprint_bannerpatterns	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blueprint_bullets	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blueprint_components	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blueprint_molds	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blueprint_shelf	MISSING	-	S	needs blueprint_shelf; canon srs/rsr/www r=#rods/treated_wood s=#treated_wood_slab w=#treated_wood -> blueprint_shelf
-recipe	crafting/blueprint_warning_sign	MISSING	-	S	needs blueprint; canon yby/ddd/ppp b=#dyes/black d=#dyes/blue p=#paper y=#dyes/yellow -> blueprint{components={immersiveengineering:blueprint=warning_sign}}
-recipe	crafting/breaker_switch	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/blueprint_warning_sign	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/breaker_switch	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/bullet_firework	MISSING	-	S	needs bullet_firework; canon f/c c=empty_shell f=firework_rocket -> bullet_firework {copyNBT=[0]}
 recipe	crafting/buzzsaw	MISSING	-	S	needs buzzsaw; canon   g/rhg/r   g=wooden_grip h=heavy_engineering r=#rods/steel -> buzzsaw
 recipe	crafting/cagelamp	MISSING	-	S	needs cagelamp; canon  c /crc/igi c=#wires/copper g=#dusts/glowstone i=#nuggets/iron r={type=neoforge:intersection,children=[#glass_blocks|#dyed/red]} -> cagelamp
 recipe	crafting/capacitor_hv	PARTIAL	common/IERecipes.java	S	ours III/ALA/WRW steel, aluminium, lead block + redstone block; needs basic_engineering + redstone_acid; canon ere/awc a=#plates/aluminum c=#plates/hop_graphite e=#ingots/aluminum r=#redstone_acid{type=fluid_stack,amount=1000} w=basic_engineering -> capacitor_hv
 recipe	crafting/capacitor_lv	PARTIAL	common/IERecipes.java	S	ours III/CLC/WRW iron, copper, lead ingots + redstone; needs basic_engineering + redstone_acid; canon ere/awa a=#plates/lead e=#ingots/copper r=#redstone_acid{type=fluid_stack,amount=1000} w=basic_engineering -> capacitor_lv
 recipe	crafting/capacitor_mv	PARTIAL	common/IERecipes.java	S	ours III/ELE/WRW iron, electrum, lead + redstone block; needs basic_engineering + redstone_acid; canon ere/awc a=#plates/nickel c=#plates/iron e=#ingots/electrum r=#redstone_acid{type=fluid_stack,amount=1000} w=basic_engineering -> capacitor_mv
-recipe	crafting/charging_station	PARTIAL	common/IERecipes.java	S	ours IMI/GGG/WCW with MV connector; needs electron_tube; canon gig/ttt/wlw g=#glass_blocks i=#plates/iron l=coil_lv t=electron_tube w=#treated_wood -> charging_station
-recipe	crafting/chemthrower	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/charging_station	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chemthrower	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/chute_aluminum	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
 recipe	crafting/chute_colored_black	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 6 sheetmetal -> 12
 recipe	crafting/chute_colored_black_dyeing	MISSING	-	S	needs chute blocks (4 metals + 16 colours); 8 chutes + dye -> 8
@@ -391,23 +391,23 @@ recipe	crafting/clinker_brick_quoin	MISSING	-	S	needs clinker_brick_quoin; canon
 recipe	crafting/clinker_brick_sill	MISSING	-	S	needs clinker_brick_sill; canon tt/bb b=clinker_brick t=white_terracotta -> 4xclinker_brick_sill
 recipe	crafting/clinker_brick_to_slab	MISSING	-	S	needs clinker_brick slab
 recipe	crafting/cloche	PARTIAL	common/IERecipes.java	S	ours  L /G G/WCW with lantern; needs light_bulb + basic_engineering; canon geg/gcg/ w  c=component_iron e=light_bulb g=#glass_blocks w=basic_engineering -> cloche
-recipe	crafting/coal_coke_to_coke	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/coil_hv	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/coil_lv	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/coil_mv	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/coal_coke_to_coke	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/coil_hv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/coil_lv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/coil_mv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/coke_from_slab	MISSING	-	S	needs coke slab
-recipe	crafting/coke_to_coal_coke	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/coke_to_coal_coke	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/coke_to_slab	MISSING	-	S	needs coke slab
-recipe	crafting/cokebrick	PARTIAL	common/IERecipes.java	S	ours same pattern, output 2 vs canon 3; canon csc/sms/csc c=#clay m=#sandstone/blocks s=#bricks -> 3xcokebrick
+recipe	crafting/cokebrick	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/cokebrick_from_slab	MISSING	-	S	needs cokebrick slab
 recipe	crafting/cokebrick_to_slab	MISSING	-	S	needs cokebrick slab
-recipe	crafting/component_iron	PARTIAL	common/IERecipes.java	S	ours same shape with 4 iron INGOTS; canon i i/ c /i i c=#ingots/copper i=#plates/iron -> component_iron
-recipe	crafting/component_steel	PARTIAL	common/IERecipes.java	S	ours same shape with 4 steel INGOTS; canon i i/ c /i i c=#ingots/copper i=#plates/steel -> component_steel
-recipe	crafting/concrete	PARTIAL	common/IERecipes.java	S	ours SCS/GBG/SCS -> 8, same counts, but only a water BUCKET and no 90-degree rotation (plus an ours-only slag variant -> 12); canon scs/gbg/scs b=#water{type=fluid_stack,amount=1000} c=#clay g=#gravels s=#sands -> 8xconcrete {quarter_turn=True}
+recipe	crafting/component_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/component_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_brick	MISSING	-	S	needs concrete_brick; canon cc/cc c=concrete_tile -> 4xconcrete_brick
 recipe	crafting/concrete_brick_from_slab	MISSING	-	S	needs concrete_brick slab
 recipe	crafting/concrete_brick_to_slab	MISSING	-	S	needs concrete_brick slab
-recipe	crafting/concrete_from_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/concrete_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/concrete_leaded	MISSING	-	S	needs concrete_leaded; canon ingredients=[concrete|#plates/lead] result=concrete_leaded
 recipe	crafting/concrete_leaded_from_slab	MISSING	-	S	needs concrete_leaded slab
 recipe	crafting/concrete_leaded_to_slab	MISSING	-	S	needs concrete_leaded slab
@@ -418,24 +418,24 @@ recipe	crafting/concrete_reinforced_tile	MISSING	-	S	needs concrete_reinforced_t
 recipe	crafting/concrete_reinforced_tile_from_slab	MISSING	-	S	needs concrete_reinforced_tile slab
 recipe	crafting/concrete_reinforced_tile_to_slab	MISSING	-	S	needs concrete_reinforced_tile slab
 recipe	crafting/concrete_reinforced_to_slab	MISSING	-	S	needs concrete_reinforced slab
-recipe	crafting/concrete_tile	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/concrete_tile_from_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/concrete_tile_to_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/concrete_to_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/concrete_tile	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_tile_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_tile_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/connector_bundled	MISSING	-	S	needs connector_bundled; canon  w /wcw/ w  c=connector_redstone w=#wires/aluminum -> connector_bundled
-recipe	crafting/connector_hv	PARTIAL	common/IERecipes.java	S	ours BIB/BIB/BIB 3 aluminium -> 4; canon  i /cic/cic c=#connector_insulator i=#ingots/aluminum -> 4xconnector_hv
-recipe	crafting/connector_hv_relay	PARTIAL	common/IERecipes.java	S	ours BIB/ I /BIB IRON + insulator glass -> 8; canon  i /cic/cic c=[insulating_glass|slag_glass] i=#ingots/aluminum -> 8xconnector_hv_relay
-recipe	crafting/connector_lv	PARTIAL	common/IERecipes.java	S	ours BIB/ I /BIB copper -> 8; canon  i /cic/cic c=#connector_insulator i=#ingots/copper -> 4xconnector_lv
+recipe	crafting/connector_hv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_hv_relay	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_lv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/connector_lv_relay	MISSING	-	S	needs LV/MV relay block (ours only has HV relay); canon  i /cic c=#connector_insulator i=#ingots/copper -> 8xconnector_lv_relay
-recipe	crafting/connector_mv	PARTIAL	common/IERecipes.java	S	ours BIB/ I /BIB IRON -> 8; canon  i /cic/cic c=#connector_insulator i=#ingots/electrum -> 4xconnector_mv
+recipe	crafting/connector_mv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/connector_mv_relay	MISSING	-	S	needs LV/MV relay block (ours only has HV relay); canon  i /cic c=#connector_insulator i=#ingots/electrum -> 8xconnector_mv_relay
 recipe	crafting/connector_probe	MISSING	-	S	needs connector_probe; canon  c /gpg c=connector_redstone g=#glass_panes p=component_electronic -> connector_probe
 recipe	crafting/connector_redstone	MISSING	-	S	needs connector_redstone; canon iii/brb b=#connector_insulator i=#nuggets/electrum r=#dusts/redstone -> 4xconnector_redstone
-recipe	crafting/connector_structural	PARTIAL	common/IERecipes.java	S	ours FIF/III steel fence + ingots -> 8; canon isi/i i i=#ingots/steel s=#rods/steel -> 8xconnector_structural
-recipe	crafting/constantan_mix	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/conveyor_basic	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/connector_structural	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/constantan_mix	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_basic	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/conveyor_basic_covered	MISSING	-	S	needs covered conveyors (cover NBT) and conveyor variants
-recipe	crafting/conveyor_dropper	PARTIAL	common/IERecipes.java	S	ours conveyor over HOPPER; canon c/t c=conveyor_basic t=[#plates/iron|#plates/steel] -> conveyor_dropper
+recipe	crafting/conveyor_dropper	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/conveyor_dropper_covered	MISSING	-	S	needs covered conveyors (cover NBT) and conveyor variants
 recipe	crafting/conveyor_extract	MISSING	-	S	needs the conveyor variant
 recipe	crafting/conveyor_extract_covered	MISSING	-	S	needs covered conveyors (cover NBT) and conveyor variants
@@ -444,95 +444,95 @@ recipe	crafting/conveyor_splitter	MISSING	-	S	needs the conveyor variant
 recipe	crafting/conveyor_splitter_covered	MISSING	-	S	needs covered conveyors (cover NBT) and conveyor variants
 recipe	crafting/conveyor_vertical	MISSING	-	S	no separate vertical conveyor item
 recipe	crafting/conveyor_vertical_covered	MISSING	-	S	needs covered conveyors (cover NBT) and conveyor variants
-recipe	crafting/copper_ingot_to_nugget_copper	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/copper_ingot_to_nugget_copper	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/craftingtable	MISSING	-	S	needs craftingtable; canon sss/rcr/r r c=crafting_table r=#rods/treated_wood s=#treated_wood_slab -> craftingtable
-recipe	crafting/crate	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/current_transformer	PARTIAL	common/IERecipes.java	S	ours (energyMeter) voltmeter / insulator coil insulator / iron coil iron; needs component_electronic; canon  m / b /iei b=#connector_insulator e=component_electronic i=#ingots/iron m=voltmeter -> current_transformer
+recipe	crafting/crate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/current_transformer	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/curtain_colour	MISSING	-	S	needs strip_curtain/earmuffs item and an RGB dye recipe class
 recipe	crafting/cushion	MISSING	-	S	needs cushion; canon fff/f f/fff f=hemp_fabric -> 3xcushion
-recipe	crafting/drill	PARTIAL	common/IERecipes.java	S	ours same shape with component_STEEL; canon   g/ hg/c   c=component_iron g=wooden_grip h=heavy_engineering -> drill
-recipe	crafting/drillhead_iron	PARTIAL	common/IERecipes.java	S	ours SS /BBS/SS  5 ingots + 2 blocks; canon   i/ii /bi  b=#storage_blocks/iron i=#ingots/iron -> drillhead_iron
-recipe	crafting/drillhead_steel	PARTIAL	common/IERecipes.java	S	ours SS /BBS/SS  5 ingots + 2 blocks; canon   i/ii /bi  b=#storage_blocks/steel i=#ingots/steel -> drillhead_steel
-recipe	crafting/dynamo	PARTIAL	common/IERecipes.java	S	ours RCR/III, no component_iron; canon rcr/ili c=component_iron i=#ingots/iron l=coil_lv r=#dusts/redstone -> dynamo
+recipe	crafting/drill	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/drillhead_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/drillhead_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/dynamo	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/earmuffs	MISSING	-	S	needs earmuffs; canon  S /S S/W W S=#rods/iron W=#wool -> earmuffs
 recipe	crafting/earmuffs_colour	MISSING	-	S	needs strip_curtain/earmuffs item and an RGB dye recipe class
-recipe	crafting/electric_lantern	PARTIAL	common/IERecipes.java	S	ours PIP/PGP/IRI panes, iron, glowstone, redstone -> 2; needs light_bulb; canon  i /pep/ w  e=light_bulb i=#plates/iron p=#glass_panes w=#wires/copper -> electric_lantern
+recipe	crafting/electric_lantern	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/electromagnet	MISSING	-	S	needs electromagnet; canon pcp/wiw/pwp c=component_electronic i=#ingots/iron p=#rods/steel w=wirecoil_copper -> electromagnet
-recipe	crafting/electrum_mix	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/empty_casing	PARTIAL	common/IERecipes.java	S	ours same shape with copper INGOTS, output 3 vs 5; canon c c/c c/ c  c=#plates/copper -> 5xempty_casing
-recipe	crafting/empty_shell	PARTIAL	common/IERecipes.java	S	ours PDP/PDP/ I  copper INGOT -> 3; canon prp/prp/ c  c=#plates/copper p=#paper r=#dyes/red -> 3xempty_shell
-recipe	crafting/ersatz_leather	ADAPT	-	S	needs ersatz_leather; honeycomb not in 1.7.10: use Forestry beeswax or slimeball; canon fff/fcf/fff c=honeycomb f=#fabric_hemp -> 8xersatz_leather
-recipe	crafting/fertilizer	MISSING	-	S	needs fertilizer item; canon ingredients=[#dusts/saltpeter|#slag|#dusts/sulfur|#water{type=fluid_stack,amount=1000}] result=3xfertilizer
+recipe	crafting/electrum_mix	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/empty_casing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/empty_shell	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ersatz_leather	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/fertilizer	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fiberboard	MISSING	-	S	needs fiberboard; canon www/wbw/www b=#phenolic_resin{type=fluid_stack,amount=1000} w=#dusts/wood -> 8xfiberboard
-recipe	crafting/floodlight	PARTIAL	common/IERecipes.java	S	ours III/PGC/ILI; needs light_bulb + plateSilver; canon sii/pes/sci c=component_iron e=light_bulb i=#ingots/iron p=#glass_panes s=#plates/silver -> floodlight
-recipe	crafting/fluid_pipe	PARTIAL	common/IERecipes.java	S	ours IPI/P P/IPI plates + INGOTS -> 8; canon ppp/   /ppp p=#plates/iron -> 8xfluid_pipe
+recipe	crafting/floodlight	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/fluid_pipe	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fluid_placer	MISSING	-	S	needs fluid_placer; canon ibi/b b/ibi b=iron_bars i=#plates/iron -> fluid_placer
-recipe	crafting/fluid_pump	PARTIAL	common/IERecipes.java	S	ours same shape with iron INGOTS; canon  i /ici/ppp c=component_iron i=#plates/iron p=fluid_pipe -> fluid_pump
+recipe	crafting/fluid_pump	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fluid_sorter	MISSING	-	S	needs fluid_sorter; canon c/w/b b=fluid_pipe c=component_iron w=basic_engineering -> fluid_sorter
 recipe	crafting/fluorescent_tube	MISSING	-	S	needs fluorescent_tube; canon GeG/GgG/GgG G=#glass_blocks e=graphite_electrode g=#dusts/glowstone -> fluorescent_tube
 recipe	crafting/furnace_heater	PARTIAL	common/IERecipes.java	S	ours ICI/CBC/IRI iron ingots, copper ingots, LV coil; canon pwp/wsw/prp p=#plates/copper r=#dusts/redstone s=#sheetmetals/iron w=wirecoil_copper -> furnace_heater
 recipe	crafting/generator	PARTIAL	common/IERecipes.java	S	ours III/EDE/III steel ingots + electrum + dynamo -> 2; canon ici/cgc/ici c=coil_mv g=component_iron i=#sheetmetals/steel -> 4xgenerator
 recipe	crafting/glider	MISSING	-	S	needs glider; canon  f /rcr/frf c=leather_chestplate f=#fabric_hemp r=#rods/aluminum -> glider
 recipe	crafting/grit_sand	MISSING	-	S	needs grit_sand block; canon ingredients=[#gravels|#sands/colorless|#sands/colorless|#sands/colorless|#sands/colorless] result=5xgrit_sand
-recipe	crafting/gunpart_barrel	PARTIAL	common/IERecipes.java	S	ours row of 3 steel ingots; canon   h/ s /i   h=#tools/hammers i=#ingots/steel s=#rods/steel -> gunpart_barrel
-recipe	crafting/gunpart_drum	PARTIAL	common/IERecipes.java	S	ours cross of steel ingots around component_iron; canon  i /isi/ i  i=#plates/steel s=#rods/steel -> gunpart_drum
-recipe	crafting/gunpart_hammer	PARTIAL	common/IERecipes.java	S	ours I  /II / II 5 steel ingots, no flint; canon iif/ s  f=flint i=#ingots/steel s=#rods/steel -> gunpart_hammer
+recipe	crafting/gunpart_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/gunpart_drum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/gunpart_hammer	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/gunpowder_barrel	MISSING	-	S	needs gunpowder_barrel; canon gfg/gbg b=wooden_barrel f=hemp_fiber g=#gunpowders -> gunpowder_barrel
-recipe	crafting/gunpowder_from_dusts	MISSING	-	S	needs nothing but the recipe (dustSaltpeter/dustSulfur via ore dictionary); canon ingredients=[#dusts/saltpeter|#dusts/saltpeter|#dusts/saltpeter|#dusts/saltpeter|#dusts/sulfur|charcoal] result=6xgunpowder
-recipe	crafting/hammer	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/hammercrushing_aluminum	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage
-recipe	crafting/hammercrushing_ardite	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crafting/hammercrushing_cobalt	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crafting/hammercrushing_copper	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage
-recipe	crafting/hammercrushing_gold	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage
-recipe	crafting/hammercrushing_iron	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage
-recipe	crafting/hammercrushing_lead	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage
-recipe	crafting/hammercrushing_nickel	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage
-recipe	crafting/hammercrushing_osmium	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crafting/hammercrushing_platinum	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crafting/hammercrushing_silver	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage
-recipe	crafting/hammercrushing_tin	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crafting/hammercrushing_tungsten	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
+recipe	crafting/gunpowder_from_dusts	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammer	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hammercrushing_uranium	PARTIAL	common/IERecipes.java	S	needs uranium ore/ingot/dust/nugget/plate/storage items; until then only works if another mod registers them
-recipe	crafting/hammercrushing_zinc	PRESENT	common/IERecipes.java	S	ore + hammer -> 1 dust, hammer takes 1 damage (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
+recipe	crafting/hammercrushing_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hatch	MISSING	-	S	needs hatch; canon rr/pp p=#plates/iron r=#rods/iron -> hatch
 recipe	crafting/heavy_engineering	PARTIAL	common/IERecipes.java	S	ours IGI/PEP/IGI steel ingots + pistons -> 2; canon igi/geg/igi e=#ingots/electrum g=component_steel i=#sheetmetals/steel -> 4xheavy_engineering
-recipe	crafting/hemp_fabric	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/hempcrete	PARTIAL	common/IERecipes.java	S	ours CCC/HHH/CCC clay balls + hemp fibre -> 6 (no water, sand or fabric); canon scs/tbt/scs b=#water{type=fluid_stack,amount=1000} c=#clay s=#sands t=hemp_fabric -> 8xhempcrete {quarter_turn=True}
+recipe	crafting/hemp_fabric	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hempcrete	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hempcrete_brick	MISSING	-	S	needs hempcrete_brick; canon hh/hh h=hempcrete -> 4xhempcrete_brick
 recipe	crafting/hempcrete_brick_from_slab	MISSING	-	S	needs hempcrete_brick slab
 recipe	crafting/hempcrete_brick_to_slab	MISSING	-	S	needs hempcrete_brick slab
-recipe	crafting/hempcrete_from_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/hempcrete_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hempcrete_pillar	MISSING	-	S	needs hempcrete_pillar; canon h/h h=hempcrete -> 2xhempcrete_pillar
-recipe	crafting/hempcrete_to_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/hempcrete_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hoe_steel	MISSING	-	S	needs hoe_steel; canon ii/ s/ s i=#ingots/steel s=#rods/treated_wood -> hoe_steel
-recipe	crafting/ingot_aluminum_to_nugget_aluminum	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/ingot_aluminum_to_storage_aluminum	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/ingot_constantan_to_nugget_constantan	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/ingot_constantan_to_storage_constantan	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/ingot_electrum_to_nugget_electrum	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/ingot_electrum_to_storage_electrum	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/ingot_lead_to_nugget_lead	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/ingot_lead_to_storage_lead	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/ingot_nickel_to_nugget_nickel	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/ingot_nickel_to_storage_nickel	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/ingot_silver_to_nugget_silver	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/ingot_silver_to_storage_silver	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/ingot_steel_to_nugget_steel	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/ingot_steel_to_storage_steel	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/ingot_uranium_to_nugget_uranium	MISSING	-	S	needs uranium items/blocks
+recipe	crafting/ingot_aluminum_to_nugget_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_aluminum_to_storage_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_constantan_to_nugget_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_constantan_to_storage_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_electrum_to_nugget_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_electrum_to_storage_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_lead_to_nugget_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_lead_to_storage_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_nickel_to_nugget_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_nickel_to_storage_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_silver_to_nugget_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_silver_to_storage_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_steel_to_nugget_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_steel_to_storage_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_uranium_to_nugget_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/ingot_uranium_to_storage_uranium	MISSING	-	S	needs uranium items/blocks
 recipe	crafting/insulating_glass_from_slab	MISSING	-	S	needs insulating_glass slab
 recipe	crafting/insulating_glass_to_slab	MISSING	-	S	needs insulating_glass slab
 recipe	crafting/item_batcher	MISSING	-	S	needs item_batcher; canon c/w/e c=component_iron e=component_electronic w=basic_engineering -> item_batcher
-recipe	crafting/jerrycan	PARTIAL	common/IERecipes.java	S	ours same shape with iron INGOTS; canon  ii/ibb/ibb b=bucket i=#plates/iron -> jerrycan
-recipe	crafting/lantern	PARTIAL	common/IERecipes.java	S	ours  I /PGP/ I  iron ingots, glowstone BLOCK -> 4; canon iii/pgp/iii g=#dusts/glowstone i=#nuggets/iron p=glass_pane -> lantern
-recipe	crafting/lead_white	MISSING	-	S	needs nothing but the recipe (ethanol container, bonemeal is the 1.7.10 white dye); canon ingredients=[#ethanol{type=fluid_stack,amount=1000}|rotten_flesh|rotten_flesh|rotten_flesh|#dusts/lead] result=16xwhite_dye
+recipe	crafting/jerrycan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/lantern	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/lead_white	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/light_engineering	PARTIAL	common/IERecipes.java	S	ours IGI/CCC/IGI iron ingots + 3 copper -> 2; canon igi/gcg/igi c=#ingots/copper g=component_iron i=#sheetmetals/iron -> 4xlight_engineering
 recipe	crafting/logic_unit	MISSING	-	S	needs logic_unit; canon  t /twt/ t  t=electron_tube w=basic_engineering -> logic_unit
 recipe	crafting/machine_interface	MISSING	-	S	needs machine_interface; canon  r /awa/ e  a=#wires/aluminum e=component_electronic_adv r=#dusts/redstone w=basic_engineering -> machine_interface
 recipe	crafting/maintenance_kit	MISSING	-	S	needs maintenance_kit; canon baseRecipe={type=crafting_shaped,category=misc,key={c=wirecutter,f=#fabric_hemp,s=screwdriver},pattern=[sc |fff],result=maintenance_kit}
-recipe	crafting/manual	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/manual	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/metal_barrel	PARTIAL	common/IERecipes.java	S	ours 8 iron sheetmetal ring; needs sheetmetal slab; canon sss/w w/www s=slab_sheetmetal_iron w=#sheetmetals/iron -> metal_barrel
 recipe	crafting/metal_ladder_alu	MISSING	-	S	needs metal_ladder_alu; canon s/l l=metal_ladder_none s=#scaffoldings/aluminum -> 3xmetal_ladder_alu
 recipe	crafting/metal_ladder_none	MISSING	-	S	needs metal_ladder_none; canon s s/sss/s s s=#rods/all_metal -> 3xmetal_ladder_none
@@ -542,75 +542,75 @@ recipe	crafting/minecart_reinforcedcrate	MISSING	-	M	needs the IE minecart item 
 recipe	crafting/minecart_woodenbarrel	MISSING	-	M	needs the IE minecart item and entity
 recipe	crafting/minecart_woodencrate	MISSING	-	M	needs the IE minecart item and entity
 recipe	crafting/netherite_ingot_to_nugget_netherite	ADAPT	-	S	netherite not in 1.7.10; only if a mod provides it; canon ingredients=[netherite_ingot] result=9xnugget_netherite
-recipe	crafting/nugget_aluminum_to_ingot_aluminum	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/nugget_constantan_to_ingot_constantan	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/nugget_copper_to_copper_ingot	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/nugget_electrum_to_ingot_electrum	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/nugget_lead_to_ingot_lead	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
+recipe	crafting/nugget_aluminum_to_ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_constantan_to_ingot_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_copper_to_copper_ingot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_electrum_to_ingot_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_lead_to_ingot_lead	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_netherite_to_netherite_ingot	ADAPT	-	S	netherite not in 1.7.10; only if a mod provides it; canon sss/sis/sss i=nugget_netherite s=#nuggets/netherite -> netherite_ingot
-recipe	crafting/nugget_nickel_to_ingot_nickel	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/nugget_silver_to_ingot_silver	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/nugget_steel_to_ingot_steel	PARTIAL	common/IERecipes.java	S	same 9:1, but ours only accepts the IE item; canon accepts any tagged item in the 8 outer slots
-recipe	crafting/nugget_uranium_to_ingot_uranium	MISSING	-	S	needs uranium items/blocks
-recipe	crafting/paper_from_sawdust	MISSING	-	S	needs dustWood (sawdust); canon ingredients=[#dusts/wood|#dusts/wood|#dusts/wood|#dusts/wood|#water{type=fluid_stack,amount=1000}] result=2xpaper
+recipe	crafting/nugget_nickel_to_ingot_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_silver_to_ingot_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_steel_to_ingot_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_uranium_to_ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/paper_from_sawdust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/pickaxe_steel	MISSING	-	S	needs pickaxe_steel; canon iii/ s / s  i=#ingots/steel s=#rods/treated_wood -> pickaxe_steel
 recipe	crafting/pipe_valve	MISSING	-	S	needs pipe_valve; canon pc/sr c=component_iron p=fluid_pipe r=#dusts/redstone s=#rods/iron -> pipe_valve
-recipe	crafting/plate_aluminum_hammering	PRESENT	common/IERecipes.java	S	ingot + hammer (damages hammer) -> 1 plate
-recipe	crafting/plate_constantan_hammering	PRESENT	common/IERecipes.java	S	ingot + hammer (damages hammer) -> 1 plate
-recipe	crafting/plate_copper_hammering	MISSING	ImmersiveEngineering:metal:31	S	plate exists but is hidden, and IERecipes skips hidden metas (hiddenMeta[30+i])
-recipe	crafting/plate_electrum_hammering	MISSING	ImmersiveEngineering:metal:37	S	plate exists but is hidden, and IERecipes skips hidden metas (hiddenMeta[30+i])
-recipe	crafting/plate_gold_hammering	MISSING	-	S	needs plate_gold
-recipe	crafting/plate_iron_hammering	PRESENT	common/IERecipes.java	S	ingot + hammer (damages hammer) -> 1 plate
-recipe	crafting/plate_lead_hammering	PRESENT	common/IERecipes.java	S	ingot + hammer (damages hammer) -> 1 plate
-recipe	crafting/plate_nickel_hammering	MISSING	ImmersiveEngineering:metal:35	S	plate exists but is hidden, and IERecipes skips hidden metas (hiddenMeta[30+i])
-recipe	crafting/plate_silver_hammering	MISSING	ImmersiveEngineering:metal:34	S	plate exists but is hidden, and IERecipes skips hidden metas (hiddenMeta[30+i])
-recipe	crafting/plate_steel_hammering	PRESENT	common/IERecipes.java	S	ingot + hammer (damages hammer) -> 1 plate
-recipe	crafting/plate_uranium_hammering	MISSING	-	S	needs uranium items/blocks
+recipe	crafting/plate_aluminum_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_constantan_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_copper_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_electrum_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_gold_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_iron_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_lead_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_nickel_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_silver_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_steel_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_uranium_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/powerpack	MISSING	-	S	needs powerpack; canon srs/clc/wrw c=connector_lv l=#leathers r=#rods/steel s=#rods/treated_wood w=wirecoil_copper_ins -> powerpack
 recipe	crafting/radiator	PARTIAL	common/IERecipes.java	S	ours ICI/CBC/ICI steel ingots + copper ingots + water bucket -> 2; canon ici/cbc/ici b=#water{type=fluid_stack,amount=1000} c=#plates/constantan i=#sheetmetals/steel -> 4xradiator {quarter_turn=True}
-recipe	crafting/railgun	PARTIAL	common/IERecipes.java	S	ours  HG/CBH/BC  2 HV capacitors + 2 gun barrels; needs component_electronic_adv; canon  vg/icp/ci  c=coil_mv g=wooden_grip i=#ingots/steel p=component_electronic_adv v=capacitor_hv -> railgun
+recipe	crafting/railgun	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/raw_aluminum_to_raw_block_aluminum	MISSING	-	S	needs raw ore item and raw storage block of aluminum
 recipe	crafting/raw_block_aluminum_to_raw_aluminum	MISSING	-	S	needs raw ore item and raw storage block of aluminum
 recipe	crafting/raw_block_lead_to_raw_lead	MISSING	-	S	needs raw ore item and raw storage block of lead
 recipe	crafting/raw_block_nickel_to_raw_nickel	MISSING	-	S	needs raw ore item and raw storage block of nickel
 recipe	crafting/raw_block_silver_to_raw_silver	MISSING	-	S	needs raw ore item and raw storage block of silver
 recipe	crafting/raw_block_uranium_to_raw_uranium	MISSING	-	S	needs raw ore item and raw storage block of uranium
-recipe	crafting/raw_hammercrushing_aluminum	MISSING	-	S	needs raw aluminum ore item
-recipe	crafting/raw_hammercrushing_ardite	MISSING	-	S	needs raw ardite ore item
-recipe	crafting/raw_hammercrushing_cobalt	MISSING	-	S	needs raw cobalt ore item
-recipe	crafting/raw_hammercrushing_copper	MISSING	-	S	needs raw copper ore item
-recipe	crafting/raw_hammercrushing_gold	MISSING	-	S	needs raw gold ore item
-recipe	crafting/raw_hammercrushing_iron	MISSING	-	S	needs raw iron ore item
-recipe	crafting/raw_hammercrushing_lead	MISSING	-	S	needs raw lead ore item
-recipe	crafting/raw_hammercrushing_nickel	MISSING	-	S	needs raw nickel ore item
-recipe	crafting/raw_hammercrushing_osmium	MISSING	-	S	needs raw osmium ore item
-recipe	crafting/raw_hammercrushing_platinum	MISSING	-	S	needs raw platinum ore item
-recipe	crafting/raw_hammercrushing_silver	MISSING	-	S	needs raw silver ore item
-recipe	crafting/raw_hammercrushing_tin	MISSING	-	S	needs raw tin ore item
-recipe	crafting/raw_hammercrushing_tungsten	MISSING	-	S	needs raw tungsten ore item
-recipe	crafting/raw_hammercrushing_uranium	MISSING	-	S	needs raw uranium ore item
-recipe	crafting/raw_hammercrushing_zinc	MISSING	-	S	needs raw zinc ore item
+recipe	crafting/raw_hammercrushing_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/raw_lead_to_raw_block_lead	MISSING	-	S	needs raw ore item and raw storage block of lead
 recipe	crafting/raw_nickel_to_raw_block_nickel	MISSING	-	S	needs raw ore item and raw storage block of nickel
 recipe	crafting/raw_silver_to_raw_block_silver	MISSING	-	S	needs raw ore item and raw storage block of silver
 recipe	crafting/raw_uranium_to_raw_block_uranium	MISSING	-	S	needs raw ore item and raw storage block of uranium
 recipe	crafting/razor_wire	MISSING	-	S	needs razor_wire; canon sps/fsf f=treated_fence p=#plates/steel s=wire_steel -> 3xrazor_wire
-recipe	crafting/redstone_acid	MISSING	-	S	needs redstone acid fluid + bucket; canon baseRecipe={type=crafting_shapeless,category=misc,ingredients=[#dusts/redstone|#dusts/redstone|#dusts/redstone|#dusts/redstone|water_bucket],result=redstone_acid_bucket}
-recipe	crafting/redstone_breaker	PARTIAL	common/IERecipes.java	S	ours H H/ICI/IRI with repeater + redstone; needs component_electronic; canon hrh/ici c=component_electronic h=connector_hv i=#plates/iron r=repeater -> redstone_breaker
+recipe	crafting/redstone_acid	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/redstone_breaker	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/redstone_state_cell	MISSING	-	S	needs redstone_state_cell; canon c/t c=connector_redstone t=electron_tube -> redstone_state_cell
 recipe	crafting/redstone_switchboard	MISSING	-	S	needs redstone_switchboard; canon c c/sws/ses c=connector_redstone e=component_electronic s=#plates/steel w=wirecoil_redstone -> redstone_switchboard
 recipe	crafting/redstone_timer	MISSING	-	S	needs redstone_timer; canon  t /te /  c c=connector_redstone e=component_electronic t=electron_tube -> redstone_timer
 recipe	crafting/reinforced_crate	MISSING	-	S	needs reinforced_crate; canon wpw/rcr/wpw c=crate p=#plates/steel r=#rods/steel w=#treated_wood -> reinforced_crate {copyNBT=[4],quarter_turn=True}
 recipe	crafting/reinforced_window	ADAPT	-	S	needs the block; netherite rods not in 1.7.10: use rods of a provided netherite, else steel rods; canon rgr/ddd/rgr d=#plates/plastic g=#glass_panes r=#rods/netherite -> 4xreinforced_window
 recipe	crafting/resonanz_engineering	ADAPT	-	S	needs the block; echo shard not in 1.7.10: use a mod echo shard, else ender pearl; canon igi/geg/igi e=echo_shard g=component_electronic_adv i=#sheetmetals/lead -> 4xresonanz_engineering
-recipe	crafting/revolver	PARTIAL	common/IERecipes.java	S	ours  I /HDB/GIG iron ingots around the parts; same 4 parts; canon  hg/ dc/b   b=gunpart_barrel c=component_steel d=gunpart_drum g=wooden_grip h=gunpart_hammer -> revolver {copyNBT=[1|4|6]}
+recipe	crafting/revolver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/rockcutter	MISSING	-	S	needs rockcutter; canon ipi/p p/ipi i=#gems/diamond p=#plates/steel -> rockcutter
 recipe	crafting/rs_engineering	PARTIAL	common/IERecipes.java	S	ours same shape with iron INGOTS -> 2 (canon iron sheetmetal -> 4); canon iri/rcr/iri c=#ingots/copper i=#sheetmetals/iron r=#dusts/redstone -> 4xrs_engineering {eight_turn=True}
-recipe	crafting/sample_drill	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/sample_drill	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sawblade	MISSING	-	S	needs sawblade; canon ipi/p p/ipi i=#ingots/steel p=#plates/steel -> sawblade
 recipe	crafting/sawdust	MISSING	-	S	needs sawdust; canon sss/sss/sss s=#dusts/wood -> 9xsawdust
 recipe	crafting/screwdriver	MISSING	-	S	needs screwdriver; canon  i/s  i=#rods/iron s=#rods/wooden -> screwdriver
-recipe	crafting/sheetmetal_aluminum	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/sheetmetal_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_aluminum_from_slab	MISSING	-	S	needs aluminum sheetmetal slab
 recipe	crafting/sheetmetal_aluminum_to_slab	MISSING	-	S	needs aluminum sheetmetal slab
 recipe	crafting/sheetmetal_colored_black	MISSING	-	S	needs 16-colour sheetmetal; 8 sheetmetal + dye -> 8
@@ -673,10 +673,10 @@ recipe	crafting/sheetmetal_electrum_to_slab	MISSING	-	S	needs electrum sheetmeta
 recipe	crafting/sheetmetal_gold	MISSING	-	S	needs gold sheetmetal block; 4 plates -> 4
 recipe	crafting/sheetmetal_gold_from_slab	MISSING	-	S	needs gold sheetmetal slab
 recipe	crafting/sheetmetal_gold_to_slab	MISSING	-	S	needs gold sheetmetal slab
-recipe	crafting/sheetmetal_iron	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/sheetmetal_iron	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_iron_from_slab	MISSING	-	S	needs iron sheetmetal slab
 recipe	crafting/sheetmetal_iron_to_slab	MISSING	-	S	needs iron sheetmetal slab
-recipe	crafting/sheetmetal_lead	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/sheetmetal_lead	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_lead_from_slab	MISSING	-	S	needs lead sheetmetal slab
 recipe	crafting/sheetmetal_lead_to_slab	MISSING	-	S	needs lead sheetmetal slab
 recipe	crafting/sheetmetal_nickel	MISSING	-	S	needs nickel sheetmetal block; 4 plates -> 4
@@ -685,7 +685,7 @@ recipe	crafting/sheetmetal_nickel_to_slab	MISSING	-	S	needs nickel sheetmetal sl
 recipe	crafting/sheetmetal_silver	MISSING	-	S	needs silver sheetmetal block; 4 plates -> 4
 recipe	crafting/sheetmetal_silver_from_slab	MISSING	-	S	needs silver sheetmetal slab
 recipe	crafting/sheetmetal_silver_to_slab	MISSING	-	S	needs silver sheetmetal slab
-recipe	crafting/sheetmetal_steel	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/sheetmetal_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_steel_from_slab	MISSING	-	S	needs steel sheetmetal slab
 recipe	crafting/sheetmetal_steel_to_slab	MISSING	-	S	needs steel sheetmetal slab
 recipe	crafting/sheetmetal_uranium	MISSING	-	S	needs uranium sheetmetal block; 4 plates -> 4
@@ -694,146 +694,146 @@ recipe	crafting/sheetmetal_uranium_to_slab	MISSING	-	S	needs uranium sheetmetal 
 recipe	crafting/shield	MISSING	-	S	needs shield; canon sws/scs/sws c=shield s=#plates/steel w=#treated_wood -> shield
 recipe	crafting/shovel_steel	MISSING	-	S	needs shovel_steel; canon i/s/s i=#ingots/steel s=#rods/treated_wood -> shovel_steel
 recipe	crafting/siren	MISSING	-	S	needs siren; canon  c /pmp/ p  c=connector_redstone m=component_iron p=#plates/iron -> siren
-recipe	crafting/skyhook	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/skyhook	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/slag_brick	MISSING	-	S	needs slag_brick block; canon ss/ss s=#slag -> 4xslag_brick
 recipe	crafting/slag_brick_from_slab	MISSING	-	S	needs slag_brick slab
 recipe	crafting/slag_brick_to_slab	MISSING	-	S	needs slag_brick slab
 recipe	crafting/sorter	PARTIAL	common/IERecipes.java	S	ours IRI/WBW/IRI iron, redstone, treated planks, component_iron; needs basic_engineering; canon c/w/b b=conveyor_basic c=component_iron w=basic_engineering -> sorter
-recipe	crafting/speedloader	PARTIAL	common/IERecipes.java	S	ours   I/IIS/  I iron + steel ingot; needs plastic plate (duroplast); canon sd/dc c=component_iron d=#plates/plastic s=#rods/iron -> speedloader
+recipe	crafting/speedloader	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stairs_alu_scaffolding_grate_top	MISSING	-	S	needs stairs_alu_scaffolding_grate_top block; 6 -> 4
 recipe	crafting/stairs_alu_scaffolding_standard	MISSING	-	S	needs stairs_alu_scaffolding_standard block; 6 -> 4
 recipe	crafting/stairs_alu_scaffolding_wooden_top	MISSING	-	S	needs stairs_alu_scaffolding_wooden_top block; 6 -> 4
 recipe	crafting/stairs_clinker_brick	MISSING	-	S	needs stairs_clinker_brick block; 6 -> 4
-recipe	crafting/stairs_concrete	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/stairs_concrete	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stairs_concrete_brick	MISSING	-	S	needs stairs_concrete_brick block; 6 -> 4
 recipe	crafting/stairs_concrete_leaded	MISSING	-	S	needs stairs_concrete_leaded block; 6 -> 4
-recipe	crafting/stairs_concrete_tile	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/stairs_concrete_tile	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stairs_hempcrete	MISSING	-	S	needs stairs_hempcrete block; 6 -> 4
 recipe	crafting/stairs_hempcrete_brick	MISSING	-	S	needs stairs_hempcrete_brick block; 6 -> 4
 recipe	crafting/stairs_slag_brick	MISSING	-	S	needs stairs_slag_brick block; 6 -> 4
 recipe	crafting/stairs_steel_scaffolding_grate_top	MISSING	-	S	needs stairs_steel_scaffolding_grate_top block; 6 -> 4
 recipe	crafting/stairs_steel_scaffolding_standard	MISSING	-	S	needs stairs_steel_scaffolding_standard block; 6 -> 4
 recipe	crafting/stairs_steel_scaffolding_wooden_top	MISSING	-	S	needs stairs_steel_scaffolding_wooden_top block; 6 -> 4
-recipe	crafting/stairs_treated_wood_horizontal	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/stairs_treated_wood_packaged	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/stairs_treated_wood_vertical	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/stairs_treated_wood_horizontal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_treated_wood_packaged	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_treated_wood_vertical	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_catwalk	MISSING	-	S	needs steel_catwalk; canon rrr/r r/sss r=#rods/steel s=#scaffolding_slabs/steel -> 6xsteel_catwalk
 recipe	crafting/steel_catwalk_stairs	MISSING	-	S	needs steel_catwalk_stairs; canon s  /rs / rs r=#rods/steel s=#scaffolding_slabs/steel -> 4xsteel_catwalk_stairs
 recipe	crafting/steel_door	MISSING	-	S	needs steel_door; canon ii/ii/ii i=#ingots/steel -> 3xsteel_door
-recipe	crafting/steel_fence	PARTIAL	common/IERecipes.java	S	ours III/III rods -> 2; canon isi/isi i=#ingots/steel s=#rods/steel -> 3xsteel_fence
+recipe	crafting/steel_fence	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_fence_gate	MISSING	-	S	needs steel_fence_gate; canon sis/sis i=#ingots/steel s=#rods/steel -> steel_fence_gate
 recipe	crafting/steel_hanging_sign	MISSING	-	S	needs steel_hanging_sign; canon c c/www/www c=chain w=#ingots/steel -> 6xsteel_hanging_sign
 recipe	crafting/steel_post	MISSING	-	S	needs steel post block (ours has only the wooden post); canon f/f/s f=steel_fence s=stone_bricks -> steel_post
 recipe	crafting/steel_scaffolding_grate_top_from_slab	MISSING	-	S	needs steel_scaffolding_grate_top slab
 recipe	crafting/steel_scaffolding_grate_top_from_standard	MISSING	-	S	needs grate-top scaffolding (ours has 2 of the 3 variants)
 recipe	crafting/steel_scaffolding_grate_top_to_slab	MISSING	-	S	needs steel_scaffolding_grate_top slab
-recipe	crafting/steel_scaffolding_standard	PARTIAL	common/IERecipes.java	S	ours same shape with steel FENCE as post -> 6; canon iii/ s /s s i=#ingots/steel s=#rods/steel -> 6xsteel_scaffolding_standard
+recipe	crafting/steel_scaffolding_standard	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_scaffolding_standard_from_slab	MISSING	-	S	needs steel_scaffolding_standard slab
-recipe	crafting/steel_scaffolding_standard_from_wooden_top	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/steel_scaffolding_standard_from_wooden_top	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_scaffolding_standard_to_slab	MISSING	-	S	needs steel_scaffolding_standard slab
 recipe	crafting/steel_scaffolding_wooden_top_from_grate_top	PARTIAL	common/IERecipes.java	S	ours converts standard -> wooden directly; canon cycles standard -> grate -> wooden
 recipe	crafting/steel_scaffolding_wooden_top_from_slab	MISSING	-	S	needs steel_scaffolding_wooden_top slab
 recipe	crafting/steel_scaffolding_wooden_top_to_slab	MISSING	-	S	needs steel_scaffolding_wooden_top slab
 recipe	crafting/steel_sign	MISSING	-	S	needs steel_sign; canon www/www/ s  s=#rods/steel w=#ingots/steel -> 3xsteel_sign
-recipe	crafting/steel_slope	PARTIAL	common/IERecipes.java	S	ours same 6 scaffolding -> 4 as an upright staircase shape (structuralArm); canon sss/ss /s   s=steel_scaffolding_standard -> 4xsteel_slope
+recipe	crafting/steel_slope	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_trapdoor	MISSING	-	S	needs steel_trapdoor; canon iii/iii i=#ingots/steel -> 3xsteel_trapdoor
-recipe	crafting/steel_wallmount	PARTIAL	common/IERecipes.java	S	ours WW/WF/W  scaffolding + fence -> 4; canon ii/is i=#ingots/steel s=#rods/steel -> 4xsteel_wallmount
+recipe	crafting/steel_wallmount	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/steel_window	MISSING	-	S	needs steel_window; canon rgr/ggg/rgr g=#glass_panes r=#sheetmetals/steel -> 8xsteel_window
-recipe	crafting/stick_aluminum	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/stick_iron	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/stick_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stick_iron	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/stick_netherite	ADAPT	-	S	netherite not in 1.7.10; only if a mod provides it; canon i/i i=#ingots/netherite -> 4xstick_netherite
-recipe	crafting/stick_steel	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/stick_treated	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_aluminum_from_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_aluminum_to_ingot_aluminum	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_aluminum_to_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_constantan_from_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_constantan_to_ingot_constantan	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_constantan_to_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_electrum_from_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_electrum_to_ingot_electrum	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_electrum_to_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_lead_from_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_lead_to_ingot_lead	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_lead_to_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_nickel_from_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_nickel_to_ingot_nickel	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_nickel_to_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_silver_from_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_silver_to_ingot_silver	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_silver_to_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_steel_from_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_steel_to_ingot_steel	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/storage_steel_to_slab	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/stick_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stick_treated	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_aluminum_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_aluminum_to_ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_aluminum_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_constantan_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_constantan_to_ingot_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_constantan_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_electrum_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_electrum_to_ingot_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_electrum_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_lead_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_lead_to_ingot_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_lead_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_nickel_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_nickel_to_ingot_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_nickel_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_silver_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_silver_to_ingot_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_silver_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_steel_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_steel_to_ingot_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_steel_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/storage_uranium_from_slab	MISSING	-	S	needs uranium items/blocks
 recipe	crafting/storage_uranium_to_ingot_uranium	MISSING	-	S	needs uranium items/blocks
 recipe	crafting/storage_uranium_to_slab	MISSING	-	S	needs uranium items/blocks
-recipe	crafting/string	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/string	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/strip_curtain	MISSING	-	S	needs strip_curtain; canon sss/fff/fff f=hemp_fabric s=#rods/all_metal -> 3xstrip_curtain
 recipe	crafting/strip_lv	MISSING	-	S	needs wirecoil_copper; canon ingredients=[wirecoil_copper_ins|wirecutter] result=wirecoil_copper
 recipe	crafting/strip_mv	MISSING	-	S	needs wirecoil_electrum; canon ingredients=[wirecoil_electrum_ins|wirecutter] result=wirecoil_electrum
 recipe	crafting/survey_tools	MISSING	-	S	needs survey_tools; canon baseRecipe={type=crafting_shaped,category=misc,key={b=glass_bottle,c=writable_book,f=#fabric_hemp,h=hammer},pattern=[cbh|fff],result=survey_tools}
 recipe	crafting/sword_steel	MISSING	-	S	needs sword_steel; canon i/i/s i=#ingots/steel s=#rods/treated_wood -> sword_steel
 recipe	crafting/tesla_coil	MISSING	-	S	needs tesla_coil; canon iii/ l /ehc c=component_iron e=component_electronic_adv h=capacitor_hv i=#plates/aluminum l=coil_mv -> tesla_coil
-recipe	crafting/thermoelectric_generator	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/tinted_glass_lead_wire	ADAPT	-	S	amethyst and tinted glass not in 1.7.10; canon LAL/AGA/LAL A=amethyst_shard G=#glass_blocks/colorless L=wire_lead -> 3xtinted_glass
-recipe	crafting/toolbox	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
+recipe	crafting/thermoelectric_generator	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/tinted_glass_lead_wire	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolbox	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_buzzsaw_spareblades	MISSING	-	S	needs toolupgrade_buzzsaw_spareblades; canon rht/rt  h=#fiber_hemp r=#rods/iron t=#treated_wood -> toolupgrade_buzzsaw_spareblades
-recipe	crafting/toolupgrade_chemthrower_focus	PARTIAL	common/IERecipes.java	S	ours steel ingots, 2 pipes, hopper; canon p  / pi/ ic c=component_iron i=#plates/steel p=fluid_pipe -> toolupgrade_chemthrower_focus
+recipe	crafting/toolupgrade_chemthrower_focus	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_chemthrower_multitank	MISSING	-	S	needs toolupgrade_chemthrower_multitank; canon  p /tct c=component_iron p=fluid_pipe t=toolupgrade_drill_capacity -> toolupgrade_chemthrower_multitank
-recipe	crafting/toolupgrade_drill_capacity	PARTIAL	common/IERecipes.java	S	ours component_iron, steel ingots, buckets, red dye; canon pi /idi/ id d=#dyes/red i=#plates/steel p=fluid_pipe -> toolupgrade_drill_capacity
-recipe	crafting/toolupgrade_drill_damage	PARTIAL	common/IERecipes.java	S	ours SSS/ C  steel + component_STEEL; canon  i/ic c=component_iron i=#ingots/steel -> toolupgrade_drill_damage
+recipe	crafting/toolupgrade_drill_capacity	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_drill_damage	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_drill_fortune	MISSING	-	S	needs toolupgrade_drill_fortune; canon ai /iai/ppc a=#redstone_acid{type=fluid_stack,amount=1000} c=component_steel i=#plates/steel p=fluid_pipe -> toolupgrade_drill_fortune
 recipe	crafting/toolupgrade_drill_lube	PARTIAL	common/IERecipes.java	S	ours plant oil container + iron ingots + component_iron; canon  i /ioi/ ip i=#plates/iron o=#plantoil{type=fluid_stack,amount=1000} p=fluid_pipe -> toolupgrade_drill_lube
-recipe	crafting/toolupgrade_drill_waterproof	PARTIAL	common/IERecipes.java	S	ours buckets + blue dye + component_iron; canon di /idi/ ip d=#dyes/blue i=#plates/iron p=fluid_pipe -> toolupgrade_drill_waterproof
+recipe	crafting/toolupgrade_drill_waterproof	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_powerpack_antenna	MISSING	-	S	needs toolupgrade_powerpack_antenna; canon www/rww/c   c=connector_lv r=#rods/aluminum w=#wires/aluminum -> toolupgrade_powerpack_antenna
 recipe	crafting/toolupgrade_powerpack_induction	MISSING	-	S	needs toolupgrade_powerpack_induction; canon ttt/wew e=component_electronic t=electron_tube w=wirecoil_electrum_ins -> toolupgrade_powerpack_induction
 recipe	crafting/toolupgrade_powerpack_magnet	MISSING	-	S	needs toolupgrade_powerpack_magnet; canon rer/wiw/ w  e=component_electronic_adv i=#ingots/iron r=#rods/steel w=wirecoil_copper -> toolupgrade_powerpack_magnet
 recipe	crafting/toolupgrade_powerpack_tesla	MISSING	-	S	needs toolupgrade_powerpack_tesla; canon iii/wfw/wew e=component_electronic_adv f=treated_fence i=#plates/aluminum w=wirecoil_electrum -> toolupgrade_powerpack_tesla
-recipe	crafting/toolupgrade_railgun_capacitors	PARTIAL	common/IERecipes.java	S	ours 3 HV wire coils + 3 HV capacitors; canon p  /ip / ip i=#ingots/steel p=#plates/constantan -> toolupgrade_railgun_capacitors
+recipe	crafting/toolupgrade_railgun_capacitors	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_railgun_scope	PARTIAL	common/IERecipes.java	S	ours glass panes + copper ingots; spyglass not in 1.7.10, keep pane/copper lens; canon   p/ si/pi  i=#rods/steel p=#glass_panes s=spyglass -> toolupgrade_railgun_scope
 recipe	crafting/toolupgrade_revolver_bayonet	PARTIAL	common/IERecipes.java	S	ours iron sword, steel ingots, treated plank; canon ws/iw i=#ingots/steel s=sword_steel w=#wires/copper -> toolupgrade_revolver_bayonet
-recipe	crafting/toolupgrade_revolver_electro	PARTIAL	common/IERecipes.java	S	ours electrum coil block + 5 glass; needs electron_tube; canon eee/rwr e=electron_tube r=#rods/steel w=wire_copper -> toolupgrade_revolver_electro
-recipe	crafting/toolupgrade_revolver_magazine	PARTIAL	common/IERecipes.java	S	ours component_iron, steel ingot, copper ingots; canon  wi/wiw/cw  c=component_iron i=#plates/steel w=#wires/copper -> toolupgrade_revolver_magazine
+recipe	crafting/toolupgrade_revolver_electro	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_revolver_magazine	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_shield_flash	MISSING	-	S	needs toolupgrade_shield_flash; canon  p /pep e=light_bulb p=#plates/silver -> toolupgrade_shield_flash
 recipe	crafting/toolupgrade_shield_magnet	MISSING	-	S	needs toolupgrade_shield_magnet; canon   l/lc /lil c=coil_lv i=#ingots/iron l=#leathers -> toolupgrade_shield_magnet
 recipe	crafting/toolupgrade_shield_shock	MISSING	-	S	needs toolupgrade_shield_shock; canon crc/crc/crc c=connector_lv r=#rods/iron -> toolupgrade_shield_shock
 recipe	crafting/toolupgrade_skyhook_insulation	MISSING	-	S	needs toolupgrade_skyhook_insulation; canon rrd/dgg d=#plates/plastic g=wooden_grip r=#rods/aluminum -> toolupgrade_skyhook_insulation
 recipe	crafting/toolupgrade_skyhook_mace	ADAPT	-	S	netherite not in 1.7.10; only if a mod provides it; canon  n / mn/n   m=component_steel n=#ingots/netherite -> toolupgrade_skyhook_mace
 recipe	crafting/toolupgrade_skyhook_slope	MISSING	-	S	needs toolupgrade_skyhook_slope; canon  we/ mw/r   e=component_electronic m=component_steel r=#rods/steel w=wirecoil_copper -> toolupgrade_skyhook_slope
-recipe	crafting/torch	MISSING	-	S	needs nothing but the recipe (creosote container); canon wc /sss c=#creosote{type=fluid_stack,amount=1000} s=#rods/wooden w=#wool -> 12xtorch
-recipe	crafting/transformer	PARTIAL	common/IERecipes.java	S	ours L M/IBI/III with MV coil, no component_electronic; needs component_electronic; canon lm/eb/ii b=coil_mv e=component_electronic i=#ingots/iron l=connector_lv m=connector_mv -> transformer
-recipe	crafting/transformer_hv	PARTIAL	common/IERecipes.java	S	ours M H/IBI/III with HV coil, no component_electronic; needs component_electronic; canon mh/eb/ii b=coil_hv e=component_electronic h=connector_hv i=#ingots/iron m=connector_mv -> transformer_hv
+recipe	crafting/torch	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/transformer	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/transformer_hv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_catwalk	MISSING	-	S	needs treated_catwalk; canon rrr/r r/sss r=#rods/treated_wood s=#treated_wood_slab -> 6xtreated_catwalk
 recipe	crafting/treated_catwalk_stairs	MISSING	-	S	needs treated_catwalk_stairs; canon s  /rs / rs r=#rods/treated_wood s=#treated_wood_slab -> 4xtreated_catwalk_stairs
 recipe	crafting/treated_door	MISSING	-	S	needs treated_door; canon ww/ww/ww w=#treated_wood -> 3xtreated_door
 recipe	crafting/treated_door_framed_from_treated_door	MISSING	-	S	needs treated_door_framed; canon ingredients=[treated_door] result=treated_door_framed
 recipe	crafting/treated_door_from_treated_door_framed	MISSING	-	S	needs treated_door; canon ingredients=[treated_door_framed] result=treated_door
-recipe	crafting/treated_fence	PARTIAL	common/IERecipes.java	S	ours SSS/SSS sticks -> 2; canon isi/isi i=#treated_wood s=#rods/treated_wood -> 3xtreated_fence
+recipe	crafting/treated_fence	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_fence_gate	MISSING	-	S	needs treated_fence_gate; canon sis/sis i=#treated_wood s=#rods/treated_wood -> treated_fence_gate
-recipe	crafting/treated_post	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/treated_scaffold	PARTIAL	common/IERecipes.java	S	ours same shape with fence (not stick) as post -> 6; canon iii/ s /s s i=#treated_wood s=#rods/treated_wood -> 6xtreated_scaffold
+recipe	crafting/treated_post	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_scaffold	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_trapdoor	MISSING	-	S	needs treated_trapdoor; canon www/www w=#treated_wood -> 3xtreated_trapdoor
 recipe	crafting/treated_trapdoor_framed_from_treated_trapdoor	MISSING	-	S	needs treated_trapdoor_framed; canon ingredients=[treated_trapdoor] result=treated_trapdoor_framed
 recipe	crafting/treated_trapdoor_from_treated_trapdoor_framed	MISSING	-	S	needs treated_trapdoor; canon ingredients=[treated_trapdoor_framed] result=treated_trapdoor
-recipe	crafting/treated_wallmount	PARTIAL	common/IERecipes.java	S	ours WW/WF/W  planks + fence -> 4; canon ww/ws s=#rods/treated_wood w=#treated_wood -> 4xtreated_wallmount
+recipe	crafting/treated_wallmount	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_window	MISSING	-	S	needs treated_window; canon wgw/ggg/wgw g=#glass_panes w=#treated_wood_slab -> 8xtreated_window
 recipe	crafting/treated_wood_hanging_sign	MISSING	-	S	needs treated_wood_hanging_sign; canon c c/www/www c=chain w=#treated_wood -> 6xtreated_wood_hanging_sign
-recipe	crafting/treated_wood_horizontal	PRESENT	common/IERecipes.java	S	8 planks + 1000mB creosote -> 8; ours expands to every registered creosote container
-recipe	crafting/treated_wood_horizontal_from_packaged	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/treated_wood_horizontal_from_slab	PARTIAL	common/IERecipes.java	S	ours 2 slabs -> 1, single slab type for all three plank styles; canon s/s s=slab_treated_wood_horizontal -> treated_wood_horizontal
-recipe	crafting/treated_wood_horizontal_to_slab	PARTIAL	common/IERecipes.java	S	ours 3 planks (any style) -> 6 of the single slab type; canon sss s=treated_wood_horizontal -> 6xslab_treated_wood_horizontal
-recipe	crafting/treated_wood_packaged_from_slab	MISSING	-	S	needs packaged treated wood slab; canon s/s s=slab_treated_wood_packaged -> treated_wood_packaged
-recipe	crafting/treated_wood_packaged_from_vertical	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/treated_wood_packaged_to_slab	MISSING	-	S	needs packaged treated wood slab; canon sss s=treated_wood_packaged -> 6xslab_treated_wood_packaged
+recipe	crafting/treated_wood_horizontal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_horizontal_from_packaged	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_horizontal_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_horizontal_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_packaged_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_packaged_from_vertical	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_packaged_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/treated_wood_sign	MISSING	-	S	needs treated_wood_sign; canon www/www/ s  s=#rods/wooden w=#treated_wood -> 3xtreated_wood_sign
-recipe	crafting/treated_wood_vertical_from_horizontal	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/treated_wood_vertical_from_slab	MISSING	-	S	needs vertical treated wood slab; canon s/s s=slab_treated_wood_vertical -> treated_wood_vertical
-recipe	crafting/treated_wood_vertical_to_slab	MISSING	-	S	needs vertical treated wood slab; canon sss s=treated_wood_vertical -> 6xslab_treated_wood_vertical
+recipe	crafting/treated_wood_vertical_from_horizontal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_vertical_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_vertical_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/turntable	MISSING	-	S	needs turntable; canon  c /sws/ r  c=component_iron r=#dusts/redstone s=wirecoil_copper w=basic_engineering -> turntable
 recipe	crafting/turret_chem	MISSING	-	S	needs turret_chem; canon  s / gc/bte b=metal_barrel c=component_electronic_adv e=rs_engineering g=chemthrower s=toolupgrade_railgun_scope t=turntable -> turret_chem
 recipe	crafting/turret_gun	MISSING	-	S	needs turret_gun; canon  s / gc/bte b=toolupgrade_revolver_magazine c=component_electronic_adv e=rs_engineering g=revolver s=toolupgrade_railgun_scope t=turntable -> turret_gun
-recipe	crafting/voltmeter	PARTIAL	common/IERecipes.java	S	ours same shape with TREATED sticks; canon  p /scs c=#ingots/copper p=compass s=#rods/wooden -> voltmeter
+recipe	crafting/voltmeter	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wall_clinker_brick	MISSING	-	S	needs wall_clinker_brick block; 6 -> 6
 recipe	crafting/wall_concrete	MISSING	-	S	needs wall_concrete block; 6 -> 6
 recipe	crafting/wall_concrete_brick	MISSING	-	S	needs wall_concrete_brick block; 6 -> 6
@@ -842,250 +842,250 @@ recipe	crafting/wall_concrete_tile	MISSING	-	S	needs wall_concrete_tile block; 6
 recipe	crafting/wall_hempcrete	MISSING	-	S	needs wall_hempcrete block; 6 -> 6
 recipe	crafting/wall_hempcrete_brick	MISSING	-	S	needs wall_hempcrete_brick block; 6 -> 6
 recipe	crafting/wall_slag_brick	MISSING	-	S	needs wall_slag_brick block; 6 -> 6
-recipe	crafting/watermill	PARTIAL	common/IERecipes.java	S	ours same shape, treated plank centre (canon steel ingot); canon  p /pip/ p  i=#ingots/steel p=waterwheel_segment -> watermill
-recipe	crafting/waterwheel_segment	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/windmill	PARTIAL	common/IERecipes.java	S	ours  P /PIP/ P  4 blades; 3x3 of sail blades makes the separate windmillAdvanced; canon ppp/pip/ppp i=#ingots/iron p=windmill_blade -> windmill
-recipe	crafting/windmill_blade	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/windmill_sail	MISSING	-	S	needs separate sail item; ours has windmillBladeAdvanced (blade + 4 fabric); canon  cc/ccc/ c  c=#fabric_hemp -> windmill_sail
-recipe	crafting/wire_aluminum	MISSING	-	S	needs wire_aluminum item; plate + wirecutter -> 1 wire
-recipe	crafting/wire_copper	MISSING	-	S	needs wire_copper item; plate + wirecutter -> 1 wire
-recipe	crafting/wire_electrum	MISSING	-	S	needs wire_electrum item; plate + wirecutter -> 1 wire
-recipe	crafting/wire_lead	MISSING	-	S	needs wire_lead item; plate + wirecutter -> 1 wire
-recipe	crafting/wire_steel	MISSING	-	S	needs wire_steel item; plate + wirecutter -> 1 wire
-recipe	crafting/wirecoil_copper	PARTIAL	common/IERecipes.java	S	ours same shape with copper INGOTS -> 4 (canon wires: half the metal); canon  w /wsw/ w  s=#rods/wooden w=#wires/copper -> 4xwirecoil_copper
+recipe	crafting/watermill	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/waterwheel_segment	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/windmill	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/windmill_blade	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/windmill_sail	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wire_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wire_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wire_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wire_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wire_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_copper	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wirecoil_copper_ins	MISSING	-	S	needs wirecoil_copper_ins; canon csc/sms/csc c=#fabric_hemp m=#fabric_hemp s=wirecoil_copper -> 4xwirecoil_copper_ins
-recipe	crafting/wirecoil_electrum	PARTIAL	common/IERecipes.java	S	ours same shape with electrum INGOTS -> 4 (canon wires: half the metal); canon  w /wsw/ w  s=#rods/wooden w=#wires/electrum -> 4xwirecoil_electrum
+recipe	crafting/wirecoil_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/wirecoil_electrum_ins	MISSING	-	S	needs wirecoil_electrum_ins; canon csc/sms/csc c=#fabric_hemp m=#fabric_hemp s=wirecoil_electrum -> 4xwirecoil_electrum_ins
 recipe	crafting/wirecoil_redstone	MISSING	-	S	needs wirecoil_redstone; canon  w /asa/ w  a=#dusts/redstone s=#rods/wooden w=#wires/aluminum -> 4xwirecoil_redstone {quarter_turn=True}
-recipe	crafting/wirecoil_steel	PARTIAL	common/IERecipes.java	S	ours same shape with steel + aluminium INGOTS -> 4; canon  w /asa/ w  a=#wires/aluminum s=#rods/wooden w=#wires/steel -> 4xwirecoil_steel {quarter_turn=True}
-recipe	crafting/wirecoil_structure_rope	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/wirecoil_structure_steel	PARTIAL	common/IERecipes.java	S	ours same shape with steel INGOTS -> 4; canon  w /wsw/ w  s=#rods/wooden w=wire_steel -> 4xwirecoil_structure_steel
-recipe	crafting/wirecutter	PARTIAL	common/IERecipes.java	S	ours same shape with TREATED stick handle; canon si/ s i=#ingots/iron s=#rods/wooden -> wirecutter
-recipe	crafting/wooden_barrel	PRESENT	common/IERecipes.java	S	same pattern, ingredients and count
-recipe	crafting/wooden_grip	PARTIAL	common/IERecipes.java	S	ours SS/IS/SS with copper INGOT; canon ss/cs/ss c=#nuggets/copper s=#rods/treated_wood -> wooden_grip
+recipe	crafting/wirecoil_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_structure_rope	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_structure_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecutter	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wooden_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wooden_grip	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/workbench	PARTIAL	common/IERecipes.java	S	ours slab row + vanilla crafting table + fence; needs IE craftingtable; canon iss/c f c=craftingtable f=treated_fence i=#ingots/iron s=#treated_wood_slab -> workbench
-recipe	crusher/amethyst	ADAPT	-	S	vanilla block/item not in 1.7.10; register only if a mod (e.g. Et Futurum) provides it; canon energy=3200 input=amethyst_block result=4xamethyst_shard
-recipe	crusher/black_dye	MISSING	-	S	no recipe; canon charcoal -> dye:0 + 20% dye:8, 1600
-recipe	crusher/blaze_powder	PARTIAL	common/IERecipes.java	S	energy 3200 vs canon 1600; same 4 blaze powder + 50% sulfur
-recipe	crusher/blue_dye	ADAPT	-	S	lapis/bonemeal are already the dye in 1.7.10; skip, or give 2 of an Et Futurum dye if present; canon energy=1600 input=#gems/lapis result=2xblue_dye secondaries=[{chance=0.1,output=light_gray_dye}]
-recipe	crusher/bone_meal	PARTIAL	common/IERecipes.java	S	energy 3200 vs canon 1600; same 6 bonemeal
-recipe	crusher/clay	MISSING	-	S	no recipe; canon clay block -> 4 clay balls, 1600
-recipe	crusher/coal	PARTIAL	common/IERecipes.java	S	same 2400 energy; 20t at 120/t vs canon 50t at 48/t
-recipe	crusher/coal_block	MISSING	-	S	no recipe; canon coal block -> 9 dustCoal, 4800
-recipe	crusher/coarse_dirt	MISSING	-	S	no recipe; canon dirt:1 -> dirt, 1600
-recipe	crusher/cobblestone	PARTIAL	common/IERecipes.java	S	same 1600 energy; 14t vs canon 50t
-recipe	crusher/coke	PARTIAL	common/IERecipes.java	S	energy 4800 vs canon 2400
-recipe	crusher/coke_block	MISSING	-	S	no recipe; canon blockFuelCoke -> 9 dustCoke, 4800
-recipe	crusher/dark_prismarine	ADAPT	-	S	vanilla block/item not in 1.7.10; register only if a mod (e.g. Et Futurum) provides it; canon energy=3200 input=dark_prismarine result=8xprismarine_shard
-recipe	crusher/deepslate	ADAPT	-	S	vanilla block/item not in 1.7.10; register only if a mod (e.g. Et Futurum) provides it; canon energy=2000 input=deepslate result=cobbled_deepslate
-recipe	crusher/glass	PARTIAL	common/IERecipes.java	S	same 3200 energy; 27t vs canon 50t
-recipe	crusher/glowstone	PARTIAL	common/IERecipes.java	S	same 3200 energy and 4 dust; 27t vs canon 50t
-recipe	crusher/graphite_ingot	PARTIAL	common/IERecipes.java	S	energy 3600 vs canon 2400
-recipe	crusher/graphite_plate	MISSING	-	S	needs plate_hop_graphite; canon energy=2400 input=#plates/hop_graphite result=#dusts/hop_graphite
-recipe	crusher/gravel	PARTIAL	common/IERecipes.java	S	canon adds 10% flint; same 1600 energy, 14t vs 50t
-recipe	crusher/ingot_aluminum	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t)
-recipe	crusher/ingot_ardite	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ingot_brass	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ingot_bronze	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ingot_cobalt	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ingot_constantan	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t)
-recipe	crusher/ingot_copper	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t)
-recipe	crusher/ingot_electrum	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t)
-recipe	crusher/ingot_gold	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t)
-recipe	crusher/ingot_invar	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ingot_iron	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t)
-recipe	crusher/ingot_lead	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t)
-recipe	crusher/ingot_manyullyn	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ingot_nickel	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t)
-recipe	crusher/ingot_osmium	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ingot_platinum	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ingot_rose_gold	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ingot_silver	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t)
-recipe	crusher/ingot_steel	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t); needs dustSteel (IE has none; recipe only appears if another mod adds it)
-recipe	crusher/ingot_tin	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ingot_tungsten	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ingot_uranium	MISSING	-	S	needs uranium ore/ingot/dust/nugget/plate/storage items; until then only works if another mod registers them; canon 3000 energy
-recipe	crusher/ingot_zinc	PARTIAL	common/IERecipes.java	S	energy 3600 (30t at 120/t) vs canon 3000 (50t at 60/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/nether_gold	ADAPT	-	S	vanilla block/item not in 1.7.10; register only if a mod (e.g. Et Futurum) provides it; canon energy=4200 input=nether_gold_ore result=2x#dusts/gold
+recipe	crusher/amethyst	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/black_dye	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/blaze_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/blue_dye	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/bone_meal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/clay	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/coal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/coal_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/coarse_dirt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/cobblestone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/coke	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/coke_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/dark_prismarine	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/deepslate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/glass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/glowstone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/graphite_ingot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/graphite_plate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/gravel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/nether_gold	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/nether_wart	ADAPT	-	S	vanilla block/item not in 1.7.10; register only if a mod (e.g. Et Futurum) provides it; canon energy=1600 input=nether_wart_block result=9xnether_wart
-recipe	crusher/ore_aluminum	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary
-recipe	crusher/ore_ardite	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ore_coal	PARTIAL	common/IERecipes.java	S	canon adds 15% dustSulfur; ours has no secondary
-recipe	crusher/ore_cobalt	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ore_copper	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary
-recipe	crusher/ore_diamond	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary
-recipe	crusher/ore_emerald	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary
-recipe	crusher/ore_fluorite	PARTIAL	common/IERecipes.java	S	canon 6 gems; ours falls to the generic gem rule = 2
-recipe	crusher/ore_gold	PARTIAL	common/IERecipes.java	S	ours adds 5% crystalCinnabar when present; canon has no secondary
-recipe	crusher/ore_iron	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary
-recipe	crusher/ore_lapis	PARTIAL	common/IERecipes.java	S	canon adds 20% dustSulfur; ours has no secondary
-recipe	crusher/ore_lead	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary
-recipe	crusher/ore_nickel	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary
-recipe	crusher/ore_osmium	PARTIAL	common/IERecipes.java	S	ours adds 1% IC2 itemOreIridium when present; canon none
-recipe	crusher/ore_platinum	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ore_quartz	PARTIAL	common/IERecipes.java	S	sulfur 15% vs canon 25%
-recipe	crusher/ore_redstone	PARTIAL	common/IERecipes.java	S	ours adds 25% crystalCinnabar when present; canon has no secondary
-recipe	crusher/ore_silver	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary
-recipe	crusher/ore_tin	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/ore_tungsten	PARTIAL	common/IERecipes.java	S	ours adds 10% dustManganese when present; canon none
+recipe	crusher/ore_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_coal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_diamond	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_emerald	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_fluorite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_lapis	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_quartz	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_redstone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/ore_uranium	PARTIAL	common/IERecipes.java	S	needs uranium ore/ingot/dust/nugget/plate/storage items; until then only works if another mod registers them; 6000 energy + 10% lead dust already match
-recipe	crusher/ore_zinc	PRESENT	common/IERecipes.java	S	6000 energy, 50t, same output and secondary (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	crusher/prismarine	ADAPT	-	S	vanilla block/item not in 1.7.10; register only if a mod (e.g. Et Futurum) provides it; canon energy=3200 input=prismarine result=4xprismarine_shard
-recipe	crusher/prismarine_brick	ADAPT	-	S	vanilla block/item not in 1.7.10; register only if a mod (e.g. Et Futurum) provides it; canon energy=3200 input=prismarine_bricks result=9xprismarine_shard
-recipe	crusher/quartz	PARTIAL	common/IERecipes.java	S	same 3200 energy and 4 quartz; 27t vs canon 50t
+recipe	crusher/ore_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/prismarine	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/prismarine_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/quartz	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_aluminum	MISSING	-	S	needs raw aluminum storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_block_ardite	MISSING	-	S	needs raw ardite storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_block_cobalt	MISSING	-	S	needs raw cobalt storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_block_copper	MISSING	-	S	needs raw copper storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_block_gold	MISSING	-	S	needs raw gold storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_block_iron	MISSING	-	S	needs raw iron storage block; canon 54000 energy, 12 dust
+recipe	crusher/raw_block_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_iron	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_lead	MISSING	-	S	needs raw lead storage block; canon 54000 energy, 12 dust
 recipe	crusher/raw_block_nickel	MISSING	-	S	needs raw nickel storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_block_osmium	MISSING	-	S	needs raw osmium storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_block_platinum	MISSING	-	S	needs raw platinum storage block; canon 54000 energy, 12 dust
+recipe	crusher/raw_block_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_silver	MISSING	-	S	needs raw silver storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_block_tin	MISSING	-	S	needs raw tin storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_block_tungsten	MISSING	-	S	needs raw tungsten storage block; canon 54000 energy, 12 dust
+recipe	crusher/raw_block_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/raw_block_uranium	MISSING	-	S	needs raw uranium storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_block_zinc	MISSING	-	S	needs raw zinc storage block; canon 54000 energy, 12 dust
-recipe	crusher/raw_ore_aluminum	MISSING	-	S	needs raw aluminum ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_ardite	MISSING	-	S	needs raw ardite ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_cobalt	MISSING	-	S	needs raw cobalt ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_copper	MISSING	-	S	needs raw copper ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_gold	MISSING	-	S	needs raw gold ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_iron	MISSING	-	S	needs raw iron ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_lead	MISSING	-	S	needs raw lead ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_nickel	MISSING	-	S	needs raw nickel ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_osmium	MISSING	-	S	needs raw osmium ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_platinum	MISSING	-	S	needs raw platinum ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_silver	MISSING	-	S	needs raw silver ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_tin	MISSING	-	S	needs raw tin ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_tungsten	MISSING	-	S	needs raw tungsten ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_uranium	MISSING	-	S	needs raw uranium ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/raw_ore_zinc	MISSING	-	S	needs raw zinc ore item; canon 6000 energy, 1 dust + 33.3% second dust
-recipe	crusher/red_sandstone	ADAPT	-	S	vanilla block/item not in 1.7.10; register only if a mod (e.g. Et Futurum) provides it; canon energy=3200 input=#sandstone/red_blocks result=2xred_sand secondaries=[{chance=0.5,output=#dusts/saltpeter}]
-recipe	crusher/sandstone	MISSING	-	S	no recipe; canon sandstone -> 2 sand + 50% dustSaltpeter, 3200 (ThermalFoundationHelper only adds a similar variant)
+recipe	crusher/raw_block_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/red_sandstone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/sandstone	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crusher/slag	MISSING	-	S	needs slag_gravel; canon energy=1600 input=#slag result=slag_gravel
 recipe	crusher/slag_brick	MISSING	-	S	needs slag_brick and slag_gravel; canon energy=1600 input=slag_brick result=slag_gravel
-recipe	crusher/stone	MISSING	-	S	no recipe; canon stone -> cobblestone, 1600
-recipe	crusher/white_dye	ADAPT	-	S	lapis/bonemeal are already the dye in 1.7.10; skip, or give 2 of an Et Futurum dye if present; canon energy=1600 input=bone_meal result=2xwhite_dye secondaries=[{chance=0.1,output=light_gray_dye}]
-recipe	crusher/wool	PARTIAL	common/IERecipes.java	S	ours adds 5% dye on coloured wool; canon none; same 3200 energy, 4 string, 27t vs 50t
+recipe	crusher/stone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/white_dye	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/wool	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	earmuffs_attach	MISSING	-	S	needs earmuffs item
-recipe	fermenter/apple	PARTIAL	common/IEContent.java	S	same 80mB/80t; energy 800 per batch of up to 9 vs canon 6400 per item
-recipe	fermenter/beetroot	ADAPT	-	S	no beetroot in 1.7.10; register cropBeetroot if present, 40mB, 6400
-recipe	fermenter/glow_berries	ADAPT	-	S	not in 1.7.10; only if a mod provides it, 100mB
-recipe	fermenter/honey	ADAPT	-	S	no honey bottle in 1.7.10; use a mod honey item if present, 250mB + bottle back
-recipe	fermenter/melon_slice	PARTIAL	common/IEContent.java	S	80mB vs canon 20mB; energy 800 per batch vs 6400 per item
-recipe	fermenter/potato	PARTIAL	common/IEContent.java	S	same 80mB/80t; energy 800 per batch vs canon 6400 per item
-recipe	fermenter/sugar_cane	PARTIAL	common/IEContent.java	S	same 80mB/80t; energy 800 per batch vs canon 6400 per item
-recipe	fermenter/sweet_berries	ADAPT	-	S	not in 1.7.10; only if a mod provides it, 50mB
+recipe	fermenter/apple	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/beetroot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/glow_berries	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/honey	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/melon_slice	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/potato	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/sugar_cane	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/sweet_berries	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	fertilizer/bonemeal	PARTIAL	BelljarHandler.java	S	1.25 vs canon 1.3
 recipe	fertilizer/fertilizer	MISSING	-	S	needs fertilizer item; 1.6
 recipe	fertilizer/saltpeter	MISSING	-	S	dustSaltpeter by ore dictionary; 1.2
 recipe	fertilizer/slag	MISSING	-	S	itemSlag exists, only the entry is absent; 1.3
 recipe	fertilizer/sulfur	MISSING	-	S	dustSulfur by ore dictionary; 1.1
 recipe	flare_bullet_color	MISSING	-	S	needs flare bullet
-recipe	generator_fuel/biodiesel	PARTIAL	common/IEContent.java	S	125t per bucket vs canon 250t (4096/t both)
-recipe	generator_fuel/creosote	MISSING	-	S	only the entry is absent; 20t per bucket
-recipe	generator_fuel/high_power_biodiesel	MISSING	-	S	needs high_power_biodiesel fluid; 275t
+recipe	generator_fuel/biodiesel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	generator_fuel/creosote	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	generator_fuel/high_power_biodiesel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	ie_item_repair	MISSING	-	S	no combine-two-damaged recipe for IE items; vanilla rule + 5%
 recipe	jerrycan_refill	PARTIAL	RecipeJerrycan.java	S	ours only fills an EMPTY IFluidContainerItem; canon also tops up partly filled ones and fills buckets
-recipe	metalpress/blaze_rod	MISSING	-	S	5 blaze powder + mold_rod -> blaze rod, 3200; mold exists, recipe absent
-recipe	metalpress/bullet_casing	MISSING	-	S	needs mold_bullet_casing; 1 copper ingot -> 2 casings, 2400
-recipe	metalpress/gear_aluminum	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/gear_ardite	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/gear_brass	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/gear_bronze	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/gear_cobalt	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/gear_constantan	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/gear_copper	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/gear_electrum	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/gear_gold	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/gear_invar	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/gear_iron	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/gear_lead	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/gear_manyullyn	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/gear_nickel	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/gear_osmium	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/gear_platinum	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/gear_rose_gold	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/gear_silver	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/gear_steel	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/gear_tin	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/gear_tungsten	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/gear_uranium	MISSING	-	S	needs uranium ore/ingot/dust/nugget/plate/storage items; until then only works if another mod registers them; canon 2400 energy, 60t
-recipe	metalpress/gear_zinc	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/melon	MISSING	-	S	needs mold_unpacking; melon -> 9 slices, 3200
-recipe	metalpress/plate_aluminum	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/plate_ardite	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/plate_brass	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/plate_bronze	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/plate_cobalt	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/plate_constantan	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/plate_copper	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t); plate item is hidden (setMetaHidden 31,34,35,37)
-recipe	metalpress/plate_electrum	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t); plate item is hidden (setMetaHidden 31,34,35,37)
-recipe	metalpress/plate_gold	PARTIAL	common/IERecipes.java	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t); needs plateGold (only exists if another mod adds it)
-recipe	metalpress/plate_invar	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/plate_iron	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/plate_lead	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/plate_manyullyn	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/plate_nickel	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t); plate item is hidden (setMetaHidden 31,34,35,37)
-recipe	metalpress/plate_osmium	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/plate_platinum	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/plate_rose_gold	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/plate_silver	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t); plate item is hidden (setMetaHidden 31,34,35,37)
-recipe	metalpress/plate_steel	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/plate_tin	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/plate_tungsten	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/plate_uranium	MISSING	-	S	needs uranium ore/ingot/dust/nugget/plate/storage items; until then only works if another mod registers them; canon 2400 energy, 60t
-recipe	metalpress/plate_zinc	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/rod_aluminum	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/rod_ardite	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/rod_brass	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/rod_bronze	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/rod_cobalt	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/rod_constantan	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/rod_copper	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/rod_electrum	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/rod_gold	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/rod_invar	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/rod_iron	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/rod_lead	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/rod_manyullyn	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
+recipe	metalpress/blaze_rod	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/bullet_casing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/melon	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	metalpress/rod_netherite	ADAPT	-	S	netherite not in 1.7.10; only if a mod provides ingotNetherite
-recipe	metalpress/rod_nickel	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/rod_osmium	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/rod_platinum	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/rod_rose_gold	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/rod_silver	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/rod_steel	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t)
-recipe	metalpress/rod_tin	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/rod_tungsten	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/rod_uranium	MISSING	-	S	needs uranium ore/ingot/dust/nugget/plate/storage items; until then only works if another mod registers them; canon 2400 energy, 60t
-recipe	metalpress/rod_zinc	PARTIAL	common/IERecipes.java/postInitCrusherAndArcRecipes	S	energy 2400 and counts match; cycle 120t (20/t) vs canon 60t (40/t) (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_aluminum	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400
-recipe	metalpress/wire_ardite	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_brass	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_bronze	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_cobalt	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_constantan	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400
-recipe	metalpress/wire_copper	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400
-recipe	metalpress/wire_electrum	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400
-recipe	metalpress/wire_gold	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400
-recipe	metalpress/wire_invar	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_iron	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400
-recipe	metalpress/wire_lead	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400
-recipe	metalpress/wire_manyullyn	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_nickel	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400
-recipe	metalpress/wire_osmium	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_platinum	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_rose_gold	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_silver	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400
-recipe	metalpress/wire_steel	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400
-recipe	metalpress/wire_tin	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_tungsten	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
-recipe	metalpress/wire_uranium	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400
-recipe	metalpress/wire_zinc	MISSING	-	S	needs mold_wire and wire items; canon 1 ingot -> 2 wires, 2400 (dynamic via ore dictionary when another mod registers it, like the canonical tag condition)
+recipe	metalpress/rod_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	mineral/alluvial_sift	MISSING	-	S	vein absent; needs spoils + biome filter support; canon biomes=[[is_overworld]|[is_river]] fail_0.2 ores=[{0.2,#gems/diamond}|{0.4,clay}|{0.4,sand}] spoils=[{0.6,gravel}|{0.3,cobblestone}|{0.1,coarse_dirt}] weight=15
 recipe	mineral/amethyst_crevasse	ADAPT	-	S	vein absent; amethyst, calcite, smooth basalt not in 1.7.10: use Et Futurum blocks if present, else skip those entries and renormalise; canon biomes=[[is_overworld]] fail_0.1 ores=[{0.4,amethyst_block}|{0.3,calcite}|{0.3,smooth_basalt}] spoils=std weight=10
 recipe	mineral/ancient_debris	ADAPT	-	S	vein absent; polished blackstone, gilded blackstone, ancient debris not in 1.7.10: use Et Futurum blocks if present, else skip those entries and renormalise; canon biomes=[[is_nether]] fail_0.5 ores=[{0.4,polished_blackstone_bricks}|{0.3,polished_blackstone}|{0.2,ancient_debris}|{0.1,gilded_blackstone}] sample_background=poli...
@@ -1119,7 +1119,7 @@ recipe	powerpack_attach	MISSING	-	S	needs powerpack item
 recipe	refinery/acetaldehyde	MISSING	-	S	needs acetaldehyde fluid, single-input recipes and plateSilver catalyst; 120
 recipe	refinery/biodiesel	PARTIAL	common/IEContent.java	S	8+8 -> 16mB at 80/t matches, but canon requires a dustSaltpeter catalyst; needs catalyst slot
 recipe	refinery/high_power_biodiesel	MISSING	-	S	needs high_power_biodiesel and a strength-potion fluid; 95+5 -> 100mB, 80
-recipe	refinery/resin	MISSING	-	S	needs acetaldehyde + phenolic_resin fluids; 240 per 12+8 -> 8mB
+recipe	refinery/resin	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	revolver_cycle	PRESENT	RecipeRevolver.java	S	revolver alone -> same revolver, cylinder advanced
 recipe	sawmill/acacia_door	ADAPT	-	S	1.7.10 only has the oak door; register if a mod provides others
 recipe	sawmill/acacia_log	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t; no stripped log: give the stripping dust without the intermediate item
@@ -1195,60 +1195,60 @@ recipe	sawmill/warped_stairs	ADAPT	-	S	wood type not in 1.7.10; register for the
 recipe	sawmill/warped_wood	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
 recipe	shaderbag_downgrading	PARTIAL	RecipeShaderBags.java	S	bag -> 2 of the next lower rarity matches; ours also turns an unwanted shader into 1 lower bag
 recipe	smelting/concrete_brick_cracked	MISSING	-	S	needs concrete_brick_cracked; xp 0.1
-recipe	smelting/copper_ingot_from_dust	PARTIAL	common/IERecipes.java	S	xp 0.3 vs canon 0
+recipe	smelting/copper_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/copper_ingot_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (copper_ingot_from_dust); no faster tier
-recipe	smelting/gold_ingot_from_dust	PARTIAL	common/IERecipes.java	S	xp 1 vs canon 0
+recipe	smelting/gold_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/gold_ingot_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (gold_ingot_from_dust); no faster tier
 recipe	smelting/hempcrete_brick_cracked	MISSING	-	S	needs hempcrete_brick_cracked; xp 0.1
-recipe	smelting/ingot_aluminum	PRESENT	common/IERecipes.java	S	200t, same xp
+recipe	smelting/ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_aluminum2	ADAPT	-	S	no deepslate in 1.7.10; only if deepslate ores are added for Et Futurum
-recipe	smelting/ingot_aluminum3	MISSING	-	S	needs raw aluminum
+recipe	smelting/ingot_aluminum3	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_aluminum_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_aluminum); no faster tier
 recipe	smelting/ingot_aluminum_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_aluminum); no faster tier
 recipe	smelting/ingot_aluminum_from_blasting3	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_aluminum); no faster tier
-recipe	smelting/ingot_aluminum_from_dust	PARTIAL	common/IERecipes.java	S	xp 0.3 vs canon 0
+recipe	smelting/ingot_aluminum_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_aluminum_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_aluminum_from_dust); no faster tier
-recipe	smelting/ingot_constantan_from_dust	PARTIAL	common/IERecipes.java	S	xp 0.5 vs canon 0
+recipe	smelting/ingot_constantan_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_constantan_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_constantan_from_dust); no faster tier
-recipe	smelting/ingot_electrum_from_dust	PARTIAL	common/IERecipes.java	S	xp 0.5 vs canon 0
+recipe	smelting/ingot_electrum_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_electrum_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_electrum_from_dust); no faster tier
-recipe	smelting/ingot_lead	PRESENT	common/IERecipes.java	S	200t, same xp
+recipe	smelting/ingot_lead	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_lead2	ADAPT	-	S	no deepslate in 1.7.10; only if deepslate ores are added for Et Futurum
-recipe	smelting/ingot_lead3	MISSING	-	S	needs raw lead
+recipe	smelting/ingot_lead3	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_lead_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_lead); no faster tier
 recipe	smelting/ingot_lead_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_lead); no faster tier
 recipe	smelting/ingot_lead_from_blasting3	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_lead); no faster tier
-recipe	smelting/ingot_lead_from_dust	PARTIAL	common/IERecipes.java	S	xp 0.7 vs canon 0
+recipe	smelting/ingot_lead_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_lead_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_lead_from_dust); no faster tier
-recipe	smelting/ingot_nickel	PRESENT	common/IERecipes.java	S	200t, same xp
+recipe	smelting/ingot_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_nickel2	ADAPT	-	S	no deepslate in 1.7.10; only if deepslate ores are added for Et Futurum
-recipe	smelting/ingot_nickel3	MISSING	-	S	needs raw nickel
+recipe	smelting/ingot_nickel3	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_nickel_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_nickel); no faster tier
 recipe	smelting/ingot_nickel_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_nickel); no faster tier
 recipe	smelting/ingot_nickel_from_blasting3	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_nickel); no faster tier
-recipe	smelting/ingot_nickel_from_dust	PARTIAL	common/IERecipes.java	S	xp 0.5 vs canon 0
+recipe	smelting/ingot_nickel_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_nickel_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_nickel_from_dust); no faster tier
-recipe	smelting/ingot_silver	PRESENT	common/IERecipes.java	S	200t, same xp
+recipe	smelting/ingot_silver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_silver2	ADAPT	-	S	no deepslate in 1.7.10; only if deepslate ores are added for Et Futurum
-recipe	smelting/ingot_silver3	MISSING	-	S	needs raw silver
+recipe	smelting/ingot_silver3	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_silver_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_silver); no faster tier
 recipe	smelting/ingot_silver_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_silver); no faster tier
 recipe	smelting/ingot_silver_from_blasting3	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_silver); no faster tier
-recipe	smelting/ingot_silver_from_dust	PARTIAL	common/IERecipes.java	S	xp 1 vs canon 0
+recipe	smelting/ingot_silver_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_silver_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_silver_from_dust); no faster tier
-recipe	smelting/ingot_steel_from_dust	MISSING	-	S	needs dust_steel; xp 0
+recipe	smelting/ingot_steel_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_steel_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_steel_from_dust); no faster tier
 recipe	smelting/ingot_uranium	MISSING	-	S	needs uranium ore; xp 1.0
 recipe	smelting/ingot_uranium2	ADAPT	-	S	no deepslate in 1.7.10; only if deepslate ores are added for Et Futurum
-recipe	smelting/ingot_uranium3	MISSING	-	S	needs uranium ore (raw); xp 1.0
+recipe	smelting/ingot_uranium3	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_uranium_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_uranium); no faster tier
 recipe	smelting/ingot_uranium_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_uranium); no faster tier
 recipe	smelting/ingot_uranium_from_blasting3	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_uranium); no faster tier
-recipe	smelting/ingot_uranium_from_dust	MISSING	-	S	needs dust_uranium; xp 0
+recipe	smelting/ingot_uranium_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_uranium_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_uranium_from_dust); no faster tier
-recipe	smelting/iron_ingot_from_dust	PARTIAL	common/IERecipes.java	S	xp 0.7 vs canon 0
+recipe	smelting/iron_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/iron_ingot_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (iron_ingot_from_dust); no faster tier
-recipe	smelting/lead_red	MISSING	-	S	nuggetLead -> red dye (dye:1), xp 0.1; only the recipe is absent
+recipe	smelting/lead_red	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_aluminum_recycle_faraday_boots	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
 recipe	smelting/nugget_aluminum_recycle_faraday_boots_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_aluminum_recycle_faraday_boots); no faster tier
 recipe	smelting/nugget_aluminum_recycle_faraday_chestplate	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
@@ -1276,12 +1276,12 @@ recipe	smelting/nugget_steel_recycle_sword_from_blasting	ADAPT	common/IERecipes.
 recipe	smelting/slag_glass	MISSING	-	S	needs slag_glass block; itemSlag exists, xp 0.1
 recipe	smoking/clinker_brick	ADAPT	-	S	no smoker in 1.7.10 and brick->clinker conflicts with nothing in the furnace: use a furnace recipe bricks -> clinker_brick, xp 0.1; needs clinker_brick
 recipe	speedloader_load	MISSING	-	S	no crafting-grid loading; needs positional recipe around the speedloader
-recipe	squeezer/beetroot_seeds	ADAPT	-	S	no beetroot in 1.7.10; register for cropBeetroot seeds if a mod adds them, 60mB
-recipe	squeezer/graphite_dust	PARTIAL	common/IEContent.java	S	8 dustCoke -> 1 matches; 240t and 2400 energy vs canon 80t and 19200
-recipe	squeezer/hemp_seeds	PARTIAL	common/IEContent.java	S	same 120mB/80t; ours 10/t per BATCH of up to 9 = 800 vs canon 6400 per item
-recipe	squeezer/melon_seeds	PARTIAL	common/IEContent.java	S	80mB vs canon 20mB; energy 800 per batch vs 6400 per item
-recipe	squeezer/pumpkin_seeds	PARTIAL	common/IEContent.java	S	80mB vs canon 40mB; energy 800 per batch vs 6400 per item
-recipe	squeezer/wheat_seeds	PARTIAL	common/IEContent.java	S	same 80mB/80t; energy 800 per batch of up to 9 vs canon 6400 per item
+recipe	squeezer/beetroot_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	squeezer/graphite_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	squeezer/hemp_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	squeezer/melon_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	squeezer/pumpkin_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	squeezer/wheat_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	stonecutting/concrete_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete -> 1 concrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_brick
 recipe	stonecutting/concrete_brick2	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_tile -> 1 concrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_brick
 recipe	stonecutting/concrete_chiseled	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete -> 1 concrete_chiseled as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_chiseled

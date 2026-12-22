@@ -1,0 +1,5 @@
+{
+"cokeoven/charcoal": {"type":"immersiveengineering:coke_oven","creosote":250,"input":{"basePredicate":{"tag":"minecraft:logs_that_burn"},"count":8},"result":{"id":"minecraft:charcoal"},"time":3000},
+"cokeoven/coke": {"type":"immersiveengineering:coke_oven","creosote":500,"input":{"basePredicate":{"item":"minecraft:coal"},"count":16},"result":{"tag":"c:coal_coke"},"time":6000},
+"cokeoven/coke_block": {"type":"immersiveengineering:coke_oven","creosote":5000,"input":{"basePredicate":{"item":"minecraft:coal_block"},"count":2},"result":{"tag":"c:storage_blocks/coal_coke"},"time":6000}
+}

@@ -411,7 +411,7 @@ public class EventHandler
 	public void onLivingJump(LivingJumpEvent event)
 	{
 		if(event.entityLiving.getActivePotionEffect(IEPotions.sticky)!=null)
-			event.entityLiving.motionY -= (event.entityLiving.getActivePotionEffect(IEPotions.sticky).getAmplifier()+1)*0.3F;
+			event.entityLiving.motionY -= (event.entityLiving.getActivePotionEffect(IEPotions.sticky).getAmplifier()+1)*0.2F;
 	}
 
 	@SubscribeEvent

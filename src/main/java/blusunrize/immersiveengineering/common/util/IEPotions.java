@@ -46,7 +46,7 @@ public class IEPotions
 		if (Potion.potionTypes.length <= potionID)
 			setPotionArrayLength(potionID + 1);
 
-		return id;
+		return potionID;
 	}
 
 	public static void setPotionArrayLength(int length)

@@ -81,25 +81,25 @@ conveyor	SplitConveyor	MISSING	-	M	see block conveyor_splitter
 conveyor	ExtractConveyor	MISSING	-	M	see block conveyor_extract
 conveyor	RedstoneConveyor	MISSING	-	S	see block conveyor_redstone; ours basic belt already behaves like it
 fluid	creosote	PRESENT	IEContent.fluidCreosote	S	density/viscosity 1230/2000 equal; bucket present; bucket burn time 800 to check in fuels. IEFluids.java
-block	creosote_fluid_block	MISSING	-	S	no world block in ours; canon flowing block, slope 4, drop-off 1, never makes sources, effect FLAMMABLE 100/0. IEFluidBlock.java, IEContent.java:242
+block	creosote_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
 fluid	plantoil	PRESENT	IEContent.fluidPlantoil	S	density/viscosity 920/1000 equal; bucket present. IEFluids.java
-block	plantoil_fluid_block	MISSING	-	S	no world block in ours; canon flowing block, slope 4, drop-off 1, never makes sources, no effect. IEFluidBlock.java, IEContent.java:242
+block	plantoil_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
 fluid	ethanol	PRESENT	IEContent.fluidEthanol	S	density/viscosity 790/1000 equal; bucket present. IEFluids.java
-block	ethanol_fluid_block	MISSING	-	S	no world block in ours; canon flowing block, slope 4, drop-off 1, never makes sources, effect nausea 70/0. IEFluidBlock.java, IEContent.java:242
+block	ethanol_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
 fluid	biodiesel	PRESENT	IEContent.fluidBiodiesel	S	density/viscosity 880/1000 equal; bucket present. IEFluids.java
-block	biodiesel_fluid_block	MISSING	-	S	no world block in ours; canon flowing block, slope 4, drop-off 1, never makes sources, effect FLAMMABLE 100/1. IEFluidBlock.java, IEContent.java:242
-fluid	concrete	PARTIAL	IEContent.fluidConcrete	S	density/viscosity 2400/4000 equal; bucket missing (only creosote, plantoil, ethanol, biodiesel have containers). IEFluids.java
+block	biodiesel_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	concrete	PRESENT	IEContent.fluidConcrete	S	density/viscosity 2400/4000 equal, bucket
 block	concrete_fluid_block	PARTIAL	BlockIEFluidConcreteLegacy	S	tick 20, hardens at age 31, slab at level>=5, slowness 20/3 equal; CONCRETE_FEET on trapped entities missing. ConcreteFluid.java
-fluid	herbicide	MISSING	-	S	density/viscosity 1100/1000; fluid + bucket. IEFluids.java
-block	herbicide_fluid_block	MISSING	-	S	flowing block, no effect. IEFluidBlock.java, IEContent.java:242
-fluid	redstone_acid	MISSING	-	S	density/viscosity 1200/1000; fluid + bucket. IEFluids.java
-block	redstone_acid_fluid_block	MISSING	-	S	flowing block, effect CONDUCTIVE 100/1. IEFluidBlock.java, IEContent.java:242
-fluid	acetaldehyde	MISSING	-	S	density/viscosity 788/210; fluid + bucket. IEFluids.java
-block	acetaldehyde_fluid_block	MISSING	-	S	flowing block, effect nausea 70/0. IEFluidBlock.java, IEContent.java:242
-fluid	phenolic_resin	MISSING	-	S	density/viscosity 1100/2800; fluid + bucket. IEFluids.java
-block	phenolic_resin_fluid_block	MISSING	-	S	flowing block, effect STICKY 40/1. IEFluidBlock.java, IEContent.java:242
-fluid	high_power_biodiesel	MISSING	-	S	density/viscosity 910/1000; fluid + bucket. IEFluids.java
-block	high_power_biodiesel_fluid_block	MISSING	-	S	flowing block, effect FLAMMABLE 100/2. IEFluidBlock.java, IEContent.java:242
+fluid	herbicide	PRESENT	-	S	density and viscosity equal, bucket
+block	herbicide_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	redstone_acid	PRESENT	-	S	density and viscosity equal, bucket
+block	redstone_acid_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	acetaldehyde	PRESENT	-	S	density and viscosity equal, bucket
+block	acetaldehyde_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	phenolic_resin	PRESENT	-	S	density and viscosity equal, bucket
+block	phenolic_resin_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	high_power_biodiesel	PRESENT	-	S	density and viscosity equal, bucket
+block	high_power_biodiesel_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
 menu	Cloche	PARTIAL	ContainerGardenCloche/GuiGardenCloche	S	exists; follows block cloche (recipe time, seed/soil slot limit 1)
 menu	Sorter	PARTIAL	ContainerSorter/GuiSorter	M	same slot layout; canon buttons tag/NBT/damage plus tag selection per slot. SorterMenu.java 116, SorterScreen.java 221
 menu	WoodenCrate	PARTIAL	ContainerCrate/GuiCrate	S	same 27 slots; slot filter refuses only the crate itself. CrateMenu.java

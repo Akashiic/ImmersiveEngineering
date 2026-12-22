@@ -1,0 +1,8 @@
+{
+"squeezer/beetroot_seeds": {"type":"immersiveengineering:squeezer","energy":6400,"fluid":{"amount":60,"id":"immersiveengineering:plantoil"},"input":{"item":"minecraft:beetroot_seeds"}},
+"squeezer/graphite_dust": {"type":"immersiveengineering:squeezer","energy":19200,"input":{"basePredicate":{"tag":"c:dusts/coal_coke"},"count":8},"result":{"tag":"c:dusts/hop_graphite"}},
+"squeezer/hemp_seeds": {"type":"immersiveengineering:squeezer","energy":6400,"fluid":{"amount":120,"id":"immersiveengineering:plantoil"},"input":{"item":"immersiveengineering:seed"}},
+"squeezer/melon_seeds": {"type":"immersiveengineering:squeezer","energy":6400,"fluid":{"amount":20,"id":"immersiveengineering:plantoil"},"input":{"item":"minecraft:melon_seeds"}},
+"squeezer/pumpkin_seeds": {"type":"immersiveengineering:squeezer","energy":6400,"fluid":{"amount":40,"id":"immersiveengineering:plantoil"},"input":{"item":"minecraft:pumpkin_seeds"}},
+"squeezer/wheat_seeds": {"type":"immersiveengineering:squeezer","energy":6400,"fluid":{"amount":80,"id":"immersiveengineering:plantoil"},"input":{"item":"minecraft:wheat_seeds"}}
+}

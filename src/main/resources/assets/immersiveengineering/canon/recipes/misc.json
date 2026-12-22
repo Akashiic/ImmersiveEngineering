@@ -1,0 +1,14 @@
+{
+"arc_recycling_list": {"type":"immersiveengineering:generated_list","generatorID":"immersiveengineering:arc_recycling_list"},
+"earmuffs_attach": {"type":"immersiveengineering:earmuffs"},
+"flare_bullet_color": {"type":"immersiveengineering:crafting_special_flare_bullet_color"},
+"ie_item_repair": {"type":"immersiveengineering:ie_item_repair"},
+"jerrycan_refill": {"type":"immersiveengineering:crafting_special_jerrycan_refill"},
+"mixer_potion_list": {"type":"immersiveengineering:generated_list","generatorID":"immersiveengineering:mixer_potion_list"},
+"potion_bottling_list": {"type":"immersiveengineering:generated_list","generatorID":"immersiveengineering:potion_bottling_list"},
+"potion_bullet_fill": {"type":"immersiveengineering:crafting_special_potion_bullet_fill"},
+"powerpack_attach": {"type":"immersiveengineering:powerpack"},
+"revolver_cycle": {"type":"immersiveengineering:revolver_cycle"},
+"shaderbag_downgrading": {"type":"immersiveengineering:shader_bag"},
+"speedloader_load": {"type":"immersiveengineering:crafting_special_speedloader_load"}
+}

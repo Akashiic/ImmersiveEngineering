@@ -30,7 +30,7 @@ public class MetalPressRecipe
 		this.input = ApiUtils.convertToValidRecipeInput(input);
 		this.mold = ApiUtils.createComparableItemStack(mould);
 		this.energy = energy;
-		inputSize = this.input instanceof ItemStack?((ItemStack)this.input).stackSize:1;
+		inputSize = ApiUtils.getInputSize(this.input);
 	}
 	public MetalPressRecipe setInputSize(int size)
 	{

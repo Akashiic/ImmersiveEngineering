@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
 import java.util.HashMap;
 
 import blusunrize.immersiveengineering.api.energy.DieselHandler;
@@ -102,7 +103,7 @@ public class TileEntityFermenter extends TileEntityMultiblockPart implements IFl
 
 							if(recipe!=null)
 							{
-								int recipeInputSize = recipe.input instanceof ItemStack?((ItemStack)recipe.input).stackSize:1;
+								int recipeInputSize = ApiUtils.getInputSize(recipe.input);
 								int outLimit = recipe.output==null?9: ((64-(inventory[11]!=null?inventory[11].stackSize:0))/recipe.output.stackSize);
 								int fluidLimit = recipe.fluid==null?9: ((tank.getCapacity()-tank.getFluidAmount())/recipe.fluid.amount);
 								int taken = Math.min(Math.min(inputs,stack.stackSize/recipeInputSize), Math.min(outLimit,fluidLimit));

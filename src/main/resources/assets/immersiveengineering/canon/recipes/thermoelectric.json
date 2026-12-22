@@ -1,0 +1,8 @@
+{
+"thermoelectric/blue_ice": {"type":"immersiveengineering:thermoelectric_source","singleBlock":"minecraft:blue_ice","tempKelvin":200},
+"thermoelectric/ice": {"type":"immersiveengineering:thermoelectric_source","singleBlock":"minecraft:ice","tempKelvin":260},
+"thermoelectric/magma": {"type":"immersiveengineering:thermoelectric_source","singleBlock":"minecraft:magma_block","tempKelvin":1300},
+"thermoelectric/packed_ice": {"type":"immersiveengineering:thermoelectric_source","singleBlock":"minecraft:packed_ice","tempKelvin":240},
+"thermoelectric/snow": {"type":"immersiveengineering:thermoelectric_source","blockTag":"minecraft:snow","tempKelvin":273},
+"thermoelectric/uranium": {"type":"immersiveengineering:thermoelectric_source","blockTag":"c:storage_blocks/uranium","tempKelvin":2000}
+}
