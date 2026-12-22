@@ -47,6 +47,8 @@ public class TileEntityBlastFurnacePreheater extends TileEntityIEBase implements
 	
 	public void turnOff()
 	{
+		if(!active)
+			return;
 		active = false;
 		worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
 	}

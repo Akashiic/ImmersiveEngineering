@@ -9,13 +9,39 @@ import java.util.UUID;
 
 import com.jadarstudios.developercapes.DevCapes;
 import com.mojang.authlib.GameProfile;
+import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.registry.GameData;
+import cpw.mods.fml.common.registry.VillagerRegistry;
+import net.minecraft.block.BlockCauldron;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.particle.EntityFX;
+import net.minecraft.client.particle.EntityReddustFX;
+import net.minecraft.client.renderer.RenderBlocks;
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.renderer.texture.TextureMap;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.IIcon;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
+import net.minecraftforge.client.MinecraftForgeClient;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.oredict.OreDictionary;
 import org.lwjgl.opengl.GL11;
-
-import blusunrize.immersiveengineering.common.entities.EntityGunpowderBarrel;
-import blusunrize.immersiveengineering.common.blocks.shaped.TileEntityIESign;
-import blusunrize.immersiveengineering.client.render.EntityRenderGunpowderBarrel;
-import blusunrize.immersiveengineering.client.render.TileRenderSign;
-import blusunrize.immersiveengineering.client.render.ItemRenderCanon;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEApi;
@@ -27,14 +53,12 @@ import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
 import blusunrize.immersiveengineering.client.fx.EntityFXBlockParts;
+import blusunrize.immersiveengineering.client.fx.EntityFXChimneySmoke;
 import blusunrize.immersiveengineering.client.fx.EntityFXItemParts;
 import blusunrize.immersiveengineering.client.fx.EntityFXSparks;
-import blusunrize.immersiveengineering.client.gui.GuiAlloySmelter;
 import blusunrize.immersiveengineering.client.gui.GuiArcFurnace;
 import blusunrize.immersiveengineering.client.gui.GuiAssembler;
 import blusunrize.immersiveengineering.client.gui.GuiAutoWorkbench;
-import blusunrize.immersiveengineering.client.gui.GuiBlastFurnace;
-import blusunrize.immersiveengineering.client.gui.GuiCokeOven;
 import blusunrize.immersiveengineering.client.gui.GuiCrate;
 import blusunrize.immersiveengineering.client.gui.GuiFermenter;
 import blusunrize.immersiveengineering.client.gui.GuiGardenCloche;
@@ -44,20 +68,22 @@ import blusunrize.immersiveengineering.client.gui.GuiRevolver;
 import blusunrize.immersiveengineering.client.gui.GuiSorter;
 import blusunrize.immersiveengineering.client.gui.GuiSqueezer;
 import blusunrize.immersiveengineering.client.gui.GuiToolbox;
+import blusunrize.immersiveengineering.client.gui.MachineGuis;
 import blusunrize.immersiveengineering.client.render.BlockRenderCanon;
 import blusunrize.immersiveengineering.client.render.BlockRenderClothDevices;
 import blusunrize.immersiveengineering.client.render.BlockRenderMetalDecoration;
 import blusunrize.immersiveengineering.client.render.BlockRenderMetalDevices;
 import blusunrize.immersiveengineering.client.render.BlockRenderMetalDevices2;
 import blusunrize.immersiveengineering.client.render.BlockRenderMetalMultiblocks;
-import blusunrize.immersiveengineering.client.render.BlockRenderStoneDevices;
 import blusunrize.immersiveengineering.client.render.BlockRenderWoodenDecoration;
 import blusunrize.immersiveengineering.client.render.BlockRenderWoodenDevices;
 import blusunrize.immersiveengineering.client.render.EntityRenderChemthrowerShot;
+import blusunrize.immersiveengineering.client.render.EntityRenderGunpowderBarrel;
 import blusunrize.immersiveengineering.client.render.EntityRenderNone;
 import blusunrize.immersiveengineering.client.render.EntityRenderRailgunShot;
 import blusunrize.immersiveengineering.client.render.EntityRenderRevolvershot;
 import blusunrize.immersiveengineering.client.render.EntityRenderSkycrate;
+import blusunrize.immersiveengineering.client.render.ItemRenderCanon;
 import blusunrize.immersiveengineering.client.render.ItemRenderChemthrower;
 import blusunrize.immersiveengineering.client.render.ItemRenderDrill;
 import blusunrize.immersiveengineering.client.render.ItemRenderRailgun;
@@ -68,7 +94,6 @@ import blusunrize.immersiveengineering.client.render.TileRenderArcFurnace;
 import blusunrize.immersiveengineering.client.render.TileRenderAssembler;
 import blusunrize.immersiveengineering.client.render.TileRenderAutoWorkbench;
 import blusunrize.immersiveengineering.client.render.TileRenderBalloon;
-import blusunrize.immersiveengineering.client.render.TileRenderBlastFurnaceAdvanced;
 import blusunrize.immersiveengineering.client.render.TileRenderBlastFurnacePreheater;
 import blusunrize.immersiveengineering.client.render.TileRenderBottlingMachine;
 import blusunrize.immersiveengineering.client.render.TileRenderBreakerSwitch;
@@ -84,15 +109,16 @@ import blusunrize.immersiveengineering.client.render.TileRenderElectricLantern;
 import blusunrize.immersiveengineering.client.render.TileRenderEnergyMeter;
 import blusunrize.immersiveengineering.client.render.TileRenderExcavator;
 import blusunrize.immersiveengineering.client.render.TileRenderFloodlight;
-import blusunrize.immersiveengineering.client.render.TileRenderGardenCloche;
 import blusunrize.immersiveengineering.client.render.TileRenderFluidPipe;
 import blusunrize.immersiveengineering.client.render.TileRenderFluidPump;
+import blusunrize.immersiveengineering.client.render.TileRenderGardenCloche;
 import blusunrize.immersiveengineering.client.render.TileRenderMetalPress;
 import blusunrize.immersiveengineering.client.render.TileRenderRedstoneBreaker;
 import blusunrize.immersiveengineering.client.render.TileRenderRefinery;
 import blusunrize.immersiveengineering.client.render.TileRenderRelayHV;
 import blusunrize.immersiveengineering.client.render.TileRenderSampleDrill;
 import blusunrize.immersiveengineering.client.render.TileRenderSheetmetalTank;
+import blusunrize.immersiveengineering.client.render.TileRenderSign;
 import blusunrize.immersiveengineering.client.render.TileRenderSilo;
 import blusunrize.immersiveengineering.client.render.TileRenderTransformer;
 import blusunrize.immersiveengineering.client.render.TileRenderWatermill;
@@ -127,10 +153,10 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityElectricLan
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityEnergyMeter;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityExcavator;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFloodlight;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPump;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalPress;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRedstoneBreaker;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
@@ -141,17 +167,12 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySilo;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTransformer;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTransformerHV;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockAlloySmelter;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockArcFurnace;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockAssembler;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockAutoWorkbench;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBlastFurnace;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBlastFurnaceAdvanced;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBottlingMachine;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBucketWheel;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockCokeOven;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockDieselGenerator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockExcavator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockExcavatorDemo;
@@ -162,20 +183,20 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockRefin
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSheetmetalTank;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSilo;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSqueezer;
-import blusunrize.immersiveengineering.common.blocks.stone.TileEntityAlloySmelter;
-import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnace;
-import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnaceAdvanced;
-import blusunrize.immersiveengineering.common.blocks.stone.TileEntityCokeOven;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
+import blusunrize.immersiveengineering.common.blocks.shaped.TileEntityIESign;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWatermill;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWindmill;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWindmillAdvanced;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
 import blusunrize.immersiveengineering.common.entities.EntityChemthrowerShot;
+import blusunrize.immersiveengineering.common.entities.EntityGunpowderBarrel;
 import blusunrize.immersiveengineering.common.entities.EntityRailgunShot;
 import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
 import blusunrize.immersiveengineering.common.entities.EntitySkycrate;
 import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
+import blusunrize.immersiveengineering.common.gui.ContainerMachine;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
 import blusunrize.immersiveengineering.common.items.ItemToolbox;
 import blusunrize.immersiveengineering.common.util.IESound;
@@ -184,36 +205,6 @@ import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.lib.manual.IManualPage;
 import blusunrize.lib.manual.ManualPages;
 import blusunrize.lib.manual.ManualPages.PositionedItemStack;
-import cpw.mods.fml.client.registry.ClientRegistry;
-import cpw.mods.fml.client.registry.RenderingRegistry;
-import cpw.mods.fml.common.FMLCommonHandler;
-import cpw.mods.fml.common.Loader;
-import cpw.mods.fml.common.registry.GameData;
-import cpw.mods.fml.common.registry.VillagerRegistry;
-import net.minecraft.block.BlockCauldron;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.particle.EntityFX;
-import net.minecraft.client.particle.EntityReddustFX;
-import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IIcon;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.Vec3;
-import net.minecraft.world.World;
-import net.minecraftforge.client.MinecraftForgeClient;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidRegistry;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.oredict.OreDictionary;
 
 public class ClientProxy extends CommonProxy
 {
@@ -280,8 +271,6 @@ public class ClientProxy extends CommonProxy
 
 		RenderingRegistry.registerBlockHandler(new BlockRenderWoodenDecoration());
 		//STONE
-		RenderingRegistry.registerBlockHandler(new BlockRenderStoneDevices());
-		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBlastFurnaceAdvanced.class, new TileRenderBlastFurnaceAdvanced());
 		//CLOTH
 		RenderingRegistry.registerBlockHandler(new BlockRenderClothDevices());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBalloon.class, new TileRenderBalloon());
@@ -386,15 +375,15 @@ public class ClientProxy extends CommonProxy
 		ManualHelper.addEntry("cokeoven", ManualHelper.CAT_GENERAL,
 				new ManualPages.Text(ManualHelper.getManual(), "cokeoven0"),
 				new ManualPages.Crafting(ManualHelper.getManual(), "cokeovenBlock", new ItemStack(IEContent.blockStoneDecoration,1,1)),
-				new ManualPageMultiblock(ManualHelper.getManual(), "", MultiblockCokeOven.instance));
+				new ManualPageMultiblock(ManualHelper.getManual(), "", IEMultiblocks.COKE_OVEN));
 		ManualHelper.addEntry("blastfurnace", ManualHelper.CAT_GENERAL,
 				new ManualPages.Text(ManualHelper.getManual(), "blastfurnace0"),
 				new ManualPages.Crafting(ManualHelper.getManual(), "blastfurnaceBlock", new ItemStack(IEContent.blockStoneDecoration,1,2)),
-				new ManualPageMultiblock(ManualHelper.getManual(), "blastfurnace1", MultiblockBlastFurnace.instance));
+				new ManualPageMultiblock(ManualHelper.getManual(), "blastfurnace1", IEMultiblocks.BLAST_FURNACE));
 		ManualHelper.addEntry("alloyKiln", ManualHelper.CAT_GENERAL,
 				new ManualPages.Text(ManualHelper.getManual(), "alloyKiln0"),
 				new ManualPages.Crafting(ManualHelper.getManual(), "alloyKiln1", new ItemStack(IEContent.blockStoneDecoration2,1,0)),
-				new ManualPageMultiblock(ManualHelper.getManual(), "alloyKiln2", MultiblockAlloySmelter.instance));
+				new ManualPageMultiblock(ManualHelper.getManual(), "alloyKiln2", IEMultiblocks.ALLOY_SMELTER));
 		ExcavatorHandler.handleMineralManual();
 		int blueprint = BlueprintCraftingRecipe.blueprintCategories.indexOf("electrode");
 		ManualHelper.addEntry("graphite", ManualHelper.CAT_GENERAL, new ManualPages.Text(ManualHelper.getManual(), "graphite0"),new ManualPages.Crafting(ManualHelper.getManual(), "graphite1", new ItemStack(IEContent.itemBlueprint,1,blueprint)));
@@ -571,7 +560,7 @@ public class ClientProxy extends CommonProxy
 
 		ManualHelper.addEntry("improvedBlastfurnace", ManualHelper.CAT_HEAVYMACHINES,
 				new ManualPages.Crafting(ManualHelper.getManual(), "improvedBlastfurnace0", new ItemStack(IEContent.blockStoneDecoration,1,6)),
-				new ManualPageMultiblock(ManualHelper.getManual(), "improvedBlastfurnace1", MultiblockBlastFurnaceAdvanced.instance),
+				new ManualPageMultiblock(ManualHelper.getManual(), "improvedBlastfurnace1", IEMultiblocks.ADVANCED_BLAST_FURNACE),
 				new ManualPages.Text(ManualHelper.getManual(), "improvedBlastfurnace2"),
 				new ManualPages.Crafting(ManualHelper.getManual(), "improvedBlastfurnace3", new ItemStack(IEContent.blockMetalDevice2,1,BlockMetalDevices2.META_blastFurnacePreheater)));
 		ManualHelper.addEntry("crusher", ManualHelper.CAT_HEAVYMACHINES,
@@ -628,10 +617,12 @@ public class ClientProxy extends CommonProxy
 	public Object getClientGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z)
 	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(ID==Lib.GUIID_CokeOven && te instanceof TileEntityCokeOven)
-			return new GuiCokeOven(player.inventory, (TileEntityCokeOven) te);
-		if(ID==Lib.GUIID_BlastFurnace && te instanceof TileEntityBlastFurnace)
-			return new GuiBlastFurnace(player.inventory, (TileEntityBlastFurnace) te);
+		if(te instanceof TileEntityMachine&&((TileEntityMachine)te).isMaster())
+		{
+			GuiContainer gui = MachineGuis.create(player.inventory, (TileEntityMachine)te);
+			if(gui!=null)
+				return gui;
+		}
 		if(ID==Lib.GUIID_Revolver && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemRevolver)
 			return new GuiRevolver(player.inventory, world);
 		if(ID==Lib.GUIID_Manual && ManualHelper.getManual()!=null && player.getCurrentEquippedItem()!=null && OreDictionary.itemMatches(new ItemStack(IEContent.itemTool,1,3), player.getCurrentEquippedItem(), false))
@@ -660,8 +651,6 @@ public class ClientProxy extends CommonProxy
 			return new GuiGardenCloche(player.inventory, (TileEntityGardenCloche)te);
 		if(ID==Lib.GUIID_AutoWorkbench && te instanceof TileEntityAutoWorkbench)
 			return new GuiAutoWorkbench(player.inventory, (TileEntityAutoWorkbench)te);
-		if(ID==Lib.GUIID_AlloySmelter && te instanceof TileEntityAlloySmelter)
-			return new GuiAlloySmelter(player.inventory, (TileEntityAlloySmelter)te);
 		return null;
 	}
 
@@ -732,6 +721,21 @@ public class ClientProxy extends CommonProxy
 				it.remove();
 			}
 		}
+	}
+	@Override
+	public void receiveGuiState(final int windowId, final NBTTagCompound state)
+	{
+		//Handlers run in the network thread
+		ClientUtils.mc().func_152344_a(() -> {
+			EntityPlayer player = ClientUtils.mc().thePlayer;
+			if(player!=null&&player.openContainer instanceof ContainerMachine&&player.openContainer.windowId==windowId)
+				((ContainerMachine<?>)player.openContainer).machine.readGui(state);
+		});
+	}
+	@Override
+	public void spawnChimneySmoke(World world, double x, double y, double z, double mx, double my, double mz)
+	{
+		ClientUtils.mc().effectRenderer.addEffect(new EntityFXChimneySmoke(world, x, y, z, mx, my, mz));
 	}
 	@Override
 	public void spawnBucketWheelFX(TileEntityBucketWheel tile, ItemStack stack)
@@ -879,4 +883,4 @@ public class ClientProxy extends CommonProxy
 	{
 		return Minecraft.getMinecraft().func_152347_ac().fillProfileProperties(new GameProfile(UUID.fromString(uuid.replaceAll("(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})", "$1-$2-$3-$4-$5")), null), false).getName();
 	}
-}
+}

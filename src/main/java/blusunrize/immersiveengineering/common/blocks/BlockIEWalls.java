@@ -2,6 +2,9 @@ package blusunrize.immersiveengineering.common.blocks;
 
 import java.util.List;
 
+import cpw.mods.fml.common.registry.GameRegistry;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.BlockWall;
@@ -16,9 +19,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
-import cpw.mods.fml.common.registry.GameRegistry;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import blusunrize.immersiveengineering.common.crafting.canon.CanonNames;
 
 /** Walls that look and break like full blocks */
 public class BlockIEWalls extends BlockWall
@@ -147,6 +148,11 @@ public class BlockIEWalls extends BlockWall
 		public int getMetadata(int damage)
 		{
 			return damage;
+		}
+		@Override
+		public String getItemStackDisplayName(ItemStack stack)
+		{
+			return CanonNames.getDisplayName(stack, super.getItemStackDisplayName(stack));
 		}
 		@Override
 		public String getUnlocalizedName(ItemStack stack)

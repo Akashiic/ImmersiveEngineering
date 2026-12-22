@@ -35,7 +35,7 @@ public class BlockMachine extends BlockIEShaped
 	/** Of stone */
 	public static BlockMachine stone(String canonId, MultiblockTemplate template, boolean solid)
 	{
-		return new BlockMachine(canonId, template, Material.rock, soundTypeStone, 2, 20, solid, solid);
+		return new BlockMachine(canonId, template, Material.rock, soundTypeStone, 2, 20, solid, true);
 	}
 
 	private BlockMachine(String canonId, MultiblockTemplate template, Material material, SoundType sound, float hardness, float resistance, boolean solid, boolean showsActivity)

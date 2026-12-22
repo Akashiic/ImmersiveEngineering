@@ -36,6 +36,7 @@ public class MultiblockTemplate implements IMultiblock
 	private final Supplier<? extends TileEntityMachine> tileFactory;
 
 	private boolean mirrorable = true;
+	private boolean turnedAround;
 	private boolean memorizing;
 	private String freeTag;
 	private Supplier<Achievement> achievement;
@@ -65,6 +66,12 @@ public class MultiblockTemplate implements IMultiblock
 	public MultiblockTemplate notMirrored()
 	{
 		this.mirrorable = false;
+		return this;
+	}
+	/** The front of the machine is on the far side of the block that was hit */
+	public MultiblockTemplate turnedAround()
+	{
+		this.turnedAround = true;
 		return this;
 	}
 	/** Where a block of this tag is needed, any other of it does as well; the multiblock returns the same ones when it is taken apart */
@@ -168,6 +175,12 @@ public class MultiblockTemplate implements IMultiblock
 				continue;
 			if(!world.isRemote)
 			{
+				if(turnedAround)
+				{
+					Cell masterPlace = origin.plus(orientation.toWorld(master));
+					orientation = Orientation.of(side, i==1);
+					origin = masterPlace.minus(orientation.toWorld(master));
+				}
 				form(world, origin, orientation);
 				if(achievement!=null&&player!=null)
 					player.triggerAchievement(achievement.get());

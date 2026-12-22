@@ -3,28 +3,29 @@ package blusunrize.immersiveengineering.common;
 import java.util.UUID;
 
 import com.mojang.authlib.GameProfile;
-
+import cpw.mods.fml.common.network.IGuiHandler;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.Container;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.World;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBucketWheel;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorSorter;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
-import blusunrize.immersiveengineering.common.blocks.stone.TileEntityAlloySmelter;
-import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnace;
-import blusunrize.immersiveengineering.common.blocks.stone.TileEntityCokeOven;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
-import blusunrize.immersiveengineering.common.gui.ContainerAlloySmelter;
 import blusunrize.immersiveengineering.common.gui.ContainerArcFurnace;
 import blusunrize.immersiveengineering.common.gui.ContainerAssembler;
 import blusunrize.immersiveengineering.common.gui.ContainerAutoWorkbench;
-import blusunrize.immersiveengineering.common.gui.ContainerBlastFurnace;
-import blusunrize.immersiveengineering.common.gui.ContainerCokeOven;
 import blusunrize.immersiveengineering.common.gui.ContainerCrate;
 import blusunrize.immersiveengineering.common.gui.ContainerFermenter;
 import blusunrize.immersiveengineering.common.gui.ContainerGardenCloche;
@@ -37,12 +38,6 @@ import blusunrize.immersiveengineering.common.gui.ContainerToolbox;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
 import blusunrize.immersiveengineering.common.items.ItemToolbox;
 import blusunrize.immersiveengineering.common.util.Lib;
-import cpw.mods.fml.common.network.IGuiHandler;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.World;
 
 public class CommonProxy implements IGuiHandler
 {
@@ -52,10 +47,12 @@ public class CommonProxy implements IGuiHandler
 	public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z)
 	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(ID==Lib.GUIID_CokeOven && te instanceof TileEntityCokeOven)
-			return new ContainerCokeOven(player.inventory, (TileEntityCokeOven) te);
-		if(ID==Lib.GUIID_BlastFurnace && te instanceof TileEntityBlastFurnace)
-			return new ContainerBlastFurnace(player.inventory, (TileEntityBlastFurnace) te);
+		if(te instanceof TileEntityMachine&&((TileEntityMachine)te).isMaster())
+		{
+			Container container = ((TileEntityMachine)te).createContainer(player.inventory);
+			if(container!=null)
+				return container;
+		}
 		if(ID==Lib.GUIID_Revolver && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemRevolver)
 			return new ContainerRevolver(player.inventory, world);
 		if(ID==Lib.GUIID_WoodenCrate && te instanceof TileEntityWoodenCrate)
@@ -82,8 +79,6 @@ public class CommonProxy implements IGuiHandler
 			return new ContainerGardenCloche(player.inventory, (TileEntityGardenCloche)te);
 		if(ID==Lib.GUIID_AutoWorkbench && te instanceof TileEntityAutoWorkbench)
 			return new ContainerAutoWorkbench(player.inventory, (TileEntityAutoWorkbench)te);
-		if(ID==Lib.GUIID_AlloySmelter && te instanceof TileEntityAlloySmelter)
-			return new ContainerAlloySmelter(player.inventory, (TileEntityAlloySmelter)te);
 		return null;
 	}
 
@@ -111,6 +106,13 @@ public class CommonProxy implements IGuiHandler
 	{
 	}
 	public void stopMachineSounds(TileEntityMachine machine)
+	{
+	}
+	public void receiveGuiState(int windowId, NBTTagCompound state)
+	{
+	}
+	/** The thick smoke of a chimney */
+	public void spawnChimneySmoke(World world, double x, double y, double z, double mx, double my, double mz)
 	{
 	}
 	public void spawnBucketWheelFX(TileEntityBucketWheel tile, ItemStack stack)

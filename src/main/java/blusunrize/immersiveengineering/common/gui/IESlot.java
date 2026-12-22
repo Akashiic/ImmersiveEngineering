@@ -40,6 +40,19 @@ public abstract class IESlot extends Slot
 		return true;
 	}
 
+	/** Takes what the inventory allows in it */
+	public static class Filtered extends IESlot
+	{
+		public Filtered(Container container, IInventory inv, int id, int x, int y)
+		{
+			super(container, inv, id, x, y);
+		}
+		@Override
+		public boolean isItemValid(ItemStack itemStack)
+		{
+			return inventory.isItemValidForSlot(getSlotIndex(), itemStack);
+		}
+	}
 	public static class Output extends IESlot
 	{
 		public Output(Container container, IInventory inv, int id, int x, int y)

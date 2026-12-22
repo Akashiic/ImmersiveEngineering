@@ -1,40 +1,51 @@
 package blusunrize.immersiveengineering.client.gui;
 
-import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.InventoryPlayer;
-
-import org.lwjgl.opengl.GL11;
-
-import blusunrize.immersiveengineering.client.ClientUtils;
+import net.minecraft.util.StatCollector;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnace;
 import blusunrize.immersiveengineering.common.gui.ContainerBlastFurnace;
 
-public class GuiBlastFurnace extends GuiContainer
+public class GuiBlastFurnace extends GuiMachine<TileEntityBlastFurnace>
 {
-	TileEntityBlastFurnace tile;
-	public GuiBlastFurnace(InventoryPlayer inventoryPlayer, TileEntityBlastFurnace tile)
+	public GuiBlastFurnace(InventoryPlayer player, TileEntityBlastFurnace machine)
 	{
-		super(new ContainerBlastFurnace(inventoryPlayer, tile));
-		this.tile=tile;
+		super(new ContainerBlastFurnace(player, machine), "blast_furnace");
 	}
-	
-
 	@Override
-	protected void drawGuiContainerBackgroundLayer(float f, int mx, int my)
+	protected void drawBackground()
 	{
-		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-		ClientUtils.bindTexture("immersiveengineering:textures/gui/blastFurnace.png");
-		this.drawTexturedModalRect(guiLeft,guiTop, 0, 0, xSize, ySize);
+		drawFlameAndArrow(machine.furnace, 76);
+	}
 
-		if(tile.lastBurnTime>0)
+	/** With the preheaters */
+	public static class Advanced extends GuiBlastFurnace
+	{
+		public Advanced(InventoryPlayer player, TileEntityBlastFurnace machine)
 		{
-			int h = (int)(12*(tile.burnTime/(float)tile.lastBurnTime));
-			this.drawTexturedModalRect(guiLeft+56,guiTop+37+12-h, 179, 1+12-h, 9, h);
+			super(player, machine);
+			xSize = 210;
 		}
-		if(tile.processMax>0)
+		@Override
+		protected int getTextureWidth()
 		{
-			int w = (int)(22*( (tile.processMax-tile.process)/(float)tile.processMax));
-			this.drawTexturedModalRect(guiLeft+76,guiTop+35, 177, 14, w, 16);
+			return 176;
+		}
+		@Override
+		protected void drawBackground()
+		{
+			drawTexturedModalRect(guiLeft+140, guiTop+11, 176, 32, 70, 46);
+			for(int i=0; i<2; i++)
+				if(machine.isHeated(i))
+					drawTexturedModalRect(guiLeft+182, guiTop+27+i*12, 200, 22, 10, 10);
+			super.drawBackground();
+		}
+		@Override
+		protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY)
+		{
+			String title = StatCollector.translateToLocal("gui.immersiveengineering.blast_furnace.preheaters");
+			fontRendererObj.drawStringWithShadow(title, 175-fontRendererObj.getStringWidth(title)/2, 18, 0xaeaeae);
+			fontRendererObj.drawStringWithShadow(StatCollector.translateToLocal("gui.immersiveengineering.left"), 154, 28, 0xaeaeae);
+			fontRendererObj.drawStringWithShadow(StatCollector.translateToLocal("gui.immersiveengineering.right"), 154, 40, 0xaeaeae);
 		}
 	}
 }

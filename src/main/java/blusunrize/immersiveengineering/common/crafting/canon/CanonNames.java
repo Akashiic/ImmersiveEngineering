@@ -9,14 +9,14 @@ import java.util.Map.Entry;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-
-import blusunrize.immersiveengineering.api.IEApi;
 import cpw.mods.fml.common.registry.GameData;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.StatCollector;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.oredict.OreDictionary;
+import blusunrize.immersiveengineering.api.IEApi;
 
 /** Translates the item, tag and fluid names of the canonical recipes to what is registered in this game */
 public class CanonNames
@@ -33,6 +33,9 @@ public class CanonNames
 	private final Map<String, String> items = new HashMap<String, String>();
 	private final Map<String, List<String>> tags = new HashMap<String, List<String>>();
 	private final Map<String, String> standIns = new HashMap<String, String>();
+
+	/** What is ours, with its number, to the canonical name; -1 stands for any number */
+	private Map<Item, Map<Integer, String>> canonicalNames;
 
 	private static CanonNames instance;
 	public static CanonNames instance()
@@ -67,6 +70,44 @@ public class CanonNames
 	{
 		String name = items.get(canonicalName);
 		return name==null?null: stack(name);
+	}
+
+	/** @return the canonical name of one of our items, or null */
+	public String getCanonicalName(ItemStack stack)
+	{
+		if(canonicalNames==null)
+		{
+			canonicalNames = new HashMap<Item, Map<Integer, String>>();
+			for(Entry<String, String> e : items.entrySet())
+			{
+				ItemStack ours = e.getValue().startsWith("ImmersiveEngineering:")?stack(e.getValue()): null;
+				if(ours==null)
+					continue;
+				Map<Integer, String> names = canonicalNames.get(ours.getItem());
+				if(names==null)
+					canonicalNames.put(ours.getItem(), names = new HashMap<Integer, String>());
+				names.put(ours.getItemDamage()==OreDictionary.WILDCARD_VALUE||ours.getItem().isDamageable()?-1: ours.getItemDamage(), e.getKey());
+			}
+		}
+		Map<Integer, String> names = canonicalNames.get(stack.getItem());
+		if(names==null)
+			return null;
+		String name = names.get(stack.getItemDamage());
+		return name==null?names.get(-1): name;
+	}
+	/** @return the canonical text for an item in the language of the game, or the other one if there is none */
+	public static String getDisplayName(ItemStack stack, String otherwise)
+	{
+		String name = instance().getCanonicalName(stack);
+		if(name!=null)
+			for(String kind : new String[]{"block.", "item."})
+			{
+				String key = kind+name.replace(':', '.');
+				String text = StatCollector.translateToLocal(key);
+				if(!text.equals(key))
+					return text;
+			}
+		return otherwise;
 	}
 
 	/** @return what an ingredient that this game does not have is replaced with, or null if there is nothing for it */

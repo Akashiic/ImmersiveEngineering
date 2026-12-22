@@ -1,0 +1,211 @@
+package blusunrize.immersiveengineering.client.gui;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import cofh.api.energy.IEnergyStorage;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.StatCollector;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.IFluidTank;
+import org.lwjgl.opengl.GL11;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.client.ClientUtils;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.FurnaceHandler;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
+import blusunrize.immersiveengineering.common.gui.ContainerMachine;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.network.MessageTileSync;
+
+/** The GUI of a machine with its tanks and energy */
+public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContainer
+{
+	private static final int ORANGE = 0xf78034;
+
+	protected final T machine;
+	private final ResourceLocation texture;
+	private final List<Area> areas = new ArrayList<Area>();
+
+	/** @param name how the canonical texture is called */
+	protected GuiMachine(ContainerMachine<T> container, String name)
+	{
+		super(container);
+		this.machine = container.machine;
+		this.texture = getTexture(name);
+	}
+	protected static ResourceLocation getTexture(String name)
+	{
+		return new ResourceLocation("immersiveengineering", "textures/gui/"+name+".png");
+	}
+
+	/** A part of the GUI that shows something of the machine and explains it to the mouse */
+	protected abstract class Area
+	{
+		final int x;
+		final int y;
+		final int width;
+		final int height;
+
+		protected Area(int x, int y, int width, int height)
+		{
+			this.x = x;
+			this.y = y;
+			this.width = width;
+			this.height = height;
+		}
+		protected abstract void draw(int x, int y);
+		protected abstract void addTooltip(List<String> tooltip);
+	}
+	protected void add(Area area)
+	{
+		areas.add(area);
+	}
+	/** @param overlay the name of the glass, which is drawn around the middle of the tank */
+	protected void addTank(final IFluidTank tank, int x, int y, int width, int height, final String overlay, final int overlayWidth, final int overlayHeight)
+	{
+		add(new Area(x, y, width, height)
+		{
+			@Override
+			protected void draw(int x, int y)
+			{
+				FluidStack fluid = tank.getFluid();
+				if(fluid!=null&&fluid.getFluid()!=null)
+				{
+					int level = (int)(height*(fluid.amount/(float)tank.getCapacity()));
+					ClientUtils.drawRepeatedFluidIcon(fluid.getFluid(), x, y+height-level, width, level);
+					GL11.glColor4f(1, 1, 1, 1);
+				}
+				drawSprite(overlay, x+(width-overlayWidth)/2, y+(height-overlayHeight)/2, overlayWidth, overlayHeight);
+			}
+			@Override
+			protected void addTooltip(List<String> tooltip)
+			{
+				addFluidTooltip(tank.getFluid(), tank.getCapacity(), tooltip);
+			}
+		});
+	}
+	protected void addEnergy(final IEnergyStorage energy, int x, int y)
+	{
+		add(new Area(x, y, 7, 46)
+		{
+			@Override
+			protected void draw(int x, int y)
+			{
+				int stored = (int)(height*(energy.getEnergyStored()/(float)energy.getMaxEnergyStored()));
+				drawGradientRect(x, y+height-stored, x+width, y+height, 0xffb51500, 0xff600b00);
+				GL11.glColor4f(1, 1, 1, 1);
+			}
+			@Override
+			protected void addTooltip(List<String> tooltip)
+			{
+				tooltip.add(energy.getEnergyStored()+"/"+energy.getMaxEnergyStored()+" RF");
+			}
+		});
+	}
+	/** @param capacity 0 if it is not known, less if the amount doesn't matter */
+	public static void addFluidTooltip(FluidStack fluid, int capacity, List<String> tooltip)
+	{
+		boolean empty = fluid==null||fluid.getFluid()==null;
+		int amount = empty?0: fluid.amount;
+		tooltip.add(empty?StatCollector.translateToLocal("gui.ImmersiveEngineering.empty"): fluid.getFluid().getRarity(fluid).rarityColor+fluid.getLocalizedName());
+		if(!empty&&ClientUtils.mc().gameSettings.advancedItemTooltips)
+			if(!isShiftKeyDown())
+				tooltip.add(StatCollector.translateToLocal(Lib.DESC_INFO+"holdShiftForInfo"));
+			else
+			{
+				tooltip.add(EnumChatFormatting.DARK_GRAY+"Fluid Registry: "+fluid.getFluid().getName());
+				tooltip.add(EnumChatFormatting.DARK_GRAY+"Density: "+fluid.getFluid().getDensity(fluid));
+				tooltip.add(EnumChatFormatting.DARK_GRAY+"Temperature: "+fluid.getFluid().getTemperature(fluid));
+				tooltip.add(EnumChatFormatting.DARK_GRAY+"Viscosity: "+fluid.getFluid().getViscosity(fluid));
+			}
+		if(capacity>=0)
+			tooltip.add(EnumChatFormatting.GRAY.toString()+amount+(capacity>0?"/"+capacity: "")+"mB");
+	}
+
+	protected void bindTexture()
+	{
+		mc.getTextureManager().bindTexture(texture);
+	}
+	protected void drawSprite(String name, int x, int y, int width, int height)
+	{
+		drawSprite(name, x, y, 0, 0, width, height, width, height);
+	}
+	/** Draws a part of a texture of the given size */
+	protected void drawSprite(String name, int x, int y, int u, int v, int width, int height, int fullWidth, int fullHeight)
+	{
+		mc.getTextureManager().bindTexture(getTexture("sprites/"+name));
+		GL11.glEnable(GL11.GL_BLEND);
+		func_146110_a(x, y, u, v, width, height, fullWidth, fullHeight);
+		bindTexture();
+	}
+	protected boolean isMouseIn(int mouseX, int mouseY, int x, int y, int width, int height)
+	{
+		return mouseX>=guiLeft+x&&mouseX<guiLeft+x+width&&mouseY>=guiTop+y&&mouseY<guiTop+y+height;
+	}
+
+	/** For all furnaces, at the same place but for the arrow */
+	protected void drawFlameAndArrow(FurnaceHandler<?> furnace, int arrowX)
+	{
+		mc.getTextureManager().bindTexture(getTexture("blast_furnace"));
+		int height = (int)(12*furnace.getFlame());
+		if(height>0)
+			drawTexturedModalRect(guiLeft+56, guiTop+49-height, 179, 13-height, 9, height);
+		int width = (int)(22*furnace.getProgress());
+		if(width>0)
+			drawTexturedModalRect(guiLeft+arrowX, guiTop+35, 177, 14, width, 16);
+		bindTexture();
+	}
+
+	/** Between the background and the tanks */
+	protected void drawBackground()
+	{
+	}
+	protected void addTooltip(int mouseX, int mouseY, List<String> tooltip)
+	{
+	}
+	protected void sendToServer(NBTTagCompound message)
+	{
+		ImmersiveEngineering.packetHandler.sendToServer(new MessageTileSync(machine, message));
+	}
+
+	@Override
+	protected final void drawGuiContainerBackgroundLayer(float partial, int mouseX, int mouseY)
+	{
+		GL11.glColor4f(1, 1, 1, 1);
+		GL11.glEnable(GL11.GL_BLEND);
+		bindTexture();
+		drawTexturedModalRect(guiLeft, guiTop, 0, 0, Math.min(xSize, getTextureWidth()), ySize);
+		drawBackground();
+		for(Area area : areas)
+			area.draw(guiLeft+area.x, guiTop+area.y);
+	}
+	/** Some GUIs are wider than the main part of their texture */
+	protected int getTextureWidth()
+	{
+		return xSize;
+	}
+	@Override
+	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY)
+	{
+		fontRendererObj.drawStringWithShadow(StatCollector.translateToLocal("container.inventory"), 8, ySize-91, ORANGE);
+	}
+	@Override
+	public void drawScreen(int mouseX, int mouseY, float partial)
+	{
+		super.drawScreen(mouseX, mouseY, partial);
+		List<String> tooltip = new ArrayList<String>();
+		for(Area area : areas)
+			if(isMouseIn(mouseX, mouseY, area.x, area.y, area.width, area.height))
+				area.addTooltip(tooltip);
+		addTooltip(mouseX, mouseY, tooltip);
+		if(!tooltip.isEmpty())
+		{
+			drawHoveringText(tooltip, mouseX, mouseY, fontRendererObj);
+			RenderHelper.enableGUIStandardItemLighting();
+		}
+	}
+}

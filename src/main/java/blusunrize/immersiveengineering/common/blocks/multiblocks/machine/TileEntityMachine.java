@@ -4,10 +4,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import cofh.api.energy.IEnergyReceiver;
+import cofh.api.energy.IEnergyStorage;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
@@ -26,10 +32,6 @@ import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.ISoundTile;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMultiblockPart;
 import blusunrize.immersiveengineering.common.util.Utils;
-import cofh.api.energy.IEnergyReceiver;
-import cofh.api.energy.IEnergyStorage;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * One block of a machine that is made from a {@link MultiblockTemplate}. The master block holds everything that the machine has and does;
@@ -115,6 +117,11 @@ public abstract class TileEntityMachine extends TileEntityMultiblockPart impleme
 	{
 		return -1;
 	}
+	/** What the GUI has on the side of the server */
+	public Container createContainer(InventoryPlayer player)
+	{
+		return null;
+	}
 	protected void onEntityInside(Cell cell, Entity entity)
 	{
 	}
@@ -128,6 +135,13 @@ public abstract class TileEntityMachine extends TileEntityMultiblockPart impleme
 	{
 	}
 	protected void readSync(NBTTagCompound nbt)
+	{
+	}
+	/** What the client has to know while the GUI is open, besides the items */
+	public void writeGui(NBTTagCompound nbt)
+	{
+	}
+	public void readGui(NBTTagCompound nbt)
 	{
 	}
 
@@ -249,9 +263,16 @@ public abstract class TileEntityMachine extends TileEntityMultiblockPart impleme
 		if(worldObj!=null&&!worldObj.isRemote)
 			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
 	}
+	/** Whether the blocks look active */
+	public boolean looksActive()
+	{
+		return (getBlockMetadata()&8)!=0;
+	}
 	/** Changes how all blocks look */
 	protected void setActiveLook(boolean active)
 	{
+		if(looksActive()==active)
+			return;
 		for(int i=0; i<getTemplate().getBlockCount(); i++)
 		{
 			Cell place = toWorld(getTemplate().cellAt(i));

@@ -1,8 +1,8 @@
 {
 	"items": {
 		"immersiveengineering:acetaldehyde_bucket": "ImmersiveEngineering:fluidContainers:11",
-		"immersiveengineering:advanced_blast_furnace": "ImmersiveEngineering:stoneDevice:5",
-		"immersiveengineering:alloy_smelter": "ImmersiveEngineering:stoneDevice2:0",
+		"immersiveengineering:advanced_blast_furnace": "ImmersiveEngineering:advanced_blast_furnace:0",
+		"immersiveengineering:alloy_smelter": "ImmersiveEngineering:alloy_smelter:0",
 		"immersiveengineering:alloybrick": "ImmersiveEngineering:stoneDecoration2:0",
 		"immersiveengineering:alu_catwalk": "ImmersiveEngineering:aluminumCatwalk:0",
 		"immersiveengineering:alu_catwalk_stairs": "ImmersiveEngineering:aluminumCatwalkStairs:0",
@@ -23,7 +23,7 @@
 		"immersiveengineering:balloon": "ImmersiveEngineering:clothDevice:0",
 		"immersiveengineering:basic_engineering": "ImmersiveEngineering:woodenEngineering:0",
 		"immersiveengineering:biodiesel_bucket": "ImmersiveEngineering:fluidContainers:7",
-		"immersiveengineering:blast_furnace": "ImmersiveEngineering:stoneDevice:2",
+		"immersiveengineering:blast_furnace": "ImmersiveEngineering:blast_furnace:0",
 		"immersiveengineering:blastbrick": "ImmersiveEngineering:stoneDecoration:2",
 		"immersiveengineering:blastbrick_reinforced": "ImmersiveEngineering:stoneDecoration:6",
 		"immersiveengineering:blastfurnace_preheater": "ImmersiveEngineering:metalDevice2:11",
@@ -57,7 +57,7 @@
 		"immersiveengineering:coil_lv": "ImmersiveEngineering:coilBlock:0",
 		"immersiveengineering:coil_mv": "ImmersiveEngineering:coilBlock:1",
 		"immersiveengineering:coke": "ImmersiveEngineering:stoneDecoration:3",
-		"immersiveengineering:coke_oven": "ImmersiveEngineering:stoneDevice:1",
+		"immersiveengineering:coke_oven": "ImmersiveEngineering:coke_oven:0",
 		"immersiveengineering:cokebrick": "ImmersiveEngineering:stoneDecoration:1",
 		"immersiveengineering:component_electronic": "ImmersiveEngineering:material:24",
 		"immersiveengineering:component_electronic_adv": "ImmersiveEngineering:material:25",

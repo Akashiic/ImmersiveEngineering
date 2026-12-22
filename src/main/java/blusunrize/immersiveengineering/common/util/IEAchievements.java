@@ -65,7 +65,7 @@ public class IEAchievements
 		openManual = new AchievementIE("openManual", 0, 0, new ItemStack(IEContent.itemTool,1,3), null);
 		craftHammer = new AchievementIE("craftHammer", 3, 1, IEContent.itemTool, openManual).setNormalCrafting();
 		connectWire = new AchievementIE("connectWire", 0, -2, IEContent.itemWireCoil, openManual);
-		blastfurnace = new AchievementIE("blastfurnace", 2, 0, new ItemStack(IEContent.blockStoneDevice,1,2), craftHammer);
+		blastfurnace = new AchievementIE("blastfurnace", 2, 0, new ItemStack(IEMultiblocks.BLAST_FURNACE.getBlock()), craftHammer);
 		makeSteel = new AchievementIE("makeSteel", 2, -2, new ItemStack(IEContent.itemMetal,1,7), blastfurnace);
 		
 		placeConveyor = new AchievementIE("placeConveyor", 1, 2, new ItemStack(IEContent.blockMetalDevice,1,11), openManual).setPlacement(new ItemStack(IEContent.blockMetalDevice,1,11),new ItemStack(IEContent.blockMetalDevice,1,15));
@@ -74,7 +74,7 @@ public class IEAchievements
 		craftPump = new AchievementIE("craftPump", 2, 3, new ItemStack(IEContent.blockMetalDevice2,1,6), openManual).setNormalCrafting();
 		placeFloodlight = new AchievementIE("placeFloodlight", -2, 4, new ItemStack(IEContent.blockMetalDevice2,1,4), openManual).setPlacement();
 		
-		mbImprovedBlastFurnace = new AchievementIE("mbImprovedBlastFurnace", 6, -4, new ItemStack(IEContent.blockStoneDevice,1,5), makeSteel).setSpecial();
+		mbImprovedBlastFurnace = new AchievementIE("mbImprovedBlastFurnace", 6, -4, new ItemStack(IEMultiblocks.ADVANCED_BLAST_FURNACE.getBlock()), makeSteel).setSpecial();
 		mbSilo = new AchievementIE("mbSilo", 6, -3, new ItemStack(IEContent.blockMetalMultiblocks,1,BlockMetalMultiblocks.META_silo), craftHammer).setSpecial();
 		mbCrusher = new AchievementIE("mbCrusher", 6, -2, new ItemStack(IEMultiblocks.CRUSHER.getBlock()), craftHammer).setSpecial();
 		mbDieselGen = new AchievementIE("mbDieselGen", 6, -1, new ItemStack(IEContent.blockMetalMultiblocks,1,BlockMetalMultiblocks.META_dieselGenerator), craftHammer).setSpecial();

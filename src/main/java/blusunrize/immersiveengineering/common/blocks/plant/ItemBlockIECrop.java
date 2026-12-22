@@ -8,6 +8,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
+import blusunrize.immersiveengineering.common.crafting.canon.CanonNames;
 
 public class ItemBlockIECrop extends ItemBlock
 {
@@ -27,6 +28,11 @@ public class ItemBlockIECrop extends ItemBlock
 	public void getSubItems(Item item, CreativeTabs tab, List itemList)
 	{
 		this.field_150939_a.getSubBlocks(item, tab, itemList);
+	}
+	@Override
+	public String getItemStackDisplayName(ItemStack stack)
+	{
+		return CanonNames.getDisplayName(stack, super.getItemStackDisplayName(stack));
 	}
 	@Override
 	public String getUnlocalizedName(ItemStack itemstack)

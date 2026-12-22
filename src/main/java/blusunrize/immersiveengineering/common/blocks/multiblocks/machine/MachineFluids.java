@@ -1,0 +1,107 @@
+package blusunrize.immersiveengineering.common.blocks.multiblocks.machine;
+
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraftforge.fluids.FluidContainerRegistry;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTank;
+import net.minecraftforge.fluids.IFluidContainerItem;
+import net.minecraftforge.fluids.IFluidTank;
+import blusunrize.immersiveengineering.common.util.Utils;
+
+/** What machines do with tanks and buckets */
+public class MachineFluids
+{
+	public static boolean isContainer(ItemStack stack)
+	{
+		return stack!=null&&(stack.getItem() instanceof IFluidContainerItem||FluidContainerRegistry.isContainer(stack));
+	}
+
+	/** Forge keeps the old content if there is nothing in the saved tank */
+	public static void load(FluidTank tank, NBTTagCompound nbt)
+	{
+		tank.setFluid(FluidStack.loadFluidStackFromNBT(nbt));
+	}
+
+	/** Fills one of the empty containers in a slot and puts it into the other slot
+	 * @return whether something was filled */
+	public static boolean fillContainer(FluidTank tank, SlotInventory inventory, int slotIn, int slotOut)
+	{
+		ItemStack empty = inventory.stacks[slotIn];
+		if(tank.getFluidAmount()<=0||empty==null)
+			return false;
+		ItemStack one = Utils.copyStackWithAmount(empty, 1);
+		int used;
+		boolean full = true;
+		if(one.getItem() instanceof IFluidContainerItem)
+		{
+			IFluidContainerItem container = (IFluidContainerItem)one.getItem();
+			used = container.fill(one, tank.getFluid(), true);
+			FluidStack content = container.getFluid(one);
+			full = content!=null&&content.amount>=container.getCapacity(one);
+		}
+		else
+		{
+			one = FluidContainerRegistry.fillFluidContainer(tank.getFluid(), one);
+			FluidStack content = one==null?null: FluidContainerRegistry.getFluidForFilledItem(one);
+			used = content==null?0: content.amount;
+		}
+		if(used<=0||used>tank.getFluidAmount())
+			return false;
+		if(!moveContainer(inventory, slotIn, slotOut, one, full))
+			return false;
+		tank.drain(used, true);
+		return true;
+	}
+	/** Empties one of the filled containers in a slot into the first tank that takes all of it and puts it into the other slot
+	 * @return whether something was emptied */
+	public static boolean drainContainer(IFluidTank tank, SlotInventory inventory, int slotIn, int slotOut)
+	{
+		ItemStack filled = inventory.stacks[slotIn];
+		if(filled==null)
+			return false;
+		ItemStack one = Utils.copyStackWithAmount(filled, 1);
+		FluidStack moved;
+		boolean done = true;
+		if(one.getItem() instanceof IFluidContainerItem)
+		{
+			IFluidContainerItem container = (IFluidContainerItem)one.getItem();
+			FluidStack content = container.getFluid(one);
+			int amount = content==null?0: tank.fill(content, false);
+			moved = amount<=0?null: container.drain(one, amount, true);
+			content = container.getFluid(one);
+			done = content==null||content.amount<=0;
+		}
+		else
+		{
+			moved = FluidContainerRegistry.getFluidForFilledItem(one);
+			one = FluidContainerRegistry.drainFluidContainer(one);
+		}
+		if(moved==null||moved.amount<=0||tank.fill(moved, false)<moved.amount)
+			return false;
+		if(!moveContainer(inventory, slotIn, slotOut, one, done))
+			return false;
+		tank.fill(moved, true);
+		return true;
+	}
+	/** @param done whether it goes on; otherwise it stays if it is alone */
+	private static boolean moveContainer(SlotInventory inventory, int slotIn, int slotOut, ItemStack changed, boolean done)
+	{
+		ItemStack here = inventory.stacks[slotOut];
+		if(changed!=null&&!done&&inventory.stacks[slotIn].stackSize==1)
+		{
+			inventory.setInventorySlotContents(slotIn, changed);
+			return true;
+		}
+		if(changed!=null)
+		{
+			if(here!=null&&(!ItemPort.areSame(here, changed)||here.stackSize+changed.stackSize>here.getMaxStackSize()))
+				return false;
+			if(here!=null)
+				changed.stackSize += here.stackSize;
+			inventory.setInventorySlotContents(slotOut, changed);
+		}
+		inventory.decrStackSize(slotIn, 1);
+		return true;
+	}
+}
