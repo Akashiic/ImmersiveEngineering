@@ -102,7 +102,7 @@ item	component_iron	PRESENT	material:11	S	plain ingredient, stack 64
 item	component_steel	PRESENT	material:12	S	plain ingredient, stack 64
 item	concrete_bucket	MISSING	-	S	fluid exists (IEContent.fluidConcrete), no bucket item registered; append from fluidContainers:9 (keep even=bottle, odd=bucket)
 item	creosote_bucket	PRESENT	fluidContainers:1	S	1000 mB, stack 1, returns bucket
-item	drill	PARTIAL	drill:0	M	2000 mB both; missing DRILL_LUBE and DRILL_FORTUNE, single-block mode toggle, melee fuel/head wear; ours upgrade slots differ and our extra block hardness limit is .8 not .4; bug: ItemDrill reads raw NBT "speed" so drillSpeed upgrade never applies
+item	drill	PARTIAL	drill:0	M	2000 mB both; missing DRILL_LUBE and DRILL_FORTUNE, single-block mode toggle, melee fuel/head wear; ours upgrade slots differ and our extra block hardness limit is .8 not .4
 item	drillhead_iron	PARTIAL	drillhead:1	S	2x2, level 2, speed 9, damage 6 both; durability ours 4000, canon 6000
 item	drillhead_steel	PARTIAL	drillhead:0	S	3x3, level 3, speed 10, damage 7 both; durability ours 8000, canon 10000
 item	dust_aluminum	PRESENT	metal:11	S	plain ingredient, stack 64, ore dictionary name; meta fixed

@@ -22,6 +22,9 @@ Sons e texturas de uma máquina entram na fase da máquina; a fase 10 cobre o qu
 ## Fase 0, em detalhe
 
 - [x] Unir bancada automática R3, Alloy Kiln, Mixer M1/M2, rede C2S e Cloche multiplayer.
-- [ ] Build limpo a partir de um clone novo, sem jars locais que não estão em Maven.
-- [ ] Corrigir: aquecedor (`sockets` vazio), bomba presa ao primeiro fluido, energia do holofote e da broca de amostra que não persiste, upgrade de velocidade da broca sem efeito, saída de cânhamo da Cloche, capacitor apagado por explosão, caches de rede sem dimensão, um som por tipo de máquina.
-- [ ] Servidor dedicado 1.7.10 sobe com o JAR reobfuscado.
+- [x] Build limpo a partir de um clone novo (`tools/fetch-libs.sh` + `gradlew build`), sem jars locais que não estão em Maven.
+- [x] Corrigir (compila; falta exercitar cada um em jogo, na fase da máquina): aquecedor (`sockets` vazio), bomba presa ao primeiro fluido, energia do holofote e da broca de amostra que não persiste, upgrade de velocidade da broca sem efeito, saída de cânhamo da Cloche, capacitor apagado por explosão, caches de rede sem dimensão, um som por tipo de máquina.
+- [x] Reciclagem do Arc Furnace: uma receita com OreDict vazio derrubava a thread e perdia parte das receitas (confirmado em jogo).
+- [x] JAR reobfuscado abre num cliente 1.7.10 com mods do TEOF-7.3 (IP, Arcane Engineering, Thaumcraft, NEI, Angelica, Et Futurum) e cria um mundo.
+- [x] ImmersivePetroleum compila contra o JAR sem mudança no código dele.
+- [ ] Servidor dedicado 1.7.10 sobe com o JAR reobfuscado (precisa do aceite da EULA pelo dono do servidor).
