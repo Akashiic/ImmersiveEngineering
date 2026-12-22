@@ -1,601 +1,244 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
-import blusunrize.immersiveengineering.api.crafting.BottlingMachineRecipe;
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBottlingMachine;
-import blusunrize.immersiveengineering.common.util.Utils;
-import cofh.api.energy.EnergyStorage;
-import cofh.api.energy.IEnergyReceiver;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.block.Block;
+import java.util.ArrayList;
+import java.util.List;
+
+import cofh.api.energy.IEnergyStorage;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
-import net.minecraftforge.common.util.ForgeDirection;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidContainerRegistry;
-import net.minecraftforge.fluids.FluidStack;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.fluids.FluidTank;
-import net.minecraftforge.fluids.FluidTankInfo;
-import net.minecraftforge.fluids.IFluidContainerItem;
-import net.minecraftforge.fluids.IFluidHandler;
-import net.minecraftforge.oredict.OreDictionary;
+import blusunrize.immersiveengineering.api.crafting.BottlingMachineRecipe;
+import blusunrize.immersiveengineering.api.crafting.MultiblockRecipe;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.AveragingEnergyStorage;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Cell;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Face;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.FluidPort;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.ItemPort;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineFluids;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MultiblockTemplate;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.RedstoneControl;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.process.MachineProcessor;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.process.ProcessContext;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.process.ProcessInWorld;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.Utils;
 
-public class TileEntityBottlingMachine extends TileEntityMultiblockPart implements ISidedInventory, IEnergyReceiver, IFluidHandler
+public class TileEntityBottlingMachine extends TileEntityMachine implements ProcessContext<BottlingMachineRecipe>
 {
-	public int facing = 2;
-	public EnergyStorage energyStorage = new EnergyStorage(16000);
-	public ItemStack[] inventory = new ItemStack[5];
-	public int[] process = new int[5];
-	public FluidTank tank = new FluidTank(8000);
-	public ItemStack[] predictedOutput = new ItemStack[5];
-	public boolean computerControlled = false;
-	public boolean computerOn = false;
+	public static final float TRANSLATION_DISTANCE = 2.5f;
+	private static final float STANDARD_TRANSPORT_TIME = 16f*(TRANSLATION_DISTANCE/2);
+	private static final float STANDARD_LIFT_TIME = 3.75f;
+	private static final float MIN_CYCLE_TIME = 60f;
+	private static final Cell REDSTONE = new Cell(1, 0, 1);
+	private static final Cell ITEM_INPUT = new Cell(0, 1, 1);
+	private static final Cell FLUID_INPUT = new Cell(0, 0, 0);
+	private static final Cell ENERGY = new Cell(2, 1, 0);
+
+	public final AveragingEnergyStorage energyStorage = new AveragingEnergyStorage(16000);
+	public final FluidTank tank = new FluidTank(8000);
+	private final FluidPort fluidInput = new FluidPort(true, false, tank)
+	{
+		@Override
+		protected void changed()
+		{
+			markDirty();
+			tankChanged = true;
+		}
+	};
+	public final MachineProcessor<BottlingMachineRecipe, ProcessInWorld<BottlingMachineRecipe>> processor = new MachineProcessor<BottlingMachineRecipe, ProcessInWorld<BottlingMachineRecipe>>(
+			this, 2, ticks -> 1-(getTransportTime(ticks)+getLiftTime(ticks))/ticks, 2, (recipes, nbt) -> new BottlingProcess(this, recipes, nbt),
+			id -> MultiblockRecipe.findById(BottlingMachineRecipe.recipeList, id)).onQueueChange(this::sync);
+	private final ItemPort.Intake intake = new ItemPort.Intake()
+	{
+		@Override
+		public ItemStack insertInto(ItemStack stack, boolean simulate)
+		{
+			BottlingProcess process = createProcess(stack);
+			if(process==null||!processor.add(process, simulate, false))
+				return stack;
+			int taken = process.inputItems.get(0).stackSize;
+			return stack.stackSize<=taken?null: Utils.copyStackWithAmount(stack, stack.stackSize-taken);
+		}
+	};
+	public final RedstoneControl redstone = new RedstoneControl(this, REDSTONE);
+	public boolean allowPartialFill;
+	public boolean active;
+	private boolean tankChanged;
 
 	@Override
-	public TileEntityBottlingMachine master()
+	public MultiblockTemplate getTemplate()
 	{
-		if(offset[0]==0&&offset[1]==0&&offset[2]==0)
-			return null;
-		TileEntity te = worldObj.getTileEntity(xCoord-offset[0], yCoord-offset[1], zCoord-offset[2]);
-		return te instanceof TileEntityBottlingMachine?(TileEntityBottlingMachine)te : null;
+		return IEMultiblocks.BOTTLING_MACHINE;
+	}
+	public static float getTransportTime(float processMaxTicks)
+	{
+		return processMaxTicks>=MIN_CYCLE_TIME?STANDARD_TRANSPORT_TIME: processMaxTicks*STANDARD_TRANSPORT_TIME/MIN_CYCLE_TIME;
+	}
+	public static float getLiftTime(float processMaxTicks)
+	{
+		return processMaxTicks>=MIN_CYCLE_TIME?STANDARD_LIFT_TIME: processMaxTicks*STANDARD_LIFT_TIME/MIN_CYCLE_TIME;
+	}
+	/** What happens to the items when they come in, or null */
+	private BottlingProcess createProcess(ItemStack... stacks)
+	{
+		BottlingMachineRecipe recipe = BottlingMachineRecipe.findRecipe(tank.getFluid(), stacks);
+		if(recipe!=null)
+			return new BottlingProcess(this, recipe, recipe.getTakenStacks(stacks));
+		return MachineFluids.isContainer(stacks[0])?new BottlingProcess(this, Utils.copyStackWithAmount(stacks[0], 1)): null;
 	}
 
 	@Override
-	public ItemStack getOriginalBlock()
+	protected void tickServer()
 	{
-		if(pos<0)
-			return null;
-		ItemStack s = MultiblockBottlingMachine.instance.getStructureManual() [pos/6][1-pos%6/3][pos%3];
-		return s!=null?s.copy():null;
+		boolean wasActive = active;
+		intake.update();
+		active = processor.tick(this, redstone.isEnabled());
+		if(active||wasActive||tankChanged)
+			sync();
+		tankChanged = false;
 	}
 	@Override
-	public void updateEntity()
+	protected void tickClient()
 	{
-		if(!formed || pos!=4)
+		if(!active)
 			return;
-
-		if(worldObj.isRemote||(computerControlled&&!computerOn))
-			return;
-		boolean update = false;
-		int consumed = Config.getInt("bottlingMachine_consumption");
-		for(int i=0; i<inventory.length; i++)
-			if(inventory[i]!=null)
+		for(ProcessInWorld<BottlingMachineRecipe> process : processor.getQueue())
+			if(process.processTick==STANDARD_TRANSPORT_TIME-12)
 			{
-				if(this.energyStorage.extractEnergy(consumed, true)==consumed)
-				{
-					this.energyStorage.extractEnergy(consumed, false);
-					if(process[i]++<=72)
-					{
-						ItemStack filled = getFilledItem(inventory[i], false);
-						if(predictedOutput[i]==null || !OreDictionary.itemMatches(filled, predictedOutput[i],true))
-							predictedOutput[i]=filled;
-						if(process[i]==1)
-							update = true;
-						if(filled!=null && process[i]>72)
-							inventory[i] = getFilledItem(inventory[i], true).copy();
-					}
-				}
-				if(process[i]>120)
-				{
-					ItemStack output = inventory[i].copy();
-					TileEntity invOutput = worldObj.getTileEntity(xCoord+(facing==4?1:facing==5?-1:((mirrored?-1:1)*(facing==3?1:-1))), yCoord+1, zCoord+(facing==2?1:facing==3?-1:((mirrored?-1:1)*(facing==4?1:-1))));
-					if((invOutput instanceof ISidedInventory && ((ISidedInventory)invOutput).getAccessibleSlotsFromSide(facing).length>0)
-							||(invOutput instanceof IInventory && ((IInventory)invOutput).getSizeInventory()>0))
-						output = Utils.insertStackIntoInventory((IInventory)invOutput, output, facing);
-
-					if(output!=null)
-					{
-						ForgeDirection fd = ForgeDirection.getOrientation(facing);
-						EntityItem ei = new EntityItem(worldObj, xCoord+.5+(facing==4?1:facing==5?-1:((mirrored?-1:1)*(facing==3?1:-1))), yCoord+1+.25, zCoord+.5+(facing==2?1:facing==3?-1:((mirrored?-1:1)*(facing==4?1:-1))), output.copy());
-						ei.motionX = (0.075F * fd.offsetX);
-						ei.motionY = 0.025000000372529D;
-						ei.motionZ = (0.075F * fd.offsetZ);
-						this.worldObj.spawnEntityInWorld(ei);
-					}
-					process[i]=-1;
-					inventory[i]=null;
-					predictedOutput[i]=null;
-					update = true;
-				}
+				playSound("bottling", new Cell(1, 1, 1), .125f, .8f);
+				break;
 			}
+	}
 
-		if(update)
+	@Override
+	protected IEnergyStorage getEnergyPort(Cell cell, Face side)
+	{
+		return cell.equals(ENERGY)&&(side==null||side==Face.UP)?energyStorage: null;
+	}
+	@Override
+	protected FluidPort getFluidPort(Cell cell, Face side)
+	{
+		return cell.equals(FLUID_INPUT)&&(side==null||side==Face.FRONT||side==Face.RIGHT)?fluidInput: null;
+	}
+	@Override
+	protected ItemPort getItemPort(Cell cell, Face side)
+	{
+		return cell.equals(ITEM_INPUT)&&side==Face.RIGHT?intake: null;
+	}
+	@Override
+	protected RedstoneControl getRedstoneControl()
+	{
+		return redstone;
+	}
+
+	@Override
+	protected boolean onClick(EntityPlayer player, Cell cell, Face side, float hitX, float hitY, float hitZ)
+	{
+		if(!Utils.isHammer(player.getCurrentEquippedItem()))
+			return false;
+		if(!worldObj.isRemote)
 		{
-			this.markDirty();
-			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+			allowPartialFill = !allowPartialFill;
+			markDirty();
+			player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_INFO+"bottling_machine."+(allowPartialFill?"partialFill": "completeFill")));
 		}
-	}
-
-	public int getNextProcessID()
-	{
-		if(master()!=null)
-			return master().getNextProcessID();
-		for(int i=0; i<inventory.length; i++)
-			if(inventory[i]==null)
-			{
-				int lowestProcess = 200;
-				for(int j=0; j<inventory.length; j++)
-				{
-					if(inventory[j]!=null && process[j]<lowestProcess)
-						lowestProcess = process[j];
-				}
-				if(lowestProcess==200 || lowestProcess>24)
-					return i;
-				else
-					return -1;
-
-			}
-		return -1;
-	}
-	public ItemStack getFilledItem(ItemStack empty, boolean drainTank)
-	{
-		if(empty==null || tank.getFluid()==null)
-			return null;
-		BottlingMachineRecipe recipe = BottlingMachineRecipe.findRecipe(empty, tank.getFluid());
-		if(recipe!=null && recipe.output!=null)
-		{
-			if(drainTank)
-				tank.drain(recipe.fluidInput.amount, true);
-			return recipe.output;
-		}
-
-		ItemStack filled = FluidContainerRegistry.fillFluidContainer(new FluidStack(tank.getFluid(),Integer.MAX_VALUE), empty);
-		FluidStack fs = FluidContainerRegistry.getFluidForFilledItem(filled);
-		if(filled!=null && fs.amount<=tank.getFluidAmount())
-		{
-			if(drainTank)
-				tank.drain(fs.amount, true);
-			return filled;
-		}
-
-		if(empty.getItem() instanceof IFluidContainerItem)
-		{
-			int accepted = ((IFluidContainerItem)empty.getItem()).fill(empty, tank.getFluid(), false);
-			if(accepted > 0)
-			{
-				filled = empty.copy();	
-				((IFluidContainerItem)filled.getItem()).fill(filled, new FluidStack(tank.getFluid(),accepted), true);
-				if(drainTank)
-					tank.drain(accepted, true);
-				return filled;
-			}
-		}
-		return null;
-	}
-
-	@Override
-	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
-	{
-		super.readCustomNBT(nbt, descPacket);
-		facing = nbt.getInteger("facing");
-		energyStorage.readFromNBT(nbt);
-
-		tank.readFromNBT(nbt.getCompoundTag("tank"));
-
-		this.inventory = Utils.readInventory(nbt.getTagList("inventory", 10), 5);
-		this.predictedOutput = Utils.readInventory(nbt.getTagList("predictedOutput", 10), 5);
-		process = nbt.getIntArray("process");
-	}
-	@Override
-	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
-	{
-		super.writeCustomNBT(nbt, descPacket);
-		nbt.setInteger("facing", facing);
-		energyStorage.writeToNBT(nbt);
-
-		NBTTagCompound tankTag = tank.writeToNBT(new NBTTagCompound());
-		nbt.setTag("tank", tankTag);
-
-		nbt.setTag("inventory", Utils.writeInventory(inventory));
-
-		nbt.setTag("predictedOutput", Utils.writeInventory(predictedOutput));
-
-		nbt.setIntArray("process", process);
-	}
-
-	@Override
-	public boolean receiveClientEvent(int id, int arg)
-	{
-		return false;
-	}
-
-	@SideOnly(Side.CLIENT)
-	private AxisAlignedBB renderAABB;
-	@Override
-	@SideOnly(Side.CLIENT)
-	public AxisAlignedBB getRenderBoundingBox()
-	{
-		if(renderAABB==null)
-			if(pos==4)
-				renderAABB = AxisAlignedBB.getBoundingBox(xCoord-1,yCoord,zCoord-1, xCoord+2,yCoord+2,zCoord+2);
-			else
-				renderAABB = AxisAlignedBB.getBoundingBox(xCoord,yCoord,zCoord, xCoord,yCoord,zCoord);
-		return renderAABB;
-	}
-	@Override
-	@SideOnly(Side.CLIENT)
-	public double getMaxRenderDistanceSquared()
-	{
-		return super.getMaxRenderDistanceSquared()*Config.getDouble("increasedTileRenderdistance");
-	}
-	@Override
-	public float[] getBlockBounds()
-	{
-		if(pos<6)
-			return new float[]{0,0,0,1,1,1};
-		if(pos==10)
-			return new float[]{facing<4?-.0625f:0,0,facing>3?-.0625f:0, facing<4?1.0625f:1,1,facing>3?1.0625f:1};
-
-		float xMin = 0;
-		float yMin = 0;
-		float zMin = 0;
-		float xMax = 1;
-		float yMax = 1;
-		float zMax = 1;
-		int ff = this.mirrored?ForgeDirection.OPPOSITES[facing]:facing;
-
-		if(pos%6<3)
-		{
-			xMin = facing==4?.5625f:0;
-			zMin = facing==2?.5625f:0;
-			xMax = facing==5?.4375f:1;
-			zMax = facing==3?.4375f:1;
-		}
-		if((pos%3==0&&ff==4)||(pos%3==2&&ff==5))
-			zMin = .4375f;
-		else if((pos%3==0&&ff==5)||(pos%3==2&&ff==4))
-			zMax = .5625f;
-		else if((pos%3==0&&ff==3)||(pos%3==2&&ff==2))
-			xMin = .4375f;
-		else if((pos%3==0&&ff==2)||(pos%3==2&&ff==3))
-			xMax = .5625f;
-
-		return new float[]{xMin,yMin,zMin, xMax,yMax,zMax};
-	}
-
-	@Override
-	public void invalidate()
-	{
-		super.invalidate();
-
-		if(formed && !worldObj.isRemote)
-		{
-			int f = facing;
-			TileEntity master = master();
-			if(master==null)
-				master = this;
-
-			int startX = master.xCoord;
-			int startY = master.yCoord;
-			int startZ = master.zCoord;
-
-			for(int yy=0;yy<=1;yy++)
-				for(int zz=(f==3?0:-1);zz<=(f==2?0:1);zz++)
-					for(int xx=(f==5?0:-1);xx<=(f==4?0:1);xx++)
-					{
-						ItemStack s = null;
-						int prevPos = 0;
-						TileEntity te = worldObj.getTileEntity(startX+xx,startY+yy,startZ+zz);
-						if(te instanceof TileEntityBottlingMachine)
-						{
-							s = ((TileEntityBottlingMachine)te).getOriginalBlock();
-							prevPos = ((TileEntityBottlingMachine)te).pos;
-							((TileEntityBottlingMachine)te).formed=false;
-						}
-						if(startX+xx==xCoord && startY+yy==yCoord && startZ+zz==zCoord)
-							s = this.getOriginalBlock();
-						if(s!=null && Block.getBlockFromItem(s.getItem())!=null)
-						{
-							if(startX+xx==xCoord && startY+yy==yCoord && startZ+zz==zCoord)
-								worldObj.spawnEntityInWorld(new EntityItem(worldObj, xCoord+.5,yCoord+.5,zCoord+.5, s));
-							else
-							{
-								if(Block.getBlockFromItem(s.getItem())==IEContent.blockMetalMultiblocks)
-									worldObj.setBlockToAir(startX+xx,startY+yy,startZ+zz);
-								worldObj.setBlock(startX+xx,startY+yy,startZ+zz, Block.getBlockFromItem(s.getItem()), s.getItemDamage(), 0x3);
-							}
-							TileEntity tile = worldObj.getTileEntity(startX+xx,startY+yy,startZ+zz);
-							if(tile instanceof TileEntityConveyorBelt)
-							{
-								int l = prevPos%6/3;
-								int w = prevPos%3;
-								int fExpected = l==1?(w==0?ForgeDirection.OPPOSITES[facing]:facing): w<2?ForgeDirection.ROTATION_MATRIX[mirrored?0:1][facing]:facing;
-								((TileEntityConveyorBelt)tile).facing = fExpected;
-							}
-						}
-					}
-		}
-	}
-
-	@Override
-	public int getSizeInventory()
-	{
-		if(!formed)
-			return 0;
-		return inventory.length;
-	}
-	@Override
-	public ItemStack getStackInSlot(int slot)
-	{
-		if(!formed)
-			return null;
-		TileEntityBottlingMachine master = master();
-		if(master!=null)
-			return master.getStackInSlot(slot);
-		if(slot<inventory.length)
-			return inventory[slot];
-		return null;
-	}
-	@Override
-	public ItemStack decrStackSize(int slot, int amount)
-	{
-		if(!formed)
-			return null;
-		TileEntityBottlingMachine master = master();
-		if(master!=null)
-			return master.decrStackSize(slot,amount);
-		ItemStack stack = getStackInSlot(slot);
-		if(stack != null)
-			if(stack.stackSize <= amount)
-				setInventorySlotContents(slot, null);
-			else
-			{
-				stack = stack.splitStack(amount);
-				if(stack.stackSize == 0)
-					setInventorySlotContents(slot, null);
-			}
-		this.markDirty();
-		return stack;
-	}
-	@Override
-	public ItemStack getStackInSlotOnClosing(int slot)
-	{
-		if(!formed)
-			return null;
-		TileEntityBottlingMachine master = master();
-		if(master!=null)
-			return master.getStackInSlotOnClosing(slot);
-		ItemStack stack = getStackInSlot(slot);
-		if(stack != null)
-			setInventorySlotContents(slot, null);
-		return stack;
-	}
-	@Override
-	public void setInventorySlotContents(int slot, ItemStack stack)
-	{
-		if(!formed||worldObj.isRemote)
-			return;
-		TileEntityBottlingMachine master = master();
-		if(master!=null)
-		{
-			master.setInventorySlotContents(slot,stack);
-			return;
-		}
-		inventory[slot] = stack;
-		if(stack != null && stack.stackSize > getInventoryStackLimit())
-			stack.stackSize = getInventoryStackLimit();
-		this.markDirty();
-		worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-	}
-	@Override
-	public String getInventoryName()
-	{
-		return "IEBottlingMachine";
-	}
-	@Override
-	public boolean hasCustomInventoryName()
-	{
-		return false;
-	}
-	@Override
-	public int getInventoryStackLimit()
-	{
-		return 1;
-	}
-	@Override
-	public boolean isUseableByPlayer(EntityPlayer p_70300_1_)
-	{
 		return true;
 	}
 	@Override
-	public void openInventory()
+	@SuppressWarnings("unchecked")
+	protected void onEntityInside(Cell cell, Entity entity)
 	{
-	}
-	@Override
-	public void closeInventory()
-	{
-	}
-	@Override
-	public boolean isItemValidForSlot(int slot, ItemStack stack)
-	{
-		if(!formed||stack==null)
-			return false;
-		TileEntityBottlingMachine master = master();
-		if(master!=null)
-			return master.isItemValidForSlot(slot,stack);
-		return true;//this.getFilledItem(stack, false)!=null;
-	}
-	@Override
-	public int[] getAccessibleSlotsFromSide(int side)
-	{
-		if(!formed)
-			return new int[0];
-		if(pos==9)
-		{
-			int next = getNextProcessID();
-			if(next==-1)
-				return new int[0];
-			return new int[]{next};
-		}
-		return new int[0];
-	}
-	@Override
-	public boolean canInsertItem(int slot, ItemStack stack, int side)
-	{
-		if(!formed)
-			return true;
-		if(master()!=null)
-			return master().canInsertItem(slot,stack,side);
-		return isItemValidForSlot(slot,stack);
-	}
-	@Override
-	public boolean canExtractItem(int slot, ItemStack stack, int side)
-	{
-		return false;
-	}
-
-	@Override
-	public boolean canConnectEnergy(ForgeDirection from)
-	{
-		return formed && pos==10 && from==ForgeDirection.UP;
-	}
-	@Override
-	public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate)
-	{
-		TileEntityBottlingMachine master = master();
-		if(formed && pos==10 && from==ForgeDirection.UP && master!=null)
-		{
-			int rec = master.energyStorage.receiveEnergy(maxReceive, simulate);
-			master.markDirty();
-			if(rec>0)
-				worldObj.markBlockForUpdate(master.xCoord, master.yCoord, master.zCoord);
-			return rec;
-		}
-		return 0;
-	}
-	@Override
-	public int getEnergyStored(ForgeDirection from)
-	{
-		TileEntityBottlingMachine master = master();
-		if(master!=null)
-			return master.energyStorage.getEnergyStored();
-		return energyStorage.getEnergyStored();
-	}
-	@Override
-	public int getMaxEnergyStored(ForgeDirection from)
-	{
-		TileEntityBottlingMachine master = master();
-		if(master!=null)
-			return master.energyStorage.getMaxEnergyStored();
-		return energyStorage.getMaxEnergyStored();
-	}
-
-	@Override
-	public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
-	{
-		if(resource==null)
-			return 0;
-		TileEntityBottlingMachine master = master();
-		if(master!=null && canFill(from, resource.getFluid()))
-			return master.fill(from, resource, doFill);
-		int fill = tank.fill(resource, doFill);
-		if(fill>0)
-		{
-			markDirty();
-			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-		}
-		return fill<0?0:fill;
-	}
-	@Override
-	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain)
-	{
-		return null;
-	}
-	@Override
-	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
-	{
-		return null;
-	}
-	@Override
-	public boolean canFill(ForgeDirection from, Fluid fluid)
-	{
-		return formed && pos==4 && from==ForgeDirection.getOrientation(facing).getOpposite();
-	}
-	@Override
-	public boolean canDrain(ForgeDirection from, Fluid fluid)
-	{
-		return false;
-	}
-	@Override
-	public FluidTankInfo[] getTankInfo(ForgeDirection from)
-	{
-		if(pos==4 && from==ForgeDirection.getOrientation(facing).getOpposite())
-		{
-			TileEntityBottlingMachine master = master();
-			return new FluidTankInfo[]{(master!=null)?master.tank.getInfo():tank.getInfo()};
-		}
-		return new FluidTankInfo[0];
-	}
-	//For computer support. These methods DON'T check whether they are running for the master tile entity
-	public int getEmptyCannister(int id) throws IllegalArgumentException
-	{
-		int currId = -1;
-		int currVal = 0;
-		while (id>=0) {
-			int min = Integer.MAX_VALUE;
-			int minId = -1;
-			for (int i = 0;i<5;i++)
+		if(worldObj.isRemote||!cell.equals(ITEM_INPUT)||!(entity instanceof EntityItem)||entity.isDead)
+			return;
+		Cell place = toWorld(cell);
+		List<EntityItem> items = new ArrayList<EntityItem>();
+		List<ItemStack> stacks = new ArrayList<ItemStack>();
+		for(EntityItem item : (List<EntityItem>)worldObj.getEntitiesWithinAABB(EntityItem.class, AxisAlignedBB.getBoundingBox(place.x, place.y, place.z, place.x+1, place.y+1, place.z+1)))
+			if(!item.isDead&&item.getEntityItem()!=null)
 			{
-				if (process[i]<min&&process[i]>currVal)
-				{
-					min = process[i];
-					minId = i;
-				}
+				items.add(item);
+				stacks.add(item.getEntityItem());
 			}
-			if (min>72)
-				throw new IllegalArgumentException("Not enough empty cannisters found");
-			currId = minId;
-			currVal = min;
-			id--;
-		}
-		return currId;
-	}
-	public int getEmptyCount()
-	{
-		int count = 0;
-		for (int i = 0;i<5;i++)
-			if (process[i]>-1&&process[i]<=72)
-				count++;
-		return count;
-	}
-	public int getFilledCannister(int id) throws IllegalArgumentException
-	{
-		int currId = -1;
-		int currVal = 72;
-		while (id>=0) {
-			int min = Integer.MAX_VALUE;
-			int minId = -1;
-			for (int i = 0;i<5;i++)
+		BottlingProcess process = stacks.isEmpty()?null: createProcess(stacks.toArray(new ItemStack[stacks.size()]));
+		if(process==null||!processor.add(process, false, false))
+			return;
+		for(ItemStack taken : process.inputItems)
+		{
+			int left = taken.stackSize;
+			for(EntityItem item : items)
 			{
-				if (process[i]<min&&process[i]>currVal)
-				{
-					min = process[i];
-					minId = i;
-				}
+				ItemStack stack = item.getEntityItem();
+				if(left<=0||item.isDead||!ItemPort.areSame(stack, taken))
+					continue;
+				int here = Math.min(left, stack.stackSize);
+				left -= here;
+				if(here>=stack.stackSize)
+					item.setDead();
+				else
+					item.setEntityItemStack(Utils.copyStackWithAmount(stack, stack.stackSize-here));
 			}
-			if (minId<0)
-				throw new IllegalArgumentException("Not enough filled cannisters found");
-			currId = minId;
-			currVal = min;
-			id--;
 		}
-		return currId;
-	}
-	public int getFilledCount()
-	{
-		int count = 0;
-		for (int i = 0;i<5;i++)
-			if (process[i]>72)
-				count++;
-		return count;
 	}
 
+	@Override
+	public AveragingEnergyStorage getEnergy()
+	{
+		return energyStorage;
+	}
+	@Override
+	public void outputItem(ItemStack stack)
+	{
+		output(stack, new Cell(3, 1, 1), Face.RIGHT);
+	}
+	@Override
+	protected void addDrops(List<ItemStack> drops)
+	{
+		for(ProcessInWorld<BottlingMachineRecipe> process : processor.getQueue())
+			for(ItemStack stack : process.inputItems)
+				drops.add(stack.copy());
+		if(intake.getWaiting()!=null)
+			drops.add(intake.getWaiting());
+	}
+
+	@Override
+	protected void save(NBTTagCompound nbt)
+	{
+		nbt.setTag("processor", processor.save());
+		nbt.setTag("tank", tank.writeToNBT(new NBTTagCompound()));
+		nbt.setTag("energy", energyStorage.save());
+		nbt.setBoolean("allowPartialFill", allowPartialFill);
+		intake.save(nbt, "waiting");
+		redstone.save(nbt);
+	}
+	@Override
+	protected void load(NBTTagCompound nbt)
+	{
+		processor.load(nbt.getTagList("processor", 10));
+		MachineFluids.load(tank, nbt.getCompoundTag("tank"));
+		energyStorage.load(nbt.getCompoundTag("energy"));
+		allowPartialFill = nbt.getBoolean("allowPartialFill");
+		intake.load(nbt, "waiting");
+		redstone.load(nbt);
+	}
+	@Override
+	protected void writeSync(NBTTagCompound nbt)
+	{
+		nbt.setTag("processor", processor.save());
+		nbt.setTag("tank", tank.writeToNBT(new NBTTagCompound()));
+		nbt.setBoolean("active", active);
+	}
+	@Override
+	protected void readSync(NBTTagCompound nbt)
+	{
+		processor.load(nbt.getTagList("processor", 10));
+		MachineFluids.load(tank, nbt.getCompoundTag("tank"));
+		active = nbt.getBoolean("active");
+	}
 }

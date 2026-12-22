@@ -21,7 +21,7 @@ import com.google.common.collect.ArrayListMultimap;
  * These recipes are accessible in the Engineers Workbench, with a Engineers Blueprint item.<br>
  * For every "category" registered, a blueprint item will be added automatically.
  */
-public class BlueprintCraftingRecipe
+public class BlueprintCraftingRecipe extends MultiblockRecipe
 {
 	public static ArrayList<String> blueprintCategories = new ArrayList<String>();
 	public static ArrayListMultimap<String, BlueprintCraftingRecipe> recipeList = ArrayListMultimap.create();
@@ -39,65 +39,29 @@ public class BlueprintCraftingRecipe
 			this.inputs[io] = ApiUtils.convertToValidRecipeInput(inputs[io]);
 	}
 
+	@Override
+	public int getTotalProcessTime()
+	{
+		return 180;
+	}
+	@Override
+	public int getTotalProcessEnergy()
+	{
+		return 23040;
+	}
+	@Override
+	public List<IngredientStack> getItemInputs()
+	{
+		return ingredients(inputs);
+	}
+	@Override
+	public List<ItemStack> getItemOutputs()
+	{
+		return stacks(output);
+	}
+
 	public boolean matchesRecipe(ItemStack[] query)
 	{
-		//		ArrayList<Object> inputList = new ArrayList();
-		//		for(Object i : inputs)
-		//			if(i!=null)
-		//				inputList.add(i instanceof ItemStack? ((ItemStack)i).copy(): i);
-		//		ArrayList<ItemStack> queryList = new ArrayList();
-		//		for(ItemStack q : query)
-		//			if(q!=null)
-		//				queryList.add(q.copy());
-		//
-		//		Iterator inputIt = inputList.iterator();
-		//		while(inputIt.hasNext())
-		//		{
-		//			boolean match = false;
-		//			Object o = inputIt.next();
-		//			Iterator<ItemStack> queryIt = queryList.iterator();
-		//			while(queryIt.hasNext())
-		//			{
-		//				ItemStack stack = queryIt.next();
-		//				if(ApiUtils.stackMatchesObject(stack, o))
-		//				{
-		//					if(o instanceof ItemStack)
-		//					{
-		//						int taken = Math.min(stack.stackSize, ((ItemStack)o).stackSize);
-		//						stack.stackSize-=taken;
-		//						if(stack.stackSize<=0)
-		//						{
-		//							queryIt.remove();
-		//						}
-		//
-		//						((ItemStack)o).stackSize-=taken;
-		//						if(((ItemStack)o).stackSize<=0)
-		//						{
-		//							match = true;
-		//							inputIt.remove();
-		//							break;
-		//						}
-		//					}
-		//					else
-		//					{
-		//						stack.stackSize--;
-		//						if(stack.stackSize<=0)
-		//							queryIt.remove();
-		//
-		//						match = true;
-		//						inputIt.remove();
-		//						break;
-		//					}
-		//
-		//				}
-		//			}
-		//			if(!match)
-		//			{
-		//				return false;
-		//			}
-		//		}
-		//		if(inputList.isEmpty())
-		//			return true;
 		return getMaxCrafted(query)>0;
 	}
 	public int getMaxCrafted(ItemStack[] query)
@@ -269,6 +233,10 @@ public class BlueprintCraftingRecipe
 	{
 		if(!blueprintCategories.contains(blueprintCategory))
 			blueprintCategories.add(blueprintCategory);
+	}
+	public static BlueprintCraftingRecipe findById(String id)
+	{
+		return MultiblockRecipe.findById(recipeList.values(), id);
 	}
 	public static BlueprintCraftingRecipe[] findRecipes(String blueprintCategory)
 	{

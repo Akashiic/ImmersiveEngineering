@@ -2,6 +2,8 @@ package blusunrize.immersiveengineering.client.gui;
 
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.InventoryPlayer;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityAlloySmelter;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnace;
@@ -22,6 +24,10 @@ public class MachineGuis
 			return new GuiBlastFurnace(player, (TileEntityBlastFurnace)machine);
 		if(machine instanceof TileEntityAlloySmelter)
 			return new GuiAlloySmelter(player, (TileEntityAlloySmelter)machine);
+		if(machine instanceof TileEntityAutoWorkbench)
+			return new GuiAutoWorkbench(player, (TileEntityAutoWorkbench)machine);
+		if(machine instanceof TileEntityAssembler)
+			return new GuiAssembler(player, (TileEntityAssembler)machine);
 		return null;
 	}
 }

@@ -1,9 +1,9 @@
 multiblock	AlloySmelter	PRESENT	stoneDevice2:0	S	Same structure, slots, times, fuel and GUI; no item ports, like canon. AlloySmelterLogic.java
 multiblock	ArcFurnace	PARTIAL	metalMultiblock:8	M	Iguais: 64000 RF, 26 slots, 12 processos, portas de energia/saida/escoria, eletrodo 96000. Estrutura difere (canon: 8 sheetmetal aco, 6 bloco aco, 5 heavy, 1 RS, 10 light, 5 scaffold, 14 slab sheetmetal aco; nosso: 4 bloco, 14 slab de storage, 14 light, 7 heavy, 10 scaffold, sem RS). Entrada: canon separa hatch (1,3,2)=insumo e (3,3,2)=aditivo, nosso aceita ambos nos dois. Saida canon 1x/8t com escoria ate 16, nosso 1 por vez. Falta comparador (inventario no RS, eletrodo em (2,4,2)), distribuir, som, fumaca, trovao 1/10; sem overclock (getMultipleProcessTicks) nem RSState inversivel. ArcFurnaceLogic.java
-multiblock	Assembler	PARTIAL	metalMultiblock:11	M	Iguais: 3 padroes, 3 tanques 8000, 80 RF, 16t, 18+3 slots, portas item/fluido/energia. Difere: estrutura (base 9 scaffold e topo 6 structural arm+3 light; canon base 6 scaffold+2 RS+1 light e topo 6 slab sheetmetal ferro+3 sheetmetal); sem redstone nas 2 portas (0,0,1)/(2,0,1), sem comparador, sem toggle recursiveIngredients, sem som. AssemblerLogic.java
-multiblock	AutoWorkbench	PARTIAL	metalMultiblock:14	S	Estrutura, 32000 RF, fila 3, espacamento .4375, 180t/23040 RF, transformacao .78, portas e RS inversivel iguais. Falta: energia so por UP (aceita qualquer lado), comparador dos insumos, 6 sons (ticks 39,40,78,136,144,163), computador, overclock; formacao nao confere direcao das esteiras. AutoWorkbenchLogic.java
+multiblock	Assembler	PRESENT	metalMultiblock:11	M	canonical logic, shapes, model, GUI
+multiblock	AutoWorkbench	PRESENT	metalMultiblock:14	S	canonical logic, shapes, model, GUI
 multiblock	BlastFurnace	PRESENT	stoneDevice:2	S	Same structure, slots, times and GUI; no item ports, like canon. BlastFurnaceLogic.java
-multiblock	BottlingMachine	PARTIAL	metalMultiblock:12	L	Canon 3x3x2 (2 sheet,1 RS,2 light,3 scaffold,3 esteiras,bomba de fluido); nosso 3x2x2 com esteira em U. Tanque 8000 igual; fila 5 (canon 2); ciclo 120t (canon 60t/480 RF, transformacao .45); 16000 RF igual. Falta: receita multi-item, saida multipla, allowPartialFill por martelo, porta redstone (1,0,1), overclock. IO: item (0,1,1), fluido (0,0,0), energia (2,1,0) UP. BottlingMachineLogic.java
+multiblock	BottlingMachine	PRESENT	metalMultiblock:12	L	canonical logic, shapes, model, GUI
 multiblock	BucketWheel	PARTIAL	metalMultiblock:6	S	Estrutura 7x7 (9 aco+20 scaffold), 8 digStacks, 1 grau/t iguais. Falta trocar OBJ (870 faces vs 694) e sync a cada 20t. BucketWheelLogic.java
 multiblock	ChunkLoader	MISSING	-	M	Resonanz Observer 3x5x3: 9 concreto,3 light,2 resonanz_engineering,1 RS,4 cerca aco,20 scaffold,5 janela aco,1 calibrated sculk (ADAPT: ingrediente 1.7.10). 32000 RF,128 RF/t,1 papel/60s, raio 32 blocos, energia (2,1,1), item (0,1,1), RS (0,1,2); usar ForgeChunkManager (repo nao usa hoje). ChunkLoaderLogic.java
 multiblock	CokeOven	PRESENT	stoneDevice:1	S	Same structure, tank, ports, batches and GUI. Canon counts the free item space wrong for part-filled outputs; ours uses the intended 64-current. CokeOvenLogic.java
@@ -14,7 +14,7 @@ multiblock	Feedthrough	MISSING	-	M	3x1x1 conector-bloco cheio-conector, clique m
 multiblock	Fermenter	PARTIAL	metalMultiblock:3	L	Estrutura totalmente outra: canon 2 light,1 RS,4 sheet,6 scaffold,4 caldeirao,2 cano; nosso 19 light+8 blocos fermenter craftaveis. 16000 RF e tanque 24000 iguais, 12 slots/9 entradas (11/8), lote de 9 a 10 RF/t (canon fila 8, 80t, 6400 RF por item). IO em todas as faces (canon portas unicas). Falta RS (2,1,2), comparador, expulsao de item 8t, som, espelho. FermenterLogic.java
 multiblock	ImprovedBlastfurnace	PRESENT	stoneDevice:5	S	Same structure, ports, output, smoke, GUI with the state of the heaters. AdvBlastFurnaceLogic.java
 multiblock	LightningRod	PARTIAL	metalMultiblock:0	M	16000000 RF, teste 128t, rede de cerca de aco e 4 saidas iguais. Estrutura outra: canon 3x3x3 (3 bobina HV,8 LV,4 light,4 scaffold,4 cerca tratada,4 capacitor HV); nosso 1x3x3 de 9 blocos lightningRod craftaveis. Saida canon em y=1. LightningRodLogic.java
-multiblock	MetalPress	PARTIAL	metalMultiblock:13	M	16000 RF, fila 3, 2400 RF, molde por clique e portas iguais. Estrutura difere em 1 bloco (RS no centro da base). Ciclo 120t (canon 60t, transporte 20, prensa 3.75). Falta redstone (1,0,0), espelho, overclock; TNT explode so no nosso. MetalPressLogic.java
+multiblock	MetalPress	PRESENT	metalMultiblock:13	M	canonical logic, shapes, model, GUI
 multiblock	Mixer	MISSING	-	L	So existe base: api/crafting/MixerRecipe, util/inventory/MultiFluidTank e fluido concreto. Falta tudo de maquina: 3x3x3 (4 light,4 sheet,1 RS,5 scaffold,1 cerca aco,3 cano), 16000 RF, tanque 8000, 8 slots, fila 8, outputAll, energia (0,1,2) UP, fluido entra (0,0,1) sai (1,0,2), item (1,1,0), RS (2,1,2), comparador, conversao progressiva, agitador, som, pocoes. MixerLogic.java
 multiblock	RadioTower	MISSING	-	L	5x19x6: 90 concreto,2 radiador,2 light,4 sheet aco,11 RS,76 sheet aluminio,16 slab aluminio,6 cerca aluminio. 64000 RF,128 RF/t, frequencia 128-384 (def.142), 16 memorias, alcance 16-1024 chunks. Bloqueada por fio de redstone/bundle, inexistente aqui. RadioTowerLogic.java
 multiblock	Refinery	PARTIAL	metalMultiblock:4	L	Estrutura: canon 2 light,2 heavy,16 sheet,1 RS,8 scaffold,5 cano; nosso sem cano/RS e contagem de sheet do manual inconsistente (24). 16000 RF e tanques 24000 iguais, 6 slots (canon 3: catalisador,vazio,cheio). Falta catalisador, tampa energia (2,1,0) UP (nosso traseira), itens so pelo jogador, espelho, som. RefineryLogic.java
@@ -27,10 +27,10 @@ multiblock	Union	PARTIAL	common/blocks/multiblocks/MultiblockExcavatorDemo.java	
 block	advanced_blast_furnace	PRESENT	stoneDevice:5	S	Block of its own (improved_blast_furnace) on the canonical machine base
 block	alloy_smelter	PRESENT	stoneDevice2:0	S	Block of its own (alloy_smelter) on the canonical machine base
 block	arc_furnace	PARTIAL	metalMultiblock:8	S	Bloco formado; diferencas na linha multiblock ArcFurnace.
-block	assembler	PARTIAL	metalMultiblock:11	S	Bloco formado; diferencas na linha multiblock Assembler.
-block	auto_workbench	PARTIAL	metalMultiblock:14	S	Bloco formado; diferencas na linha multiblock AutoWorkbench.
+block	assembler	PRESENT	metalMultiblock:11	S	
+block	auto_workbench	PRESENT	metalMultiblock:14	S	
 block	blast_furnace	PRESENT	stoneDevice:2	S	Block of its own (blast_furnace) on the canonical machine base
-block	bottling_machine	PARTIAL	metalMultiblock:12	S	Bloco formado; diferencas na linha multiblock BottlingMachine.
+block	bottling_machine	PRESENT	metalMultiblock:12	S	
 block	bucket_wheel	PARTIAL	metalMultiblock:6	S	Bloco formado; diferencas na linha multiblock BucketWheel.
 block	chunk_loader	MISSING	-	S	Bloco formado ausente; metalMultiblock so tem meta 15 livre, criar segundo bloco. Ver multiblock ChunkLoader.
 block	coke_oven	PRESENT	stoneDevice:1	S	Block of its own (coke_oven) on the canonical machine base
@@ -39,7 +39,7 @@ block	diesel_generator	PARTIAL	metalMultiblock:1	S	Bloco formado; diferencas na 
 block	excavator	PARTIAL	metalMultiblock:7	S	Bloco formado; diferencas na linha multiblock Excavator.
 block	fermenter	PARTIAL	metalMultiblock:3	S	Bloco formado; diferencas na linha multiblock Fermenter. Aqui o mesmo meta e tambem bloco craftavel: manter caminho legado.
 block	lightning_rod	PARTIAL	metalMultiblock:0	S	Bloco formado; diferencas na linha multiblock LightningRod. Aqui o mesmo meta e tambem bloco craftavel: manter caminho legado.
-block	metal_press	PARTIAL	metalMultiblock:13	S	Bloco formado; diferencas na linha multiblock MetalPress.
+block	metal_press	PRESENT	metalMultiblock:13	S	
 block	mixer	MISSING	-	S	Bloco formado ausente; metalMultiblock so tem meta 15 livre, criar segundo bloco. Ver multiblock Mixer.
 block	radio_tower	MISSING	-	S	Bloco formado ausente; metalMultiblock so tem meta 15 livre, criar segundo bloco. Ver multiblock RadioTower.
 block	refinery	PARTIAL	metalMultiblock:4	S	Bloco formado; diferencas na linha multiblock Refinery.
@@ -67,7 +67,7 @@ renderer	AutoWorkbenchRenderer	PRESENT	client/render/TileRenderAutoWorkbench.jav
 renderer	BERenderUtils	NA	-	S	Utilitario de PoseStack/espelho moderno.
 renderer	BlastFurnacePreheaterRenderer	PRESENT	client/render/TileRenderBlastFurnacePreheater.java	S	Ventoinha 20 graus/t no eixo Z igual; nosso ainda desenha preheater_active. client/render/tile/BlastFurnacePreheaterRenderer.java
 renderer	BlueprintRenderer	PARTIAL	client/render/AutoWorkbenchBlueprintRenderer.java	S	Linhas do projeto so na AutoWorkbench; canon tambem na ModWorkbench. client/render/tile/BlueprintRenderer.java
-renderer	BottlingMachineRenderer	PARTIAL	client/render/TileRenderBottlingMachine.java	M	Trocar OBJ (84 faces vs 251+16), fluido no tanque de vidro, elevador .125, enchimento vertical por stencil; nosso tem torneira lateral. client/render/tile/BottlingMachineRenderer.java
+renderer	BottlingMachineRenderer	PRESENT	client/render/TileRenderBottlingMachine.java	M	canonical model, lift, tank and filling with a clip plane
 renderer	BucketWheelRenderer	PARTIAL	client/render/TileRenderBucketWheel.java	S	Rotacao e 8 texturas dig iguais; OBJ antigo (870 faces vs 694). client/render/tile/BucketWheelRenderer.java
 renderer	ChargingStationRenderer	PARTIAL	client/render/TileRenderChargingStation.java	S	Posicao (.5,.3125,.5), escala .75 e giro iguais; item canon ainda tem escala .625. client/render/tile/ChargingStationRenderer.java
 renderer	ClocheRenderer	PARTIAL	client/render/TileRenderGardenCloche.java	S	Planta com escala/crescimento existe; canon usa cor de bioma e luz do bloco, nosso renderBlockAsItem. client/render/tile/ClocheRenderer.java
@@ -77,7 +77,7 @@ renderer	DieselGeneratorRenderer	PRESENT	client/render/TileRenderDieselGenerator
 renderer	DynamicModel	NA	-	S	Registro de BakedModel; equivalente ModelIEObj.
 renderer	IEBlockEntityRenderer	NA	-	S	Classe base; equivalente TileRenderIE.
 renderer	IEMultiblockRenderer	NA	-	S	Classe base; equivalente TileRenderIE.
-renderer	MetalPressRenderer	PARTIAL	client/render/TileRenderMetalPress.java	S	Curso .6875 igual; molde .625 (canon .75); ciclo por fracao .4375/.5625 (canon 20/60t e 3.75); item nao abaixa com o pistao; OBJ antigo. client/render/tile/MetalPressRenderer.java
+renderer	MetalPressRenderer	PRESENT	client/render/TileRenderMetalPress.java	S	canonical model and timing
 renderer	MixerRenderer	MISSING	-	S	Agitador 9 graus/t e camadas de fluido. client/render/tile/MixerRenderer.java
 renderer	ModWorkbenchRenderer	PARTIAL	client/render/TileRenderWorkbench.java	S	So desenha o item central; faltam linhas do projeto e ingredientes nos slots 1+. client/render/tile/ModWorkbenchRenderer.java
 renderer	SampleDrillRenderer	PARTIAL	client/render/TileRenderSampleDrill.java	S	22.5 graus/t, descida 2.8 e geometria iguais; canon so interpola se isRunning. client/render/tile/SampleDrillRenderer.java

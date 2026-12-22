@@ -12,8 +12,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBucketWheel;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorSorter;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
@@ -24,8 +22,6 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEnt
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
 import blusunrize.immersiveengineering.common.gui.ContainerArcFurnace;
-import blusunrize.immersiveengineering.common.gui.ContainerAssembler;
-import blusunrize.immersiveengineering.common.gui.ContainerAutoWorkbench;
 import blusunrize.immersiveengineering.common.gui.ContainerCrate;
 import blusunrize.immersiveengineering.common.gui.ContainerFermenter;
 import blusunrize.immersiveengineering.common.gui.ContainerGardenCloche;
@@ -71,14 +67,10 @@ public class CommonProxy implements IGuiHandler
 			return new ContainerModWorkbench(player.inventory, (TileEntityModWorkbench) te);
 		if(ID==Lib.GUIID_ArcFurnace && te instanceof TileEntityArcFurnace)
 			return new ContainerArcFurnace(player.inventory, (TileEntityArcFurnace) te);
-		if(ID==Lib.GUIID_Assembler && te instanceof TileEntityAssembler)
-			return new ContainerAssembler(player.inventory, (TileEntityAssembler) te);
 		if(ID==Lib.GUIID_Toolbox && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemToolbox)
 			return new ContainerToolbox(player.inventory, world);
 		if(ID==Lib.GUIID_GardenCloche && te instanceof TileEntityGardenCloche)
 			return new ContainerGardenCloche(player.inventory, (TileEntityGardenCloche)te);
-		if(ID==Lib.GUIID_AutoWorkbench && te instanceof TileEntityAutoWorkbench)
-			return new ContainerAutoWorkbench(player.inventory, (TileEntityAutoWorkbench)te);
 		return null;
 	}
 
@@ -125,12 +117,6 @@ public class CommonProxy implements IGuiHandler
 	{
 	}
 	public void draw3DBlockCauldron()
-	{
-	}
-	public void transformAutoWorkbenchManualComponent(int iterator)
-	{
-	}
-	public void renderAutoWorkbenchManual()
 	{
 	}
 	public String[] splitStringOnWidth(String s, int w)

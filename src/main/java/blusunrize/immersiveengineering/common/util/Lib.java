@@ -14,6 +14,7 @@ public class Lib
 	
 	public static final String DESC = "desc.ImmersiveEngineering.";
 	public static final String DESC_INFO = DESC+"info.";
+	public static final String GUI_CONFIG = "gui.immersiveengineering.config.";
 	public static final String DESC_FLAVOUR = DESC+"flavour.";
 	
 	public static final String GUI = "gui.ImmersiveEngineering.";

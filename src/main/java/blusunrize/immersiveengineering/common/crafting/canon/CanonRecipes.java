@@ -12,14 +12,23 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import org.apache.logging.log4j.Level;
-
 import com.google.common.base.Charsets;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.registry.GameRegistry;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.crafting.FurnaceRecipes;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.RecipeSorter;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
+import org.apache.logging.log4j.Level;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.crafting.AlloyRecipe;
 import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
@@ -36,17 +45,6 @@ import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.IERecipes;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.Utils;
-import cpw.mods.fml.common.FMLCommonHandler;
-import cpw.mods.fml.common.registry.GameRegistry;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.CraftingManager;
-import net.minecraft.item.crafting.FurnaceRecipes;
-import net.minecraft.item.crafting.IRecipe;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.oredict.OreDictionary;
-import net.minecraftforge.oredict.RecipeSorter;
-import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 /**
  * Registers the recipes of modern Immersive Engineering from its own recipe files, which are bundled by tools/parity/import_recipes.py.
@@ -378,14 +376,21 @@ public class CanonRecipes
 
 	private Outcome addBottling(JsonObject json)
 	{
-		if(json.has("inputs")||json.getAsJsonArray("results").size()!=1)
-			return Outcome.NOT_HANDLED;
-		Object input = ingredient(json.get("input"));
 		FluidStack fluid = fluid(json.get("fluid"));
-		ItemStack result = result(json.getAsJsonArray("results").get(0));
-		if(input==null||fluid==null||result==null)
+		if(fluid==null)
 			return Outcome.UNAVAILABLE;
-		BottlingMachineRecipe.addRecipe(result, input, fluid);
+		List<Object> inputs = new ArrayList<Object>();
+		if(json.has("inputs"))
+			for(JsonElement input : json.getAsJsonArray("inputs"))
+				inputs.add(ingredient(input));
+		else
+			inputs.add(ingredient(json.get("input")));
+		List<ItemStack> results = new ArrayList<ItemStack>();
+		for(JsonElement result : json.getAsJsonArray("results"))
+			results.add(result(result));
+		if(inputs.contains(null)||results.contains(null))
+			return Outcome.UNAVAILABLE;
+		BottlingMachineRecipe.addRecipe(results, inputs, fluid);
 		return Outcome.LOADED;
 	}
 

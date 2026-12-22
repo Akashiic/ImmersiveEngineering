@@ -41,7 +41,6 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.oredict.OreDictionary;
-import org.lwjgl.opengl.GL11;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEApi;
@@ -57,8 +56,6 @@ import blusunrize.immersiveengineering.client.fx.EntityFXChimneySmoke;
 import blusunrize.immersiveengineering.client.fx.EntityFXItemParts;
 import blusunrize.immersiveengineering.client.fx.EntityFXSparks;
 import blusunrize.immersiveengineering.client.gui.GuiArcFurnace;
-import blusunrize.immersiveengineering.client.gui.GuiAssembler;
-import blusunrize.immersiveengineering.client.gui.GuiAutoWorkbench;
 import blusunrize.immersiveengineering.client.gui.GuiCrate;
 import blusunrize.immersiveengineering.client.gui.GuiFermenter;
 import blusunrize.immersiveengineering.client.gui.GuiGardenCloche;
@@ -91,7 +88,6 @@ import blusunrize.immersiveengineering.client.render.ItemRenderRevolver;
 import blusunrize.immersiveengineering.client.render.ItemRenderToolbox;
 import blusunrize.immersiveengineering.client.render.ItemRenderVoltmeter;
 import blusunrize.immersiveengineering.client.render.TileRenderArcFurnace;
-import blusunrize.immersiveengineering.client.render.TileRenderAssembler;
 import blusunrize.immersiveengineering.client.render.TileRenderAutoWorkbench;
 import blusunrize.immersiveengineering.client.render.TileRenderBalloon;
 import blusunrize.immersiveengineering.client.render.TileRenderBlastFurnacePreheater;
@@ -135,7 +131,6 @@ import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices2;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBlastFurnacePreheater;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBottlingMachine;
@@ -169,16 +164,12 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTransformer
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTransformerHV;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockArcFurnace;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockAssembler;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockAutoWorkbench;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBottlingMachine;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBucketWheel;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockDieselGenerator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockExcavator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockExcavatorDemo;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockFermenter;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockLightningRod;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockMetalPress;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockRefinery;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSheetmetalTank;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSilo;
@@ -213,7 +204,6 @@ public class ClientProxy extends CommonProxy
 	public static FontRenderer nixieFontOptional;
 	public static IENixieFontRender nixieFont;
 	public static boolean isThorfusionLoaded;
-	private static final TileEntityAutoWorkbench AUTO_WORKBENCH_MANUAL_RENDER = new TileEntityAutoWorkbench();
 
 	public void preInit()
 	{
@@ -258,7 +248,6 @@ public class ClientProxy extends CommonProxy
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityArcFurnace.class, new TileRenderArcFurnace());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntitySheetmetalTank.class, new TileRenderSheetmetalTank());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntitySilo.class, new TileRenderSilo());
-		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityAssembler.class, new TileRenderAssembler());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBottlingMachine.class, new TileRenderBottlingMachine());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMetalPress.class, new TileRenderMetalPress());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityAutoWorkbench.class, new TileRenderAutoWorkbench());
@@ -569,18 +558,18 @@ public class ClientProxy extends CommonProxy
 		ArrayList<ItemStack> stacks = new ArrayList<ItemStack>();
 		IEContent.itemMold.getSubItems(IEContent.itemMold,ImmersiveEngineering.creativeTab, stacks);
 		ManualHelper.addEntry("metalPress", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "metalPress0", MultiblockMetalPress.instance),
+				new ManualPageMultiblock(ManualHelper.getManual(), "metalPress0", IEMultiblocks.METAL_PRESS),
 				new ManualPages.Text(ManualHelper.getManual(), "metalPress1"),
 				new ManualPages.CraftingMulti(ManualHelper.getManual(), "metalPress2", (Object[])stacks.toArray(new ItemStack[stacks.size()])));
 		ManualHelper.addEntry("assembler", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "assembler0", MultiblockAssembler.instance),
+				new ManualPageMultiblock(ManualHelper.getManual(), "assembler0", IEMultiblocks.ASSEMBLER),
 				new ManualPages.Text(ManualHelper.getManual(), "assembler1"),
 				new ManualPages.Text(ManualHelper.getManual(), "assembler2"));
 		ManualHelper.addEntry("bottlingMachine", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "bottlingMachine0", MultiblockBottlingMachine.instance),
+				new ManualPageMultiblock(ManualHelper.getManual(), "bottlingMachine0", IEMultiblocks.BOTTLING_MACHINE),
 				new ManualPages.Text(ManualHelper.getManual(), "bottlingMachine1"));
 		ManualHelper.addEntry("autoworkbench", ManualHelper.CAT_MACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "autoworkbench0", MultiblockAutoWorkbench.instance),
+				new ManualPageMultiblock(ManualHelper.getManual(), "autoworkbench0", IEMultiblocks.AUTO_WORKBENCH),
 				new ManualPages.Text(ManualHelper.getManual(), "autoworkbench1"));
 		sortedMap = DieselHandler.getPlantoilValuesSorted(true);
 		table = formatToTable_ItemIntHashmap(sortedMap,"mB");	
@@ -643,14 +632,10 @@ public class ClientProxy extends CommonProxy
 			return new GuiModWorkbench(player.inventory, (TileEntityModWorkbench) te);
 		if(ID==Lib.GUIID_ArcFurnace && te instanceof TileEntityArcFurnace)
 			return new GuiArcFurnace(player.inventory, (TileEntityArcFurnace) te);
-		if(ID==Lib.GUIID_Assembler && te instanceof TileEntityAssembler)
-			return new GuiAssembler(player.inventory, (TileEntityAssembler) te);
 		if(ID==Lib.GUIID_Toolbox && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemToolbox)
 			return new GuiToolbox(player.inventory, world);
 		if(ID==Lib.GUIID_GardenCloche && te instanceof TileEntityGardenCloche)
 			return new GuiGardenCloche(player.inventory, (TileEntityGardenCloche)te);
-		if(ID==Lib.GUIID_AutoWorkbench && te instanceof TileEntityAutoWorkbench)
-			return new GuiAutoWorkbench(player.inventory, (TileEntityAutoWorkbench)te);
 		return null;
 	}
 
@@ -776,30 +761,6 @@ public class ClientProxy extends CommonProxy
 		particle.setRBGColorF(r,g,b);
 		ClientUtils.mc().effectRenderer.addEffect(particle);
 		Minecraft.getMinecraft().effectRenderer.addEffect(particle);
-	}
-
-	@Override
-	public void transformAutoWorkbenchManualComponent(int iterator)
-	{
-		if(iterator==13 || iterator==14 || iterator==15)
-			GL11.glRotatef(180, 0, 1, 0);
-		else if(iterator==16)
-			GL11.glRotatef(90, 0, 1, 0);
-	}
-
-	@Override
-	public void renderAutoWorkbenchManual()
-	{
-		AUTO_WORKBENCH_MANUAL_RENDER.formed = true;
-		AUTO_WORKBENCH_MANUAL_RENDER.pos = TileEntityAutoWorkbench.MASTER_POS;
-		AUTO_WORKBENCH_MANUAL_RENDER.facing = 2;
-		AUTO_WORKBENCH_MANUAL_RENDER.mirrored = false;
-		ClientUtils.bindAtlas(0);
-		Tessellator.instance.startDrawingQuads();
-		Tessellator.instance.setTranslation(-.5, -.5, -.5);
-		ClientUtils.handleStaticTileRenderer(AUTO_WORKBENCH_MANUAL_RENDER, false);
-		Tessellator.instance.draw();
-		Tessellator.instance.setTranslation(0, 0, 0);
 	}
 
 	@Override

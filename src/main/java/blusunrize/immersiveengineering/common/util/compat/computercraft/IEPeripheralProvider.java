@@ -1,9 +1,11 @@
 package blusunrize.immersiveengineering.common.util.compat.computercraft;
 
+import dan200.computercraft.api.peripheral.IPeripheral;
+import dan200.computercraft.api.peripheral.IPeripheralProvider;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.World;
 import blusunrize.immersiveengineering.common.blocks.TileEntityIEBase;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBottlingMachine;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitorCreative;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitorHV;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitorLV;
@@ -17,10 +19,6 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFloodlight;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySampleDrill;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.api.peripheral.IPeripheralProvider;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.World;
 
 public class IEPeripheralProvider implements IPeripheralProvider
 {
@@ -96,22 +94,6 @@ public class IEPeripheralProvider implements IPeripheralProvider
 			{
 				TileEntitySqueezer sq = (TileEntitySqueezer) te;
 				return new PeripheralSqueezer(world, x-sq.offset[0], y-sq.offset[1], z-sq.offset[2]);
-			}
-			if (te instanceof TileEntityAssembler)
-			{
-				TileEntityAssembler assembler = (TileEntityAssembler) te;
-				if (assembler.offset[1]==-1)
-					return new PeripheralAssembler(world, x-assembler.offset[0], y-assembler.offset[1], z-assembler.offset[2]);
-				else
-					return null;
-			}
-			if (te instanceof TileEntityBottlingMachine)
-			{
-				TileEntityBottlingMachine bott = (TileEntityBottlingMachine) te;
-				if (bott.offset[1]==0&&bott.pos!=0&&bott.pos!=2)
-					return new PeripheralBottlingMachine(world, x-bott.offset[0], y, z-bott.offset[2]);
-				else
-					return null;
 			}
 			if (te instanceof TileEntityCapacitorLV)
 			{

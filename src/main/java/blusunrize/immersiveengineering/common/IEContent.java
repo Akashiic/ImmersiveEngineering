@@ -67,10 +67,7 @@ import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices2;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBlastFurnacePreheater;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBottlingMachine;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBreakerSwitch;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBucketWheel;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitorCreative;
@@ -97,7 +94,6 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFurnaceHeat
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityLightningRod;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalBarrel;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalPress;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRedstoneBreaker;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRelayHV;
@@ -112,15 +108,11 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTransformer
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTransformerHV;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockArcFurnace;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockAssembler;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockAutoWorkbench;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBottlingMachine;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockBucketWheel;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockDieselGenerator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockExcavator;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockFermenter;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockLightningRod;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockMetalPress;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockRefinery;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSheetmetalTank;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockSilo;
@@ -164,6 +156,7 @@ import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWindmillAd
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenBarrel;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
 import blusunrize.immersiveengineering.common.crafting.IEFuelHandler;
+import blusunrize.immersiveengineering.common.crafting.MetalPressPackingRecipes;
 import blusunrize.immersiveengineering.common.crafting.canon.CanonRecipes;
 import blusunrize.immersiveengineering.common.entities.EntityChemthrowerShot;
 import blusunrize.immersiveengineering.common.entities.EntityGunpowderBarrel;
@@ -706,10 +699,6 @@ public class IEContent
 		registerTile(TileEntityArcFurnace.class);
 		registerTile(TileEntitySheetmetalTank.class);
 		registerTile(TileEntitySilo.class);
-		registerTile(TileEntityAssembler.class);
-		registerTile(TileEntityBottlingMachine.class);
-		registerTile(TileEntityMetalPress.class);
-		registerTile(TileEntityAutoWorkbench.class);
 
 		registerTile(TileEntityStructuralArm.class);
 		registerTile(TileEntityShaped.class);
@@ -858,10 +847,6 @@ public class IEContent
 		MultiblockHandler.registerMultiblock(MultiblockArcFurnace.instance);
 		MultiblockHandler.registerMultiblock(MultiblockSheetmetalTank.instance);
 		MultiblockHandler.registerMultiblock(MultiblockSilo.instance);
-		MultiblockHandler.registerMultiblock(MultiblockAssembler.instance);
-		MultiblockHandler.registerMultiblock(MultiblockBottlingMachine.instance);
-		MultiblockHandler.registerMultiblock(MultiblockMetalPress.instance);
-		MultiblockHandler.registerMultiblock(MultiblockAutoWorkbench.instance);
 
 		IEMultiblocks.register();
 
@@ -897,6 +882,7 @@ public class IEContent
 		BelljarHandler.init();
 		registerGardenClocheHemp();
 		CanonRecipes.load(IERecipes.ownCrafting);
+		MetalPressPackingRecipes.init();
 		IERecipes.postInitCrusherAndArcRecipes();
 		//Villager Trades
 		//These are done so late to account for Blueprints added by addons

@@ -4,6 +4,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Random;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
@@ -14,17 +16,13 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraftforge.common.ChestGenHooks;
-
 import org.lwjgl.input.Keyboard;
-
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.common.gui.ContainerModWorkbench;
 import blusunrize.immersiveengineering.common.gui.IESlot;
 import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.Utils;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 
 public class ItemEngineersBlueprint extends ItemUpgradeableTool
 {
@@ -47,6 +45,13 @@ public class ItemEngineersBlueprint extends ItemUpgradeableTool
 	public IIcon getIconFromDamage(int meta)
 	{
 		return icons[0];
+	}
+
+	public static BlueprintCraftingRecipe[] getRecipes(ItemStack blueprint)
+	{
+		List<String> categories = BlueprintCraftingRecipe.blueprintCategories;
+		int category = blueprint.getItemDamage();
+		return BlueprintCraftingRecipe.findRecipes(category<categories.size()?categories.get(category): "");
 	}
 
 	@Override

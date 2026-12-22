@@ -1,8 +1,8 @@
 package blusunrize.immersiveengineering.common.util.compat.opencomputers;
 
+import li.cil.oc.api.API;
 import blusunrize.immersiveengineering.common.util.compat.GeneralComputerHelper;
 import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
-import li.cil.oc.api.API;
 
 public class OCHelper extends IECompatModule
 {
@@ -18,8 +18,6 @@ public class OCHelper extends IECompatModule
 		API.driver.add(new DieselGenDriver());
 		API.driver.add(new CrusherDriver());
 		API.driver.add(new ArcFurnaceDriver());
-		API.driver.add(new AssemblerDriver());
-		API.driver.add(new BottlingMachineDriver());
 		API.driver.add(new RefineryDriver());
 		API.driver.add(new SqueezerDriver());
 		API.driver.add(new SampleDrillDriver());

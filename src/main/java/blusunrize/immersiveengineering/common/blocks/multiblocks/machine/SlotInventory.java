@@ -128,4 +128,18 @@ public class SlotInventory implements IInventory
 	{
 		return filters[slot]==null||stack!=null&&filters[slot].test(stack);
 	}
+
+	/** @return how full some slots are, from 0 to 15 */
+	public int getComparatorValue(int first, int amount)
+	{
+		float fill = 0;
+		boolean any = false;
+		for(int i=first; i<first+amount; i++)
+			if(stacks[i]!=null)
+			{
+				fill += stacks[i].stackSize/(float)Math.min(getInventoryStackLimit(), stacks[i].getMaxStackSize());
+				any = true;
+			}
+		return (int)(fill/amount*14)+(any?1: 0);
+	}
 }

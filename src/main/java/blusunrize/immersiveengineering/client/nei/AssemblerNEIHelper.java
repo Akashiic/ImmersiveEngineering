@@ -3,9 +3,6 @@ package blusunrize.immersiveengineering.client.nei;
 import java.util.ArrayList;
 import java.util.List;
 
-import blusunrize.immersiveengineering.ImmersiveEngineering;
-import blusunrize.immersiveengineering.client.gui.GuiAssembler;
-import blusunrize.immersiveengineering.common.util.network.MessageTileSync;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.api.IStackPositioner;
 import codechicken.nei.recipe.DefaultOverlayHandler;
@@ -16,6 +13,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.oredict.OreDictionary;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.client.gui.GuiAssembler;
+import blusunrize.immersiveengineering.common.util.network.MessageTileSync;
 
 public class AssemblerNEIHelper
 {
@@ -35,8 +35,8 @@ public class AssemblerNEIHelper
 		{
 			if(gui instanceof GuiAssembler)
 			{
-				for(int i=0; i<((GuiAssembler)gui).tile.patterns.length; i++)
-					if(((GuiAssembler)gui).tile.patterns[i].recipe==null)
+				for(int i=0; i<((GuiAssembler)gui).getMachine().patterns.length; i++)
+					if(((GuiAssembler)gui).getMachine().patterns[i].recipe==null)
 					{
 						NBTTagList tagList = new NBTTagList();
 						int offX = -16 + 58*i;
@@ -79,31 +79,10 @@ public class AssemblerNEIHelper
 						NBTTagCompound tag = new NBTTagCompound();
 						tag.setTag("patternSync", tagList);
 						tag.setInteger("recipe", i);
-						ImmersiveEngineering.packetHandler.sendToServer(new MessageTileSync(((GuiAssembler) gui).tile, tag));
+						ImmersiveEngineering.packetHandler.sendToServer(new MessageTileSync(((GuiAssembler)gui).getMachine(), tag));
 						break;
 					}
 			}
 		}
-		@Override
-		public boolean canMoveFrom(Slot slot, GuiContainer gui)
-		{
-			return super.canMoveFrom(slot, gui);
-		}
-		//		@Override
-		//		public void overlayRecipe(GuiContainer gui, IRecipeHandler recipe, int recipeIndex, boolean shift)
-		//		{
-		//			List<PositionedStack> ingredients = recipe.getIngredientStacks(recipeIndex);
-		//			List<DistributedIngred> ingredStacks = getPermutationIngredients(ingredients);
-		//			if(!clearIngredients(gui, ingredients))
-		//				return;
-		//			findInventoryQuantities(gui, ingredStacks);
-		//			List<IngredientDistribution> assignedIngredients = assignIngredients(ingredients, ingredStacks);
-		//			if(assignedIngredients == null)
-		//				return;
-		//			assignIngredSlots(gui, ingredients, assignedIngredients);
-		//			int quantity = calculateRecipeQuantity(assignedIngredients);
-		//			if(quantity != 0)
-		//				moveIngredients(gui, assignedIngredients, quantity);
-		//		}
 	}
 }

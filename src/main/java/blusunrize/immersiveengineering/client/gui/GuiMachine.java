@@ -2,10 +2,15 @@ package blusunrize.immersiveengineering.client.gui;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 import cofh.api.energy.IEnergyStorage;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.ResourceLocation;
@@ -13,6 +18,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.FurnaceHandler;
@@ -142,6 +148,46 @@ public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContain
 		func_146110_a(x, y, u, v, width, height, fullWidth, fullHeight);
 		bindTexture();
 	}
+	protected void drawStack(ItemStack stack, int x, int y, String amount)
+	{
+		RenderHelper.enableGUIStandardItemLighting();
+		GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+		FontRenderer font = stack.getItem().getFontRenderer(stack);
+		if(font==null)
+			font = fontRendererObj;
+		itemRender.renderItemAndEffectIntoGUI(font, mc.getTextureManager(), stack, x, y);
+		itemRender.renderItemOverlayIntoGUI(font, mc.getTextureManager(), stack, x, y, amount);
+		RenderHelper.disableStandardItemLighting();
+		GL11.glColor4f(1, 1, 1, 1);
+	}
+	/** Makes a slot look like it could not be used */
+	protected static void shade(int x, int y)
+	{
+		GL11.glDisable(GL11.GL_LIGHTING);
+		GL11.glDisable(GL11.GL_DEPTH_TEST);
+		drawRect(x, y, x+16, y+16, 0x77444444);
+		GL11.glEnable(GL11.GL_DEPTH_TEST);
+		GL11.glColor4f(1, 1, 1, 1);
+	}
+	protected class SpriteButton extends GuiButton
+	{
+		private final Supplier<String> sprite;
+		private final Supplier<String> hovered;
+
+		protected SpriteButton(int id, int x, int y, int width, int height, Supplier<String> sprite, Supplier<String> hovered)
+		{
+			super(id, guiLeft+x, guiTop+y, width, height, "");
+			this.sprite = sprite;
+			this.hovered = hovered;
+		}
+		@Override
+		public void drawButton(Minecraft mc, int mouseX, int mouseY)
+		{
+			boolean isHovered = mouseX>=xPosition&&mouseY>=yPosition&&mouseX<xPosition+width&&mouseY<yPosition+height;
+			GL11.glColor4f(1, 1, 1, 1);
+			drawSprite((isHovered?hovered: sprite).get(), xPosition, yPosition, width, height);
+		}
+	}
 	protected boolean isMouseIn(int mouseX, int mouseY, int x, int y, int width, int height)
 	{
 		return mouseX>=guiLeft+x&&mouseX<guiLeft+x+width&&mouseY>=guiTop+y&&mouseY<guiTop+y+height;
@@ -183,6 +229,10 @@ public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContain
 		for(Area area : areas)
 			area.draw(guiLeft+area.x, guiTop+area.y);
 	}
+	protected int getInventoryLabelY()
+	{
+		return ySize-91;
+	}
 	/** Some GUIs are wider than the main part of their texture */
 	protected int getTextureWidth()
 	{
@@ -191,7 +241,7 @@ public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContain
 	@Override
 	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY)
 	{
-		fontRendererObj.drawStringWithShadow(StatCollector.translateToLocal("container.inventory"), 8, ySize-91, ORANGE);
+		fontRendererObj.drawStringWithShadow(StatCollector.translateToLocal("container.inventory"), 8, getInventoryLabelY(), ORANGE);
 	}
 	@Override
 	public void drawScreen(int mouseX, int mouseY, float partial)

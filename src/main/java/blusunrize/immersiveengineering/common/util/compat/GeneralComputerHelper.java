@@ -1,9 +1,9 @@
 package blusunrize.immersiveengineering.common.util.compat;
 
-import blusunrize.immersiveengineering.api.ManualHelper;
-import blusunrize.lib.manual.ManualPages;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
+import blusunrize.immersiveengineering.api.ManualHelper;
+import blusunrize.lib.manual.ManualPages;
 
 public class GeneralComputerHelper {
 	private static boolean added = false;
@@ -36,11 +36,6 @@ public class GeneralComputerHelper {
 					new ManualPages.Text(ManualHelper.getManual(), "computer.floodlight1"));
 			ManualHelper.getManual().addEntry("computer.refinery", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.refinery0"),
 					new ManualPages.Text(ManualHelper.getManual(), "computer.refinery1"));
-			ManualHelper.getManual().addEntry("computer.assembler", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.assembler0"),
-					new ManualPages.Text(ManualHelper.getManual(), "computer.assembler1"));
-			ManualHelper.getManual().addEntry("computer.bottlingMachine", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.bottlingMachine0"),
-					new ManualPages.Text(ManualHelper.getManual(), "computer.bottlingMachine1"),
-					new ManualPages.Text(ManualHelper.getManual(), "computer.bottlingMachine2"));
 			ManualHelper.getManual().addEntry("computer.capacitor", "computers", new ManualPages.Text(ManualHelper.getManual(), "computer.capacitor0"));
 		}
 	}

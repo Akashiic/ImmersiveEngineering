@@ -3,6 +3,7 @@ package blusunrize.immersiveengineering.common.blocks.multiblocks.machine;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 import cofh.api.energy.IEnergyReceiver;
 import cofh.api.energy.IEnergyStorage;
@@ -258,10 +259,21 @@ public abstract class TileEntityMachine extends TileEntityMultiblockPart impleme
 	}
 
 	/** Tells the clients nearby about the state of the machine */
+	/** Is true once in the given time, but not for all machines at once */
+	protected boolean isTurn(int interval)
+	{
+		return (worldObj.getTotalWorldTime()+((xCoord*31+yCoord)*31+zCoord&0xffff))%interval==0;
+	}
 	protected void sync()
 	{
 		if(worldObj!=null&&!worldObj.isRemote)
 			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+	}
+	/** Only for one that does not repeat; to be called on the client */
+	protected void playSound(String sound, Cell cell, float volume, float pitch)
+	{
+		Cell place = toWorld(cell);
+		worldObj.playSound(place.x+.5, place.y+.5, place.z+.5, ImmersiveEngineering.MODID.toLowerCase(Locale.ENGLISH)+":"+sound, volume, pitch, false);
 	}
 	/** Whether the blocks look active */
 	public boolean looksActive()

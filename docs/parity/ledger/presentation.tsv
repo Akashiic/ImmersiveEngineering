@@ -186,9 +186,9 @@ manual	warning_signs	MISSING	-	S	sem entrada nossa; texto e layout geráveis do 
 manual	windows	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
 sound	alert	MISSING	-	S	one-shot vol 1 (EventHandler:144); exige caixa vestível (easter egg Snake)
 sound	arc_furnace	MISSING	-	S	loop vol 0.375 (ArcFurnaceLogic:171); host existe
-sound	assembler	MISSING	-	S	loop vol 0.625 (AssemblerLogic:109); host existe
+sound	assembler	PRESENT	-	S	
 sound	birthday_party	PARTIAL	birthdayParty	S	one-shot; canônico vol 1, pitch 1.2/(rand*0.2+0.9), do servidor (RevolvershotEntity:152); nosso vol 1.5 pitch 1. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
-sound	bottling	MISSING	-	S	one-shot vol .125 pitch .8 (BottlingMachineLogic:114); host existe
+sound	bottling	PRESENT	-	S	
 sound	buzzer	MISSING	-	S	SirenSound.BUZZER (SirenBlockEntity:226); exige bloco sirene
 sound	buzzsaw_attack	MISSING	-	S	one-shot ao atacar (MessageNoisyToolAttack), attenuation 24; mesmo runtime de buzzsaw_idle
 sound	buzzsaw_busy	MISSING	-	S	loop enquanto minera, attenuation 24; mesmo runtime de buzzsaw_idle
@@ -211,18 +211,18 @@ sound	electromagnet	MISSING	-	S	one-shot vol .125+.25r no item puxado (Electroma
 sound	fermenter	MISSING	-	S	loop vol 0.25 (FermenterLogic:117), ogg de 205 s: usar stream; host existe
 sound	glider	MISSING	-	S	3 variantes, vol 1 (GliderItem:85); exige planador
 sound	klaxon	MISSING	-	S	SirenSound.KLAXON (SirenBlockEntity:225); exige bloco sirene
-sound	metal_press_piston	MISSING	-	S	one-shot vol .3 em transportTime e maxTicks-transportTime (MetalPressLogic:96,100); host TileEntityMetalPress existe
-sound	metal_press_smash	MISSING	-	S	one-shot vol .3 em transportTime+pressTime (MetalPressLogic:98); host existe
+sound	metal_press_piston	PRESENT	-	S	
+sound	metal_press_smash	PRESENT	-	S	
 sound	mill_creaking	MISSING	-	S	loop vol 0.5 (WindmillBlockEntity:86, WatermillBlockEntity:104), ogg de 75 s: usar stream; hosts existem
 sound	mixer	MISSING	-	S	loop vol 0.075 (MixerLogic:199); exige misturador (só MixerRecipe existe)
 sound	note_block_resonanz	MISSING	-	S	one-shot vol 3, pitch da nota (EventHandler:411), via NoteBlockEvent.Play; exige bloco de engenharia ressonante
 sound	ore_conveyor	MISSING	-	S	loop vol 0.125 (ExcavatorLogic:122); host existe
 sound	ore_dump	MISSING	-	S	one-shot ao despejar minério (ExcavatorLogic:200); host existe
 sound	preheater	MISSING	-	S	loop vol 0.5 por bloco (BlastFurnacePreheaterBlockEntity:83); host existe
-sound	process_1	MISSING	-	S	one-shot vol .25 no tick 39 (AutoWorkbenchLogic:137); host existe
-sound	process_1_lift	MISSING	-	S	one-shot vol .64 nos ticks 40 e 78 (AutoWorkbenchLogic:141); host existe
-sound	process_2	MISSING	-	S	one-shot vol 1 no tick 144 (AutoWorkbenchLogic:148); host existe
-sound	process_2_lift	MISSING	-	S	one-shot vol 1 nos ticks 136 e 163 (AutoWorkbenchLogic:145); host existe
+sound	process_1	PRESENT	-	S	
+sound	process_1_lift	PRESENT	-	S	
+sound	process_2	PRESENT	-	S	
+sound	process_2_lift	PRESENT	-	S	
 sound	railgun_fire	PARTIAL	railgunFire	S	one-shot vol 1 pitch .5+.5r igual (RailgunItem:211). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
 sound	refinery	MISSING	-	S	loop vol 0.25 (RefineryLogic:122); host existe
 sound	revolver_fire	MISSING	-	S	RevolverItem:351 vol noise/2 pitch 1; nosso usa fireworks.blast .6 + mob.wither.shoot .3; também torreta

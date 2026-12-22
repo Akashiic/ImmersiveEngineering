@@ -23,6 +23,35 @@ public class MachineFluids
 		tank.setFluid(FluidStack.loadFluidStackFromNBT(nbt));
 	}
 
+	public static boolean isFull(ItemStack stack)
+	{
+		if(stack.getItem() instanceof IFluidContainerItem)
+		{
+			IFluidContainerItem container = (IFluidContainerItem)stack.getItem();
+			FluidStack content = container.getFluid(stack);
+			return content!=null&&content.amount>=container.getCapacity(stack);
+		}
+		return FluidContainerRegistry.isFilledContainer(stack);
+	}
+	/** @return the single container with as much of the fluid as goes in */
+	public static ItemStack fill(FluidTank tank, ItemStack single)
+	{
+		if(tank.getFluidAmount()<=0)
+			return single;
+		if(single.getItem() instanceof IFluidContainerItem)
+		{
+			ItemStack filled = single.copy();
+			tank.drain(((IFluidContainerItem)filled.getItem()).fill(filled, tank.getFluid(), true), true);
+			return filled;
+		}
+		ItemStack filled = FluidContainerRegistry.fillFluidContainer(tank.getFluid(), single);
+		FluidStack content = filled==null?null: FluidContainerRegistry.getFluidForFilledItem(filled);
+		if(content==null||content.amount>tank.getFluidAmount())
+			return single;
+		tank.drain(content.amount, true);
+		return filled;
+	}
+
 	/** Fills one of the empty containers in a slot and puts it into the other slot
 	 * @return whether something was filled */
 	public static boolean fillContainer(FluidTank tank, SlotInventory inventory, int slotIn, int slotOut)

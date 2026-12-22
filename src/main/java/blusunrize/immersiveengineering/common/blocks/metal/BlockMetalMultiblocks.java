@@ -3,14 +3,6 @@ package blusunrize.immersiveengineering.common.blocks.metal;
 import java.util.ArrayList;
 import java.util.List;
 
-import blusunrize.immersiveengineering.ImmersiveEngineering;
-import blusunrize.immersiveengineering.api.crafting.MetalPressRecipe;
-import blusunrize.immersiveengineering.client.render.BlockRenderMetalMultiblocks;
-import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
-import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.ICustomBoundingboxes;
-import blusunrize.immersiveengineering.common.blocks.ItemBlockIEBase;
-import blusunrize.immersiveengineering.common.util.Lib;
-import blusunrize.immersiveengineering.common.util.Utils;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
@@ -34,6 +26,13 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.IFluidContainerItem;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.client.render.BlockRenderMetalMultiblocks;
+import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
+import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.ICustomBoundingboxes;
+import blusunrize.immersiveengineering.common.blocks.ItemBlockIEBase;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.Utils;
 
 public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundingboxes
 {
@@ -194,8 +193,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 				}
 			}
 		}
-		if(tileEntity instanceof TileEntityAutoWorkbench)
-			((TileEntityAutoWorkbench)tileEntity).disassemble(x, y, z);
 		super.breakBlock(world, x, y, z, par5, par6);
 	}
 	@Override
@@ -343,74 +340,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 				return true;
 			}
 		}
-		else if(curr instanceof TileEntityAssembler)
-		{
-			if(!player.isSneaking() && ((TileEntityAssembler)curr).formed)
-			{
-				TileEntityAssembler te = ((TileEntityAssembler)curr);
-				TileEntityAssembler master = te.master();
-				if(master==null)
-					master = te;
-				if(!world.isRemote)
-					player.openGui(ImmersiveEngineering.instance, Lib.GUIID_Assembler, world, master.xCoord, master.yCoord, master.zCoord);
-				return true;
-			}
-		}
-		else if(curr instanceof TileEntityAutoWorkbench)
-		{
-			TileEntityAutoWorkbench te = (TileEntityAutoWorkbench)curr;
-			if(te.formed)
-			{
-				TileEntityAutoWorkbench master = te.master();
-				if(master==null && te.pos==TileEntityAutoWorkbench.MASTER_POS)
-					master = te;
-				if(master==null)
-					return false;
-				if(te.pos==TileEntityAutoWorkbench.REDSTONE_POS && Utils.isHammer(player.getCurrentEquippedItem()))
-				{
-					if(!world.isRemote)
-						master.toggleRedstoneControl();
-					return true;
-				}
-				if(!player.isSneaking())
-				{
-					if(!world.isRemote)
-						player.openGui(ImmersiveEngineering.instance, Lib.GUIID_AutoWorkbench, world, master.xCoord, master.yCoord, master.zCoord);
-					return true;
-				}
-			}
-		}
-		else if(curr instanceof TileEntityMetalPress)
-		{
-			if(((TileEntityMetalPress)curr).formed)
-			{
-				TileEntityMetalPress te = ((TileEntityMetalPress)curr);
-				TileEntityMetalPress master = te.master();
-				if(master==null)
-					master = te;
-				if(player.isSneaking() && master.mold!=null)
-				{
-					if(player.getCurrentEquippedItem()==null)
-						player.setCurrentItemOrArmor(0, master.mold.copy());
-					else if(!world.isRemote)
-						player.entityDropItem(master.mold.copy(),0);
-					master.mold=null;
-					return true;
-				}
-				else if(MetalPressRecipe.isValidMold(player.getCurrentEquippedItem()))
-				{
-					ItemStack tempMould = master.mold!=null?master.mold.copy():null;
-					master.mold = Utils.copyStackWithAmount(player.getCurrentEquippedItem(),1);
-					player.inventory.decrStackSize(player.inventory.currentItem, 1);
-					if(tempMould!=null)
-						if(player.getCurrentEquippedItem()==null)
-							player.setCurrentItemOrArmor(0, tempMould);
-						else if(!world.isRemote)
-							player.entityDropItem(tempMould,0);
-					return true;
-				}
-			}
-		}
 		return false;
 	}
 
@@ -458,15 +387,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 		}
 		else if (te instanceof TileEntityFermenter||te instanceof TileEntitySqueezer)
 			return true;
-		else if (te instanceof TileEntityAssembler)
-			return ((TileEntityAssembler)te).offset[1]==-1;
-		else if (te instanceof TileEntityBottlingMachine)
-			return ((TileEntityBottlingMachine)te).offset[1]==0&&((TileEntityBottlingMachine)te).pos!=0&&((TileEntityBottlingMachine)te).pos!=2;
-		else if(te instanceof TileEntityMetalPress)
-		{
-			TileEntityMetalPress tile = (TileEntityMetalPress)te;
-			return tile.pos>2?side==ForgeDirection.UP:side==ForgeDirection.DOWN;
-		}
 		return super.isSideSolid(world, x, y, z, side);
 	}
 
@@ -482,8 +402,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 			return ((TileEntityExcavator)te).pos==3 || ((TileEntityExcavator)te).pos==5;
 		if(te instanceof TileEntityArcFurnace)
 			return ((TileEntityArcFurnace)te).pos==25;
-		if(te instanceof TileEntityAutoWorkbench)
-			return ((TileEntityAutoWorkbench)te).pos==TileEntityAutoWorkbench.REDSTONE_POS;
 		return false;
 	}
 
@@ -561,14 +479,6 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 			return new TileEntitySheetmetalTank();
 		case META_silo:
 			return new TileEntitySilo();
-		case META_assembler:
-			return new TileEntityAssembler();
-		case META_bottlingMachine:
-			return new TileEntityBottlingMachine();
-		case META_metalPress:
-			return new TileEntityMetalPress();
-		case META_autoWorkbench:
-			return new TileEntityAutoWorkbench();
 		}
 		return null;
 	}
@@ -592,21 +502,5 @@ public class BlockMetalMultiblocks extends BlockIEBase implements ICustomBoundin
 		}
 		return super.getComparatorInputOverride(world, x, y,
 				z, side);
-	}
-	@Override
-	public void onEntityCollidedWithBlock(World w, int x, int y, int z,
-			Entity e)
-	{
-		if (w.isRemote||!(e instanceof EntityItem))
-			return;
-		TileEntity te = w.getTileEntity(x, y, z);
-		if (te instanceof TileEntityMetalPress&&((TileEntityMetalPress)te).pos==3&&w.getTotalWorldTime()%10==(x^z)%10)
-		{
-			ItemStack s = Utils.insertStackIntoInventory((IInventory)te, ((EntityItem)e).getEntityItem(), ForgeDirection.OPPOSITES[((TileEntityMetalPress)te).facing]);
-			if (s==null||s.stackSize==0)
-				e.setDead();
-			else if (s.stackSize!=((EntityItem)e).getEntityItem().stackSize)
-				((EntityItem)e).setEntityItemStack(s);
-		}
 	}
 }

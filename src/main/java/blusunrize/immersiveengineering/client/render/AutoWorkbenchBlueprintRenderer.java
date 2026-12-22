@@ -10,17 +10,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import javax.imageio.ImageIO;
 
-import org.lwjgl.opengl.GL11;
-
 import com.google.common.collect.HashMultimap;
-
-import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
-import blusunrize.immersiveengineering.client.ClientUtils;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
-import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import net.minecraft.block.Block;
 import net.minecraft.client.resources.IResource;
 import net.minecraft.init.Blocks;
@@ -28,6 +20,10 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
+import org.lwjgl.opengl.GL11;
+import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
+import blusunrize.immersiveengineering.client.ClientUtils;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 
 final class AutoWorkbenchBlueprintRenderer
 {
@@ -42,15 +38,14 @@ final class AutoWorkbenchBlueprintRenderer
 
 	public static void draw(TileEntityAutoWorkbench tile)
 	{
-		if(tile==null || tile.inventory==null || tile.inventory.length<1 || tile.inventory[0]==null
-				|| ClientUtils.mc().thePlayer==null)
+		if(tile.inventory.stacks[0]==null)
 			return;
 		double distanceSq = ClientUtils.mc().thePlayer.getDistanceSq(
 				tile.xCoord+.5, tile.yCoord+.5, tile.zCoord+.5);
 		if(distanceSq>=1000)
 			return;
 
-		BlueprintCraftingRecipe recipe = getSelectedRecipe(tile);
+		BlueprintCraftingRecipe recipe = tile.getSelectedRecipe();
 		if(recipe==null)
 			return;
 		BlueprintLines blueprint = getBlueprintDrawable(recipe);
@@ -58,16 +53,6 @@ final class AutoWorkbenchBlueprintRenderer
 			return;
 		float lineWidth = distanceSq<6?3:distanceSq<25?2:distanceSq<40?1:.5f;
 		drawBlueprint(blueprint, lineWidth);
-	}
-
-	private static BlueprintCraftingRecipe getSelectedRecipe(TileEntityAutoWorkbench tile)
-	{
-		ItemStack blueprint = tile.inventory[0];
-		String category = ItemNBTHelper.getString(blueprint, "blueprint");
-		BlueprintCraftingRecipe[] recipes = BlueprintCraftingRecipe.findRecipes(category);
-		if(recipes==null || tile.selectedRecipe<0 || tile.selectedRecipe>=recipes.length)
-			return null;
-		return recipes[tile.selectedRecipe];
 	}
 
 	private static BlueprintLines getBlueprintDrawable(BlueprintCraftingRecipe recipe)
@@ -305,8 +290,9 @@ final class AutoWorkbenchBlueprintRenderer
 			GL11.glDisable(GL11.GL_TEXTURE_2D);
 			GL11.glEnable(GL11.GL_BLEND);
 			GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-			float scale = .0375f/(blueprint.textureScale/16f);
+			float scale = .5f/blueprint.textureScale;
 			GL11.glScalef(scale, -scale, scale);
+			GL11.glTranslatef(.5f, .5f, .5f);
 			GL11.glColor4f(1, 1, 1, 1);
 			blueprint.draw(lineWidth);
 		}

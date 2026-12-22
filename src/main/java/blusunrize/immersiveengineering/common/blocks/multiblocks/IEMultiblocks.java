@@ -5,12 +5,20 @@ import java.util.List;
 
 import blusunrize.immersiveengineering.api.MultiblockHandler;
 import blusunrize.immersiveengineering.common.IEContent;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAssembler;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBottlingMachine;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalPress;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.BlockMachine;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Cell;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MultiblockTemplate;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.AdvBlastFurnaceShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.AssemblerShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.AutoWorkbenchShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.BottlingMachineShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.CrusherShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.MetalPressShapes;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityAlloySmelter;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnace;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnaceAdvanced;
@@ -34,6 +42,16 @@ public class IEMultiblocks
 	public static final MultiblockTemplate ALLOY_SMELTER = add(new MultiblockTemplate("IE:AlloySmelter", "alloy_smelter", new Cell(0, 0, 1), new Cell(1, 1, 1), new Cell(2, 2, 2), 20, TileEntityAlloySmelter::new)
 			.notMirrored());
 
+	public static final MultiblockTemplate METAL_PRESS = add(new MultiblockTemplate("IE:MetalPress", "metal_press", new Cell(1, 1, 0), new Cell(1, 1, 0), new Cell(3, 3, 1), 16, TileEntityMetalPress::new)
+			.shapes(new MetalPressShapes()));
+	public static final MultiblockTemplate BOTTLING_MACHINE = add(new MultiblockTemplate("IE:BottlingMachine", "bottling_machine", new Cell(1, 1, 0), new Cell(1, 1, 1), new Cell(3, 3, 2), 16, TileEntityBottlingMachine::new)
+			.shapes(new BottlingMachineShapes()));
+
+	public static final MultiblockTemplate AUTO_WORKBENCH = add(new MultiblockTemplate("IE:AutoWorkbench", "auto_workbench", new Cell(1, 1, 1), new Cell(1, 1, 2), new Cell(3, 2, 3), 13, TileEntityAutoWorkbench::new)
+			.shapes(new AutoWorkbenchShapes()));
+	public static final MultiblockTemplate ASSEMBLER = add(new MultiblockTemplate("IE:Assembler", "assembler", new Cell(1, 1, 1), new Cell(1, 1, 2), new Cell(3, 3, 3), 13, TileEntityAssembler::new)
+			.notMirrored().shapes(new AssemblerShapes()));
+
 	private static MultiblockTemplate add(MultiblockTemplate template)
 	{
 		ALL.add(template);
@@ -53,6 +71,14 @@ public class IEMultiblocks
 		IEContent.registerTile(TileEntityAlloySmelter.class);
 		BlockMachine.metal("crusher", CRUSHER);
 		IEContent.registerTile(TileEntityCrusher.class);
+		BlockMachine.metal("metal_press", METAL_PRESS);
+		IEContent.registerTile(TileEntityMetalPress.class);
+		BlockMachine.metal("bottling_machine", BOTTLING_MACHINE);
+		IEContent.registerTile(TileEntityBottlingMachine.class);
+		BlockMachine.metal("auto_workbench", AUTO_WORKBENCH);
+		IEContent.registerTile(TileEntityAutoWorkbench.class);
+		BlockMachine.metal("assembler", ASSEMBLER);
+		IEContent.registerTile(TileEntityAssembler.class);
 	}
 	public static void register()
 	{
