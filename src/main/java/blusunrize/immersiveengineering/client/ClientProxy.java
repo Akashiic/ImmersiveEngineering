@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.client.fx.EntityFXVibration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -52,7 +53,9 @@ import blusunrize.immersiveengineering.api.energy.DieselHandler;
 import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
+import blusunrize.immersiveengineering.client.fx.EntityFXBubble;
 import blusunrize.immersiveengineering.client.fx.EntityFXChimneySmoke;
+import blusunrize.immersiveengineering.client.fx.EntityFXFluidSplash;
 import blusunrize.immersiveengineering.client.fx.EntityFXSparks;
 import blusunrize.immersiveengineering.client.gui.GuiCrate;
 import blusunrize.immersiveengineering.client.gui.GuiGardenCloche;
@@ -103,9 +106,11 @@ import blusunrize.immersiveengineering.client.render.TileRenderFluidPipe;
 import blusunrize.immersiveengineering.client.render.TileRenderFluidPump;
 import blusunrize.immersiveengineering.client.render.TileRenderGardenCloche;
 import blusunrize.immersiveengineering.client.render.TileRenderMetalPress;
+import blusunrize.immersiveengineering.client.render.TileRenderMixer;
 import blusunrize.immersiveengineering.client.render.TileRenderRedstoneBreaker;
 import blusunrize.immersiveengineering.client.render.TileRenderRelayHV;
 import blusunrize.immersiveengineering.client.render.TileRenderSampleDrill;
+import blusunrize.immersiveengineering.client.render.TileRenderSawmill;
 import blusunrize.immersiveengineering.client.render.TileRenderSheetmetalTank;
 import blusunrize.immersiveengineering.client.render.TileRenderSign;
 import blusunrize.immersiveengineering.client.render.TileRenderSilo;
@@ -145,9 +150,11 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPump;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalPress;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMixer;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRedstoneBreaker;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRelayHV;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySampleDrill;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySawmill;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySheetmetalTank;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySilo;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
@@ -221,6 +228,8 @@ public class ClientProxy extends CommonProxy
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityGardenCloche.class, new TileRenderGardenCloche());
 		// MULTIBLOCKS
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityDieselGenerator.class, new TileRenderDieselGenerator());
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMixer.class, new TileRenderMixer());
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntitySawmill.class, new TileRenderSawmill());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntitySqueezer.class, new TileRenderSqueezer());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityCrusher.class, new TileRenderCrusher());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBucketWheel.class, new TileRenderBucketWheel());
@@ -585,9 +594,9 @@ public class ClientProxy extends CommonProxy
 	public Object getClientGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z)
 	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityMachine&&((TileEntityMachine)te).isMaster())
+		if(te instanceof TileEntityMachine&&((TileEntityMachine)te).master()!=null)
 		{
-			GuiContainer gui = MachineGuis.create(player.inventory, (TileEntityMachine)te);
+			GuiContainer gui = MachineGuis.create(player.inventory, ((TileEntityMachine)te).master(), ((TileEntityMachine)te).getCell());
 			if(gui!=null)
 				return gui;
 		}
@@ -692,6 +701,21 @@ public class ClientProxy extends CommonProxy
 	public void spawnChimneySmoke(World world, double x, double y, double z, double mx, double my, double mz)
 	{
 		ClientUtils.mc().effectRenderer.addEffect(new EntityFXChimneySmoke(world, x, y, z, mx, my, mz));
+	}
+	@Override
+	public void spawnVibrationFX(World world, double x, double y, double z, double targetX, double targetY, double targetZ, int time)
+	{
+		ClientUtils.mc().effectRenderer.addEffect(new EntityFXVibration(world, x, y, z, targetX, targetY, targetZ, time));
+	}
+	@Override
+	public void spawnBubbleFX(World world, double x, double y, double z)
+	{
+		ClientUtils.mc().effectRenderer.addEffect(new EntityFXBubble(world, x, y, z));
+	}
+	@Override
+	public void spawnFluidSplashFX(World world, FluidStack fluid, double x, double y, double z)
+	{
+		ClientUtils.mc().effectRenderer.addEffect(new EntityFXFluidSplash(world, fluid, x, y, z));
 	}
 	@Override
 	public void spawnSparkFX(World world, double x, double y, double z, double mx, double my, double mz)

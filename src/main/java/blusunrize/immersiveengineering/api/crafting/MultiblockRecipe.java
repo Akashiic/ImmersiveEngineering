@@ -97,7 +97,7 @@ public abstract class MultiblockRecipe
 	}
 	private static String nameOf(FluidStack stack)
 	{
-		return stack.getFluid().getName()+"*"+stack.amount;
+		return stack.getFluid().getName()+"*"+stack.amount+(stack.tag==null?"": stack.tag);
 	}
 
 	public static <R extends MultiblockRecipe> R findById(Collection<? extends R> recipes, String id)

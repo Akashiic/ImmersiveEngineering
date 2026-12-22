@@ -39,10 +39,13 @@ import blusunrize.immersiveengineering.api.crafting.CokeOvenRecipe;
 import blusunrize.immersiveengineering.api.crafting.CrusherRecipe;
 import blusunrize.immersiveengineering.api.crafting.IngredientStack;
 import blusunrize.immersiveengineering.api.crafting.MetalPressRecipe;
+import blusunrize.immersiveengineering.api.crafting.MixerRecipe;
+import blusunrize.immersiveengineering.api.crafting.SawmillRecipe;
 import blusunrize.immersiveengineering.api.energy.DieselHandler;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.IERecipes;
+import blusunrize.immersiveengineering.common.fluids.FluidPotion;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.Utils;
 
@@ -54,9 +57,11 @@ public class CanonRecipes
 {
 	private static final String ROOT = "/assets/immersiveengineering/canon/";
 	private static final String[] FOLDERS = {"crafting", "misc", "smelting", "alloysmelter", "arcfurnace", "blastfurnace", "blueprint",
-			"bottling", "cokeoven", "crusher", "fermenter", "generator_fuel", "metalpress", "refinery", "squeezer"};
+			"bottling", "cokeoven", "crusher", "fermenter", "generator_fuel", "metalpress", "mixer", "sawmill", "refinery", "squeezer"};
 	/** RF the squeezer and the fermenter are expected to use every tick; the canonical files only give the total */
 	private static final int PRESS_ENERGY_PER_TICK = 80;
+	/** The damage of its bottle */
+	private static final int STRENGTH = 8201;
 
 	private enum Outcome
 	{
@@ -166,6 +171,10 @@ public class CanonRecipes
 			return addGeneratorFuel(json);
 		case "metal_press":
 			return addMetalPress(json);
+		case "mixer":
+			return addMixer(json);
+		case "sawmill":
+			return addSawmill(json);
 		case "refinery":
 			return addRefinery(json);
 		default:
@@ -461,11 +470,43 @@ public class CanonRecipes
 		return Outcome.LOADED;
 	}
 
+	private Outcome addMixer(JsonObject json)
+	{
+		FluidStack input = fluid(json.get("fluid"));
+		FluidStack result = fluid(json.get("result"));
+		if(input==null||result==null)
+			return Outcome.UNAVAILABLE;
+		JsonArray inputs = json.getAsJsonArray("inputs");
+		IngredientStack[] items = new IngredientStack[inputs.size()];
+		for(int i=0; i<items.length; i++)
+			if((items[i] = sized(inputs.get(i)))==null)
+				return Outcome.UNAVAILABLE;
+		MixerRecipe.recipeList.add(new MixerRecipe(result, input, items, json.get("energy").getAsInt()));
+		return Outcome.LOADED;
+	}
+
+	private Outcome addSawmill(JsonObject json)
+	{
+		Object input = ingredient(json.get("input"));
+		ItemStack result = result(json.get("result"));
+		List<ItemStack> stripping = results(json.getAsJsonArray("strippingSecondaries"));
+		List<ItemStack> secondary = results(json.getAsJsonArray("secondaryOutputs"));
+		if(input==null||result==null||stripping.contains(null)||secondary.contains(null))
+			return Outcome.UNAVAILABLE;
+		//Without stripped logs the bark comes off all the same
+		SawmillRecipe.addRecipe(result, json.has("stripped")?result(json.get("stripped")): null, input, json.get("energy").getAsInt(), stripping, secondary);
+		return Outcome.LOADED;
+	}
+	private List<ItemStack> results(JsonArray json)
+	{
+		List<ItemStack> results = new ArrayList<ItemStack>();
+		for(JsonElement result : json)
+			results.add(result(result));
+		return results;
+	}
+
 	private Outcome addRefinery(JsonObject json)
 	{
-		//Potions as fluids come with the mixer
-		if(json.has("input1")&&json.getAsJsonObject("input1").has("components"))
-			return Outcome.NOT_HANDLED;
 		FluidStack first = fluid(json.get("input0"));
 		FluidStack second = json.has("input1")?fluid(json.get("input1")): null;
 		FluidStack result = fluid(json.get("result"));
@@ -587,6 +628,12 @@ public class CanonRecipes
 	private static FluidStack fluid(JsonElement json)
 	{
 		JsonObject object = json.getAsJsonObject();
+		if(object.has("components"))
+		{
+			//Only one recipe asks for a potion
+			String potion = object.getAsJsonObject("components").getAsJsonObject("minecraft:potion_contents").get("potion").getAsString();
+			return potion.equals("minecraft:strength")?FluidPotion.getStack(STRENGTH, object.get("amount").getAsInt()): null;
+		}
 		Fluid fluid = CanonNames.fluid(object.get(object.has("tag")?"tag": "id").getAsString());
 		return fluid==null?null: new FluidStack(fluid, object.get("amount").getAsInt());
 	}

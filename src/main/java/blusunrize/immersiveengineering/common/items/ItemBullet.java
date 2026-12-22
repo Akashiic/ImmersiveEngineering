@@ -34,6 +34,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class ItemBullet extends ItemIEBase implements IBullet
 {
+	public static final int POTION = 10;
 	IIcon iconPotion;
 	public ItemBullet()
 	{

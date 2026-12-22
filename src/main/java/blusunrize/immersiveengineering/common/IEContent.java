@@ -134,6 +134,7 @@ import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenBarr
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWoodenCrate;
 import blusunrize.immersiveengineering.common.crafting.IEFuelHandler;
 import blusunrize.immersiveengineering.common.crafting.MetalPressPackingRecipes;
+import blusunrize.immersiveengineering.common.crafting.PotionRecipes;
 import blusunrize.immersiveengineering.common.crafting.canon.CanonRecipes;
 import blusunrize.immersiveengineering.common.entities.EntityChemthrowerShot;
 import blusunrize.immersiveengineering.common.entities.EntityGunpowderBarrel;
@@ -145,6 +146,7 @@ import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
 import blusunrize.immersiveengineering.common.entities.EntityWolfpackShot;
 import blusunrize.immersiveengineering.common.fluids.BlockIEFluidConcreteLegacy;
 import blusunrize.immersiveengineering.common.fluids.BlockIEFluidLegacy;
+import blusunrize.immersiveengineering.common.fluids.FluidPotion;
 import blusunrize.immersiveengineering.common.items.ItemBullet;
 import blusunrize.immersiveengineering.common.items.ItemChemthrower;
 import blusunrize.immersiveengineering.common.items.ItemDrill;
@@ -157,8 +159,10 @@ import blusunrize.immersiveengineering.common.items.ItemIEBase;
 import blusunrize.immersiveengineering.common.items.ItemIESeed;
 import blusunrize.immersiveengineering.common.items.ItemIETool;
 import blusunrize.immersiveengineering.common.items.ItemJerrycan;
+import blusunrize.immersiveengineering.common.items.ItemPotionBucket;
 import blusunrize.immersiveengineering.common.items.ItemRailgun;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
+import blusunrize.immersiveengineering.common.items.ItemSawblade;
 import blusunrize.immersiveengineering.common.items.ItemShader;
 import blusunrize.immersiveengineering.common.items.ItemShaderBag;
 import blusunrize.immersiveengineering.common.items.ItemSkyhook;
@@ -280,6 +284,10 @@ public class IEContent
 	public static ItemIEBase itemSkyhook;
 	public static ItemIEBase itemBlueprint;
 	public static ItemIEBase itemGraphiteElectrode;
+	public static ItemIEBase itemPotionBucket;
+	public static ItemSawblade itemSawblade;
+	public static ItemSawblade itemRockcutter;
+	public static ItemSawblade itemGrindingDisk;
 	public static ItemIEBase itemShader;
 	public static ItemIEBase itemShaderBag;
 	public static ItemIEBase itemFakeIcons;
@@ -298,6 +306,7 @@ public class IEContent
 	public static Fluid fluidAcetaldehyde;
 	public static Fluid fluidPhenolicResin;
 	public static Fluid fluidHerbicide;
+	public static Fluid fluidPotion;
 	public static Fluid fluidHighPowerBiodiesel;
 	/** Fluids this mod registered itself, with the name of their textures */
 	public static final Map<Fluid, String> ownFluids = new LinkedHashMap<Fluid, String>();
@@ -374,6 +383,10 @@ public class IEContent
 		itemToolUpgrades = new ItemToolUpgrade();
 		itemSkyhook = new ItemSkyhook();
 		itemBlueprint = new ItemEngineersBlueprint();
+		itemPotionBucket = new ItemPotionBucket();
+		itemSawblade = new ItemSawblade("sawblade", 10000, 8, 9);
+		itemRockcutter = new ItemSawblade("rockcutter", 5000, 8, 9);
+		itemGrindingDisk = new ItemSawblade("grindingdisk", 4000, 20, 9);
 		itemGraphiteElectrode = new ItemGraphiteElectrode();
 		itemShader = new ItemShader();
 		itemShaderBag = new ItemShaderBag();
@@ -398,6 +411,9 @@ public class IEContent
 		fluidRedstoneAcid = registerFluid("redstone_acid", 1200, 1000, "redstone_acid");
 		fluidAcetaldehyde = registerFluid("acetaldehyde", 788, 210, "acetaldehyde");
 		fluidPhenolicResin = registerFluid("phenolic_resin", 1100, 2800, "resin");
+		fluidPotion = new FluidPotion();
+		FluidRegistry.registerFluid(fluidPotion);
+		ownFluids.put(fluidPotion, "potion");
 		fluidHerbicide = registerFluid("herbicide", 1100, 1000, "herbicide");
 		fluidHighPowerBiodiesel = registerFluid("high_power_biodiesel", 910, 1000, "biodiesel");
 		for(Fluid fluid : new Fluid[]{fluidCreosote,fluidPlantoil,fluidEthanol,fluidBiodiesel,fluidRedstoneAcid,fluidAcetaldehyde,fluidPhenolicResin,fluidHerbicide,fluidHighPowerBiodiesel})
@@ -742,6 +758,7 @@ public class IEContent
 		DieselHandler.registerFuel(FluidRegistry.getFluid("diesel"), 175);
 
 		ChemthrowerHandler.registerEffect(FluidRegistry.WATER, new ChemthrowerEffect_Extinguish());
+		ChemthrowerHandler.registerEffect(fluidPotion, new FluidPotion.ChemthrowerEffect());
 		ChemthrowerHandler.registerEffect(fluidCreosote, new ChemthrowerEffect_Potion(null,0, IEPotions.flammable,140,0));
 		ChemthrowerHandler.registerFlammable(fluidCreosote);
 		ChemthrowerHandler.registerEffect(fluidBiodiesel, new ChemthrowerEffect_Potion(null,0, IEPotions.flammable,140,1));
@@ -836,6 +853,7 @@ public class IEContent
 		BelljarHandler.init();
 		registerGardenClocheHemp();
 		CanonRecipes.load(IERecipes.ownCrafting);
+		PotionRecipes.register();
 		MetalPressPackingRecipes.init();
 		IERecipes.postInitCrusherAndArcRecipes();
 		//Villager Trades

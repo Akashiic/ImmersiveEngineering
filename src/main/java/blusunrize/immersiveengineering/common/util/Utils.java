@@ -11,6 +11,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.ModContainer;
+import cpw.mods.fml.common.registry.GameData;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.material.Material;
@@ -52,9 +55,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.DirectionalChunkCoords;
 import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
-import cpw.mods.fml.common.Loader;
-import cpw.mods.fml.common.ModContainer;
-import cpw.mods.fml.common.registry.GameData;
+import blusunrize.immersiveengineering.common.fluids.FluidPotion;
 
 public class Utils
 {
@@ -582,16 +583,23 @@ public class Utils
 		return false;
 	}
 
+	/** For buckets and the like, with potions too
+	 * @return null if it does not work */
+	public static ItemStack fillRegisteredContainer(FluidStack fluid, ItemStack container)
+	{
+		ItemStack potion = FluidPotion.fillBucket(fluid, container);
+		return potion!=null||FluidPotion.isPotion(fluid)?potion: FluidContainerRegistry.fillFluidContainer(fluid, container);
+	}
 	public static ItemStack fillFluidContainer(FluidTank tank, ItemStack containerIn, ItemStack containerOut)
 	{
 		if(tank.getFluidAmount()>0 && containerIn!=null)
 		{
 			if(FluidContainerRegistry.isEmptyContainer(containerIn))
 			{
-				ItemStack filledContainer = FluidContainerRegistry.fillFluidContainer(tank.getFluid(), containerIn);
+				ItemStack filledContainer = fillRegisteredContainer(tank.getFluid(), containerIn);
 				if(filledContainer!=null)
 				{
-					FluidStack fs = FluidContainerRegistry.getFluidForFilledItem(filledContainer);
+					FluidStack fs = getFluidFromItemStack(filledContainer);
 					if(fs.amount<=tank.getFluidAmount() && (containerOut==null || (OreDictionary.itemMatches(containerOut, filledContainer, true)&&ItemStack.areItemStackTagsEqual(containerOut, filledContainer))))
 					{
 						tank.drain(fs.amount, true);
@@ -680,8 +688,8 @@ public class Utils
 			return false;
 		if(FluidContainerRegistry.isEmptyContainer(equipped))
 		{
-			ItemStack filledStack = FluidContainerRegistry.fillFluidContainer(tankFluid, equipped);
-			FluidStack fluid = FluidContainerRegistry.getFluidForFilledItem(filledStack);
+			ItemStack filledStack = fillRegisteredContainer(tankFluid, equipped);
+			FluidStack fluid = getFluidFromItemStack(filledStack);
 			if(fluid==null || filledStack==null)
 				return false;
 			if(world.isRemote)
@@ -774,6 +782,9 @@ public class Utils
 		{
 			IFluidContainerItem container = (IFluidContainerItem)equipped.getItem();
 			fluid = container.getFluid(equipped);
+			//Some can only be emptied at once
+			if(fluid!=null)
+				fluid = container.drain(copyStackWithAmount(equipped, 1), handler.fill(ForgeDirection.UNKNOWN, fluid, false), false);
 			if(fluid!=null&&handler.fill(ForgeDirection.UNKNOWN, fluid, false)>0)
 			{
 				if(world.isRemote)

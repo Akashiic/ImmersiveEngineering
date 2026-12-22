@@ -18,6 +18,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidStack;
 
 public class ChemthrowerHandler
 {
@@ -106,6 +107,11 @@ public class ChemthrowerHandler
 	public static abstract class ChemthrowerEffect
 	{
 		public abstract void applyToEntity(EntityLivingBase target, EntityPlayer shooter, ItemStack thrower, Fluid fluid);
+		/** For fluids whose effect depends on their tag */
+		public void applyToEntity(EntityLivingBase target, EntityPlayer shooter, ItemStack thrower, FluidStack fluid)
+		{
+			applyToEntity(target, shooter, thrower, fluid.getFluid());
+		}
 
 		public abstract void applyToBlock(World worldObj, MovingObjectPosition mop, EntityPlayer shooter, ItemStack thrower, Fluid fluid);
 	}

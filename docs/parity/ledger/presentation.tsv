@@ -214,7 +214,7 @@ sound	klaxon	MISSING	-	S	SirenSound.KLAXON (SirenBlockEntity:225); exige bloco s
 sound	metal_press_piston	PRESENT	-	S	
 sound	metal_press_smash	PRESENT	-	S	
 sound	mill_creaking	MISSING	-	S	loop vol 0.5 (WindmillBlockEntity:86, WatermillBlockEntity:104), ogg de 75 s: usar stream; hosts existem
-sound	mixer	MISSING	-	S	loop vol 0.075 (MixerLogic:199); exige misturador (só MixerRecipe existe)
+sound	mixer	PRESENT	-	S	like canon
 sound	note_block_resonanz	MISSING	-	S	one-shot vol 3, pitch da nota (EventHandler:411), via NoteBlockEvent.Play; exige bloco de engenharia ressonante
 sound	ore_conveyor	PRESENT	-	S	Tocado pela máquina como no canônico.
 sound	ore_dump	PRESENT	-	S	Tocado pela máquina como no canônico.
@@ -228,9 +228,9 @@ sound	refinery	PRESENT	-	S	loop vol 0.25 por máquina.
 sound	revolver_fire	MISSING	-	S	RevolverItem:351 vol noise/2 pitch 1; nosso usa fireworks.blast .6 + mob.wither.shoot .3; também torreta
 sound	revolver_fire_thump	MISSING	-	S	som próprio dos cartuchos em IEBullets:124 e FireworkBullet:66; exige IBullet.getSound
 sound	revolver_reload	MISSING	-	S	MessageSpeedloaderSync:44 vol 1; exige speedloader (nosso toca note.hat/fire.ignite no lugar)
-sound	saw_empty	MISSING	-	S	loop vol .4 em IDLE_WITH_BLADE (SawmillLogic:154); exige serraria
-sound	saw_full	MISSING	-	S	loop vol .4 em SAWING e one-shot a cada 21 ticks (SawmillLogic:155,195); exige serraria
-sound	saw_shutdown	MISSING	-	S	one-shot vol .4 em NOT_RUNNING (SawmillLogic:152); exige serraria
+sound	saw_empty	PRESENT	-	S	like canon
+sound	saw_full	PRESENT	-	S	like canon
+sound	saw_shutdown	PRESENT	-	S	like canon
 sound	saw_startup	NA	-	S	registrado em IESounds mas nenhum código canônico o toca; copiar o ogg só por completude
 sound	siren	MISSING	-	S	SirenSound.SIREN (SirenBlockEntity:224); exige bloco sirene
 sound	skyhook	MISSING	-	S	loop seguindo a entidade, vol min(v,.75), pitch min(.5v,.75) (SkyhookSound); EntitySkylineHook existe

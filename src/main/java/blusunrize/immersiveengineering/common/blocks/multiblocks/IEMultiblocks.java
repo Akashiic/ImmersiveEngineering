@@ -1,5 +1,9 @@
 package blusunrize.immersiveengineering.common.blocks.multiblocks;
 
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.ChunkLoaderShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.ShelfShapes;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChunkLoader;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityShelf;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +20,9 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityExcavator;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFermenter;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityLightningRod;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalPress;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMixer;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityRefinery;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySawmill;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySheetmetalTank;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySilo;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
@@ -35,7 +41,9 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.Excavato
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.FermenterShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.LightningRodShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.MetalPressShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.MixerShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.RefineryShapes;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.SawmillShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.SiloTankShapes;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.shapes.SqueezerShapes;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityAlloySmelter;
@@ -80,6 +88,14 @@ public class IEMultiblocks
 	public static final MultiblockTemplate DIESEL_GENERATOR = add(new MultiblockTemplate("IE:DieselGenerator", "diesel_generator", new Cell(1, 1, 2), new Cell(1, 1, 4), new Cell(3, 3, 5), 12, TileEntityDieselGenerator::new)
 			.shapes(new DieselGeneratorShapes()).achievement(() -> IEAchievements.mbDieselGen));
 
+	public static final MultiblockTemplate MIXER = add(new MultiblockTemplate("IE:Mixer", "mixer", new Cell(1, 1, 1), new Cell(1, 1, 1), new Cell(3, 3, 3), 12, TileEntityMixer::new)
+			.shapes(new MixerShapes()));
+	public static final MultiblockTemplate SAWMILL = add(new MultiblockTemplate("IE:Sawmill", "sawmill", new Cell(2, 1, 1), new Cell(2, 0, 2), new Cell(5, 3, 3), 12, TileEntitySawmill::new)
+			.shapes(new SawmillShapes()));
+	public static final MultiblockTemplate SHELF = add(new MultiblockTemplate("IE:Shelf", "shelf", new Cell(0, 0, 0), new Cell(1, 1, 1), new Cell(4, 4, 2), 13, TileEntityShelf::new)
+			.notMirrored().shapes(new ShelfShapes()));
+	public static final MultiblockTemplate CHUNK_LOADER = add(new MultiblockTemplate("IE:ChunkLoader", "chunk_loader", new Cell(1, 2, 1), new Cell(1, 1, 2), new Cell(3, 5, 3), 12, TileEntityChunkLoader::new)
+			.shapes(new ChunkLoaderShapes()));
 	public static final MultiblockTemplate ARC_FURNACE = add(new MultiblockTemplate("IE:ArcFurnace", "arcfurnace", new Cell(2, 1, 2), new Cell(2, 0, 4), new Cell(5, 5, 5), 12, TileEntityArcFurnace::new)
 			.shapes(new ArcFurnaceShapes()).achievement(() -> IEAchievements.mbArcFurnace));
 	public static final MultiblockTemplate BUCKET_WHEEL = add(new MultiblockTemplate("IE:BucketWheel", "bucket_wheel", new Cell(3, 3, 0), new Cell(3, 3, 0), new Cell(7, 7, 1), 12, TileEntityBucketWheel::new)
@@ -130,6 +146,14 @@ public class IEMultiblocks
 		IEContent.registerTile(TileEntityFermenter.class);
 		BlockMachine.metal("refinery", REFINERY);
 		IEContent.registerTile(TileEntityRefinery.class);
+		BlockMachine.metal("mixer", MIXER);
+		IEContent.registerTile(TileEntityMixer.class);
+		BlockMachine.metal("sawmill", SAWMILL);
+		IEContent.registerTile(TileEntitySawmill.class);
+		BlockMachine.metal("shelf", SHELF).showing("shelf");
+		IEContent.registerTile(TileEntityShelf.class);
+		BlockMachine.metal("chunk_loader", CHUNK_LOADER).translucent().showing("base,glass,amethyst");
+		IEContent.registerTile(TileEntityChunkLoader.class);
 		BlockMachine.metal("diesel_generator", DIESEL_GENERATOR);
 		IEContent.registerTile(TileEntityDieselGenerator.class);
 		BlockMachine.metal("arc_furnace", ARC_FURNACE);

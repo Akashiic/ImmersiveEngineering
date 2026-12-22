@@ -70,9 +70,10 @@ public class ExpectedBlock
 				return true;
 		return false;
 	}
+	/** Whether the metadata says something about the place instead of the kind */
 	private boolean hasDirectionAsMeta()
 	{
-		return block==Blocks.piston||block==Blocks.hopper||block instanceof BlockWindow;
+		return block==Blocks.daylight_detector||block==Blocks.piston||block==Blocks.hopper||block instanceof BlockWindow;
 	}
 
 	public boolean matches(World world, int x, int y, int z, Orientation orientation)

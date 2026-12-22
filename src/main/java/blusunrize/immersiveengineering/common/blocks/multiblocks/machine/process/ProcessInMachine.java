@@ -70,6 +70,11 @@ public class ProcessInMachine<R extends MultiblockRecipe> extends MachineProcess
 		}
 		super.doProcessTick(context);
 	}
+	/** What it takes at the end */
+	protected List<FluidStack> getFluidInputs()
+	{
+		return recipe.getFluidInputs();
+	}
 	private boolean areInputsThere(SlotInventory inventory)
 	{
 		List<ItemStack> there = new ArrayList<ItemStack>();
@@ -116,7 +121,7 @@ public class ProcessInMachine<R extends MultiblockRecipe> extends MachineProcess
 							missing -= taken;
 						}
 				}
-		for(FluidStack input : recipe.getFluidInputs())
+		for(FluidStack input : getFluidInputs())
 		{
 			int missing = input.amount;
 			for(int tank : inputTanks)

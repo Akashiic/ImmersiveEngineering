@@ -150,6 +150,10 @@ public class Config
 		setInt("heater_consumption", config.get("machines", "Heater: RF per Heat", 8, "The RF per tick consumed to add one heat to a furnace. Creates up to 4 heat in the startup time and then 1 heat per tick to keep it running").getInt());
 		setInt("heater_speedupConsumption", config.get("machines", "Heater: Speedup", 24, "The RF per tick consumed to double the speed of the furnace. Only happens if furnace is at maximum heat.").getInt());
 
+		setInt("sawmill_bladeDamage", Math.max(1, config.get("machines", "Sawmill: Blade Damage", 5, "The amount of damage a sawblade in the sawmill takes for a single recipe").getInt()));
+		setInt("resonanz_observer_consumption", Math.max(1, config.get("machines", "Resonanz Observer: Consumption", 128, "The RF the Resonanz Observer will consume per tick to remain active").getInt()));
+		setInt("resonanz_observer_paper_duration", Math.max(1, config.get("machines", "Resonanz Observer: Paper Duration", 60, "The duration in seconds that a single piece of paper will fuel the Resonanz Observer for").getInt()));
+		setInt("resonanz_observer_radius", Math.max(1, config.get("machines", "Resonanz Observer: Radius", 32, "The radius in blocks the Resonanz Observer will cover. The actual loaded chunks may extend beyond this radius.").getInt()));
 		setInt("excavator_consumption", config.get("machines", "Excavator: Consumed", 4096, "The RF per tick the Excavator will consume to dig").getInt());
 		setDouble("excavator_speed", config.get("machines", "Excavator: Speed", 1d, "The speed of the Excavator. Basically translates to how many degrees per tick it will turn.").getDouble());
 		setBoolean("excavator_particles", config.get("machines", "Excavator: Particles", true, "Set this to false to disable the ridiculous amounts of particles the Excavator spawns").getBoolean());

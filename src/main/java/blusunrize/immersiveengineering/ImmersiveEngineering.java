@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering;
 
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChunkLoader;
+import net.minecraftforge.common.ForgeChunkManager;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.util.Arrays;
@@ -100,6 +102,7 @@ public class ImmersiveEngineering
 		IEContent.init();
 
 		GameRegistry.registerWorldGenerator(new IEWorldGen(), 0);
+		ForgeChunkManager.setForcedChunkLoadingCallback(instance, TileEntityChunkLoader::onTicketsLoaded);
 		MinecraftForge.EVENT_BUS.register(new EventHandler());
 		FMLCommonHandler.instance().bus().register(new EventHandler());
 		NetworkRegistry.INSTANCE.registerGuiHandler(instance, proxy);

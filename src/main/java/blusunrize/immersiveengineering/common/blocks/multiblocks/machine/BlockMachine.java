@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.multiblocks.machine;
 
+import net.minecraftforge.client.ForgeHooksClient;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,6 +27,9 @@ public class BlockMachine extends BlockIEShaped
 	public final MultiblockTemplate template;
 	/** Whether it looks different while it works */
 	private final boolean showsActivity;
+	private boolean translucent;
+	/** The parts of the model for a picture, or null for all */
+	private String wholeParts;
 
 	/** Of metal, with a model that may leave gaps */
 	public static BlockMachine metal(String canonId, MultiblockTemplate template)
@@ -47,6 +51,19 @@ public class BlockMachine extends BlockIEShaped
 		this.setHarvestLevel("pickaxe", 0);
 		this.setLightOpacity(solid?255: 0);
 		this.lightOpacities[0] = solid?255: 0;
+	}
+
+	/** Only shows some parts of the model in a picture */
+	public BlockMachine showing(String parts)
+	{
+		this.wholeParts = parts;
+		return this;
+	}
+	/** Has parts that belong to the second render pass; to be told apart by {@link TileEntityMachine#getVisibleParts} */
+	public BlockMachine translucent()
+	{
+		this.translucent = true;
+		return this;
 	}
 
 	static int getMeta(Orientation orientation, boolean active)
@@ -114,13 +131,26 @@ public class BlockMachine extends BlockIEShaped
 		if(tile==null)
 			return null;
 		Cell offset = tile.getCell().minus(template.master);
-		return super.getLook(world, x, y, z)+"@"+(tile.mirrored?-offset.x: offset.x)+","+offset.y+","+offset.z;
+		TileEntityMachine master = tile.master();
+		String parts = master==null?null: master.getVisibleParts(tile.getCell(), translucent?ForgeHooksClient.getWorldRenderPass(): 0);
+		return super.getLook(world, x, y, z)+(parts==null?"": "{"+parts+"}")+"@"+(tile.mirrored?-offset.x: offset.x)+","+offset.y+","+offset.z;
 	}
 
 	/** For a picture of the whole machine */
 	public String getWholeLook()
 	{
-		return canonId+"[facing=north,mirrored=false,active=false]";
+		return canonId+"[facing=north,mirrored=false,active=false]"+(wholeParts==null?"": "{"+wholeParts+"}");
+	}
+	@Override
+	@SideOnly(Side.CLIENT)
+	public int getRenderBlockPass()
+	{
+		return translucent?1: 0;
+	}
+	@Override
+	public boolean canRenderInPass(int pass)
+	{
+		return pass==0||translucent;
 	}
 
 	@Override

@@ -14,7 +14,7 @@ LEDGER = ROOT / 'docs/parity/ledger/data.tsv'
 RECIPES = ROOT / 'src/main/resources/assets/immersiveengineering/canon/recipes'
 # the folders that CanonRecipes reads
 FOLDERS = ('crafting smelting alloysmelter arcfurnace blastfurnace blueprint bottling cokeoven crusher fermenter '
-           'generator_fuel metalpress refinery squeezer').split()
+           'generator_fuel metalpress mixer refinery sawmill squeezer').split()
 
 
 def listed(log, message):
@@ -35,7 +35,9 @@ def main(log_file):
     for line in LEDGER.read_text(encoding='utf-8').split('\n'):
         cells = line.split('\t')
         if len(cells) > 5 and cells[0] == 'recipe':
-            if cells[1] in loaded:
+            if cells[1] in loaded and cells[2] == 'PRESENT':
+                pass
+            elif cells[1] in loaded:
                 partial = cells[1].startswith('arcfurnace/raw_')
                 cells[2] = 'PARTIAL' if partial else 'PRESENT'
                 cells[3] = 'canon/recipes'

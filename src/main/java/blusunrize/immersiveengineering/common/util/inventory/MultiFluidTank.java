@@ -1,6 +1,7 @@
 package blusunrize.immersiveengineering.common.util.inventory;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
@@ -40,7 +41,7 @@ public class MultiFluidTank implements IFluidTank
 			FluidStack stack = FluidStack.loadFluidStackFromNBT(list.getCompoundTagAt(i));
 			if(stack==null||stack.getFluid()==null||stack.amount<=0)
 				continue;
-			fill(stack, true);
+			add(stack, stack.amount, fluids.size());
 		}
 		return this;
 	}
@@ -67,7 +68,7 @@ public class MultiFluidTank implements IFluidTank
 
 	public List<FluidStack> getFluids()
 	{
-		return java.util.Collections.unmodifiableList(fluids);
+		return Collections.unmodifiableList(fluids);
 	}
 
 	@Override
@@ -104,8 +105,18 @@ public class MultiFluidTank implements IFluidTank
 		return new FluidTankInfo(visible==null?null:visible.copy(), capacity);
 	}
 
+	/** Puts a new fluid below the others */
 	@Override
 	public int fill(FluidStack resource, boolean doFill)
+	{
+		return fill(resource, doFill, 0);
+	}
+	/** Puts a new fluid where it is the first to come out */
+	public int fillRecipe(FluidStack resource, boolean doFill)
+	{
+		return fill(resource, doFill, fluids.size());
+	}
+	private int fill(FluidStack resource, boolean doFill, int index)
 	{
 		if(resource==null||resource.getFluid()==null||resource.amount<=0)
 			return 0;
@@ -113,12 +124,16 @@ public class MultiFluidTank implements IFluidTank
 		if(accepted<=0||!doFill)
 			return accepted;
 
+		add(resource, accepted, index);
+		return accepted;
+	}
+	private void add(FluidStack resource, int amount, int index)
+	{
 		FluidStack existing = findEquivalent(resource);
 		if(existing!=null)
-			existing.amount += accepted;
+			existing.amount += amount;
 		else
-			fluids.add(copyWithAmount(resource, accepted));
-		return accepted;
+			fluids.add(index, copyWithAmount(resource, amount));
 	}
 
 	public FluidStack drain(FluidStack resource, boolean doDrain)

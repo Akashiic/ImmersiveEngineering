@@ -84,6 +84,10 @@ public class IEDamageSources
 		return new IEDamageSource(Lib.DMG_RazorShock);
 	}
 
+	public static DamageSource causeSawmillDamage()
+	{
+		return new IEDamageSource(Lib.DMG_Sawmill);
+	}
 	public static DamageSource causeCrusherDamage()
 	{
 		return new IEDamageSource(Lib.DMG_Crusher);

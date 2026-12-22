@@ -7,16 +7,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL12;
-
-import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.client.render.TileRenderIE;
-import blusunrize.immersiveengineering.common.util.IESound;
-import blusunrize.immersiveengineering.common.util.Utils;
-import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
 import codechicken.lib.gui.GuiDraw;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
@@ -51,7 +41,17 @@ import net.minecraftforge.client.model.obj.TextureCoordinate;
 import net.minecraftforge.client.model.obj.Vertex;
 import net.minecraftforge.client.model.obj.WavefrontObject;
 import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTank;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
+import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
+import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler;
+import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
+import blusunrize.immersiveengineering.client.render.TileRenderIE;
+import blusunrize.immersiveengineering.common.util.IESound;
+import blusunrize.immersiveengineering.common.util.Utils;
+import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
 
 public class ClientUtils
 {
@@ -1014,6 +1014,13 @@ public class ClientUtils
 	{
 		double[] d_uv = new double[]{uv[0]/picSize,uv[1]/picSize, uv[2]/picSize,uv[3]/picSize};
 		drawTexturedRect(x,y,w,h, d_uv);
+	}
+	/** In the colour that the fluid has with its tag. The colour has to be reset afterwards. */
+	public static void drawRepeatedFluidIcon(FluidStack fluid, float x, float y, float w, float h)
+	{
+		int color = fluid.getFluid().getColor(fluid);
+		GL11.glColor3f((color>>16&255)/255f, (color>>8&255)/255f, (color&255)/255f);
+		drawRepeatedFluidIcon(fluid.getFluid(), x, y, w, h);
 	}
 	public static void drawRepeatedFluidIcon(Fluid fluid, float x, float y, float w, float h)
 	{

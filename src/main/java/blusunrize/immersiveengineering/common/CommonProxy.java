@@ -10,6 +10,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+import net.minecraftforge.fluids.FluidStack;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorSorter;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityGardenCloche;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
@@ -33,9 +34,9 @@ public class CommonProxy implements IGuiHandler
 	public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z)
 	{
 		TileEntity te = world.getTileEntity(x, y, z);
-		if(te instanceof TileEntityMachine&&((TileEntityMachine)te).isMaster())
+		if(te instanceof TileEntityMachine)
 		{
-			Container container = ((TileEntityMachine)te).createContainer(player.inventory);
+			Container container = ((TileEntityMachine)te).openContainer(player.inventory);
 			if(container!=null)
 				return container;
 		}
@@ -87,6 +88,16 @@ public class CommonProxy implements IGuiHandler
 	}
 	/** The thick smoke of a chimney */
 	public void spawnChimneySmoke(World world, double x, double y, double z, double mx, double my, double mz)
+	{
+	}
+	/** A wave that arrives at the second place after some ticks */
+	public void spawnVibrationFX(World world, double x, double y, double z, double targetX, double targetY, double targetZ, int time)
+	{
+	}
+	public void spawnBubbleFX(World world, double x, double y, double z)
+	{
+	}
+	public void spawnFluidSplashFX(World world, FluidStack fluid, double x, double y, double z)
 	{
 	}
 	public void spawnSparkFX(World world, double x, double y, double z, double mx, double my, double mz)

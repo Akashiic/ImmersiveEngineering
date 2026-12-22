@@ -94,15 +94,15 @@ public class TileRenderBottlingMachine extends MachineRenderer<TileEntityBottlin
 		{
 			GL11.glPushMatrix();
 			GL11.glTranslatef(0, 0, -TANK_WIDTH/2);
-			ClientUtils.drawRepeatedFluidIcon(machine.tank.getFluid().getFluid(), -TANK_WIDTH/2, 0, TANK_WIDTH, height);
+			ClientUtils.drawRepeatedFluidIcon(machine.tank.getFluid(), -TANK_WIDTH/2, 0, TANK_WIDTH, height);
 			GL11.glPopMatrix();
 			GL11.glRotatef(90, 0, 1, 0);
 		}
 		GL11.glRotatef(-90, 1, 0, 0);
-		ClientUtils.drawRepeatedFluidIcon(machine.tank.getFluid().getFluid(), -TANK_WIDTH/2, -TANK_WIDTH/2, TANK_WIDTH, TANK_WIDTH);
+		ClientUtils.drawRepeatedFluidIcon(machine.tank.getFluid(), -TANK_WIDTH/2, -TANK_WIDTH/2, TANK_WIDTH, TANK_WIDTH);
 		GL11.glRotatef(180, 1, 0, 0);
 		GL11.glTranslatef(0, 0, -height);
-		ClientUtils.drawRepeatedFluidIcon(machine.tank.getFluid().getFluid(), -TANK_WIDTH/2, -TANK_WIDTH/2, TANK_WIDTH, TANK_WIDTH);
+		ClientUtils.drawRepeatedFluidIcon(machine.tank.getFluid(), -TANK_WIDTH/2, -TANK_WIDTH/2, TANK_WIDTH, TANK_WIDTH);
 		GL11.glPopAttrib();
 		GL11.glColor4f(1, 1, 1, 1);
 	}

@@ -19,6 +19,9 @@ public class NEITabs
 		send("ieSqueezer", "squeezer");
 		send("ieFermenter", "fermenter");
 		send("ieRefinery", "refinery");
+		send("ieSawmill", "sawmill");
+		send("ieMixer", "mixer");
+		send("ieMixerPotions", "mixer");
 		send("ieArcFurnace", "arc_furnace");
 		send("ieArcRecycling", "arc_furnace");
 	}

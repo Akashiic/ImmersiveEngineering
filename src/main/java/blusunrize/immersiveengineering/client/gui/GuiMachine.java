@@ -23,6 +23,7 @@ import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.FurnaceHandler;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
+import blusunrize.immersiveengineering.common.fluids.FluidPotion;
 import blusunrize.immersiveengineering.common.gui.ContainerMachine;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.network.MessageTileSync;
@@ -30,7 +31,7 @@ import blusunrize.immersiveengineering.common.util.network.MessageTileSync;
 /** The GUI of a machine with its tanks and energy */
 public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContainer
 {
-	private static final int ORANGE = 0xf78034;
+	protected static final int ORANGE = 0xf78034;
 
 	protected final T machine;
 	private final ResourceLocation texture;
@@ -82,7 +83,7 @@ public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContain
 				if(fluid!=null&&fluid.getFluid()!=null)
 				{
 					int level = (int)(height*(fluid.amount/(float)tank.getCapacity()));
-					ClientUtils.drawRepeatedFluidIcon(fluid.getFluid(), x, y+height-level, width, level);
+					ClientUtils.drawRepeatedFluidIcon(fluid, x, y+height-level, width, level);
 					GL11.glColor4f(1, 1, 1, 1);
 				}
 				drawSprite(overlay, x+(width-overlayWidth)/2, y+(height-overlayHeight)/2, overlayWidth, overlayHeight);
@@ -118,6 +119,8 @@ public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContain
 		boolean empty = fluid==null||fluid.getFluid()==null;
 		int amount = empty?0: fluid.amount;
 		tooltip.add(empty?StatCollector.translateToLocal("gui.ImmersiveEngineering.empty"): fluid.getFluid().getRarity(fluid).rarityColor+fluid.getLocalizedName());
+		if(FluidPotion.isPotion(fluid))
+			FluidPotion.addTooltip(FluidPotion.getPotion(fluid), tooltip);
 		if(!empty&&ClientUtils.mc().gameSettings.advancedItemTooltips)
 			if(!isShiftKeyDown())
 				tooltip.add(StatCollector.translateToLocal(Lib.DESC_INFO+"holdShiftForInfo"));
@@ -206,6 +209,10 @@ public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContain
 		bindTexture();
 	}
 
+	protected void drawMainTexture()
+	{
+		drawTexturedModalRect(guiLeft, guiTop, 0, 0, Math.min(xSize, getTextureWidth()), ySize);
+	}
 	/** Between the background and the tanks */
 	protected void drawBackground()
 	{
@@ -224,7 +231,7 @@ public abstract class GuiMachine<T extends TileEntityMachine> extends GuiContain
 		GL11.glColor4f(1, 1, 1, 1);
 		GL11.glEnable(GL11.GL_BLEND);
 		bindTexture();
-		drawTexturedModalRect(guiLeft, guiTop, 0, 0, Math.min(xSize, getTextureWidth()), ySize);
+		drawMainTexture();
 		drawBackground();
 		for(Area area : areas)
 			area.draw(guiLeft+area.x, guiTop+area.y);

@@ -31,7 +31,7 @@ public class TileRenderSheetmetalTank extends MachineRenderer<TileEntitySheetmet
 				float height = 16f*fluid.amount/tank.tank.getCapacity();
 				GL11.glTranslatef(0, 0, .016f);
 				GL11.glDepthMask(false);
-				ClientUtils.drawRepeatedFluidIcon(fluid.getFluid(), 0, 16-height, 16, height);
+				ClientUtils.drawRepeatedFluidIcon(fluid, 0, 16-height, 16, height);
 				GL11.glDepthMask(true);
 			}
 			GL11.glPopMatrix();

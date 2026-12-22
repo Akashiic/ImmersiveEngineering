@@ -29,7 +29,7 @@ damage	revolver_wolfpack	PRESENT	IEDamageSources	S	same key, projectile
 damage	revolver_wolfpack_turret	MISSING	-	S	own death message when the shooter is a turret
 damage	sawblade	MISSING	-	S	projectile, bypasses armour
 damage	sawblade_turret	MISSING	-	S	own death message when the shooter is a turret
-damage	sawmill	MISSING	-	S	with the sawmill
+damage	sawmill	PRESENT	-	S	with the sawmill
 damage	tesla	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
 damage	tesla_primary	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
 damage	wire_shock	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
@@ -136,7 +136,7 @@ item	fluorescent_tube	MISSING	-	M	RGB colour in NBT, dyeable, lights 35 ticks wh
 item	fusilier_spawn_egg	MISSING	-	S	via EntityRegistry egg colours once the entity exists
 item	glider	MISSING	-	M	216 durability, chest slot, -1 per 20 ticks (-3 above 1.5 speed), hemp fabric repair; 1.7.10 has no elytra flight: own physics in player tick, pose via model hook
 item	graphite_electrode	PARTIAL	graphiteElectrode	S	96000 damage in both; ours stack 1 and NBT graphDmg, canon stacks to 16 (GraphiteElectrodeItem)
-item	grindingdisk	MISSING	-	S	4000 durability, speed 20, damage 9, metal blocks, silk touch, wear 10 on wrong blocks
+item	grindingdisk	PARTIAL	-	S	item with its durability; works in the sawmill (sawblade); use in the buzzsaw and railgun follows in phase 8
 item	gunpart_barrel	PARTIAL	material:7	M	ours is a plain part; canon RevolverpartItem carries random revolver perks (cooldown, noise, luck) in data, sold by the gunsmith and merged into the crafted revolver
 item	gunpart_drum	PARTIAL	material:8	M	ours is a plain part; canon RevolverpartItem carries random revolver perks (cooldown, noise, luck) in data, sold by the gunsmith and merged into the crafted revolver
 item	gunpart_hammer	PARTIAL	material:10	M	ours is a plain part; canon RevolverpartItem carries random revolver perks (cooldown, noise, luck) in data, sold by the gunsmith and merged into the crafted revolver
@@ -199,7 +199,7 @@ item	plate_nickel	PRESENT	metal:35	S	texture, ore dictionary name and use in the
 item	plate_silver	PRESENT	metal:34	S	texture, ore dictionary name and use in the canonical recipes
 item	plate_steel	PRESENT	metal:38	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	plate_uranium	PRESENT	metal:44	S	texture, ore dictionary name and use in the canonical recipes
-item	potion_bucket	MISSING	-	S	1000 mB of potion fluid with potion in NBT (PotionBucketItem); needs potion fluid
+item	potion_bucket	PRESENT	-	S	ItemPotionBucket, any potion
 item	powerpack	MISSING	-	L	chest slot, 4 slots (capacitor block sets capacity, banner/shader, 2 upgrades), 256 FE/t to held and worn items (PowerpackItem); attachable to chestplates
 item	railgun	PARTIAL	railgun	M	800 FE/shot and charge time equal; shot speed 20 equal; capacitors add 4000 FE in ours, canon stays at 8000; no ammo selection
 item	raw_aluminum	PRESENT	metal:45	S	texture, ore dictionary name and use in the canonical recipes
@@ -210,8 +210,8 @@ item	raw_uranium	PRESENT	metal:49	S	texture, ore dictionary name and use in the 
 item	redstone_acid_bucket	PRESENT	fluidContainers:10	S	places and picks up the fluid
 item	revolver	PARTIAL	revolver:0	M	8 chambers, +6 magazine both; missing 15-tick cooldown, 60-tick reload cooldown, perks, scope upgrade, scroll through cylinder, mob noise (64 blocks), shader effect, own fire sounds
 item	robot_wolf	MISSING	-	M	spawns tamed wolf, 50 HP, 6 damage, no feeding, +16 HP with hammer and repair item (RobotWolfItem, wolf_variant); 1.7.10: EntityWolf subclass with own texture
-item	rockcutter	MISSING	-	S	5000 durability, speed 8, damage 9, silk touch on stone
-item	sawblade	MISSING	-	S	10000 durability, speed 8, damage 9, fells trees; also railgun ammo
+item	rockcutter	PARTIAL	-	S	item with its durability; works in the sawmill (sawblade); use in the buzzsaw and railgun follows in phase 8
+item	sawblade	PARTIAL	-	S	item with its durability; works in the sawmill (sawblade); use in the buzzsaw and railgun follows in phase 8
 item	screwdriver	MISSING	-	S	durability like hammer class IEToolItem; second-mode configuration of blocks. Append tool:4 (tool:0-3 are fixed)
 item	seed	PRESENT	seed:0	S	hemp seed, stack 64; grass drop
 item	shader	PARTIAL	shader	M	cases revolver, chemthrower, drill, railgun, minecart, balloon; missing buzzsaw, shield, banner, item; no replication cost, no dynamic or block-scaled layers, no effect function; name is stored by display string
@@ -368,7 +368,7 @@ mixin	MinecraftAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 e
 mixin	PaletteAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	ParticleManagerAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
 mixin	PlayerControllerAccess	ADAPT	-	S	block break overlay of the multi-block drill (RenderUtils.java): access transformer on PlayerControllerMP.curBlockDamageMP
-mixin	PotionBrewingAccess	ADAPT	-	S	mixer potion recipes; use PotionHelper / ItemPotion
+mixin	PotionBrewingAccess	PRESENT	-	S	PotionRecipes asks PotionHelper for every brewing step
 mixin	PotionMixAccess	NA	-	S	declared but unused in canon code
 mixin	RenderTypeAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
 mixin	ServerPlayNetHandlerAccess	ADAPT	-	S	skyhook/glider must not be kicked for flying: access transformer on NetHandlerPlayServer.floatingTickCount

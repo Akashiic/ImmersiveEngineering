@@ -229,14 +229,14 @@ recipe	bottling/copper_aging	PRESENT	canon/recipes	S	loaded from the canonical f
 recipe	bottling/copper_aging2	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/copper_aging3	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/cyan_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	bottling/duroplast_block	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and phenolic resin, mold_packing_4, duroplast; 4000mB -> 4; canon 60t/480 energy
-recipe	bottling/duroplast_plate	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and phenolic resin, plate_duroplast; 250mB; canon 60t/480 energy
-recipe	bottling/empty_shell	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and phenolic resin, mold_bullet_casing; ours makes shells by crafting; canon 60t/480 energy
-recipe	bottling/ersatz_leather	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and ersatz_leather; 125mB plant oil + fabric; canon 60t/480 energy
-recipe	bottling/graphite_electrode	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and nothing new but multi-input bottling: mold_rod + 4 dustHOPGraphite + 1000mB creosote (ours makes it by blueprint from 4 graphite ingots); canon 60t/480 energy
+recipe	bottling/duroplast_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/duroplast_plate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/empty_shell	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/ersatz_leather	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/graphite_electrode	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/gray_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/green_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	bottling/grindingdisk	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and phenolic resin, grindingdisk, mold_gear; canon 60t/480 energy
+recipe	bottling/grindingdisk	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/light_blue_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/light_gray_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/lime_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -244,7 +244,7 @@ recipe	bottling/magenta_concrete_powder	PRESENT	canon/recipes	S	loaded from the 
 recipe	bottling/mud	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/orange_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/pink_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	bottling/plate_hop_graphite	MISSING	-	S	needs multi-item bottling recipes (BottlingMachineRecipe takes 1 input/1 output) and plate_hop_graphite; 250mB creosote; canon 60t/480 energy
+recipe	bottling/plate_hop_graphite	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/purple_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/red_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/sponge	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -604,10 +604,10 @@ recipe	crafting/reinforced_crate	MISSING	-	S	needs reinforced_crate; canon wpw/r
 recipe	crafting/reinforced_window	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/resonanz_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/revolver	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/rockcutter	MISSING	-	S	needs rockcutter; canon ipi/p p/ipi i=#gems/diamond p=#plates/steel -> rockcutter
+recipe	crafting/rockcutter	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/rs_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sample_drill	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/sawblade	MISSING	-	S	needs sawblade; canon ipi/p p/ipi i=#ingots/steel p=#plates/steel -> sawblade
+recipe	crafting/sawblade	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sawdust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/screwdriver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -1109,88 +1109,88 @@ recipe	mineral/rich_auricupride	PARTIAL	IEContent.addMineral	S	ours Gold w20 fai
 recipe	mineral/silt	MISSING	-	S	vein absent; needs spoils + biome filter support; canon biomes=[[is_overworld]|[is_river|c:is_swamp|is_ocean]] fail_0.2 ores=[{0.6,clay}|{0.4,sand}] spoils=[{0.6,gravel}|{0.3,cobblestone}|{0.1,coarse_dirt}] weight=25
 recipe	mineral/uraninite	PARTIAL	IEContent.addMineral	S	ours Uranium w10 fail .35 (only if ore exists): uranium .55 lead .3 plutonium .1 dense .05, no spoils/biomes; canon biomes=[[is_overworld]|[is_badlands|is_taiga]] fail_0.15 ores=[{0.6,#ores/uranium}|{0.4,#ores/lead}|{0.1,conditions=[{type=neoforge:not,value=#ores/thorium}],#ores/thorium}] spoils=std weight=15
 recipe	mineral/wolframite	PARTIAL	IEContent.addMineral	S	ours only through GregTechHelper: Wolframite w15 fail .2, no spoils/biomes; canon biomes=[[is_overworld]] fail_0.15 ores=[{0.7,#ores/tungsten}|{0.3,#ores/iron}|{0.3,conditions=[{type=neoforge:not,value=#ores/manganese}],#ores/manganese}|{0.3,conditions=[{type=neoforge:not,value=#ores/tin}],#ores/tin}] spoils=std weight=5
-recipe	mixer/concrete	MISSING	api/crafting/MixerRecipe.java	S	needs mixer multiblock (recipe class exists, unused): 2 sand + gravel + clay + 500mB water -> 500mB, 3200
-recipe	mixer/herbicide	MISSING	-	S	needs mixer + herbicide fluid; canon energy=3200 fluid=#ethanol{amount=500} inputs=[#dusts/sulfur|#dusts/copper] result=herbicide{amount=500}
-recipe	mixer/redstone_acid	MISSING	-	S	needs mixer + redstone_acid fluid; canon energy=1600 fluid=#water{amount=250} inputs=[#dusts/redstone] result=redstone_acid{amount=250}
-recipe	mixer_potion_list	MISSING	-	M	needs mixer and potion fluid with NBT
-recipe	potion_bottling_list	MISSING	-	M	needs potion fluid; bottling 250mB into glass bottles
+recipe	mixer/concrete	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mixer/herbicide	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mixer/redstone_acid	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mixer_potion_list	PRESENT	-	M	every brewing step of 1.7.10
+recipe	potion_bottling_list	PRESENT	-	M	250 mB for each potion and water
 recipe	potion_bullet_fill	PRESENT	RecipePotionBullets.java	S	phial cartridge + any potion
 recipe	powerpack_attach	MISSING	-	S	needs powerpack item
 recipe	refinery/acetaldehyde	PRESENT	-	S	carregada do JSON do canônico.
 recipe	refinery/biodiesel	PRESENT	common/IEContent.java	S	carregada do JSON do canônico, com catalisador.
-recipe	refinery/high_power_biodiesel	MISSING	-	S	needs high_power_biodiesel and a strength-potion fluid; 95+5 -> 100mB, 80
+recipe	refinery/high_power_biodiesel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	refinery/resin	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	revolver_cycle	PRESENT	RecipeRevolver.java	S	revolver alone -> same revolver, cylinder advanced
-recipe	sawmill/acacia_door	ADAPT	-	S	1.7.10 only has the oak door; register if a mod provides others
-recipe	sawmill/acacia_log	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t; no stripped log: give the stripping dust without the intermediate item
-recipe	sawmill/acacia_slab	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 800 energy, 80t
-recipe	sawmill/acacia_stairs	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t
-recipe	sawmill/acacia_wood	ADAPT	-	S	6-sided bark block is log meta 12-15 in 1.7.10 (not an item); covered by the log recipe
-recipe	sawmill/bamboo_door	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
-recipe	sawmill/bamboo_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
-recipe	sawmill/bamboo_slab	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
-recipe	sawmill/bamboo_stairs	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
-recipe	sawmill/birch_door	ADAPT	-	S	1.7.10 only has the oak door; register if a mod provides others
-recipe	sawmill/birch_log	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t; no stripped log: give the stripping dust without the intermediate item
-recipe	sawmill/birch_slab	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 800 energy, 80t
-recipe	sawmill/birch_stairs	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t
-recipe	sawmill/birch_wood	ADAPT	-	S	6-sided bark block is log meta 12-15 in 1.7.10 (not an item); covered by the log recipe
-recipe	sawmill/bookshelf	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t
-recipe	sawmill/cherry_door	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
+recipe	sawmill/acacia_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/acacia_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/acacia_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/acacia_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/acacia_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/bamboo_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/bamboo_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/bamboo_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/bamboo_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/birch_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/birch_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/birch_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/birch_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/birch_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/bookshelf	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/cherry_door	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/cherry_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
-recipe	sawmill/cherry_slab	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
-recipe	sawmill/cherry_stairs	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
+recipe	sawmill/cherry_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/cherry_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/cherry_wood	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
 recipe	sawmill/crimson_door	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
 recipe	sawmill/crimson_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
-recipe	sawmill/crimson_slab	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
+recipe	sawmill/crimson_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/crimson_stairs	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
 recipe	sawmill/crimson_wood	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
-recipe	sawmill/dark_oak_door	ADAPT	-	S	1.7.10 only has the oak door; register if a mod provides others
-recipe	sawmill/dark_oak_log	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t; no stripped log: give the stripping dust without the intermediate item
-recipe	sawmill/dark_oak_slab	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 800 energy, 80t
-recipe	sawmill/dark_oak_stairs	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t
-recipe	sawmill/dark_oak_wood	ADAPT	-	S	6-sided bark block is log meta 12-15 in 1.7.10 (not an item); covered by the log recipe
-recipe	sawmill/jungle_door	ADAPT	-	S	1.7.10 only has the oak door; register if a mod provides others
-recipe	sawmill/jungle_log	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t; no stripped log: give the stripping dust without the intermediate item
-recipe	sawmill/jungle_slab	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 800 energy, 80t
-recipe	sawmill/jungle_stairs	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t
-recipe	sawmill/jungle_wood	ADAPT	-	S	6-sided bark block is log meta 12-15 in 1.7.10 (not an item); covered by the log recipe
+recipe	sawmill/dark_oak_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/dark_oak_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/dark_oak_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/dark_oak_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/dark_oak_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/jungle_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/jungle_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/jungle_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/jungle_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/jungle_wood	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/mangrove_door	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
 recipe	sawmill/mangrove_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
-recipe	sawmill/mangrove_slab	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
+recipe	sawmill/mangrove_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/mangrove_stairs	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
 recipe	sawmill/mangrove_wood	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
-recipe	sawmill/oak_door	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 800 energy, 80t
-recipe	sawmill/oak_log	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t; no stripped log: give the stripping dust without the intermediate item
-recipe	sawmill/oak_slab	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 800 energy, 80t
-recipe	sawmill/oak_stairs	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t
-recipe	sawmill/oak_wood	ADAPT	-	S	6-sided bark block is log meta 12-15 in 1.7.10 (not an item); covered by the log recipe
-recipe	sawmill/spruce_door	ADAPT	-	S	1.7.10 only has the oak door; register if a mod provides others
-recipe	sawmill/spruce_log	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t; no stripped log: give the stripping dust without the intermediate item
-recipe	sawmill/spruce_slab	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 800 energy, 80t
-recipe	sawmill/spruce_stairs	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t
-recipe	sawmill/spruce_wood	ADAPT	-	S	6-sided bark block is log meta 12-15 in 1.7.10 (not an item); covered by the log recipe
-recipe	sawmill/stripped_acacia_log	ADAPT	-	S	no stripped logs in 1.7.10; only if a mod provides them; else the log recipe goes straight to 6 planks
+recipe	sawmill/oak_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/oak_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/oak_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/oak_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/oak_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/spruce_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/spruce_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/spruce_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/spruce_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/spruce_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/stripped_acacia_log	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/stripped_bamboo_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
-recipe	sawmill/stripped_birch_log	ADAPT	-	S	no stripped logs in 1.7.10; only if a mod provides them; else the log recipe goes straight to 6 planks
+recipe	sawmill/stripped_birch_log	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/stripped_cherry_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
 recipe	sawmill/stripped_crimson_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
-recipe	sawmill/stripped_dark_oak_log	ADAPT	-	S	no stripped logs in 1.7.10; only if a mod provides them; else the log recipe goes straight to 6 planks
-recipe	sawmill/stripped_jungle_log	ADAPT	-	S	no stripped logs in 1.7.10; only if a mod provides them; else the log recipe goes straight to 6 planks
+recipe	sawmill/stripped_dark_oak_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/stripped_jungle_log	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/stripped_mangrove_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
-recipe	sawmill/stripped_oak_log	ADAPT	-	S	no stripped logs in 1.7.10; only if a mod provides them; else the log recipe goes straight to 6 planks
-recipe	sawmill/stripped_spruce_log	ADAPT	-	S	no stripped logs in 1.7.10; only if a mod provides them; else the log recipe goes straight to 6 planks
+recipe	sawmill/stripped_oak_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/stripped_spruce_log	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/stripped_warped_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
-recipe	sawmill/treated_wood_horizontal_slab	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 800 energy, 80t
-recipe	sawmill/treated_wood_horizontal_stairs	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t
-recipe	sawmill/treated_wood_packaged_slab	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 800 energy, 80t; needs vertical/packaged treated slab
-recipe	sawmill/treated_wood_packaged_stairs	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t
-recipe	sawmill/treated_wood_vertical_slab	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 800 energy, 80t; needs vertical/packaged treated slab
-recipe	sawmill/treated_wood_vertical_stairs	MISSING	-	S	needs sawmill multiblock, sawblade, dustWood; 1600 energy, 80t
+recipe	sawmill/treated_wood_horizontal_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/treated_wood_horizontal_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/treated_wood_packaged_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/treated_wood_packaged_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/treated_wood_vertical_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/treated_wood_vertical_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/warped_door	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
 recipe	sawmill/warped_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
-recipe	sawmill/warped_slab	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
+recipe	sawmill/warped_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/warped_stairs	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
 recipe	sawmill/warped_wood	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
 recipe	shaderbag_downgrading	PARTIAL	RecipeShaderBags.java	S	bag -> 2 of the next lower rarity matches; ours also turns an unwanted shader into 1 lower bag

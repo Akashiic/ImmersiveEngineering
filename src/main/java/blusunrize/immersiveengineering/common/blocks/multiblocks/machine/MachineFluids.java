@@ -49,8 +49,8 @@ public class MachineFluids
 			tank.drain(((IFluidContainerItem)filled.getItem()).fill(filled, tank.getFluid(), true), true);
 			return filled;
 		}
-		ItemStack filled = FluidContainerRegistry.fillFluidContainer(tank.getFluid(), single);
-		FluidStack content = filled==null?null: FluidContainerRegistry.getFluidForFilledItem(filled);
+		ItemStack filled = Utils.fillRegisteredContainer(tank.getFluid(), single);
+		FluidStack content = Utils.getFluidFromItemStack(filled);
 		if(content==null||content.amount>tank.getFluidAmount())
 			return single;
 		tank.drain(content.amount, true);
@@ -76,8 +76,8 @@ public class MachineFluids
 		}
 		else
 		{
-			one = FluidContainerRegistry.fillFluidContainer(tank.getFluid(), one);
-			FluidStack content = one==null?null: FluidContainerRegistry.getFluidForFilledItem(one);
+			one = Utils.fillRegisteredContainer(tank.getFluid(), one);
+			FluidStack content = Utils.getFluidFromItemStack(one);
 			used = content==null?0: content.amount;
 		}
 		if(used<=0||used>tank.getFluidAmount())

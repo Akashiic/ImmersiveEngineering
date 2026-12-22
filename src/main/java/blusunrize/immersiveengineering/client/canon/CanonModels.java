@@ -6,10 +6,8 @@ import java.io.Reader;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.google.common.base.Charsets;
@@ -24,6 +22,7 @@ import net.minecraft.util.ResourceLocation;
 import blusunrize.immersiveengineering.client.render.MachineRenderer;
 import blusunrize.immersiveengineering.common.blocks.ICanonBlock;
 import blusunrize.immersiveengineering.common.util.IELogger;
+import blusunrize.immersiveengineering.common.util.inventory.CrateVariant;
 
 /** Reads the models that tools/parity/bake_models.py made and finds the faces for the looks of {@link ICanonBlock} */
 public class CanonModels
@@ -47,6 +46,8 @@ public class CanonModels
 				states.put(name.getAsString(), read("states/"+name.getAsString()));
 			for(JsonElement name : index.getAsJsonArray("models"))
 				models.put(name.getAsString(), new Model(read("models/"+name.getAsString()), register));
+			for(String texture : CrateVariant.TEXTURES)
+				register.registerIcon(texture);
 		} catch(IOException e)
 		{
 			IELogger.error("The block models could not be read: "+e);
@@ -103,7 +104,8 @@ public class CanonModels
 	private static CanonQuad[][][] find(String look)
 	{
 		String cell = null;
-		Set<String> visible = null;
+		//The parts that show, each with the texture that it has instead of its own
+		Map<String, String> visible = null;
 		String rest = look;
 		int split = rest.indexOf('@');
 		if(split>=0)
@@ -114,7 +116,12 @@ public class CanonModels
 		split = rest.indexOf('{');
 		if(split>=0)
 		{
-			visible = new HashSet<String>(Arrays.asList(rest.substring(split+1, rest.length()-1).split(",")));
+			visible = new HashMap<String, String>();
+			for(String part : rest.substring(split+1, rest.length()-1).split(","))
+			{
+				int texture = part.indexOf('=');
+				visible.put(texture<0?part: part.substring(0, texture), texture<0?null: part.substring(texture+1));
+			}
 			rest = rest.substring(0, split);
 		}
 		split = rest.indexOf('[');
@@ -191,7 +198,7 @@ public class CanonModels
 		 * @param rotX, rotY as in a canonical state: around x and then around y, clockwise
 		 * @param uvLock whether the textures stay as they are while the model turns
 		 */
-		CanonQuad[] place(int rotX, int rotY, boolean uvLock, Set<String> visible, String cell)
+		CanonQuad[] place(int rotX, int rotY, boolean uvLock, Map<String, String> visible, String cell)
 		{
 			List<CanonQuad> quads = new ArrayList<CanonQuad>();
 			for(Map.Entry<String, float[][]> entry : parts.entrySet())
@@ -199,8 +206,10 @@ public class CanonModels
 				String name = entry.getKey();
 				int split = name.indexOf('@');
 				String part = split<0?name: name.substring(0, split);
-				if(cell!=null && split>=0 && !name.endsWith(cell) || visible!=null && !visible.contains(part))
+				if(cell!=null && split>=0 && !name.endsWith(cell) || visible!=null && !visible.containsKey(part))
 					continue;
+				String texture = visible==null?null: visible.get(part);
+				IIcon icon = texture==null?null: Minecraft.getMinecraft().getTextureMapBlocks().getTextureExtry(texture);
 				for(float[] quad : entry.getValue())
 				{
 					float[] corners = Arrays.copyOfRange(quad, 4, 24);
@@ -241,7 +250,7 @@ public class CanonModels
 						}
 						cullSide = TURNED_Y[cullSide+1];
 					}
-					quads.add(new CanonQuad(corners, icons[(int)quad[0]], part, (int)quad[1], cullSide, quad[3]!=0));
+					quads.add(new CanonQuad(corners, icon==null?icons[(int)quad[0]]: icon, part, (int)quad[1], cullSide, quad[3]!=0));
 				}
 			}
 			return quads.toArray(new CanonQuad[quads.size()]);

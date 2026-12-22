@@ -35,6 +35,9 @@ public class Lib
 	public static final int GUIID_GardenCloche = 13;
 	public static final int GUIID_AutoWorkbench = 14;
 	public static final int GUIID_AlloySmelter = 15;
+	public static final int GUIID_Mixer = 16;
+	public static final int GUIID_Shelf = 17;
+	public static final int GUIID_ChunkLoader = 18;
 	
 	public static final int colour_nixieTubeText = 0xff9900;
 	
@@ -47,6 +50,7 @@ public class Lib
 	public static String DMG_RevolverSilver = "ieRevolver_silver";
 	public static String DMG_RevolverPotion = "ieRevolver_potion";
 	public static String DMG_Crusher="ieCrushed";
+	public static final String DMG_Sawmill = "ieSawmill";
 	public static String DMG_RazorWire = "ieRazorWire";
 	public static String DMG_RazorShock = "ieRazorShock";
 	public static String DMG_Acid="ieAcid";

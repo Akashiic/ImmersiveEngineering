@@ -251,7 +251,7 @@ public abstract class NEIMachineHandler<R> extends TemplateRecipeHandler
 		{
 			int amount = tank.fluid.amount*layout.getBatch();
 			int level = Math.max(1, Math.min(tank.height, (int)(tank.height*(amount/(float)tank.capacity))));
-			ClientUtils.drawRepeatedFluidIcon(tank.fluid.getFluid(), tank.x, tank.y+tank.height-level, tank.width, level);
+			ClientUtils.drawRepeatedFluidIcon(tank.fluid, tank.x, tank.y+tank.height-level, tank.width, level);
 			GL11.glColor4f(1, 1, 1, 1);
 			drawTankOverlay(tank.x, tank.y);
 		}
@@ -316,7 +316,7 @@ public abstract class NEIMachineHandler<R> extends TemplateRecipeHandler
 					found |= items.test(stack);
 			if(fluid!=null)
 				for(Tank tank : layout.tanks)
-					found |= tank.output==output&&tank.fluid.getFluid()==fluid.getFluid();
+					found |= tank.output==output&&tank.fluid.isFluidEqual(fluid);
 			if(found)
 				arecipes.add(layout);
 		}

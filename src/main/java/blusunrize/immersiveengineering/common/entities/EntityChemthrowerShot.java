@@ -1,23 +1,27 @@
 package blusunrize.immersiveengineering.common.entities;
 
-import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
-import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
+import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
+import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect;
 
 public class EntityChemthrowerShot extends EntityIEProjectile
 {
 	private Fluid fluid;
+	private NBTTagCompound fluidTag;
 	final static int dataMarker_fluid = 13;
+	private static final int dataMarker_color = 14;
 
 	public EntityChemthrowerShot(World world)
 	{
@@ -40,12 +44,33 @@ public class EntityChemthrowerShot extends EntityIEProjectile
 	{
 		super.entityInit();
 		this.dataWatcher.addObject(dataMarker_fluid, Integer.valueOf(0));
+		this.dataWatcher.addObject(dataMarker_color, Integer.valueOf(0xffffff));
 	}
 
 	public void setFluidSynced()
 	{
 		if(this.getFluid()!=null)
 			this.dataWatcher.updateObject(dataMarker_fluid, Integer.valueOf(FluidRegistry.getFluidID(this.getFluid())));
+	}
+	/** For fluids that depend on their tag */
+	public void setFluidTag(NBTTagCompound tag)
+	{
+		this.fluidTag = tag;
+		FluidStack stack = getFluidStack();
+		if(stack!=null)
+			this.dataWatcher.updateObject(dataMarker_color, Integer.valueOf(stack.getFluid().getColor(stack)));
+	}
+	private FluidStack getFluidStack()
+	{
+		if(getFluid()==null)
+			return null;
+		FluidStack stack = new FluidStack(getFluid(), 1);
+		stack.tag = fluidTag;
+		return stack;
+	}
+	public int getColor()
+	{
+		return this.dataWatcher.getWatchableObjectInt(dataMarker_color);
 	}
 	public Fluid getFluidSynced()
 	{
@@ -99,7 +124,7 @@ public class EntityChemthrowerShot extends EntityIEProjectile
 					thrower = shooter.getCurrentEquippedItem();
 
 				if(mop.typeOfHit==MovingObjectType.ENTITY)
-					effect.applyToEntity((EntityLivingBase)mop.entityHit, shooter, thrower, fluid);
+					effect.applyToEntity((EntityLivingBase)mop.entityHit, shooter, thrower, getFluidStack());
 				else if(mop.typeOfHit==MovingObjectType.BLOCK)
 					effect.applyToBlock(worldObj, mop, shooter, thrower, fluid);
 			}

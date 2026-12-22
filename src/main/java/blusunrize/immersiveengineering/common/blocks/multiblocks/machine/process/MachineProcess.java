@@ -52,6 +52,11 @@ public abstract class MachineProcess<R extends MultiblockRecipe>
 	{
 		return recipe.getActualItemOutputs();
 	}
+	/** What comes out at the end */
+	protected List<FluidStack> getFluidOutputs()
+	{
+		return recipe.getFluidOutputs();
+	}
 
 	public boolean canProcess(ProcessContext<R> context)
 	{
@@ -62,7 +67,7 @@ public abstract class MachineProcess<R extends MultiblockRecipe>
 		for(ItemStack output : getItemOutputs(context))
 			if(!canOutputItem(context, output))
 				return false;
-		for(FluidStack output : recipe.getFluidOutputs())
+		for(FluidStack output : getFluidOutputs())
 			if(!canOutputFluid(context, output))
 				return false;
 		return context.additionalCanProcessCheck(this);
@@ -104,7 +109,7 @@ public abstract class MachineProcess<R extends MultiblockRecipe>
 	{
 		for(ItemStack output : getItemOutputs(context))
 			outputItem(context, output);
-		for(FluidStack output : recipe.getFluidOutputs())
+		for(FluidStack output : getFluidOutputs())
 			outputFluid(context, output);
 		context.onProcessFinish(this);
 		finished = true;

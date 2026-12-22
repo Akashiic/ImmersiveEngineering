@@ -62,3 +62,12 @@ Sons e texturas de uma máquina entram na fase da máquina; a fase 10 cobre o qu
 - [x] Páginas do NEI com a disposição do JEI canônico; receitas de reciclagem calculadas dos itens.
 - Limites da 1.7.10: sem estados de bloco, a orientação fica no metadado e o resto no bloco mestre.
 - Fica para depois: ajuste do ImmersivePetroleum (depois das fases que ainda mudam a API), computadores (fase 10), figuras do manual com direção (fase 10).
+
+## Fase 5, em detalhe
+
+Feita: Misturador, Serraria, Estante de caixotes e Observador de Ressonância, sobre a base de máquinas da fase 4.
+
+- Poções são um fluido só (`immersiveengineering_potion`), com o dano do frasco no NBT. As receitas do Misturador vêm de todas as fervuras do 1.7.10.
+- A Estante guarda o conteúdo dos caixotes num inventário único enquanto eles estão nela, e o devolve ao item na retirada.
+- O Observador usa tickets do `ForgeChunkManager`. No lugar do sensor de sculk calibrado, a estrutura pede um detector de luz do dia.
+- Fica para depois: caixote reforçado (fase 7), lâminas na motosserra e na railgun (fase 8), páginas do manual (fase 10).

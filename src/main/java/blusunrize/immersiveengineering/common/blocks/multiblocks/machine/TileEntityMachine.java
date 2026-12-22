@@ -124,6 +124,23 @@ public abstract class TileEntityMachine extends TileEntityMultiblockPart impleme
 	{
 		return null;
 	}
+	/** @param clicked the block that opened the GUI */
+	protected Container createContainer(InventoryPlayer player, Cell clicked)
+	{
+		return createContainer(player);
+	}
+	/** To be called at the block that opened the GUI */
+	public final Container openContainer(InventoryPlayer player)
+	{
+		TileEntityMachine master = master();
+		return master==null?null: master.createContainer(player, getCell());
+	}
+	/** @return the names of the parts of the model that show at a block, with a comma in between, or null for all */
+	@SideOnly(Side.CLIENT)
+	protected String getVisibleParts(Cell cell, int renderPass)
+	{
+		return null;
+	}
 	protected void onEntityInside(Cell cell, Entity entity)
 	{
 	}

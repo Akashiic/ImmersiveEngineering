@@ -3,6 +3,7 @@ package blusunrize.immersiveengineering.api.crafting;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
@@ -15,7 +16,7 @@ import net.minecraftforge.fluids.FluidStack;
  * Item quantities may be spread across multiple inventory slots. Callers can
  * use {@link #getItemConsumption(ItemStack[])} as the authoritative slot plan.
  */
-public class MixerRecipe
+public class MixerRecipe extends MultiblockRecipe
 {
 	public static float energyModifier = 1;
 	public static float timeModifier = 1;
@@ -201,9 +202,40 @@ public class MixerRecipe
 		return matches(input, components)?fluidOutput.copy():null;
 	}
 
+	@Override
+	public int getTotalProcessTime()
+	{
+		return totalProcessTime;
+	}
+	@Override
+	public int getTotalProcessEnergy()
+	{
+		return totalProcessEnergy;
+	}
+	@Override
 	public int getMultipleProcessTicks()
 	{
 		return 7;
+	}
+	@Override
+	public boolean shouldCheckItemAvailability()
+	{
+		return false;
+	}
+	@Override
+	public List<IngredientStack> getItemInputs()
+	{
+		return Collections.unmodifiableList(Arrays.asList(itemInputs));
+	}
+	@Override
+	public List<FluidStack> getFluidInputs()
+	{
+		return Collections.singletonList(fluidInput);
+	}
+	@Override
+	public List<FluidStack> getFluidOutputs()
+	{
+		return Collections.singletonList(fluidOutput);
 	}
 
 	public static List<MixerRecipe> removeRecipes(FluidStack output)
