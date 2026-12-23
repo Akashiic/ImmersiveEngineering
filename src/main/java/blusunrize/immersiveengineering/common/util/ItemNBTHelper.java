@@ -151,10 +151,14 @@ public class ItemNBTHelper
 			NBTTagCompound tag = getTagCompound(stack, key);
 			tag.setString("fluid", val.getFluid().getName());
 			tag.setInteger("amount", val.amount);
+			if(val.tag!=null)
+				tag.setTag("tag", val.tag.copy());
+			else
+				tag.removeTag("tag");
 			setTagCompound(stack, key, tag);
 		}
 		else
-			remove(stack, "fluid");
+			remove(stack, key);
 	}
 	public static FluidStack getFluidStack(ItemStack stack, String key)
 	{
@@ -164,7 +168,7 @@ public class ItemNBTHelper
 			String name = tag.getString("fluid");
 			int amount = tag.getInteger("amount");
 			if(FluidRegistry.getFluid(name)!=null)
-				return new FluidStack(FluidRegistry.getFluid(name), amount);
+				return new FluidStack(FluidRegistry.getFluid(name), amount, tag.hasKey("tag")?(NBTTagCompound)tag.getCompoundTag("tag").copy(): null);
 		}
 		return null;
 	}
