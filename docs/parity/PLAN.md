@@ -132,3 +132,13 @@ Feita: manual, conquistas, configuração e integrações do canônico.
 - [x] O cortador de pedra do Et Futurum ganhou uso, porque o concreto cinzelado e as chapas de concreto só saem dele. Sem o Et Futurum, essas peças têm receita de bancada.
 - A moldura "goal" das conquistas aparece como a normal: a 1.7.10 só tem duas.
 - Erros do canônico que não copiamos: energia e tempo trocados em algumas opções, `setPowerMode` da bobina de Tesla invertido e números de slot que não existem no Misturador e na Refinaria.
+
+## Fase 11, em detalhe
+
+Feita: o JAR final foi usado no TEOF-7.3 inteiro (294 mods ativos) e num servidor dedicado com um jogador conectado.
+
+- [x] No TEOF-7.3: o jogo abre, o mundo é criado e as 23 estruturas montam. O Immersive Petroleum precisa ser trocado junto (`Akashiic/ImmersivePetroleum#6`).
+- [x] No servidor dedicado: estruturas, telas, balas, railgun, lança-químicos, furadeira, motosserra, escudo, torretas, bobina de Tesla, choque dos fios, mochila de energia, tirolesa e planador.
+- [x] Defeitos achados nesses testes e corrigidos: chamadas que só existem no cliente, a queda no menu quando outro mod cria categorias de som, IDs de poção já usados por outro mod, a poção perdida no lança-químicos e o custo da Montadora vazia com milhares de receitas.
+- [x] Desempenho no pacote: 500 esteiras, 500 canos, 100 estufas, 300 conectores, 50 moinhos e 50 estações de carga juntos somam cerca de 5 ms por tick.
+- Um servidor carrega classes e métodos que o ambiente de desenvolvimento não distingue: antes de lançar, teste num servidor dedicado de verdade com um cliente conectado.
