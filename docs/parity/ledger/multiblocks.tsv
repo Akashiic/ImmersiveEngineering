@@ -50,10 +50,10 @@ block	squeezer	PRESENT	metalMultiblock:2	S	Bloco próprio com o modelo do canôn
 block	tank	PRESENT	metalMultiblock:9	S	Bloco próprio com o modelo do canônico.
 menu	AlloySmelter	PRESENT	client/gui/GuiAlloySmelter.java	S	Slots (38,17)(66,17)(52,53)(120,35), chama (51,36) e seta (74,35) conferidos. client/gui/AlloySmelterScreen.java
 menu	ArcFurnace	PRESENT	client/gui/GuiArcFurnace.java	S	Slots, botão distribuir, barras de progresso e textura do canônico.
-menu	Assembler	PARTIAL	client/gui/GuiAssembler.java	S	230x218, slots e 3 tanques iguais; faltam toggle recursivo e texturas do botao limpar; usa GuiButton vanilla. client/gui/AssemblerScreen.java
+menu	Assembler	PRESENT	GuiAssembler	S	as canon
 menu	AutoWorkbench	PRESENT	client/gui/GuiAutoWorkbench.java	S	17 slots, altura 184, barra (80,36), grade de receitas em (121,68/59) conferidos. client/gui/AutoWorkbenchScreen.java
 menu	BlastFurnace	PRESENT	client/gui/GuiBlastFurnace.java	S	Slots (52,17)(52,53)(112,17)(112,53), chama (56,37) e seta (76,35) conferidos. client/gui/BlastFurnaceScreen.java
-menu	BlastFurnaceAdv	PARTIAL	client/gui/GuiBlastFurnace.java	S	Usa a GUI simples; canon largura 210, painel de aquecedores em (140,11) 70x46 com dois indicadores (182,27/39) e seta deslocada. client/gui/BlastFurnaceScreen.java
+menu	BlastFurnaceAdv	PRESENT	GuiBlastFurnace	S	210 wide with the preheater panel
 menu	ChunkLoader	PRESENT	-	M	canonical layout and texture
 menu	CokeOven	PRESENT	client/gui/GuiCokeOven.java	S	Slots (30,35)(85,35)(152,17)(152,53), tanque (129,20) e chama (59,37) conferidos. client/gui/CokeOvenScreen.java
 menu	Fermenter	PRESENT	client/gui/GuiFermenter.java	S	Slots, tanques e textura do canônico.
@@ -66,20 +66,20 @@ renderer	ArcFurnaceRenderer	PRESENT	client/render/TileRenderArcFurnace.java	S	Re
 renderer	AutoWorkbenchRenderer	PRESENT	client/render/TileRenderAutoWorkbench.java	S	Curvas de drill/lift/press e itens iguais; OBJ estatico 338 faces/548 vertices e animado 98/150 identicos em contagem. client/render/tile/AutoWorkbenchRenderer.java
 renderer	BERenderUtils	NA	-	S	Utilitario de PoseStack/espelho moderno.
 renderer	BlastFurnacePreheaterRenderer	PRESENT	client/render/TileRenderBlastFurnacePreheater.java	S	Ventoinha 20 graus/t no eixo Z igual; nosso ainda desenha preheater_active. client/render/tile/BlastFurnacePreheaterRenderer.java
-renderer	BlueprintRenderer	PARTIAL	client/render/AutoWorkbenchBlueprintRenderer.java	S	Linhas do projeto so na AutoWorkbench; canon tambem na ModWorkbench. client/render/tile/BlueprintRenderer.java
+renderer	BlueprintRenderer	PRESENT	BlueprintRenderer	S	used by both workbenches
 renderer	BottlingMachineRenderer	PRESENT	client/render/TileRenderBottlingMachine.java	M	canonical model, lift, tank and filling with a clip plane
 renderer	BucketWheelRenderer	PRESENT	client/render/TileRenderBucketWheel.java	S	Refeito com o modelo do canônico.
 renderer	ChargingStationRenderer	PRESENT	client/render/TileRenderChargingStation.java	S	baked canonical model, same movement
 renderer	ClocheRenderer	PRESENT	client/render/TileRenderGardenCloche.java	S	baked canonical model, same movement
 renderer	CoresampleRenderer	PRESENT	-	S	baked canonical model, same movement
-renderer	CrusherRenderer	PARTIAL	client/render/TileRenderCrusher.java	S	Tambores 18 graus/t iguais; trocar OBJ (drums esquerdo 52 e direito 62 faces distintos). client/render/tile/CrusherRenderer.java
+renderer	CrusherRenderer	PRESENT	TileRenderCrusher	S	canonical model
 renderer	DieselGeneratorRenderer	PRESENT	client/render/TileRenderDieselGenerator.java	S	Ventoinha igual; OBJ 295 faces/474 vertices = canon 264+31/426+48. client/render/tile/DieselGeneratorRenderer.java
 renderer	DynamicModel	NA	-	S	Registro de BakedModel; equivalente ModelIEObj.
 renderer	IEBlockEntityRenderer	NA	-	S	Classe base; equivalente TileRenderIE.
 renderer	IEMultiblockRenderer	NA	-	S	Classe base; equivalente TileRenderIE.
 renderer	MetalPressRenderer	PRESENT	client/render/TileRenderMetalPress.java	S	canonical model and timing
 renderer	MixerRenderer	PRESENT	-	S	same movement
-renderer	ModWorkbenchRenderer	PARTIAL	client/render/TileRenderWorkbench.java	S	So desenha o item central; faltam linhas do projeto e ingredientes nos slots 1+. client/render/tile/ModWorkbenchRenderer.java
+renderer	ModWorkbenchRenderer	PRESENT	TileRenderWorkbench	S	as canon
 renderer	SampleDrillRenderer	PRESENT	client/render/TileRenderSampleDrill.java	S	baked canonical model, same movement
 renderer	SawmillRenderer	PRESENT	-	S	same movement
 renderer	ShaderBannerRenderer	PRESENT	-	S	TileRenderShaderBanner.java, ShaderTexture.java

@@ -102,7 +102,6 @@ public class CanonRecipes
 	private final ContainerlessCrafting containerless = new ContainerlessCrafting();
 	private final List<IRecipe> crafting = new ArrayList<IRecipe>();
 	/** The result of every canonical crafting recipe, with whether all recipes for it were loaded */
-	private final Map<String, Boolean> craftingResults = new HashMap<String, Boolean>();
 	private final List<String> unavailable = new ArrayList<String>();
 	private final List<String> notHandled = new ArrayList<String>();
 
@@ -111,8 +110,7 @@ public class CanonRecipes
 		this.names = names;
 	}
 
-	/** @param replaceable crafting recipes that give way once every canonical recipe for the same result is loaded */
-	public static void load(List<IRecipe> replaceable)
+	public static void load()
 	{
 		CanonRecipes recipes = new CanonRecipes(CanonNames.instance());
 		int loaded = 0;
@@ -131,7 +129,7 @@ public class CanonRecipes
 				default:
 					recipes.notHandled.add(e.getKey());
 				}
-		recipes.registerCrafting(replaceable);
+		recipes.registerCrafting();
 		IELogger.info("Loaded "+loaded+" canonical recipes, "+recipes.unavailable.size()+" need content that is not in this game");
 		IELogger.log(Level.DEBUG, "Canonical recipes without their content: "+recipes.unavailable);
 		IELogger.log(Level.DEBUG, "Canonical recipes that are not read from the files: "+recipes.notHandled);
@@ -155,16 +153,16 @@ public class CanonRecipes
 		if(!conditionsMet(json.get("neoforge:conditions")))
 			return Outcome.CONDITIONS_NOT_MET;
 		if(type.startsWith("crafting_shaped")||type.equals("shaped_fluid")||type.equals("turn_and_copy")||type.equals("revolver_assembly"))
-			return addCrafting(json, shaped(json));
+			return addCrafting(shaped(json));
 		if(type.equals("crafting_shapeless")||type.equals("shapeless_fluid"))
-			return addCrafting(json, shapeless(json));
+			return addCrafting(shapeless(json));
 		if(type.equals("no_container_item"))
 		{
 			JsonObject base = json.getAsJsonObject("baseRecipe");
 			List<IRecipe> recipes = base.has("pattern")?shaped(base): shapeless(base);
 			for(IRecipe recipe : recipes)
 				containerless.add(recipe);
-			return addCrafting(base, recipes);
+			return addCrafting(recipes);
 		}
 		switch(type)
 		{
@@ -254,14 +252,10 @@ public class CanonRecipes
 		crafting.add(recipe);
 		return Outcome.LOADED;
 	}
-	private Outcome addCrafting(JsonObject json, List<IRecipe> recipes)
+	private Outcome addCrafting(List<IRecipe> recipes)
 	{
-		String result = json.getAsJsonObject("result").toString().replaceAll("\"count\":\\d+,?", "");
-		boolean loaded = !recipes.isEmpty();
-		Boolean before = craftingResults.get(result);
-		craftingResults.put(result, loaded&&(before==null||before));
 		crafting.addAll(recipes);
-		return loaded?Outcome.LOADED: Outcome.UNAVAILABLE;
+		return recipes.isEmpty()?Outcome.UNAVAILABLE: Outcome.LOADED;
 	}
 
 	private List<IRecipe> shaped(JsonObject json)
@@ -347,27 +341,13 @@ public class CanonRecipes
 		return ingredient instanceof String?OreDictionary.getOres((String)ingredient): ingredient;
 	}
 
-	private void registerCrafting(List<IRecipe> replaceable)
+	private void registerCrafting()
 	{
-		Set<String> covered = new HashSet<String>();
-		for(Entry<String, Boolean> e : craftingResults.entrySet())
-			if(e.getValue())
-				covered.add(resultKey(result(new JsonParser().parse(e.getKey()))));
-		List<IRecipe> replaced = new ArrayList<IRecipe>();
-		for(IRecipe recipe : replaceable)
-			if(recipe.getRecipeOutput()!=null&&covered.contains(resultKey(recipe.getRecipeOutput())))
-				replaced.add(recipe);
-		CraftingManager.getInstance().getRecipeList().removeAll(replaced);
 		RecipeSorter.register("immersiveengineering:canonShaped", CanonShapedRecipe.class, RecipeSorter.Category.SHAPED, "after:forge:shapedore");
 		RecipeSorter.register("immersiveengineering:revolverAssembly", RevolverAssemblyRecipe.class, RecipeSorter.Category.SHAPED, "after:forge:shapedore");
 		for(IRecipe recipe : crafting)
 			GameRegistry.addRecipe(recipe);
 		FMLCommonHandler.instance().bus().register(containerless);
-	}
-
-	private static String resultKey(ItemStack stack)
-	{
-		return ApiUtils.nameFromStack(stack)+":"+stack.getItemDamage();
 	}
 
 	private Outcome addSmelting(JsonObject json)
@@ -395,8 +375,23 @@ public class CanonRecipes
 	private Outcome addThermoelectricSource(JsonObject json)
 	{
 		String source;
+		int temperature = json.get("tempKelvin").getAsInt();
 		if(json.has("blockTag"))
-			source = names.oreName(json.get("blockTag").getAsString());
+		{
+			String tag = json.get("blockTag").getAsString();
+			source = names.oreName(tag);
+			if(source==null)
+			{
+				List<ItemStack> blocks = names.tag(tag);
+				for(ItemStack block : blocks)
+				{
+					boolean anyMeta = block.getItemDamage()==OreDictionary.WILDCARD_VALUE;
+					for(int meta = anyMeta?0: block.getItemDamage(); meta<=(anyMeta?15: block.getItemDamage()); meta++)
+						ThermoelectricHandler.registerSourceInKelvin(ApiUtils.nameFromStack(block)+"::"+meta, temperature);
+				}
+				return blocks.isEmpty()?Outcome.UNAVAILABLE: Outcome.LOADED;
+			}
+		}
 		else
 		{
 			ItemStack block = names.item(json.get("singleBlock").getAsString());
@@ -404,7 +399,7 @@ public class CanonRecipes
 		}
 		if(source==null)
 			return Outcome.UNAVAILABLE;
-		ThermoelectricHandler.registerSourceInKelvin(source, json.get("tempKelvin").getAsInt());
+		ThermoelectricHandler.registerSourceInKelvin(source, temperature);
 		return Outcome.LOADED;
 	}
 

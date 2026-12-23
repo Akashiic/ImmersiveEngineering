@@ -184,7 +184,7 @@ manual	turntable	MISSING	-	S	sem entrada nossa; texto e layout geráveis do can�
 manual	turrets	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
 manual	warning_signs	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
 manual	windows	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-sound	alert	MISSING	-	S	one-shot vol 1 (EventHandler:144); exige caixa vestível (easter egg Snake)
+sound	alert	PRESENT	EventHandler	S	as canon
 sound	arc_furnace	PRESENT	-	S	Tocado pela máquina como no canônico.
 sound	assembler	PRESENT	-	S	
 sound	birthday_party	PRESENT	birthdayParty	S	volume and pitch as in canon
@@ -198,8 +198,8 @@ sound	buzzsaw_harvest_saw	PRESENT	-	S	NoisyToolSounds.java
 sound	buzzsaw_idle	PRESENT	-	M	NoisyToolSounds.java
 sound	charge_fast	PRESENT	chargeFast	S	same triggers, canonical mono file
 sound	charge_slow	PRESENT	chargeSlow	S	same triggers, canonical mono file
-sound	chute	MISSING	-	S	4 variantes, vol .6+.4r pitch .5+.5r (ChuteBlockEntity:150); exige calha
-sound	crusher	PARTIAL	crusher	S	loop; canônico vol 0.5 por multibloco (CrusherLogic:124); nosso vol 1 e 1 instância por nome de som. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	chute	PRESENT	TileEntityChute	S	as canon
+sound	crusher	PRESENT	TileEntityCrusher	S	as canon
 sound	diesel_generator	PRESENT	dieselGenerator	S	loop vol 0.5 por máquina.
 sound	dire_switch	PRESENT	-	S	like canon
 sound	drill_attack	PRESENT	-	S	NoisyToolSounds.java
@@ -213,12 +213,12 @@ sound	glider	PRESENT	-	S	ItemGlider.java
 sound	klaxon	PRESENT	-	S	like canon
 sound	metal_press_piston	PRESENT	-	S	
 sound	metal_press_smash	PRESENT	-	S	
-sound	mill_creaking	MISSING	-	S	loop vol 0.5 (WindmillBlockEntity:86, WatermillBlockEntity:104), ogg de 75 s: usar stream; hosts existem
+sound	mill_creaking	PRESENT	TileEntityWindmill, TileEntityWatermill	S	as canon
 sound	mixer	PRESENT	-	S	like canon
-sound	note_block_resonanz	MISSING	-	S	one-shot vol 3, pitch da nota (EventHandler:411), via NoteBlockEvent.Play; exige bloco de engenharia ressonante
+sound	note_block_resonanz	PRESENT	EventHandler.onNoteBlock	S	as canon
 sound	ore_conveyor	PRESENT	-	S	Tocado pela máquina como no canônico.
 sound	ore_dump	PRESENT	-	S	Tocado pela máquina como no canônico.
-sound	preheater	MISSING	-	S	loop vol 0.5 por bloco (BlastFurnacePreheaterBlockEntity:83); host existe
+sound	preheater	PRESENT	TileEntityBlastFurnacePreheater	S	as canon
 sound	process_1	PRESENT	-	S	
 sound	process_1_lift	PRESENT	-	S	
 sound	process_2	PRESENT	-	S	
@@ -235,6 +235,6 @@ sound	saw_startup	NA	-	S	registrado em IESounds mas nenhum código canônico o t
 sound	siren	PRESENT	-	S	like canon
 sound	skyhook	PRESENT	-	S	like canon
 sound	spark	PRESENT	spark	S	all triggers, canonical mono files
-sound	spray	PARTIAL	spray	S	chemthrower .5/.75 igual; falta a torreta química (TurretChemBlockEntity:124). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
-sound	spray_fire	PARTIAL	spray_fire	S	chemthrower .5/1.5 igual; falta torreta (TurretChemBlockEntity:122) e IA de illager. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
-sound	tesla	MISSING	-	S	one-shot vol 2.5 pitch .5+r (TeslaCoilBlockEntity:307,355); TileEntityTeslaCoil existe e está mudo
+sound	spray	PRESENT	ItemChemthrower, TileEntityTurretChem	S	as canon
+sound	spray_fire	PRESENT	ItemChemthrower, TileEntityTurretChem, AIChemthrowerAttack	S	as canon
+sound	tesla	PRESENT	TileEntityTeslaCoil	S	as canon

@@ -103,7 +103,7 @@ block	high_power_biodiesel_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, ne
 menu	Cloche	PRESENT	ContainerGardenCloche/GuiGardenCloche	S	canonical layout and texture
 menu	Sorter	PRESENT	ContainerSorter/GuiSorter	M	canonical layout and texture
 menu	WoodenCrate	PRESENT	ContainerCrate/GuiCrate	S	canonical layout and texture
-menu	Workbench	PARTIAL	ContainerModWorkbench/GuiModWorkbench	M	canon 6 persistent blueprint input slots, tool config buttons. ModWorkbenchContainer.java 233
+menu	Workbench	PRESENT	ContainerModWorkbench	M	as canon
 menu	CraftingTable	PRESENT	-	S	canonical layout and texture
 menu	CircuitTable	PRESENT	-	M	canonical layout and texture
 menu	FluidSorter	PRESENT	-	M	canonical layout and texture

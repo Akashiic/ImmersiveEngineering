@@ -64,6 +64,7 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.world.NoteBlockEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.oredict.OreDictionary;
@@ -615,5 +616,17 @@ public class EventHandler
 			}
 		}
 		return req.te;
+	}
+
+	/** A resonant note block has its own sound, which carries further */
+	@SubscribeEvent
+	public void onNoteBlock(NoteBlockEvent.Play event)
+	{
+		if(event.world.isRemote||event.world.getBlock(event.x, event.y-1, event.z)!=IEContent.blockMetalEngineering||event.world.getBlockMetadata(event.x, event.y-1, event.z)!=0)
+			return;
+		event.setCanceled(true);
+		int note = event.getVanillaNoteId();
+		((WorldServer)event.world).func_147487_a("note", event.x+.5, event.y+1.2, event.z+.5, 0, note/24d, 0, 0, 1);
+		event.world.playSoundEffect(event.x+.5, event.y+.5, event.z+.5, "immersiveengineering:note_block_resonanz", 3, (float)Math.pow(2, (note-12)/12d));
 	}
 }

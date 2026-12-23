@@ -34,23 +34,23 @@ damage	tesla	PRESENT	-	S	ElectricDamageSource
 damage	tesla_primary	PRESENT	-	S	ElectricDamageSource
 damage	wire_shock	PRESENT	-	S	electric source by wire level; the Faraday suit follows in phase 8
 effect	concrete_feet	PRESENT	-	S	IEPotions.concreteFeet; needs a block of concrete to stand in
-effect	conductive	PARTIAL	IEPotions.conductive	S	same formula, but only for "flux" damage; canon also razor shock and all wire/tesla damage
+effect	conductive	PRESENT	IEPotions.conductive	S	flux, razor shock and electric damage
 effect	flammable	PRESENT	IEPotions.flammable	S	colour 8f3f1f, fire damage x(1.5+amp^2/2) both
 effect	flashed	PRESENT	-	S	IEPotions.flashed; from the shield
 effect	incognito	PRESENT	-	S	like canon
 effect	slippery	PRESENT	IEPotions.slippery	S	push .005 and 1/300 item drop both (canon random hand)
 effect	sticky	PRESENT	IEPotions.sticky	S	speed and jump -.2 per level
 effect	stunned	PRESENT	-	S	like canon
-entity	bulwark	ADAPT	-	M	24 HP, armour 17, toughness 4 (no toughness in 1.7.10), speed .25, ignited ethanol chemthrower + shield; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
+entity	bulwark	PRESENT	EntityBulwark	M	EntityMob; comes in the raids of EngineerRaid, because vanilla sieges never start in 1.7.10
 entity	cart_metalbarrel	PRESENT	-	S	canonical size, contents and look
 entity	cart_reinforcedcrate	PRESENT	-	S	canonical size, contents and look
 entity	cart_woodenbarrel	PRESENT	-	S	canonical size, contents and look
 entity	cart_woodencrate	PRESENT	-	S	canonical size, contents and look
 entity	chemthrower_shot	PRESENT	EntityChemthrowerShot	M	ChemthrowerEffects.java has all canonical effects
-entity	commando	ADAPT	-	M	24 HP, speed .35, revolver + shield, 4 rounds (8 buffed), 10% dragon breath, 2% firework; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
+entity	commando	PRESENT	EntityCommando	M	EntityMob; comes in the raids of EngineerRaid, because vanilla sieges never start in 1.7.10
 entity	explosive	PRESENT	EntityGunpowderBarrel	S	GunpowderBarrelEntity: EntityTNTPrimed clone, fuse 80, size 8 (barrel), flaming and drop mode flags
 entity	fluorescentTube	PRESENT	-	S	EntityFluorescentTube.java; the tilt is saved too, which canonical forgets
-entity	fusilier	ADAPT	-	M	24 HP, speed .35, railgun + powerpack, steel rod shot at speed 3; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
+entity	fusilier	PRESENT	EntityFusilier	M	EntityMob; comes in the raids of EngineerRaid, because vanilla sieges never start in 1.7.10
 entity	railgun_shot	PRESENT	EntityRailgunShot	M	RailgunProjectiles.java; trident and breeze rod do not exist in 1.7.10
 entity	revolver_shot	PRESENT	EntityRevolvershot	S	same flight, cartridge and shooter as canon
 entity	revolver_shot_flare	PRESENT	-	S	same flight, cartridge and shooter as canon
@@ -78,7 +78,7 @@ item	bannerpattern_windmill	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.ja
 item	bannerpattern_wirecutter	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
 item	bannerpattern_wolf	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
 item	biodiesel_bucket	PRESENT	fluidContainers:7	S	1000 mB, stack 1, returns bucket
-item	blueprint	PARTIAL	blueprint	S	categories components, molds, bullet, specialBullet, warning_sign, bannerpatterns, automatons as canon; electrode stays until the bottling machine makes the electrodes
+item	blueprint	PRESENT	blueprint	S	
 item	bullet_armor_piercing	PRESENT	bullet:3	S	damage 10/10, ignores armour in both
 item	bullet_buckshot	PRESENT	bullet:4	S	IEBullets; disables shields through ShieldDisablingHandler
 item	bullet_casull	PRESENT	bullet:2	S	damage 10/10
@@ -90,12 +90,12 @@ item	bullet_homing	PRESENT	bullet:7	S	bullet item with the canonical behaviour
 item	bullet_potion	PRESENT	bullet:10	S	bullet item with the canonical behaviour
 item	bullet_silver	PRESENT	bullet:9	S	damage 10/10; x1.5 against undead equal
 item	bullet_wolfpack	PRESENT	bullet:8	S	bullet item with the canonical behaviour
-item	bulwark_spawn_egg	MISSING	-	S	via EntityRegistry egg colours once the entity exists
+item	bulwark_spawn_egg	PRESENT	ItemSpawnEgg	S	own egg item, also from dispensers
 item	buzzsaw	PRESENT	-	L	ItemBuzzsaw.java, TreeFeller.java; its shader is counted with the shader cases
 item	chemthrower	PRESENT	chemthrower	M	ItemChemthrower.java
 item	circuit_board	PRESENT	material:23	S	texture, ore dictionary name and use in the canonical recipes
 item	coal_coke	PRESENT	material:6	S	burn 3200 in both (IEFuelHandler / COKE_BURN_TIME)
-item	commando_spawn_egg	MISSING	-	S	via EntityRegistry egg colours once the entity exists
+item	commando_spawn_egg	PRESENT	ItemSpawnEgg	S	own egg item, also from dispensers
 item	component_electronic	PRESENT	material:24	S	texture, ore dictionary name and use in the canonical recipes
 item	component_electronic_adv	PRESENT	material:25	S	texture, ore dictionary name and use in the canonical recipes
 item	component_iron	PRESENT	material:11	S	plain ingredient, stack 64
@@ -133,7 +133,7 @@ item	faraday_suit_head	NA	-	S	leftover models with no registered item; the real 
 item	faraday_suit_legs	NA	-	S	leftover models with no registered item; the real items are armor_faraday_*
 item	fertilizer	PRESENT	fertilizer:0	S	bone meal behaviour, also from dispensers; 1.7.10 has no water plants to grow
 item	fluorescent_tube	PRESENT	-	M	ItemFluorescentTube.java
-item	fusilier_spawn_egg	MISSING	-	S	via EntityRegistry egg colours once the entity exists
+item	fusilier_spawn_egg	PRESENT	ItemSpawnEgg	S	own egg item, also from dispensers
 item	glider	PRESENT	-	M	ItemGlider.java, GliderFlight.java with the physics of later versions; the hitbox stays as big as standing
 item	graphite_electrode	PRESENT	graphiteElectrode	S	stacks to 16, one wears at a time
 item	grindingdisk	PRESENT	-	S	ItemSawblade.java, works in sawmill, buzzsaw and railgun
@@ -155,7 +155,7 @@ item	ingot_nickel	PRESENT	metal:4	S	plain ingredient, stack 64, ore dictionary n
 item	ingot_silver	PRESENT	metal:3	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	ingot_steel	PRESENT	metal:7	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	ingot_uranium	PRESENT	metal:41	S	texture, ore dictionary name and use in the canonical recipes
-item	jerrycan	PARTIAL	jerrycan	S	10000 mB both; canon crafting remainder drains 1000 mB generally, ours only through jerrycanDrain
+item	jerrycan	PRESENT	jerrycan	S	
 item	light_bulb	PRESENT	material:26	S	texture, ore dictionary name and use in the canonical recipes
 item	logic_circuit	PRESENT	-	S	like canon
 item	maintenance_kit	PRESENT	-	M	ItemMaintenanceKit.java
@@ -287,7 +287,7 @@ item	stick_iron	PRESENT	material:14	S	plain ingredient, stack 64
 item	stick_netherite	PRESENT	material:32	S	no netherite in 1.7.10; register only when a mod provides ingotNetherite in the ore dictionary (EtFuturum), otherwise omit
 item	stick_steel	PRESENT	material:15	S	plain ingredient, stack 64
 item	stick_treated	PRESENT	material:0	S	plain ingredient, stack 64
-item	survey_tools	MISSING	-	M	300 uses, 50 tick use on surveyToolTargets, 3 samples at least 4 blocks apart give type, direction, distance (SurveyToolsItem); depends on vein worldgen
+item	survey_tools	PRESENT	ItemSurveyTools	M	as canon
 item	sword_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
 item	toolbox	PARTIAL	toolbox	M	placed by sneaking; putting items in from the cursor follows with the mixins of phase 8
 item	toolupgrade_buzzsaw_spareblades	PRESENT	-	S	ItemToolUpgrade.java

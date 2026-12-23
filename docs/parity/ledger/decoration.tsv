@@ -292,15 +292,15 @@ block	warning_sign_sound	PRESENT	warningSign:7	S	3/15, plate 14x14x1 px on the w
 block	warning_sign_turret	PRESENT	warningSign:11	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
 block	warning_sign_villager	PRESENT	warningSign:10	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
 block	warning_sign_warden	PRESENT	warningSign:14	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
-worldgen	configured_feature/bauxite	PARTIAL	IEWorldGen + Config ore_bauxite	S	vein size ours 4, canon 6; stone only, no deepslate target
-worldgen	configured_feature/deep_nickel	MISSING	-	S	second nickel vein, size 6
-worldgen	configured_feature/lead	PARTIAL	IEWorldGen + Config ore_lead	S	vein size ours 6, canon 8; stone only, no deepslate target
-worldgen	configured_feature/nickel	PARTIAL	IEWorldGen + Config ore_nickel	S	vein size ours 6, canon 5; stone only, no deepslate target
-worldgen	configured_feature/silver	PARTIAL	IEWorldGen + Config ore_silver	S	vein size ours 8, canon 9; canon discards 25% of air-exposed blocks; stone only, no deepslate target
-worldgen	configured_feature/uranium	MISSING	-	S	size 4, discards 50% of air-exposed blocks; needs ore_uranium
-worldgen	placed_feature/bauxite	PARTIAL	IEWorldGen + Config ore_bauxite	S	size/height/count ours 4, y40-85, 8/chunk; canon 6, y32..112 trapezoid, 16/chunk; suggested remap y=(y+64)/2 below 64: 6, y48-112, 16/chunk; ours is uniform only
+worldgen	configured_feature/bauxite	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	configured_feature/deep_nickel	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	configured_feature/lead	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	configured_feature/nickel	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	configured_feature/silver	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	configured_feature/uranium	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	placed_feature/bauxite	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
 worldgen	placed_feature/deep_nickel	ADAPT	-	S	y-120..-8 trapezoid, 11/chunk, half the attempts fall below the world; remap y=(y+64)/2: -28..28, keep the failed attempts
-worldgen	placed_feature/lead	PARTIAL	IEWorldGen + Config ore_lead	S	size/height/count ours 6, y8-36, 4/chunk; canon 8, y-32..80 trapezoid, 12/chunk; suggested remap y=(y+64)/2 below 64: 8, y16-80, 12/chunk; ours is uniform only
-worldgen	placed_feature/nickel	PARTIAL	IEWorldGen + Config ore_nickel	S	size/height/count ours 6, y8-24, 2/chunk; canon 5, y-64..24 uniform, 7/chunk; suggested remap y=(y+64)/2 below 64: 5, y0-44, 7/chunk; ours is uniform only
-worldgen	placed_feature/silver	PARTIAL	IEWorldGen + Config ore_silver	S	size/height/count ours 8, y8-40, 4/chunk at 80%; canon 9, y-48..32 trapezoid, 10/chunk, air exposure 0.25; suggested remap y=(y+64)/2 below 64: 9, y8-48, 10/chunk; ours is uniform only
+worldgen	placed_feature/lead	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	placed_feature/nickel	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	placed_feature/silver	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
 worldgen	placed_feature/uranium	ADAPT	-	S	y-64..-16 trapezoid, 9/chunk, wholly below 0; remap y=(y+64)/2: 0-24

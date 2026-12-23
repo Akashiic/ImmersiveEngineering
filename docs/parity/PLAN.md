@@ -107,3 +107,15 @@ Feita: ferramentas, armas, armaduras, munições e shaders do canônico.
 - UniMixins agora é obrigatório: poses dos braços, encantamentos em ferramentas, sons abafados e planador (`mixins.ImmersiveEngineering.json`).
 - Os shaders antigos do Botania (Spectral) e do Avaritia (Cosmic) saíram, porque o canônico não os tem.
 - Fica para depois: projéteis da vanilla no balão, marcas em mapas emoldurados e guardar o item do cursor na caixa de ferramentas (fase 10); peças e sacolas em baús e vilas (fase 9); recompensas em sacolas das conquistas e lista de shaders no manual (fase 10).
+
+## Fase 9, em detalhe
+
+Feita: minérios, vilas, engenheiros e illagers do canônico.
+
+- [x] Minérios com as quantidades e alturas canônicas, e o minério de níquel profundo.
+- [x] As 25 casas do canônico nas vilas, com as cinco profissões de engenheiro: níveis, estoque, experiência, roupas e bancada de trabalho.
+- [x] Fusilier, Commando e Bulwark, com armas, poses e saque próprios. O cerco é nosso (`EngineerRaid`), porque o da vanilla 1.7.10 nunca acontece.
+- [x] Sons modernos pelo Et Futurum (`ModernSound`); sem ele tocam os equivalentes da 1.7.10.
+- [x] As receitas de bancada antigas saíram: tudo vem dos arquivos canônicos. O projeto de eletrodos também saiu, porque o canônico os faz na Bottling Machine.
+- A 1.7.10 só gera vilas em planícies, desertos e savanas. As casas de neve e taiga aparecem se outro mod gerar vilas nesses biomas.
+- Presentes de herói da vila não existem na 1.7.10. Um cerco em andamento não continua depois de recarregar o mundo.
