@@ -1,18 +1,15 @@
 package blusunrize.immersiveengineering.common;
 
-import java.util.Map;
-import java.util.Map.Entry;
-
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
+import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
-import blusunrize.immersiveengineering.api.DimensionChunkCoords;
+import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
+import blusunrize.immersiveengineering.api.excavator.MineralVein;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler.MineralWorldInfo;
 
 public class IESaveData extends WorldSavedData
 {
@@ -28,19 +25,15 @@ public class IESaveData extends WorldSavedData
 	@Override
 	public void readFromNBT(NBTTagCompound nbt)
 	{
-		NBTTagList mineralList = nbt.getTagList("mineralDepletion", 10);
-		ExcavatorHandler.mineralCache.clear();		
-		for(int i=0; i<mineralList.tagCount(); i++)
+		ExcavatorHandler.clear();
+		NBTTagList dimensions = nbt.getTagList("mineralVeins", 10);
+		for(int i=0; i<dimensions.tagCount(); i++)
 		{
-			NBTTagCompound tag = mineralList.getCompoundTagAt(i);
-			DimensionChunkCoords coords = DimensionChunkCoords.readFromNBT(tag);
-			if(coords!=null)
-			{
-				MineralWorldInfo info = MineralWorldInfo.readFromNBT(tag.getCompoundTag("info"));
-				ExcavatorHandler.mineralCache.put(coords, info);
-			}
+			NBTTagCompound dimension = dimensions.getCompoundTagAt(i);
+			NBTTagList veins = dimension.getTagList("veins", 10);
+			for(int j=0; j<veins.tagCount(); j++)
+				ExcavatorHandler.addVein(dimension.getInteger("dimension"), MineralVein.readFromNBT(veins.getCompoundTagAt(j)));
 		}
-
 
 		NBTTagList receivedShaderList = nbt.getTagList("receivedShaderList", 10);
 		for(int i=0; i<receivedShaderList.tagCount(); i++)
@@ -62,16 +55,18 @@ public class IESaveData extends WorldSavedData
 	@Override
 	public void writeToNBT(NBTTagCompound nbt)
 	{
-		NBTTagList mineralList = new NBTTagList();
-		for(Map.Entry<DimensionChunkCoords,MineralWorldInfo> e: ExcavatorHandler.mineralCache.entrySet())
-			if(e.getKey()!=null && e.getValue()!=null)
-			{
-				NBTTagCompound tag = e.getKey().writeToNBT();
-				tag.setTag("info", e.getValue().writeToNBT());
-				mineralList.appendTag(tag);
-			}
-		nbt.setTag("mineralDepletion", mineralList);
-
+		NBTTagList dimensions = new NBTTagList();
+		for(int dimension : ExcavatorHandler.getDimensions())
+		{
+			NBTTagList veins = new NBTTagList();
+			for(MineralVein vein : ExcavatorHandler.getVeins(dimension))
+				veins.appendTag(vein.writeToNBT());
+			NBTTagCompound tag = new NBTTagCompound();
+			tag.setInteger("dimension", dimension);
+			tag.setTag("veins", veins);
+			dimensions.appendTag(tag);
+		}
+		nbt.setTag("mineralVeins", dimensions);
 
 		NBTTagList receivedShaderList = new NBTTagList();
 		for(String player : ShaderRegistry.receivedShaders.keySet())
@@ -92,6 +87,19 @@ public class IESaveData extends WorldSavedData
 	}
 
 
+	/** Before any chunk of a new world is made, because those come with veins */
+	public static void load(World world)
+	{
+		ExcavatorHandler.clear();
+		IESaveData data = (IESaveData)world.loadItemData(IESaveData.class, dataName);
+		if(data==null)
+		{
+			data = new IESaveData(dataName);
+			world.setItemData(dataName, data);
+		}
+		INSTANCE = data;
+		ExcavatorHandler.markDirty = () -> setDirty(0);
+	}
 	public static void setDirty(int dimension)
 	{
 		//		if(FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER && INSTANCE.get(dimension)!=null)
@@ -100,13 +108,6 @@ public class IESaveData extends WorldSavedData
 		//		}
 		if(FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER && INSTANCE!=null)
 			INSTANCE.markDirty();
-	}
-	public static void setInstance(int dimension, IESaveData in)
-	{
-		//		if(FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER)
-		//			INSTANCE.put(dimension, in);
-		if(FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER)
-			INSTANCE=in;
 	}
 
 }

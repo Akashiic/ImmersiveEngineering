@@ -15,7 +15,6 @@ import net.minecraftforge.fluids.FluidStack;
 import static minetweaker.api.minecraft.MineTweakerMC.getItemStack;
 import static minetweaker.api.minecraft.MineTweakerMC.getLiquidStack;
 import blusunrize.immersiveengineering.api.ManualHelper;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 
@@ -101,7 +100,6 @@ public class MTHelper extends IECompatModule
 		@Override
 		public void handle(ReloadEvent event)
 		{
-			ExcavatorHandler.recalculateChances(false);
 			if (ManualHelper.ieManualInstance!=null)
 				ManualHelper.ieManualInstance.recalculateAllRecipes();
 		}

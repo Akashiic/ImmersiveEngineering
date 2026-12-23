@@ -14,7 +14,7 @@ LEDGER = ROOT / 'docs/parity/ledger/data.tsv'
 RECIPES = ROOT / 'src/main/resources/assets/immersiveengineering/canon/recipes'
 # the folders that CanonRecipes reads
 FOLDERS = ('crafting smelting alloysmelter arcfurnace blastfurnace blueprint bottling cokeoven crusher fermenter '
-           'generator_fuel metalpress mixer refinery sawmill squeezer').split()
+           'generator_fuel metalpress mineral mixer refinery sawmill squeezer cloche fertilizer thermoelectric windmill').split()
 
 
 def listed(log, message):

@@ -41,12 +41,10 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
 import blusunrize.immersiveengineering.common.CommonProxy;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.EventHandler;
 import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.IESaveData;
 import blusunrize.immersiveengineering.common.IEVillagerTradeHandler;
 import blusunrize.immersiveengineering.common.crafting.ArcRecycling;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
@@ -57,7 +55,6 @@ import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 import blusunrize.immersiveengineering.common.util.network.MessageDrill;
 import blusunrize.immersiveengineering.common.util.network.MessageGuiState;
 import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
-import blusunrize.immersiveengineering.common.util.network.MessageMineralListSync;
 import blusunrize.immersiveengineering.common.util.network.MessageRequestBlockUpdate;
 import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
 import blusunrize.immersiveengineering.common.util.network.MessageSpeedloaderSync;
@@ -126,7 +123,6 @@ public class ImmersiveEngineering
 		Config.setBoolean("gregManual", Lib.GREG);
 		IECompatModule.doModulesInit();
 		int messageId = 0;
-		packetHandler.registerMessage(MessageMineralListSync.Handler.class, MessageMineralListSync.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageTileSync.Handler.class, MessageTileSync.class, messageId++, Side.SERVER);
 		packetHandler.registerMessage(MessageSpeedloaderSync.Handler.class, MessageSpeedloaderSync.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageSkyhookSync.Handler.class, MessageSkyhookSync.class, messageId++, Side.CLIENT);
@@ -144,7 +140,6 @@ public class ImmersiveEngineering
 	public void postInit(FMLPostInitializationEvent event)
 	{
 		IEContent.postInit();
-		ExcavatorHandler.recalculateChances(true);
 		proxy.postInit();
 		new ThreadContributorSpecialsDownloader();
 		IECompatModule.doModulesPostInit();
@@ -166,24 +161,6 @@ public class ImmersiveEngineering
 	@Mod.EventHandler
 	public void serverStarted(FMLServerStartedEvent event)
 	{
-		if(FMLCommonHandler.instance().getEffectiveSide() == Side.SERVER)
-		{
-			World world = MinecraftServer.getServer().getEntityWorld();
-			if(!world.isRemote)
-			{
-				IELogger.info("WorldData loading");
-				IESaveData worldData = (IESaveData) world.loadItemData(IESaveData.class, IESaveData.dataName);
-				if(worldData==null)
-				{
-					IELogger.info("WorldData not found");
-					worldData = new IESaveData(IESaveData.dataName);
-					world.setItemData(IESaveData.dataName, worldData);
-				}
-				else
-					IELogger.info("WorldData retrieved");
-				IESaveData.setInstance(world.provider.dimensionId, worldData);
-			}
-		}
 		if(Config.getBoolean("arcfurnace_recycle"))
 			ArcRecycling.updateRecipes();
 	}
@@ -204,7 +181,7 @@ public class ImmersiveEngineering
 		@Override
 		public ItemStack getIconItemStack()
 		{
-			return new ItemStack(IEContent.blockMetalDevice,1,1);
+			return new ItemStack(IEContent.blockCapacitorLV);
 		}
 	};
 

@@ -13,12 +13,9 @@ import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Damage;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Potion;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler.MineralMix;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.IERecipes;
-import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices;
 import blusunrize.immersiveengineering.common.util.IEDamageSources;
 import blusunrize.immersiveengineering.common.util.IEPotions;
 import blusunrize.immersiveengineering.common.util.Lib;
@@ -62,14 +59,6 @@ public class GregTechHelper extends IECompatModule
 		IERecipes.addOreDictAlloyingRecipe("ingotHotTungstenSteel",2, "Tungsten", 800,4096, "dustSteel");
 		IERecipes.addOreDictAlloyingRecipe("ingotHotTungstenSteel",2, "Steel", 800,4096, "dustTungsten");
 		IERecipes.addOreDictAlloyingRecipe("ingotHotTungstenCarbide",2, "Tungsten", 1000,4096, "dustCoke");
-
-		for(MineralMix min : ExcavatorHandler.mineralList.keySet())
-			if(min.name.equalsIgnoreCase("Magnetite"))
-			{
-				min.ores = new String[]{"oreMagnetite","oreIron","oreVanadiumMagnetite"};
-				min.chances = new float[]{.75f,.20f,.05f};
-			}
-		ExcavatorHandler.addMineral("Wolframite", 15, .2f, new String[]{"oreTungsten","oreIron","oreManganese"}, new float[]{.55f,.3f,.15f});
 
 		for(GregsTerribleFluidPotions fluidPotion : GregsTerribleFluidPotions.values())
 		{

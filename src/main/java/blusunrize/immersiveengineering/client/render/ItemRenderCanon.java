@@ -13,9 +13,9 @@ import blusunrize.immersiveengineering.common.blocks.ICanonBlock;
 public class ItemRenderCanon implements IItemRenderer
 {
 	//What blocks have in general
-	private static final float GROUND_SCALE = .25f;
-	private static final float THIRD_PERSON_SCALE = .375f;
-	private static final float FIRST_PERSON_SCALE = .4f;
+	static final float GROUND_SCALE = .25f;
+	static final float THIRD_PERSON_SCALE = .375f;
+	static final float FIRST_PERSON_SCALE = .4f;
 	private final boolean always;
 	/** What the item looks like if it is no block itself */
 	private final ICanonBlock shown;

@@ -38,10 +38,10 @@ import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.crafting.ClocheRecipe;
 import blusunrize.immersiveengineering.api.energy.DieselHandler;
 import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
+import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Extinguish;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Potion;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
 import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler;
 import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
@@ -85,8 +85,6 @@ import blusunrize.immersiveengineering.common.blocks.devices.BlockDevice;
 import blusunrize.immersiveengineering.common.blocks.devices.Placement;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDecoration;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDecoration2;
-import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices;
-import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices2;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBlastFurnacePreheater;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCapacitor;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChargingStation;
@@ -147,11 +145,12 @@ import blusunrize.immersiveengineering.common.blocks.stone.BlockIEOre;
 import blusunrize.immersiveengineering.common.blocks.stone.BlockStoneDecoration;
 import blusunrize.immersiveengineering.common.blocks.stone.BlockStoneDecoration2;
 import blusunrize.immersiveengineering.common.blocks.stone.BlockStoneDevices;
+import blusunrize.immersiveengineering.common.blocks.stone.ItemCoresample;
+import blusunrize.immersiveengineering.common.blocks.stone.TileEntityCoresample;
 import blusunrize.immersiveengineering.common.blocks.wooden.BlockCrate;
 import blusunrize.immersiveengineering.common.blocks.wooden.BlockDesk;
 import blusunrize.immersiveengineering.common.blocks.wooden.BlockWatermill;
 import blusunrize.immersiveengineering.common.blocks.wooden.BlockWoodenDecoration;
-import blusunrize.immersiveengineering.common.blocks.wooden.BlockWoodenDevices;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityBlueprintShelf;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityCircuitTable;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityCraftingTable;
@@ -330,6 +329,8 @@ public class IEContent
 	public static BlockDevice blockFluidPlacer;
 	public static BlockDevice blockPipeValve;
 	public static BlockDevice blockTurntable;
+	public static BlockDevice blockSampleDrill;
+	public static BlockDevice blockCoresample;
 	public static BlockDevice blockCloche;
 	public static BlockDevice blockWatermill;
 	public static BlockDevice blockWindmill;
@@ -354,11 +355,8 @@ public class IEContent
 	public static BlockDevice blockHatch;
 	public static BlockDevice blockCraftingTable;
 	public static BlockDevice blockWorkbench;
-	public static BlockIEBase blockMetalDevice;
-	public static BlockIEBase blockMetalDevice2;
 	public static BlockIEBase blockMetalDecoration;
 	public static BlockIEBase blockMetalDecoration2;
-	public static BlockIEBase blockWoodenDevice;
 	public static BlockIEBase blockWoodenDecoration;
 	public static BlockIEBase blockTreatedWood;
 	public static Block blockWoodenStair;
@@ -434,12 +432,9 @@ public class IEContent
 				new Cube("Uranium",5,6,"metal/raw_uranium").tool("pickaxe",2));
 		blockStorage = new BlockStorage("Copper","Aluminum","Lead","Silver","Nickel","Constantan","Electrum","Steel","Uranium");
 		blockStorageSlabs = new BlockIESlabs("storageSlab",Material.iron,"Copper","Aluminum","Lead","Silver","Nickel","Constantan","Electrum","Steel","Uranium");
-		blockMetalDevice = new BlockMetalDevices();
-		blockMetalDevice2 = new BlockMetalDevices2();
 		blockMetalDecoration = new BlockMetalDecoration();
 		blockMetalDecoration2 = new BlockMetalDecoration2();
 		IEMultiblocks.addBlocks();
-		blockWoodenDevice = new BlockWoodenDevices();
 		blockWoodenDecoration = new BlockWoodenDecoration();
 		blockTreatedWood = (BlockIEBase)new BlockIESimple("treatedWood",Material.wood,ItemBlockIEBase.class, "0","1","2").setHasFlavour(true).setStrength(2, 5);
 		blockWoodenStair = new BlockIEStairs("woodenStairs",blockTreatedWood,0).setHasFlavour(true);
@@ -638,6 +633,8 @@ public class IEContent
 				(entity, tile) -> entity.getEntityData().setBoolean(Lib.MAGNET_PREVENT_NBT, true),
 				(entity, tile) -> entity.getEntityData().removeTag(Lib.MAGNET_PREVENT_NBT));
 		blockTurntable = BlockDevice.wood("turntable", "turntable", TileEntityTurntable::new, Placement.LOOKED_AT_3D).setSolid();
+		blockSampleDrill = BlockDevice.metal("sampleDrill", "sample_drill", TileEntitySampleDrill::new, Placement.NORTH).setParts(3);
+		blockCoresample = new BlockDevice("coresample", "coresample", Material.rock, Block.soundTypeStone, 2, 10, ItemCoresample.class, TileEntityCoresample::new, Placement.TO_PLAYER);
 		blockCloche = BlockDevice.metal("cloche", "cloche", TileEntityCloche::new, Placement.LOOKED_AT).setParts(3).setGlass();
 		blockWatermill = new BlockWatermill();
 		blockWindmill = BlockDevice.wood("windmill", "windmill", TileEntityWindmill::new, Placement.WALL_OR_TO_PLAYER);
@@ -857,6 +854,7 @@ public class IEContent
 		registerTile(TileEntityPipeValve.class);
 		ToolboxTypes.register();
 		registerTile(TileEntityTurntable.class);
+		registerTile(TileEntityCoresample.class);
 		registerTile(TileEntityCloche.class);
 		registerTile(TileEntityWatermill.class);
 		registerTile(TileEntityWindmill.class);
@@ -1011,25 +1009,9 @@ public class IEContent
 		ThermoelectricHandler.registerSourceInKelvin("blockUranium", 2000);
 		ThermoelectricHandler.registerSourceInKelvin("blockYellorium", 2000);
 
-		ExcavatorHandler.mineralVeinCapacity = Config.getInt("excavator_depletion");
-		ExcavatorHandler.addMineral("Iron", 25, .1f, new String[]{"oreIron","oreNickel","oreTin","denseoreIron"}, new float[]{.5f,.25f,.20f,.05f});
-		ExcavatorHandler.addMineral("Magnetite", 25, .1f, new String[]{"oreIron","oreGold"}, new float[]{.85f,.15f});
-		ExcavatorHandler.addMineral("Pyrite", 20, .1f, new String[]{"oreIron","oreSulfur"}, new float[]{.5f,.5f});
-		ExcavatorHandler.addMineral("Bauxite", 20, .2f, new String[]{"oreAluminum","oreTitanium","denseoreAluminum"}, new float[]{.90f,.05f,.05f});
-		ExcavatorHandler.addMineral("Copper", 30, .2f, new String[]{"oreCopper","oreGold","oreNickel","denseoreCopper"}, new float[]{.65f,.25f,.05f,.05f});
-		if(OreDictionary.doesOreNameExist("oreTin"))
-			ExcavatorHandler.addMineral("Cassiterite", 15, .2f, new String[]{"oreTin","denseoreTin"}, new float[]{.95f,.05f});
-		ExcavatorHandler.addMineral("Gold", 20, .3f, new String[]{"oreGold","oreCopper","oreNickel","denseoreGold"}, new float[]{.65f,.25f,.05f,.05f});
-		ExcavatorHandler.addMineral("Nickel", 20, .3f, new String[]{"oreNickel","orePlatinum","oreIron","denseoreNickel"}, new float[]{.85f,.05f,.05f,.05f});
-		ExcavatorHandler.addMineral("Platinum", 5, .35f, new String[]{"orePlatinum","oreNickel","","oreIridium","denseorePlatinum"}, new float[]{.40f,.30f,.15f,.1f,.05f});
-		if(OreDictionary.doesOreNameExist("oreUranium")||OreDictionary.doesOreNameExist("oreYellorium"))
-			ExcavatorHandler.addMineral("Uranium", 10, .35f, new String[]{"oreUranium","oreLead","orePlutonium","denseoreUranium"}, new float[]{.55f,.3f,.1f,.05f}).addReplacement("oreUranium", "oreYellorium");
-		ExcavatorHandler.addMineral("Quartzite", 5, .3f, new String[]{"oreQuartz","oreCertusQuartz"}, new float[]{.6f,.4f});
-		ExcavatorHandler.addMineral("Galena", 15, .2f, new String[]{"oreLead","oreSilver","oreSulfur","denseoreLead","denseoreSilver"}, new float[]{.40f,.40f,.1f,.05f,.05f});
-		ExcavatorHandler.addMineral("Lead", 10, .15f, new String[]{"oreLead","oreSilver","denseoreLead"}, new float[]{.55f,.4f,.05f});
-		ExcavatorHandler.addMineral("Silver", 10, .2f, new String[]{"oreSilver","oreLead","denseoreSilver"}, new float[]{.55f,.4f,.05f});
-		ExcavatorHandler.addMineral("Lapis", 10, .2f, new String[]{"oreLapis","oreIron","oreSulfur","denseoreLapis"}, new float[]{.65f,.275f,.025f,.05f});
-		ExcavatorHandler.addMineral("Coal", 25, .1f, new String[]{"oreCoal","denseoreCoal","oreDiamond","oreEmerald"}, new float[]{.92f,.1f,.015f,.015f});
+		ExcavatorHandler.mineralVeinYield = Config.getInt("excavator_yield");
+		ExcavatorHandler.initialVeinDepletion = Config.getDouble("excavator_initial_depletion");
+		ExcavatorHandler.mineralNoiseThreshold = Config.getDouble("excavator_chance");
 
 
 		IEMultiblocks.register();

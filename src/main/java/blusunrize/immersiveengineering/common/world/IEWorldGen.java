@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.world;
 
+import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -55,5 +56,6 @@ public class IEWorldGen implements IWorldGenerator
 		if(!oreDimBlacklist.contains(world.provider.dimensionId))
 			for(OreGen gen : orespawnList)
 				gen.generate(world, random, chunkX*16, chunkZ*16);
+		ExcavatorHandler.generatePotentialVein(world, chunkX, chunkZ, random);
 	}
 }

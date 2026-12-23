@@ -1,6 +1,5 @@
 package blusunrize.immersiveengineering.common.crafting.canon;
 
-import blusunrize.immersiveengineering.api.crafting.ClocheRecipe.ChanceOutput;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -9,6 +8,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -48,9 +48,11 @@ import blusunrize.immersiveengineering.api.crafting.IngredientStack;
 import blusunrize.immersiveengineering.api.crafting.MetalPressRecipe;
 import blusunrize.immersiveengineering.api.crafting.MixerRecipe;
 import blusunrize.immersiveengineering.api.crafting.SawmillRecipe;
+import blusunrize.immersiveengineering.api.crafting.StackWithChance;
 import blusunrize.immersiveengineering.api.energy.DieselHandler;
 import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
 import blusunrize.immersiveengineering.api.energy.WindmillBiome;
+import blusunrize.immersiveengineering.api.excavator.MineralMix;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.IERecipes;
@@ -66,7 +68,7 @@ import blusunrize.immersiveengineering.common.util.Utils;
 public class CanonRecipes
 {
 	private static final String ROOT = "/assets/immersiveengineering/canon/";
-	private static final String[] FOLDERS = {"crafting", "misc", "smelting", "alloysmelter", "arcfurnace", "blastfurnace", "blueprint",
+	private static final String[] FOLDERS = {"crafting", "misc", "mineral", "smelting", "alloysmelter", "arcfurnace", "blastfurnace", "blueprint",
 			"bottling", "cokeoven", "crusher", "fermenter", "generator_fuel", "metalpress", "mixer", "sawmill", "refinery", "squeezer", "thermoelectric", "windmill", "cloche", "fertilizer"};
 	/** RF the squeezer and the fermenter are expected to use every tick; the canonical files only give the total */
 	private static final int PRESS_ENERGY_PER_TICK = 80;
@@ -189,6 +191,8 @@ public class CanonRecipes
 			return addRefinery(json);
 		case "thermoelectric_source":
 			return addThermoelectricSource(json);
+		case "mineral_mix":
+			return addMineral(id, json);
 		case "cloche":
 			return addCloche(json);
 		case "fertilizer":
@@ -359,6 +363,39 @@ public class CanonRecipes
 		return Outcome.LOADED;
 	}
 
+	private Outcome addMineral(String id, JsonObject json)
+	{
+		List<StackWithChance> ores = withChances(json.getAsJsonArray("ores"));
+		if(ores.isEmpty())
+			return Outcome.UNAVAILABLE;
+		List<Set<String>> predicates = new ArrayList<Set<String>>();
+		for(JsonElement predicate : json.getAsJsonArray("biome_predicates"))
+		{
+			Set<String> tags = new HashSet<String>();
+			for(JsonElement tag : predicate.getAsJsonArray())
+				tags.add(tag.getAsString());
+			predicates.add(tags);
+		}
+		ItemStack background = json.has("sample_background")?names.item(json.get("sample_background").getAsString()): null;
+		MineralMix.register(new MineralMix("immersiveengineering:"+id, ores, withChances(json.getAsJsonArray("spoils")), json.get("weight").getAsInt(),
+				json.get("fail_chance").getAsFloat(), biome -> predicates.stream().allMatch(tags -> tags.stream().anyMatch(tag -> CanonBiomes.isIn(biome, tag))),
+				background==null?new ItemStack(Blocks.stone): background));
+		return Outcome.LOADED;
+	}
+	/** Without what is not in this game */
+	private List<StackWithChance> withChances(JsonArray json)
+	{
+		List<StackWithChance> stacks = new ArrayList<StackWithChance>();
+		for(JsonElement e : json)
+		{
+			JsonObject entry = e.getAsJsonObject();
+			ItemStack stack = conditionsMet(entry.get("conditions"))?result(entry.get("output")): null;
+			if(stack!=null)
+				stacks.add(new StackWithChance(stack, entry.get("chance").getAsFloat()));
+		}
+		return stacks;
+	}
+
 	private Outcome addCloche(JsonObject json)
 	{
 		Object seed = ingredient(json.get("input"));
@@ -366,14 +403,14 @@ public class CanonRecipes
 		Fluid fluid = json.has("fluid")?CanonNames.fluid(json.getAsJsonObject("fluid").get("fluid").getAsString()): null;
 		if(seed==null||soil==null||json.has("fluid")&&fluid==null)
 			return Outcome.UNAVAILABLE;
-		List<ChanceOutput> outputs = new ArrayList<ChanceOutput>();
+		List<StackWithChance> outputs = new ArrayList<StackWithChance>();
 		for(JsonElement e : json.getAsJsonArray("results"))
 		{
 			JsonObject output = e.getAsJsonObject();
 			ItemStack stack = result(output.has("output")?output.get("output"): output);
 			if(stack==null)
 				return Outcome.UNAVAILABLE;
-			outputs.add(new ChanceOutput(stack, output.has("chance")?output.get("chance").getAsFloat(): 1));
+			outputs.add(new StackWithChance(stack, output.has("chance")?output.get("chance").getAsFloat(): 1));
 		}
 		ClocheRecipe.addRecipe(new ClocheRecipe(outputs, seed, soil, json.get("time").getAsInt(), fluid,
 				renderFunction(json.getAsJsonObject("render"))));

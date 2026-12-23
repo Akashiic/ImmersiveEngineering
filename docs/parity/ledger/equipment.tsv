@@ -9,8 +9,8 @@ damage	acid	PRESENT	IEDamageSources.causeAcidDamage	S	exists
 damage	crushed	PRESENT	IEDamageSources.causeCrusherDamage	S	same death message role
 damage	railgun	PRESENT	IEDamageSources.causeRailgunDamage	S	bypasses armour, projectile
 damage	railgun_turret	MISSING	-	S	own death message when the shooter is a turret
-damage	razor_shock	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
-damage	razor_wire	MISSING	-	S	with the razor wire block
+damage	razor_shock	PRESENT	-	S	electric source; the Faraday suit follows in phase 8
+damage	razor_wire	PRESENT	-	S	like canon
 damage	revolver_armorpiercing	PRESENT	IEDamageSources	S	same key, projectile
 damage	revolver_armorpiercing_turret	MISSING	-	S	own death message when the shooter is a turret
 damage	revolver_buckshot	PRESENT	IEDamageSources	S	same key, projectile
@@ -37,15 +37,15 @@ effect	concrete_feet	MISSING	-	S	speed -2, no jump, ends when no longer in concr
 effect	conductive	PARTIAL	IEPotions.conductive	S	same formula, but only for "flux" damage; canon also razor shock and all wire/tesla damage
 effect	flammable	PRESENT	IEPotions.flammable	S	colour 8f3f1f, fire damage x(1.5+amp^2/2) both
 effect	flashed	MISSING	-	S	speed -.15, white overlay; needs shield
-effect	incognito	MISSING	-	S	crouching still 60 t with a crate in the chest slot: visibility x0.125, then 0 and mobs cannot target (CrateItem.java); knockback resistance 1
+effect	incognito	PRESENT	-	S	like canon
 effect	slippery	PRESENT	IEPotions.slippery	S	push .005 and 1/300 item drop both (canon random hand)
 effect	sticky	PRESENT	IEPotions.sticky	S	speed and jump -.2 per level
-effect	stunned	MISSING	-	S	marker effect: blocks enderman teleport (SpawnInterdictionHandler.java); given by tesla coil 128 t, powerpack tesla 60 t, end rod shot 200 t
+effect	stunned	PRESENT	-	S	like canon
 entity	bulwark	ADAPT	-	M	24 HP, armour 17, toughness 4 (no toughness in 1.7.10), speed .25, ignited ethanol chemthrower + shield; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
-entity	cart_metalbarrel	MISSING	-	S	EntityMinecart with FluidTank (block capacity), bucket interaction, renders the block; metal version accepts hot and gas fluids
-entity	cart_reinforcedcrate	MISSING	-	S	as wooden crate, explosion proof
-entity	cart_woodenbarrel	MISSING	-	S	EntityMinecart with FluidTank (block capacity), bucket interaction, renders the block; metal version accepts hot and gas fluids
-entity	cart_woodencrate	MISSING	-	S	EntityMinecartContainer, 27 slots, keeps contents when broken
+entity	cart_metalbarrel	PRESENT	-	S	canonical size, contents and look; shader follows in phase 8
+entity	cart_reinforcedcrate	PRESENT	-	S	canonical size, contents and look; shader follows in phase 8
+entity	cart_woodenbarrel	PRESENT	-	S	canonical size, contents and look; shader follows in phase 8
+entity	cart_woodencrate	PRESENT	-	S	canonical size, contents and look; shader follows in phase 8
 entity	chemthrower_shot	PARTIAL	EntityChemthrowerShot	M	missing effects: potion, concrete, herbicide, high-power biodiesel, acetaldehyde, phenolic resin (sticky), redstone acid (conductive)
 entity	commando	ADAPT	-	M	24 HP, speed .35, revolver + shield, 4 rounds (8 buffed), 10% dragon breath, 2% firework; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
 entity	explosive	PRESENT	EntityGunpowderBarrel	S	GunpowderBarrelEntity: EntityTNTPrimed clone, fuse 80, size 8 (barrel), flaming and drop mode flags
@@ -157,14 +157,14 @@ item	ingot_steel	PRESENT	metal:7	S	plain ingredient, stack 64, ore dictionary na
 item	ingot_uranium	PRESENT	metal:41	S	texture, ore dictionary name and use in the canonical recipes
 item	jerrycan	PARTIAL	jerrycan	S	10000 mB both; canon crafting remainder drains 1000 mB generally, ours only through jerrycanDrain
 item	light_bulb	PRESENT	material:26	S	texture, ore dictionary name and use in the canonical recipes
-item	logic_circuit	MISSING	-	S	LogicCircuitBoardItem stack 1, stores one LogicCircuitInstruction + tooltip; needs circuit table and logic unit (devices)
+item	logic_circuit	PRESENT	-	S	like canon
 item	maintenance_kit	MISSING	-	M	50 uses, opens MaintenanceKit menu to change tool upgrades in the field, 1 wear per change
 item	maneuver_gear	NA	-	S	model and lang only, no Java class or registration in canon; not obtainable
 item	manual	PRESENT	tool:3	S	opens the manual; contents belong to the presentation ledger
-item	minecart_metalbarrel	MISSING	-	S	ItemMinecart variant that keeps contents, dispenser behaviour; see entity cart_*
-item	minecart_reinforcedcrate	MISSING	-	S	ItemMinecart variant that keeps contents, dispenser behaviour; see entity cart_*
-item	minecart_woodenbarrel	MISSING	-	S	ItemMinecart variant that keeps contents, dispenser behaviour; see entity cart_*
-item	minecart_woodencrate	MISSING	-	S	ItemMinecart variant that keeps contents, dispenser behaviour; see entity cart_*
+item	minecart_metalbarrel	PRESENT	-	S	keeps its contents, dispenser
+item	minecart_reinforcedcrate	PRESENT	-	S	keeps its contents, dispenser
+item	minecart_woodenbarrel	PRESENT	-	S	keeps its contents, dispenser
+item	minecart_woodencrate	PRESENT	-	S	keeps its contents, dispenser
 item	mold_bullet_casing	PRESENT	mold:7	S	stack 1, always listed, made from the molds blueprint
 item	mold_gear	PRESENT	mold:1	S	stack 1, always listed, made from the molds blueprint
 item	mold_packing_4	PRESENT	mold:3	S	stack 1, always listed, made from the molds blueprint
@@ -289,7 +289,7 @@ item	stick_steel	PRESENT	material:15	S	plain ingredient, stack 64
 item	stick_treated	PRESENT	material:0	S	plain ingredient, stack 64
 item	survey_tools	MISSING	-	M	300 uses, 50 tick use on surveyToolTargets, 3 samples at least 4 blocks apart give type, direction, distance (SurveyToolsItem); depends on vein worldgen
 item	sword_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
-item	toolbox	PARTIAL	toolbox	M	23 slots, same category rules; missing sneak-placement as block, right-click insertion inside inventory and content tooltip; blocked from crates in canon
+item	toolbox	PARTIAL	toolbox	M	placed by sneaking; putting items in from the cursor follows with the mixins of phase 8
 item	toolupgrade_buzzsaw_spareblades	MISSING	-	S	2 quiver slots, auto swap; append from toolupgrade:10
 item	toolupgrade_chemthrower_focus	PARTIAL	toolupgrade:7	S	ours subtracts .025, canon sets scatter to .025
 item	toolupgrade_chemthrower_multitank	MISSING	-	S	3 tanks, exclusive with capacity; append from toolupgrade:10
@@ -316,7 +316,7 @@ item	toolupgrade_skyhook_slope	MISSING	-	S	slope modifier 0.5 (faster climbing)
 item	voltmeter	PARTIAL	tool:2	S	energy read and wire link present; canon also shows redstone level on sneak and a HUD readout
 item	waterwheel_segment	PRESENT	material:1	S	plain ingredient, stack 64
 item	windmill_blade	PRESENT	material:2	S	plain ingredient, stack 64
-item	windmill_sail	PARTIAL	material:5	M	ours is the "Improved Windmill Blade" that crafts a separate advanced windmill (woodenDevice:3); canon sail is right-clicked onto a windmill, max 8 (WindmillBlockEntity.java:224). Reuse meta 5
+item	windmill_sail	PRESENT	material:5	M	added to the one windmill, up to 8
 item	wire_aluminum	PRESENT	material:29	S	texture, ore dictionary name and use in the canonical recipes
 item	wire_copper	PRESENT	material:27	S	texture, ore dictionary name and use in the canonical recipes
 item	wire_electrum	PRESENT	material:28	S	texture, ore dictionary name and use in the canonical recipes
@@ -335,7 +335,7 @@ item	wooden_grip	PRESENT	material:9	S	gunpartGrip; plain ingredient in both
 key	chemthrowerSwitch	MISSING	-	S	unbound by default; switches multitank
 key	magnetEquip	MISSING	-	S	default S (with sneak); ClientRegistry.registerKeyBinding + packet
 key	railgunZoom	PARTIAL	ClientEventHandler.java	S	zoom works by sneaking, not by a key; canon default middle mouse
-menu	CartCrate	MISSING	-	S	27 slots, crate GUI bound to the cart entity
+menu	CartCrate	PRESENT	-	S	crate screen on the cart
 menu	MaintenanceKit	MISSING	-	S	tool slot + its upgrade slots; reuse the workbench container logic
 menu	Revolver	PARTIAL	ContainerRevolver / GuiRevolver	S	one cylinder; canon also shows a second revolver held in the other hand (no off-hand in 1.7.10, optional)
 menu	Toolbox	PRESENT	ContainerToolbox / GuiToolbox	S	23 slots, same layout

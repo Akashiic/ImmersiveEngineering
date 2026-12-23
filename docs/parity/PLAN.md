@@ -82,3 +82,15 @@ Feita: rede de fios do canônico em `api/wires`, com pontos de conexão, redes l
 - O caixote aéreo e seu dispensador, que só existiam aqui, saíram.
 - Limites da 1.7.10: sem mixins, o choque é testado na atualização da criatura e o corte do fio num ouvinte do mundo.
 - Fica para depois: arame farpado e eletroímã (fase 7), upgrades da tirolesa e roupa de Faraday (fase 8), páginas do manual (fase 10).
+
+## Fase 7, em detalhe
+
+Feita: a logística do canônico como blocos próprios em `common/blocks/devices`, cada um com o nome, o modelo e a tela do canônico.
+
+- [x] Capacitores, dínamo, gerador termoelétrico, aquecedor, pré-aquecedor, estação de carga, barris, caixotes, carrinhos, bancadas, mesa de circuitos, unidade lógica, interface de máquina, separadores, estante de projetos, caixa de ferramentas e escotilha.
+- [x] Esteiras com tipos e coberturas, calhas, eletroímã, bobina de Tesla, torretas, canos, bomba, válvula e colocador de fluido.
+- [x] Moinhos de vento e de água, estufa e balão.
+- [x] Veios de minério do canônico (adiantados da fase 9), broca de amostra, amostra e `/ie mineral`.
+- [x] Os blocos antigos `metalDevice`, `metalDevice2` e `woodenDevice` saíram.
+- Fica para a fase 8: shaders do balão e dos carrinhos, telas de configuração da bancada, roupa de Faraday e o que pede mixin (guardar o item do cursor na caixa de ferramentas, projéteis da vanilla no balão, marcas em mapas emoldurados).
+- Fica para a fase 9: veios em chunks já gerados. Até lá, um mundo antigo só ganha veios em chunks novos ou por `/ie mineral put`.

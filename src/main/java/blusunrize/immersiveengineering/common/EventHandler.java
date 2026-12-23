@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.common.blocks.stone.MapSamples;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.Queue;
@@ -23,7 +24,6 @@ import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent.ItemCraftedEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent;
@@ -71,8 +71,6 @@ import net.minecraftforge.oredict.OreDictionary;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.shader.IShaderItem;
 import blusunrize.immersiveengineering.api.shader.ShaderCaseMinecart;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler.MineralMix;
 import blusunrize.immersiveengineering.api.tool.IDrillHead;
 import blusunrize.immersiveengineering.client.models.ModelShaderMinecart;
 import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
@@ -91,7 +89,6 @@ import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.compat.computercraft.TileEntityRequest;
 import blusunrize.immersiveengineering.common.util.network.MessageDrill;
 import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
-import blusunrize.immersiveengineering.common.util.network.MessageMineralListSync;
 import blusunrize.immersiveengineering.common.util.network.ServerNetworkTaskQueue;
 
 public class EventHandler
@@ -104,29 +101,8 @@ public class EventHandler
 	@SubscribeEvent
 	public void onLoad(WorldEvent.Load event)
 	{
-		//		if(event.world.provider.dimensionId==0)
-		//		{
-		/**
-		if(ImmersiveNetHandler.INSTANCE==null)
-			ImmersiveNetHandler.INSTANCE = new ImmersiveNetHandler();
-		if(!event.world.isRemote && !IESaveData.loaded)
-		{
-			IELogger.info("[ImEng] - world data loading, dimension "+event.world.provider.dimensionId);
-			IESaveData worldData = (IESaveData) event.world.loadItemData(IESaveData.class, IESaveData.dataName);
-			if(worldData==null)
-			{
-				IELogger.info("[ImEng] - No World Data Found");
-				worldData = new IESaveData(IESaveData.dataName);
-				//				worldData.dimension = event.world.provider.dimensionId;
-				event.world.setItemData(IESaveData.dataName, worldData);
-			}
-			else
-				IELogger.info("World Data Retrieved");
-			IESaveData.setInstance(event.world.provider.dimensionId, worldData);
-			IESaveData.loaded = true;
-		}
-		 */
-		//		}
+		if(!event.world.isRemote && event.world.provider.dimensionId==0)
+			IESaveData.load(event.world);
 		if(event.world.isRemote)
 		{
 			if(!ModelShaderMinecart.rendersReplaced)
@@ -292,16 +268,11 @@ public class EventHandler
 	}
 
 	@SubscribeEvent
-	public void onLogin(PlayerLoggedInEvent event)
+	public void onPlayerTick(TickEvent.PlayerTickEvent event)
 	{
-		if(!event.player.worldObj.isRemote)
-		{
-			HashMap<MineralMix,Integer> packetMap = new HashMap<MineralMix,Integer>(); 
-			for(Map.Entry<MineralMix,Integer> e: ExcavatorHandler.mineralList.entrySet())
-				if(e.getKey()!=null && e.getValue()!=null)
-					packetMap.put(e.getKey(), e.getValue());
-			ImmersiveEngineering.packetHandler.sendToAll(new MessageMineralListSync(packetMap));
-		}
+		if(event.phase==TickEvent.Phase.END && !event.player.worldObj.isRemote && event.player.ticksExisted%20==0)
+			for(ItemStack stack : event.player.inventory.mainInventory)
+				MapSamples.refresh(stack, event.player.worldObj);
 	}
 
 	@SubscribeEvent

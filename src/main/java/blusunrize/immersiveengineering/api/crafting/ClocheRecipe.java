@@ -19,17 +19,6 @@ public class ClocheRecipe
 	private static final List<SoilHandler> soilHandlers = new ArrayList<SoilHandler>();
 	private static final Random RANDOM = new Random();
 
-	public static class ChanceOutput
-	{
-		public final ItemStack stack;
-		public final float chance;
-
-		public ChanceOutput(ItemStack stack, float chance)
-		{
-			this.stack = stack;
-			this.chance = chance;
-		}
-	}
 	/** Soils of other mods that take the place of dirt */
 	public interface SoilHandler
 	{
@@ -42,7 +31,7 @@ public class ClocheRecipe
 		soilHandlers.add(handler);
 	}
 
-	public final List<ChanceOutput> outputs;
+	public final List<StackWithChance> outputs;
 	public final IngredientStack seed;
 	public final IngredientStack soil;
 	public final int time;
@@ -50,7 +39,7 @@ public class ClocheRecipe
 	public final ClocheRenderFunction renderFunction;
 
 	/** @param fluid null for water */
-	public ClocheRecipe(List<ChanceOutput> outputs, Object seed, Object soil, int time, Fluid fluid, ClocheRenderFunction renderFunction)
+	public ClocheRecipe(List<StackWithChance> outputs, Object seed, Object soil, int time, Fluid fluid, ClocheRenderFunction renderFunction)
 	{
 		this.outputs = outputs;
 		this.seed = IngredientStack.from(seed);
@@ -79,7 +68,7 @@ public class ClocheRecipe
 	public List<ItemStack> getOutputs(ItemStack seed, ItemStack soil)
 	{
 		List<ItemStack> list = new ArrayList<ItemStack>();
-		for(ChanceOutput output : outputs)
+		for(StackWithChance output : outputs)
 			if(RANDOM.nextFloat()<output.chance)
 				list.add(output.stack.copy());
 		return list;

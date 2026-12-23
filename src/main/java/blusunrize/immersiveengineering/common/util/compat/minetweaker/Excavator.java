@@ -1,11 +1,5 @@
 package blusunrize.immersiveengineering.common.util.compat.minetweaker;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Map.Entry;
-
 import minetweaker.IUndoableAction;
 import minetweaker.MineTweakerAPI;
 import stanhebben.zenscript.annotations.Optional;
@@ -13,178 +7,122 @@ import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenGetter;
 import stanhebben.zenscript.annotations.ZenMethod;
 import stanhebben.zenscript.annotations.ZenSetter;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler.MineralMix;
+import org.apache.commons.lang3.ArrayUtils;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
+import blusunrize.immersiveengineering.api.ApiUtils;
+import blusunrize.immersiveengineering.api.IEApi;
+import blusunrize.immersiveengineering.api.crafting.StackWithChance;
+import blusunrize.immersiveengineering.api.excavator.MineralMix;
+import blusunrize.immersiveengineering.common.util.Utils;
 
 @ZenClass("mods.immersiveengineering.Excavator")
 public class Excavator
 {
+	private static final String PREFIX = "minetweaker:mineral/";
+
+	/** @param dimensions where the mineral can be found, or where it can not with blacklist; everywhere if there are none */
 	@ZenMethod
-	public static void addMineral(String name, int mineralWeight, double failChance, String[] ores, double[] chances,  @Optional int[] dimensionWhitelist,  @Optional boolean blacklist)
+	public static void addMineral(String name, int mineralWeight, double failChance, String[] ores, double[] chances, @Optional int[] dimensions, @Optional boolean blacklist)
 	{
-		float[] fChances = new float[chances.length];
-		for(int i=0; i<chances.length; i++)
-			fChances[i] = (float)chances[i];
-		MineTweakerAPI.apply(new AddMineral(name,mineralWeight,(float)failChance,ores,fChances, dimensionWhitelist,blacklist));
+		List<StackWithChance> outputs = new ArrayList<StackWithChance>();
+		for(int i = 0; i<ores.length; i++)
+			addOre(outputs, ores[i], chances[i]);
+		if(outputs.isEmpty())
+		{
+			MineTweakerAPI.logWarning("No ore of the mineral "+name+" exists");
+			return;
+		}
+		List<StackWithChance> spoils = Collections.singletonList(new StackWithChance(new ItemStack(Blocks.cobblestone), 1));
+		MineralMix mix = new MineralMix(PREFIX+name, outputs, spoils, mineralWeight, (float)failChance, biome -> true, new ItemStack(Blocks.stone));
+		if(dimensions!=null && dimensions.length>0)
+			mix.dimensions = dimension -> ArrayUtils.contains(dimensions, dimension)!=blacklist;
+		MineTweakerAPI.apply(new Change(mix, true));
 	}
-
-	private static class AddMineral implements IUndoableAction
+	private static void addOre(List<StackWithChance> outputs, String ore, double chance)
 	{
-		private final String name;
-		private final int mineralWeight;
-		private final float failChance;
-		private final String[] ores;
-		private final float[] chances;
-		private final int[] dimensions;
-		private final boolean blacklist;
-
-		MineralMix mineral;
-
-		public AddMineral(String name, int mineralWeight, float failChance, String[] ores, float[] chances, int[] dimensions, boolean blacklist)
-		{
-			this.name=name;
-			this.mineralWeight=mineralWeight;
-			this.failChance=failChance;
-			this.ores=ores;
-			this.chances=chances;
-			this.dimensions = dimensions;
-			this.blacklist = blacklist;
-		}
-		@Override
-		public void apply()
-		{
-			this.mineral = ExcavatorHandler.addMineral(name, mineralWeight, failChance, ores, chances);
-			if(dimensions!=null)
-				if(blacklist)
-					this.mineral.dimensionBlacklist = dimensions;
-				else
-					this.mineral.dimensionWhitelist = dimensions;
-		}
-		@Override
-		public boolean canUndo()
-		{
-			return true;
-		}
-		@Override
-		public void undo()
-		{
-			Iterator<Map.Entry<MineralMix,Integer>> it = ExcavatorHandler.mineralList.entrySet().iterator();
-			while(it.hasNext())
-			{
-				Map.Entry<MineralMix,Integer> e = it.next();
-				if(e.getKey().name.equalsIgnoreCase(name))
-					it.remove();
-			}
-		}
-		@Override
-		public String describe()
-		{
-			return "Adding MineralMix: " + name +" with weight "+mineralWeight;
-		}
-		@Override
-		public String describeUndo()
-		{
-			return "Removing MineralMix: " + name;
-		}
-		@Override
-		public Object getOverrideKey()
-		{
-			return null;
-		}
+		ItemStack stack = ApiUtils.isExistingOreName(ore)?IEApi.getPreferredOreStack(ore): null;
+		if(stack!=null)
+			outputs.add(new StackWithChance(stack, (float)chance));
 	}
-
+	/** @param name of a script or of the mod, like galena */
 	@ZenMethod
 	public static void removeMineral(String name)
 	{
-		MineTweakerAPI.apply(new RemoveMineral(name));
+		MineralMix mix = MineralMix.find(name);
+		if(mix==null)
+			MineTweakerAPI.logWarning("There is no mineral "+name);
+		else
+			MineTweakerAPI.apply(new Change(mix, false));
 	}
-	private static class RemoveMineral implements IUndoableAction
+	@ZenMethod
+	public static MTMineralMix getMineral(String name)
 	{
-		private final String name;
+		MineralMix mix = MineralMix.find(name);
+		return mix==null?null: new MTMineralMix(mix);
+	}
 
-		ArrayList<MineralMix> mix;
-		ArrayList<Integer> weight;
-		public RemoveMineral(String name)
+	private static class Change implements IUndoableAction
+	{
+		private final MineralMix mix;
+		private final boolean add;
+
+		private Change(MineralMix mix, boolean add)
 		{
-			this.name = name;
-			mix = new ArrayList<MineralMix>();
-			weight = new ArrayList<Integer>();
+			this.mix = mix;
+			this.add = add;
+		}
+		private void set(boolean present)
+		{
+			if(present)
+				MineralMix.register(mix);
+			else
+				MineralMix.remove(mix.id);
 		}
 		@Override
 		public void apply()
 		{
-			mix.clear();
-			weight.clear();
-			Iterator<Map.Entry<MineralMix,Integer>> it = ExcavatorHandler.mineralList.entrySet().iterator();
-			while(it.hasNext())
-			{
-				Map.Entry<MineralMix,Integer> e = it.next();
-				if(e.getKey().name.equalsIgnoreCase(name) && !mix.contains(e.getKey()))
-				{
-					mix.add(e.getKey());
-					weight.add(e.getValue());
-					it.remove();
-				}
-			}
-		}
-		@Override
-		public void undo()
-		{
-			if(mix!=null&&weight!=null)
-				for(int i=0; i<mix.size(); i++)
-				{
-					boolean exists = false;
-					for(MineralMix mm : ExcavatorHandler.mineralList.keySet())
-						if(mm!=null && mix.get(i).name.equalsIgnoreCase(mm.name))
-						{
-							exists=true;
-							break;
-						}
-					if(!exists)
-						ExcavatorHandler.mineralList.put(mix.get(i), weight.get(i));
-				}
-		}
-		@Override
-		public String describe()
-		{
-			return "Removing MineralMix: " + name;
-		}
-		@Override
-		public String describeUndo()
-		{
-			return "Re-Adding MineralMix: " + name;
-		}
-		@Override
-		public Object getOverrideKey()
-		{
-			return null;
+			set(add);
 		}
 		@Override
 		public boolean canUndo()
 		{
 			return true;
 		}
-	}
-
-	@ZenMethod
-	public static MTMineralMix getMineral(String name)
-	{
-		for(MineralMix mix : ExcavatorHandler.mineralList.keySet())
-			if(mix.name.equalsIgnoreCase(name))
-				return new MTMineralMix(mix,ExcavatorHandler.mineralList.get(mix));
-		return null;
+		@Override
+		public void undo()
+		{
+			set(!add);
+		}
+		@Override
+		public String describe()
+		{
+			return (add?"Adding": "Removing")+" MineralMix: "+mix.id;
+		}
+		@Override
+		public String describeUndo()
+		{
+			return (add?"Removing": "Re-Adding")+" MineralMix: "+mix.id;
+		}
+		@Override
+		public Object getOverrideKey()
+		{
+			return null;
+		}
 	}
 
 	@ZenClass("mods.immersiveengineering.MineralMix")
 	public static class MTMineralMix
 	{
-		MineralMix mix;
-		int weight;
+		private final MineralMix mix;
 
-		public MTMineralMix(MineralMix mix, int weight)
+		public MTMineralMix(MineralMix mix)
 		{
 			this.mix = mix;
-			this.weight = weight;
 		}
 		@ZenGetter("failChance")
 		public double getFailChance()
@@ -196,37 +134,20 @@ public class Excavator
 		{
 			mix.failChance = (float)chance;
 		}
-
+		/** The chances of all ores are scaled to add up to 1 */
 		@ZenMethod
 		public void addOre(String ore, double chance)
 		{
-			String[] newOres = new String[mix.ores.length+1];
-			float[] newChances = new float[newOres.length];
-			System.arraycopy(mix.ores,0, newOres,0, mix.ores.length);
-			System.arraycopy(mix.chances,0, newChances,0, mix.chances.length);
-			newOres[mix.ores.length] = ore;
-			newChances[mix.ores.length] = (float)chance;
-			mix.ores = newOres;
-			mix.chances = newChances;
+			List<StackWithChance> outputs = new ArrayList<StackWithChance>(mix.outputs);
+			Excavator.addOre(outputs, ore, chance);
+			mix.outputs = MineralMix.normalize(outputs);
 		}
-
 		@ZenMethod
 		public void removeOre(String ore)
 		{
-			HashMap<String, Float> map = new HashMap<String, Float>();
-			for(int i=0; i<mix.ores.length; i++)
-				map.put(mix.ores[i], mix.chances[i]);
-			map.remove(ore);
-			mix.ores = new String[map.size()];
-			mix.chances = new float[map.size()];
-			int i=0;
-			for(Entry<String,Float> e: map.entrySet())
-			{
-				mix.ores[i] = e.getKey();
-				mix.chances[i] = e.getValue();
-				i++;
-			}
+			List<StackWithChance> outputs = new ArrayList<StackWithChance>(mix.outputs);
+			outputs.removeIf(output -> Utils.compareToOreName(output.stack, ore));
+			mix.outputs = MineralMix.normalize(outputs);
 		}
-
 	}
 }

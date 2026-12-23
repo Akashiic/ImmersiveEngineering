@@ -69,9 +69,9 @@ renderer	BlastFurnacePreheaterRenderer	PRESENT	client/render/TileRenderBlastFurn
 renderer	BlueprintRenderer	PARTIAL	client/render/AutoWorkbenchBlueprintRenderer.java	S	Linhas do projeto so na AutoWorkbench; canon tambem na ModWorkbench. client/render/tile/BlueprintRenderer.java
 renderer	BottlingMachineRenderer	PRESENT	client/render/TileRenderBottlingMachine.java	M	canonical model, lift, tank and filling with a clip plane
 renderer	BucketWheelRenderer	PRESENT	client/render/TileRenderBucketWheel.java	S	Refeito com o modelo do canônico.
-renderer	ChargingStationRenderer	PARTIAL	client/render/TileRenderChargingStation.java	S	Posicao (.5,.3125,.5), escala .75 e giro iguais; item canon ainda tem escala .625. client/render/tile/ChargingStationRenderer.java
-renderer	ClocheRenderer	PARTIAL	client/render/TileRenderGardenCloche.java	S	Planta com escala/crescimento existe; canon usa cor de bioma e luz do bloco, nosso renderBlockAsItem. client/render/tile/ClocheRenderer.java
-renderer	CoresampleRenderer	MISSING	-	S	Nao ha bloco de amostra colocado; canon inclina o item 45 graus. client/render/tile/CoresampleRenderer.java
+renderer	ChargingStationRenderer	PRESENT	client/render/TileRenderChargingStation.java	S	baked canonical model, same movement
+renderer	ClocheRenderer	PRESENT	client/render/TileRenderGardenCloche.java	S	baked canonical model, same movement
+renderer	CoresampleRenderer	PRESENT	-	S	baked canonical model, same movement
 renderer	CrusherRenderer	PARTIAL	client/render/TileRenderCrusher.java	S	Tambores 18 graus/t iguais; trocar OBJ (drums esquerdo 52 e direito 62 faces distintos). client/render/tile/CrusherRenderer.java
 renderer	DieselGeneratorRenderer	PRESENT	client/render/TileRenderDieselGenerator.java	S	Ventoinha igual; OBJ 295 faces/474 vertices = canon 264+31/426+48. client/render/tile/DieselGeneratorRenderer.java
 renderer	DynamicModel	NA	-	S	Registro de BakedModel; equivalente ModelIEObj.
@@ -80,13 +80,13 @@ renderer	IEMultiblockRenderer	NA	-	S	Classe base; equivalente TileRenderIE.
 renderer	MetalPressRenderer	PRESENT	client/render/TileRenderMetalPress.java	S	canonical model and timing
 renderer	MixerRenderer	PRESENT	-	S	same movement
 renderer	ModWorkbenchRenderer	PARTIAL	client/render/TileRenderWorkbench.java	S	So desenha o item central; faltam linhas do projeto e ingredientes nos slots 1+. client/render/tile/ModWorkbenchRenderer.java
-renderer	SampleDrillRenderer	PARTIAL	client/render/TileRenderSampleDrill.java	S	22.5 graus/t, descida 2.8 e geometria iguais; canon so interpola se isRunning. client/render/tile/SampleDrillRenderer.java
+renderer	SampleDrillRenderer	PRESENT	client/render/TileRenderSampleDrill.java	S	baked canonical model, same movement
 renderer	SawmillRenderer	PRESENT	-	S	same movement
 renderer	ShaderBannerRenderer	MISSING	-	S	Nao existe estandarte de shader; ModelBase de estandarte necessario (1.7.10 nao tem banner). client/render/tile/ShaderBannerRenderer.java
 renderer	SheetmetalTankRenderer	PRESENT	client/render/TileRenderSheetmetalTank.java	S	Refeito com o modelo do canônico.
 renderer	SiloRenderer	PRESENT	client/render/TileRenderSilo.java	S	Refeito com o modelo do canônico.
 renderer	SqueezerRenderer	PRESENT	-	S	TileRenderSqueezer.
-renderer	TeslaCoilRenderer	MISSING	-	S	Raios em duas passadas (4px 77/74/152, 1px branco). client/render/tile/TeslaCoilRenderer.java
-renderer	TurretRenderer	MISSING	-	M	Nao ha torretas; depende dos blocos (area devices). client/render/tile/TurretRenderer.java
-renderer	WatermillRenderer	PARTIAL	client/render/TileRenderWatermill.java	S	Usa ModelWatermill (ModelBase); canon watermill.obj. client/render/tile/WatermillRenderer.java
-renderer	WindmillRenderer	PARTIAL	client/render/TileRenderWindmill.java	S	Usa ModelWindmill e WindmillAdvanced separados; canon um modelo com 0-8 velas. client/render/tile/WindmillRenderer.java
+renderer	TeslaCoilRenderer	PRESENT	-	S	baked canonical model, same movement
+renderer	TurretRenderer	PRESENT	-	M	baked canonical model, same movement
+renderer	WatermillRenderer	PRESENT	client/render/TileRenderWatermill.java	S	baked canonical model, same movement
+renderer	WindmillRenderer	PRESENT	client/render/TileRenderWindmill.java	S	baked canonical model, same movement

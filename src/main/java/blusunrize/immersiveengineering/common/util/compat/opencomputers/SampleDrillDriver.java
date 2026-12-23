@@ -1,6 +1,7 @@
 package blusunrize.immersiveengineering.common.util.compat.opencomputers;
 
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySampleDrill;
+import java.util.function.Function;
+
 import li.cil.oc.api.machine.Arguments;
 import li.cil.oc.api.machine.Callback;
 import li.cil.oc.api.machine.Context;
@@ -8,6 +9,9 @@ import li.cil.oc.api.network.ManagedEnvironment;
 import li.cil.oc.api.prefab.DriverTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySampleDrill;
+import blusunrize.immersiveengineering.common.blocks.stone.CoreSample;
 
 public class SampleDrillDriver extends DriverTileEntity
 {
@@ -19,7 +23,7 @@ public class SampleDrillDriver extends DriverTileEntity
 		if (te instanceof TileEntitySampleDrill)
 		{
 			TileEntitySampleDrill drill = (TileEntitySampleDrill)te;
-			if (drill.pos==0)
+			if (drill.dummy==0)
 				return new SampleDrillEnvironment(w, drill.xCoord, drill.yCoord, drill.zCoord);
 		}
 		return null;
@@ -62,27 +66,34 @@ public class SampleDrillDriver extends DriverTileEntity
 			return new Object[]{getTileEntity().isSamplingFinished()};
 		}
 		@Callback
-		public Object[] getVeinUnlocalizedName(Context context, Arguments args)
+		public Object[] getVeinNames(Context context, Arguments args)
 		{
-			TileEntitySampleDrill te = getTileEntity();
-			if(te.isSamplingFinished())
-				return new Object[]{te.getVeinUnlocalizedName()};
-			return new Object[0];
+			return list(vein -> vein.mineral);
 		}
 		@Callback
-		public Object[] getVeinLocalizedName(Context context, Arguments args)
+		public Object[] getVeinIntegrities(Context context, Arguments args)
 		{
-			TileEntitySampleDrill te = getTileEntity();
-			if(te.isSamplingFinished())
-				return new Object[]{te.getVeinLocalizedName()};
-			return new Object[0];
+			return list(vein -> ExcavatorHandler.mineralVeinYield-vein.depletion);
 		}
 		@Callback
-		public Object[] getVeinIntegrity(Context context, Arguments args)
+		public Object[] getVeinWeights(Context context, Arguments args)
 		{
-			TileEntitySampleDrill te = getTileEntity();
-			if(te.isSamplingFinished())
-				return new Object[]{te.getVeinIntegrity()};
+			return list(vein -> vein.share);
+		}
+		@Callback
+		public Object[] getVeinSaturations(Context context, Arguments args)
+		{
+			return list(vein -> vein.saturation);
+		}
+		private Object[] list(Function<CoreSample.Vein, Object> property)
+		{
+			CoreSample sample = getTileEntity().getSample();
+			return new Object[]{sample==null?null: sample.veins.stream().map(property).toArray()};
+		}
+		@Callback
+		public Object[] reset(Context context, Arguments args)
+		{
+			getTileEntity().reset();
 			return new Object[0];
 		}
 		@Callback

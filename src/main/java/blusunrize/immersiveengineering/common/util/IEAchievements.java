@@ -75,9 +75,9 @@ public class IEAchievements
 		for(ConveyorType type : ConveyorHandler.getTypes())
 			conveyors.add(new ItemStack(ConveyorHandler.getBlock(type)));
 		placeConveyor = new AchievementIE("placeConveyor", 1, 2, new ItemStack(ConveyorHandler.getBlock(ConveyorBasic.TYPE)), openManual).setPlacement(conveyors.toArray(new ItemStack[0]));
-		placeWindmill = new AchievementIE("placeWindmill", -1, 2, new ItemStack(IEContent.blockWoodenDevice,1,2), openManual).setPlacement(new ItemStack(IEContent.blockWoodenDevice,1,2),new ItemStack(IEContent.blockWoodenDevice,1,3));
-		craftHeater = new AchievementIE("craftHeater", -2, 3, new ItemStack(IEContent.blockMetalDevice,1,12), openManual).setNormalCrafting();
-		craftPump = new AchievementIE("craftPump", 2, 3, new ItemStack(IEContent.blockMetalDevice2,1,6), openManual).setNormalCrafting();
+		placeWindmill = new AchievementIE("placeWindmill", -1, 2, new ItemStack(IEContent.blockWindmill), openManual).setPlacement(new ItemStack(IEContent.blockWindmill),new ItemStack(IEContent.blockWindmill));
+		craftHeater = new AchievementIE("craftHeater", -2, 3, new ItemStack(IEContent.blockFurnaceHeater), openManual).setNormalCrafting();
+		craftPump = new AchievementIE("craftPump", 2, 3, new ItemStack(IEContent.blockFluidPump), openManual).setNormalCrafting();
 		placeFloodlight = new AchievementIE("placeFloodlight", -2, 4, new ItemStack(IEContent.blockFloodlight), openManual).setPlacement();
 		
 		mbImprovedBlastFurnace = new AchievementIE("mbImprovedBlastFurnace", 6, -4, new ItemStack(IEMultiblocks.ADVANCED_BLAST_FURNACE.getBlock()), makeSteel).setSpecial();
@@ -87,7 +87,7 @@ public class IEAchievements
 		mbExcavator = new AchievementIE("mbExcavator", 6, 0, new ItemStack(IEMultiblocks.EXCAVATOR.getBlock()), craftHammer).setSpecial();
 		mbArcFurnace = new AchievementIE("mbArcFurnace", 6, 1, new ItemStack(IEMultiblocks.ARC_FURNACE.getBlock()), craftHammer).setSpecial();
 		
-		craftWorkbench = new AchievementIE("craftWorkbench", 2, -4, new ItemStack(IEContent.blockWoodenDevice,1,5), makeSteel).setNormalCrafting();
+		craftWorkbench = new AchievementIE("craftWorkbench", 2, -4, new ItemStack(IEContent.blockWorkbench), makeSteel).setNormalCrafting();
 		
 		craftRevolver = new AchievementIE("craftRevolver", 3, -7, IEContent.itemRevolver, craftWorkbench).setNormalCrafting();
 		ItemStack[] upgrades = new ItemStack[20];

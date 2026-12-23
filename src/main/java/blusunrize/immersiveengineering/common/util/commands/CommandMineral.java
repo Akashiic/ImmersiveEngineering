@@ -1,22 +1,29 @@
 package blusunrize.immersiveengineering.common.util.commands;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
 
+import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.util.StatCollector;
-import blusunrize.immersiveengineering.api.DimensionChunkCoords;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler.MineralMix;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler.MineralWorldInfo;
+import net.minecraft.util.IChatComponent;
+import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
+import blusunrize.immersiveengineering.api.excavator.MineralMix;
+import blusunrize.immersiveengineering.api.excavator.MineralVein;
+import blusunrize.immersiveengineering.api.excavator.MineralWorldInfo;
 import blusunrize.immersiveengineering.common.IESaveData;
 import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.commands.CommandHandler.IESubCommand;
 
 public class CommandMineral extends IESubCommand
 {
+	private static final String TEXT = "chat.immersiveengineering.command.mineral.";
+
 	@Override
 	public String getIdent()
 	{
@@ -26,102 +33,92 @@ public class CommandMineral extends IESubCommand
 	@Override
 	public void perform(ICommandSender sender, String[] args)
 	{
-		if(args.length>1)
+		String action = args.length>1?args[1]: "";
+		if(action.equals("list"))
 		{
-			DimensionChunkCoords coords = new DimensionChunkCoords(sender.getEntityWorld().provider.dimensionId, (sender.getPlayerCoordinates().posX>>4), (sender.getPlayerCoordinates().posZ>>4));
-			switch(args[1])
+			StringBuilder list = new StringBuilder();
+			for(MineralMix mix : MineralMix.getAll())
+				list.append(list.length()>0?", ": "").append(MineralMix.getPlainName(mix.id));
+			sender.addChatMessage(new ChatComponentText(list.toString()));
+		}
+		else if(action.equals("get"))
+		{
+			int[] pos = getPosition(sender, args, 2);
+			sendVeins(sender, pos[0], pos[1]);
+		}
+		else if(action.equals("put") && args.length>3)
+		{
+			MineralMix mix = MineralMix.find(args[2]);
+			if(mix==null)
 			{
-			case "list":
-				String s = "";
-				int i=0;
-				for(MineralMix mm : ExcavatorHandler.mineralList.keySet())
-					s += ((i++)>0?", ":"")+mm.name;
-				sender.addChatMessage(new ChatComponentText(s));
-				break;
-			case "get":
-				MineralWorldInfo info = ExcavatorHandler.getMineralWorldInfo(sender.getEntityWorld(), coords.chunkXPos, coords.chunkZPos);
-				sender.addChatMessage(new ChatComponentTranslation(Lib.CHAT_COMMAND+getIdent()+".get",EnumChatFormatting.GOLD+(info.mineral!=null?info.mineral.name:"null")+EnumChatFormatting.RESET,EnumChatFormatting.GOLD+(info.mineralOverride!=null?info.mineralOverride.name:"null")+EnumChatFormatting.RESET,EnumChatFormatting.GOLD+(""+info.depletion)+EnumChatFormatting.RESET));
-				break;
-			case "set":
-				info = ExcavatorHandler.getMineralWorldInfo(sender.getEntityWorld(),coords.chunkXPos,coords.chunkZPos);
-				if(args.length<3)
-				{
-					sender.addChatMessage(new ChatComponentTranslation(Lib.CHAT_COMMAND+getIdent()+".set.clear",info.mineralOverride!=null?info.mineralOverride.name:"null"));
-					info.mineralOverride=null;
-					return;
-				}
-
-				MineralMix mineral = null;
-				for(MineralMix mm : ExcavatorHandler.mineralList.keySet())
-					if(mm.name.equalsIgnoreCase(args[2]))
-						mineral=mm;
-				if(mineral==null)
-				{
-					sender.addChatMessage(new ChatComponentTranslation(Lib.CHAT_COMMAND+getIdent()+".set.invalidMineral",args[2]));
-					return;
-				}
-				info.mineralOverride = mineral;
-				sender.addChatMessage(new ChatComponentTranslation(Lib.CHAT_COMMAND+getIdent()+".set.sucess",mineral.name));
-				IESaveData.setDirty(sender.getEntityWorld().provider.dimensionId);
-				break;
-			case "setDepletion":
-				info = ExcavatorHandler.getMineralWorldInfo(sender.getEntityWorld(),coords.chunkXPos,coords.chunkZPos);
-				if(args.length<3)
-				{
-					String h = StatCollector.translateToLocal(getHelp(".setDepletion"));
-					for(String str : h.split("<br>"))
-						sender.addChatMessage(new ChatComponentText(str));
-					return;
-				}
-				int depl = 0;
-				try{
-					depl = Integer.parseInt(args[2].trim());
-				}catch(Exception e)
-				{
-					sender.addChatMessage(new ChatComponentTranslation(Lib.CHAT_COMMAND+getIdent()+".setDepletion.NFE",args[2].trim()));
-					return;
-				}
-				info.depletion = depl;
-				sender.addChatMessage(new ChatComponentTranslation(Lib.CHAT_COMMAND+getIdent()+".setDepletion.sucess",(depl<0?StatCollector.translateToLocal(Lib.CHAT_INFO+"coreDrill.infinite"):Integer.toString(depl))));
-				IESaveData.setDirty(sender.getEntityWorld().provider.dimensionId);
-				break;
-			default:
-				sender.addChatMessage(new ChatComponentTranslation(getHelp("")));
-				break;
+				sender.addChatMessage(new ChatComponentTranslation(TEXT+"put.invalid_mineral", args[2]));
+				return;
 			}
+			int radius = CommandBase.parseIntBounded(sender, args[3], 8, 64);
+			int[] pos = getPosition(sender, args, 4);
+			ExcavatorHandler.addVein(sender.getEntityWorld().provider.dimensionId, new MineralVein(pos[0], pos[1], mix.id, radius));
+			IESaveData.setDirty(0);
+			sender.addChatMessage(new ChatComponentTranslation(TEXT+"put.success", mix.id, radius, pos[0], pos[1]));
+		}
+		else if(action.equals("setDepletion") && args.length>2)
+		{
+			int depletion = CommandBase.parseIntBounded(sender, args[2], 0, Math.max(0, ExcavatorHandler.mineralVeinYield));
+			int[] pos = getPosition(sender, args, 3);
+			MineralWorldInfo info = ExcavatorHandler.getMineralWorldInfo(sender.getEntityWorld(), pos[0], pos[1]);
+			if(info.veins.isEmpty())
+			{
+				sender.addChatMessage(new ChatComponentTranslation(TEXT+"set_depletion.no_mineral", pos[0], pos[1]));
+				return;
+			}
+			for(MineralVein vein : info.veins)
+				vein.setDepletion(depletion);
+			IESaveData.setDirty(0);
+			sender.addChatMessage(new ChatComponentTranslation(TEXT+"set_depletion.success", depletion));
 		}
 		else
-			sender.addChatMessage(new ChatComponentTranslation(getHelp("")));
-
+			sender.addChatMessage(new ChatComponentText("/ie mineral list | get [x z] | put <mineral> <radius> [x z] | setDepletion <depletion> [x z]"));
+	}
+	private static void sendVeins(ICommandSender sender, int x, int z)
+	{
+		MineralWorldInfo info = ExcavatorHandler.getMineralWorldInfo(sender.getEntityWorld(), x, z);
+		sender.addChatMessage(new ChatComponentTranslation(TEXT+(info.totalWeight==0?"get.none": "get"), x, z));
+		for(int i = 0; i<info.veins.size() && info.totalWeight>0; i++)
+		{
+			MineralVein vein = info.veins.get(i);
+			IChatComponent line = new ChatComponentText(" "+Utils.formatDouble(info.weights[i]*100d/info.totalWeight, "0.00")+"% ");
+			sender.addChatMessage(gray(line.appendSibling(new ChatComponentTranslation(Lib.CANON_DESC+"info.mineral."+MineralMix.getPlainName(vein.mineral)))));
+			sender.addChatMessage(gray(new ChatComponentText("  ").appendSibling(new ChatComponentTranslation(TEXT+"get.pos", vein.x, vein.z, vein.radius))));
+			boolean endless = ExcavatorHandler.mineralVeinYield<=0;
+			sender.addChatMessage(gray(new ChatComponentText("  ").appendSibling(endless?new ChatComponentTranslation(Lib.CANON_DESC+"info.coresample.infinite"):
+					new ChatComponentTranslation(Lib.CANON_DESC+"info.coresample.yield", ExcavatorHandler.mineralVeinYield-vein.getDepletion()))));
+		}
+	}
+	private static IChatComponent gray(IChatComponent text)
+	{
+		text.getChatStyle().setColor(EnumChatFormatting.GRAY);
+		return text;
+	}
+	/** @return x and z from the arguments, or those of the sender */
+	private static int[] getPosition(ICommandSender sender, String[] args, int first)
+	{
+		if(args.length<first+2)
+			return new int[]{sender.getPlayerCoordinates().posX, sender.getPlayerCoordinates().posZ};
+		return new int[]{CommandBase.parseInt(sender, args[first]), CommandBase.parseInt(sender, args[first+1])};
 	}
 
 	@Override
 	public ArrayList<String> getSubCommands(String[] args)
 	{
-		ArrayList<String> list = new ArrayList<String>();
-		// subcommand argument autocomplete
-		if(args.length>1)
-		{
-			switch (args[0])
-			{
-				case "set":
-					if(args.length>2)
-						break;
-					for(MineralMix mineralMix : ExcavatorHandler.mineralList.keySet())
-						if(args[1].isEmpty()||mineralMix.name.toLowerCase().startsWith(args[1].toLowerCase()))
-							list.add(mineralMix.name);
-					break;
-			}
-			return list;
-		}
-
-		for(String s : new String[]{"list","get","set","setDepletion"})
-		{
-			if(args.length==0)
-				list.add(s);
-			else if(s.toLowerCase().startsWith(args[0].toLowerCase()))
-				list.add(s);
-		}
-		return list;
+		List<String> options = new ArrayList<String>();
+		if(args.length<2)
+			Collections.addAll(options, "list", "get", "put", "setDepletion");
+		else if(args.length==2 && args[0].equals("put"))
+			for(MineralMix mix : MineralMix.getAll())
+				options.add(MineralMix.getPlainName(mix.id));
+		ArrayList<String> matching = new ArrayList<String>();
+		for(String option : options)
+			if(args.length==0 || option.toLowerCase(Locale.ENGLISH).startsWith(args[args.length-1].toLowerCase(Locale.ENGLISH)))
+				matching.add(option);
+		return matching;
 	}
 }

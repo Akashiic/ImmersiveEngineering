@@ -1,6 +1,6 @@
 package blusunrize.immersiveengineering.common.util.compat.agricraft;
 
-import blusunrize.immersiveengineering.api.crafting.ClocheRecipe.ChanceOutput;
+import blusunrize.immersiveengineering.api.crafting.StackWithChance;
 import blusunrize.immersiveengineering.api.crafting.ClocheRenderFunction.Plant;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
@@ -309,7 +309,7 @@ public class AgriCraftHelper extends IECompatModule
 	{
 		private GeneticRecipe()
 		{
-			super(new ArrayList<ChanceOutput>(), new ItemStack(Items.wheat_seeds), new ItemStack(Blocks.dirt), BASE_TIME, null, new ClocheRenderFunction()
+			super(new ArrayList<StackWithChance>(), new ItemStack(Items.wheat_seeds), new ItemStack(Blocks.dirt), BASE_TIME, null, new ClocheRenderFunction()
 			{
 				@Override
 				public float getScale(ItemStack seed, float growth)

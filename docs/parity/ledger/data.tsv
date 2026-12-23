@@ -250,46 +250,46 @@ recipe	bottling/red_concrete_powder	PRESENT	canon/recipes	S	loaded from the cano
 recipe	bottling/sponge	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/white_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	bottling/yellow_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	cloche/allium	MISSING	-	S	plant exists in 1.7.10 (red_flower:2) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/azure_bluet	MISSING	-	S	plant exists in 1.7.10 (red_flower:3) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/bamboo	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=bamboo render={type=stacking,block=bamboo} results=[bamboo] soil=dirt time=560
-recipe	cloche/beetroot	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=beetroot_seeds render={type=crop,block=beetroots} results=[2xbeetroot|{chance=0.25,output=beetroot_seeds}] soil=dirt time=800
-recipe	cloche/blue_orchid	ADAPT	-	S	plant is red_flower:1; mud soil not in 1.7.10: use clay or Et Futurum mud; 480t
-recipe	cloche/brown_mushroom	PARTIAL	BelljarHandler.java	S	ours 320t, output 2; canon 480t, output 1
-recipe	cloche/cactus	PARTIAL	BelljarHandler.java	S	ours 320t, output 2; canon 560t, output 1
-recipe	cloche/carrot	PARTIAL	BelljarHandler.java	S	ours 320t vs canon 800t; same 2 carrots
-recipe	cloche/chorus_fruit	ADAPT	-	S	chorus not in 1.7.10; only if a mod provides it; soil end_stone, 480t
-recipe	cloche/cornflower	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=cornflower render={type=generic,block=cornflower} results=[cornflower] soil=dirt time=480
+recipe	cloche/allium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/azure_bluet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/bamboo	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/beetroot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/blue_orchid	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/brown_mushroom	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/cactus	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/carrot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/chorus_fruit	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/cornflower	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	cloche/crimson_fungus	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon fluid=F:lava input=crimson_fungus render={type=generic,block=crimson_fungus} results=[crimson_fungus] soil=crimson_nylium time=560
-recipe	cloche/dandelion	MISSING	-	S	plant exists in 1.7.10 (yellow_flower) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/fern	MISSING	-	S	plant exists in 1.7.10 (tallgrass:2) but has no cloche recipe; canon 480t, 1 output, soil dirt:1
+recipe	cloche/dandelion	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/fern	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	cloche/glow_berries	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=glow_berries render={type=crop,block=cave_vines} results=[glow_berries] soil=moss_block time=640
-recipe	cloche/hemp	PARTIAL	IEContent.registerGardenClocheHemp	S	ours 320t, 4 fibre + 2 seeds; canon 800t, 1 fibre + 50% seed
-recipe	cloche/lilac	MISSING	-	S	plant exists in 1.7.10 (double_plant:1) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/lily_of_the_valley	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=lily_of_the_valley render={type=generic,block=lily_of_the_valley} results=[lily_of_the_valley] soil=dirt time=480
-recipe	cloche/melon	PARTIAL	BelljarHandler.java	S	ours 400t first, then 320t per fruit; canon 800t each
+recipe	cloche/hemp	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/lilac	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/lily_of_the_valley	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/melon	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	cloche/moss	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=moss_block render={type=generic,block=moss_carpet} results=[moss_block] soil=#cobblestones time=1200
-recipe	cloche/nether_wart	PARTIAL	BelljarHandler.java	S	ours 320t vs canon 800t; same 2 warts, soul sand
-recipe	cloche/orange_tulip	MISSING	-	S	plant exists in 1.7.10 (red_flower:5) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/oxeye_daisy	MISSING	-	S	plant exists in 1.7.10 (red_flower:8) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/peony	MISSING	-	S	plant exists in 1.7.10 (double_plant:5) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/pink_tulip	MISSING	-	S	plant exists in 1.7.10 (red_flower:7) but has no cloche recipe; canon 480t, 1 output, soil dirt
+recipe	cloche/nether_wart	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/orange_tulip	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/oxeye_daisy	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/peony	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/pink_tulip	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	cloche/pitcher_plant	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=pitcher_pod render={type=doublecrop,block=pitcher_crop,doublingAge=3} results=[pitcher_plant] soil=dirt time=1200
-recipe	cloche/poppy	MISSING	-	S	plant exists in 1.7.10 (red_flower:0) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/potato	PARTIAL	BelljarHandler.java	S	ours 320t vs canon 800t; same 2 potatoes
-recipe	cloche/pumpkin	PARTIAL	BelljarHandler.java	S	ours 400t first, then 320t per fruit; canon 800t each
-recipe	cloche/red_mushroom	PARTIAL	BelljarHandler.java	S	ours 320t, output 2; canon 480t, output 1
-recipe	cloche/red_tulip	MISSING	-	S	plant exists in 1.7.10 (red_flower:4) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/rose_bush	MISSING	-	S	plant exists in 1.7.10 (double_plant:4) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/short_grass	MISSING	-	S	plant exists in 1.7.10 (tallgrass:1) but has no cloche recipe; canon 480t, 1 output, soil dirt:1
-recipe	cloche/sugar_cane	PARTIAL	BelljarHandler.java	S	ours 320t, output 2; canon 560t, output 1
-recipe	cloche/sunflower	MISSING	-	S	plant exists in 1.7.10 (double_plant:0) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/sweet_berries	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=sweet_berries render={type=crop,block=sweet_berry_bush} results=[2xsweet_berries] soil=dirt time=560
+recipe	cloche/poppy	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/potato	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/pumpkin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/red_mushroom	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/red_tulip	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/rose_bush	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/short_grass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/sugar_cane	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/sunflower	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/sweet_berries	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	cloche/torchflower	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=torchflower_seeds render={type=crop,block=torchflower_crop} results=[torchflower] soil=dirt time=1200
 recipe	cloche/warped_fungus	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon fluid=F:lava input=warped_fungus render={type=generic,block=warped_fungus} results=[warped_fungus] soil=warped_nylium time=560
-recipe	cloche/wheat	PARTIAL	BelljarHandler.java	S	ours 320t, 2 wheat + 100% seed; canon 640t, 2 wheat + 25% seed
-recipe	cloche/white_tulip	MISSING	-	S	plant exists in 1.7.10 (red_flower:6) but has no cloche recipe; canon 480t, 1 output, soil dirt
-recipe	cloche/wither_rose	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=wither_rose render={type=generic,block=wither_rose} results=[wither_rose] soil=soul_soil time=480
+recipe	cloche/wheat	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/white_tulip	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/wither_rose	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	cokeoven/charcoal	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	cokeoven/coke	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	cokeoven/coke_block	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -979,11 +979,11 @@ recipe	fermenter/melon_slice	PRESENT	canon/recipes	S	loaded from the canonical f
 recipe	fermenter/potato	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	fermenter/sugar_cane	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	fermenter/sweet_berries	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	fertilizer/bonemeal	PARTIAL	BelljarHandler.java	S	1.25 vs canon 1.3
-recipe	fertilizer/fertilizer	MISSING	-	S	needs fertilizer item; 1.6
-recipe	fertilizer/saltpeter	MISSING	-	S	dustSaltpeter by ore dictionary; 1.2
-recipe	fertilizer/slag	MISSING	-	S	itemSlag exists, only the entry is absent; 1.3
-recipe	fertilizer/sulfur	MISSING	-	S	dustSulfur by ore dictionary; 1.1
+recipe	fertilizer/bonemeal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fertilizer/fertilizer	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fertilizer/saltpeter	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fertilizer/slag	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fertilizer/sulfur	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	flare_bullet_color	MISSING	-	S	needs flare bullet
 recipe	generator_fuel/biodiesel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	generator_fuel/creosote	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -1086,29 +1086,29 @@ recipe	metalpress/wire_tin	PRESENT	canon/recipes	S	loaded from the canonical fil
 recipe	metalpress/wire_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	metalpress/wire_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	metalpress/wire_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	mineral/alluvial_sift	MISSING	-	S	vein absent; needs spoils + biome filter support; canon biomes=[[is_overworld]|[is_river]] fail_0.2 ores=[{0.2,#gems/diamond}|{0.4,clay}|{0.4,sand}] spoils=[{0.6,gravel}|{0.3,cobblestone}|{0.1,coarse_dirt}] weight=15
-recipe	mineral/amethyst_crevasse	ADAPT	-	S	vein absent; amethyst, calcite, smooth basalt not in 1.7.10: use Et Futurum blocks if present, else skip those entries and renormalise; canon biomes=[[is_overworld]] fail_0.1 ores=[{0.4,amethyst_block}|{0.3,calcite}|{0.3,smooth_basalt}] spoils=std weight=10
-recipe	mineral/ancient_debris	ADAPT	-	S	vein absent; polished blackstone, gilded blackstone, ancient debris not in 1.7.10: use Et Futurum blocks if present, else skip those entries and renormalise; canon biomes=[[is_nether]] fail_0.5 ores=[{0.4,polished_blackstone_bricks}|{0.3,polished_blackstone}|{0.2,ancient_debris}|{0.1,gilded_blackstone}] sample_background=poli...
-recipe	mineral/ancient_seabed	ADAPT	-	S	vein absent; calcite, dripstone not in 1.7.10: use Et Futurum blocks if present, else skip those entries and renormalise; canon biomes=[[is_overworld]|[generate_ancient_seabed]] fail_0.05 ores=[{0.65,calcite}|{0.3,dripstone_block}|{0.05,bone_block}] spoils=[{0.6,sandstone}|{0.3,gravel}|{0.1,sand}] weight=15
-recipe	mineral/auricupride	PARTIAL	IEContent.addMineral	S	ours Copper w30 fail .2: copper .65 gold .25 nickel .05 dense .05, no spoils/biomes; canon biomes=[[is_overworld]] fail_0.1 ores=[{0.7,#ores/copper}|{0.3,#ores/gold}] spoils=std weight=20
-recipe	mineral/banded_iron	PARTIAL	IEContent.addMineral	S	ours Iron w25 fail .1: iron .5 nickel .25 tin .2 dense .05, no spoils/biomes; canon biomes=[[is_overworld]] fail_0.05 ores=[{0.8,#ores/iron}|{0.2,dripstone_block}] spoils=std weight=25
-recipe	mineral/beryl	MISSING	-	S	vein absent; needs spoils + biome filter support; canon biomes=[[is_overworld]|[is_mountain|is_ocean]] fail_0.2 ores=[{0.3,#ores/emerald}|{0.7,prismarine}|{0.3,conditions=[{type=neoforge:not,value=#gems/aquamarine}],#gems/aquamarine}] spoils=std weight=15
-recipe	mineral/bituminous_coal	PARTIAL	IEContent.addMineral	S	ours Coal w25 fail .1: coal .92 dense .1 diamond .015 emerald .015, no spoils/biomes; canon biomes=[[is_overworld]] fail_0.05 ores=[{0.8,#ores/coal}|{0.2,#dusts/sulfur}|{0.2,conditions=[{type=neoforge:not,value=#dusts/phosphorus}],#dusts/phosphorus}] spoils=std weight=25
-recipe	mineral/chalcopyrite	PARTIAL	IEContent.addMineral	S	ours Pyrite w20 fail .1: iron .5 sulfur .5 (closest), no spoils/biomes; canon biomes=[[is_overworld]|[is_mountain]] fail_0.05 ores=[{0.5,#ores/iron}|{0.45,#ores/copper}|{0.05,#dusts/sulfur}] spoils=std weight=25
-recipe	mineral/cinnabar	MISSING	-	S	vein absent; needs spoils + biome filter support; canon biomes=[[is_overworld]] fail_0.1 ores=[{0.6,#ores/redstone}|{0.4,#dusts/sulfur}|{0.3,conditions=[{type=neoforge:not,value=#ores/mercury}],#ores/mercury}] spoils=std weight=20
-recipe	mineral/cooled_lava_tube	ADAPT	-	S	vein absent; magma block, smooth basalt not in 1.7.10: use Et Futurum blocks if present, else skip those entries and renormalise; canon biomes=[[is_nether]] fail_0.05 ores=[{0.5,magma_block}|{0.3,smooth_basalt}|{0.2,obsidian}] sample_background=netherrack spoils=[{0.5,netherrack}|{0.3,basalt}|{0.2,gravel}] weight=15
-recipe	mineral/galena	PARTIAL	IEContent.addMineral	S	ours Galena w15 fail .2: lead .4 silver .4 sulfur .1 dense .05+.05, no spoils/biomes; canon biomes=[[is_overworld]] fail_0.05 ores=[{0.4,#ores/lead}|{0.25,#ores/silver}|{0.25,#ores/gold}|{0.1,#dusts/sulfur}] spoils=std weight=20
-recipe	mineral/hardened_clay_pan	MISSING	-	S	vein absent; needs spoils + biome filter support; canon biomes=[[is_overworld]|[generate_hardened_clay_pan]] fail_0.05 ores=[{0.6,terracotta}|{0.3,red_sandstone}|{0.1,red_sand}] spoils=[{0.6,gravel}|{0.3,cobblestone}|{0.1,coarse_dirt}] weight=15
-recipe	mineral/igneous_rock	ADAPT	-	S	vein absent; granite/diorite/andesite not in 1.7.10: use Et Futurum blocks if present, else skip those entries and renormalise; canon biomes=[[is_overworld]] fail_0.05 ores=[{0.3,granite}|{0.3,diorite}|{0.3,andesite}|{0.1,obsidian}] spoils=std weight=25
-recipe	mineral/laterite	PARTIAL	IEContent.addMineral	S	ours Bauxite w20 fail .2: aluminium .9 titanium .05 dense .05, no spoils/biomes; canon biomes=[[is_overworld]] fail_0.05 ores=[{0.6,#ores/aluminum}|{0.3,#ores/iron}|{0.1,#ores/nickel}|{0.1,conditions=[{type=neoforge:not,value=#ores/titanium}],#ores/titanium}] spoils=std weight=20
-recipe	mineral/lazulitic_intrusion	PARTIAL	IEContent.addMineral	S	ours Lapis w10 fail .2: lapis .65 iron .275 sulfur .025 dense .05, no spoils/biomes; canon biomes=[[is_overworld]] fail_0.1 ores=[{0.75,#ores/lapis}|{0.15,#ores/gold}|{0.1,#dusts/sulfur}] spoils=std weight=15
-recipe	mineral/mephitic_quarzite	PARTIAL	IEContent.addMineral	S	ours Quartzite w5 fail .3, all dimensions: quartz .6 certus .4, no spoils/biomes; canon biomes=[[is_nether]] fail_0.15 ores=[{0.6,nether_quartz_ore}|{0.2,nether_gold_ore}|{0.2,#dusts/sulfur}] sample_background=netherrack spoils=[{0.5,netherrack}|{0.3,basalt}|{0.2,gravel}] weight=20
-recipe	mineral/nether_silt	ADAPT	-	S	vein absent; soul soil not in 1.7.10: use Et Futurum blocks if present, else skip those entries and renormalise; canon biomes=[[is_nether]] fail_0.05 ores=[{0.5,soul_soil}|{0.3,soul_sand}|{0.2,gravel}] sample_background=soul_soil spoils=[{0.5,netherrack}|{0.3,basalt}|{0.2,gravel}] weight=15
-recipe	mineral/pentlandite	PARTIAL	IEContent.addMineral	S	ours Nickel w20 fail .3: nickel .85 platinum .05 iron .05 dense .05, no spoils/biomes; canon biomes=[[is_overworld]] fail_0.1 ores=[{0.65,#ores/nickel}|{0.25,#ores/iron}|{0.1,#dusts/sulfur}|{0.1,conditions=[{type=neoforge:not,value=#ores/platinum}],#ores/platinum}|{0.1,conditions=[{type=neoforge:not,value=#ores/osmium}],#ores...
-recipe	mineral/rich_auricupride	PARTIAL	IEContent.addMineral	S	ours Gold w20 fail .3: gold .65 copper .25 nickel .05 dense .05, no spoils/biomes; canon biomes=[[is_overworld]|[is_badlands]] fail_0.1 ores=[{0.6,#ores/gold}|{0.4,#ores/copper}] spoils=std weight=20
-recipe	mineral/silt	MISSING	-	S	vein absent; needs spoils + biome filter support; canon biomes=[[is_overworld]|[is_river|c:is_swamp|is_ocean]] fail_0.2 ores=[{0.6,clay}|{0.4,sand}] spoils=[{0.6,gravel}|{0.3,cobblestone}|{0.1,coarse_dirt}] weight=25
-recipe	mineral/uraninite	PARTIAL	IEContent.addMineral	S	ours Uranium w10 fail .35 (only if ore exists): uranium .55 lead .3 plutonium .1 dense .05, no spoils/biomes; canon biomes=[[is_overworld]|[is_badlands|is_taiga]] fail_0.15 ores=[{0.6,#ores/uranium}|{0.4,#ores/lead}|{0.1,conditions=[{type=neoforge:not,value=#ores/thorium}],#ores/thorium}] spoils=std weight=15
-recipe	mineral/wolframite	PARTIAL	IEContent.addMineral	S	ours only through GregTechHelper: Wolframite w15 fail .2, no spoils/biomes; canon biomes=[[is_overworld]] fail_0.15 ores=[{0.7,#ores/tungsten}|{0.3,#ores/iron}|{0.3,conditions=[{type=neoforge:not,value=#ores/manganese}],#ores/manganese}|{0.3,conditions=[{type=neoforge:not,value=#ores/tin}],#ores/tin}] spoils=std weight=5
+recipe	mineral/alluvial_sift	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/amethyst_crevasse	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/ancient_debris	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/ancient_seabed	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/auricupride	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/banded_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/beryl	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/bituminous_coal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/chalcopyrite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/cinnabar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/cooled_lava_tube	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/galena	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/hardened_clay_pan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/igneous_rock	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/laterite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/lazulitic_intrusion	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/mephitic_quarzite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/nether_silt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/pentlandite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/rich_auricupride	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/silt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/uraninite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/wolframite	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	mixer/concrete	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	mixer/herbicide	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	mixer/redstone_acid	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -1330,10 +1330,10 @@ recipe	stonecutting/wall_clinker_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 cli
 recipe	stonecutting/wall_slag_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 slag_brick -> 1 wall_slag_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs wall_slag_brick, slag_brick
 recipe	thermoelectric/blue_ice	ADAPT	-	S	no blue ice in 1.7.10; register 200K if a mod provides it
 recipe	thermoelectric/ice	PRESENT	common/IEContent.java	S	blockIce 260K
-recipe	thermoelectric/magma	ADAPT	-	S	no magma block in 1.7.10; register 1300K if a mod provides it
+recipe	thermoelectric/magma	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	thermoelectric/packed_ice	PRESENT	common/IEContent.java	S	blockPackedIce 240K
 recipe	thermoelectric/snow	PARTIAL	-	S	snow block and layers 273K
 recipe	thermoelectric/uranium	PRESENT	common/IEContent.java	S	blockUranium 2000K
-recipe	windmill/ocean	MISSING	-	S	no biome modifier in TileEntityWindmill; ocean biomes x1.15 (BiomeDictionary OCEAN)
-worldgen	configured_feature/mineral_veins	PARTIAL	api/tool/ExcavatorHandler.java	L	ours one mix per chunk (12.5% of chunks, seed 940610, lazily rolled, 76800 yield); canon simplex noise > .9 per chunk, circular veins radius 12-43 at a block position, overlap-weighted, spoils, biome filter, 0-20% initial depletion, 38400 yield
-worldgen	placed_feature/mineral_veins	PARTIAL	api/tool/ExcavatorHandler.java	M	ours rolled on first query, not at world generation; canon runs once per generated chunk in all dimensions, retrogen by config
+recipe	windmill/ocean	PRESENT	canon/recipes	S	loaded from the canonical file
+worldgen	configured_feature/mineral_veins	PRESENT	api/tool/ExcavatorHandler.java	L	noise, radius, no overlap, weights by biome; veins for chunks made before follow with the retrogen of phase 9
+worldgen	placed_feature/mineral_veins	PRESENT	api/tool/ExcavatorHandler.java	M	once for every new chunk

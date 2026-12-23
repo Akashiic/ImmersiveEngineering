@@ -7,7 +7,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import blusunrize.immersiveengineering.api.crafting.ClocheFertilizer;
 import blusunrize.immersiveengineering.api.crafting.ClocheRecipe;
-import blusunrize.immersiveengineering.api.crafting.ClocheRecipe.ChanceOutput;
+import blusunrize.immersiveengineering.api.crafting.StackWithChance;
 import static codechicken.lib.gui.GuiDraw.drawTexturedModalRect;
 
 public class NEIClocheHandler extends NEIMachineHandler<ClocheRecipe>
@@ -27,7 +27,7 @@ public class NEIClocheHandler extends NEIMachineHandler<ClocheRecipe>
 		layout.input(recipe.seed, 57, 34);
 		layout.input(recipe.soil, 57, 54);
 		int i = 0;
-		for(ChanceOutput output : recipe.outputs)
+		for(StackWithChance output : recipe.outputs)
 			layout.output(output.stack, 111+i%2*18, 34+i++/2*18);
 		layout.inputTank(new FluidStack(recipe.fluid, 4000), 4000, 3, 8, 16, 47);
 		List<ItemStack> fertilizers = new ArrayList<ItemStack>();
@@ -46,7 +46,7 @@ public class NEIClocheHandler extends NEIMachineHandler<ClocheRecipe>
 		bindGui("cloche");
 		drawTexturedModalRect(96, 35, 181, 1, 13*(cycleticks%200)/200, 13);
 		int i = 0;
-		for(ChanceOutput output : recipe.outputs)
+		for(StackWithChance output : recipe.outputs)
 		{
 			if(output.chance<1)
 				drawText(formatChance(output.chance), 111+i%2*18, 24+i/2*46);

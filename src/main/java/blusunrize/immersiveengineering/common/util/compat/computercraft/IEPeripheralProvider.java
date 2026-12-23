@@ -33,7 +33,7 @@ public class IEPeripheralProvider implements IPeripheralProvider
 			}
 			if (te instanceof TileEntitySampleDrill)
 			{
-				if (((TileEntitySampleDrill) te).pos==0)
+				if (((TileEntitySampleDrill) te).dummy==0)
 					return new PeripheralCoreDrill(world, x, y, z);
 				else
 					return null;

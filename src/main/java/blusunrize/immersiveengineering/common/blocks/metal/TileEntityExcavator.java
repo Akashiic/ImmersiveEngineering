@@ -1,7 +1,5 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
-import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
-import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,12 +19,17 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.ForgeEventFactory;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
+import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
+import blusunrize.immersiveengineering.api.excavator.MineralMix;
+import blusunrize.immersiveengineering.api.excavator.MineralVein;
+import blusunrize.immersiveengineering.api.excavator.MineralWorldInfo;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.AveragingEnergyStorage;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Cell;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Face;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MultiblockTemplate;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.RedstoneControl;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
@@ -184,15 +187,18 @@ public class TileEntityExcavator extends TileEntityMachine
 	private ItemStack digOre()
 	{
 		Cell wheel = toWorld(WHEEL_CENTER);
-		ExcavatorHandler.MineralMix mineral = ExcavatorHandler.getRandomMineral(worldObj, wheel.x>>4, wheel.z>>4);
-		if(mineral==null)
+		MineralVein vein = ExcavatorHandler.getRandomMineral(worldObj, wheel.x, wheel.z);
+		if(vein==null || vein.isDepleted())
 			return null;
+		MineralMix mineral = vein.getMineral();
 		ItemStack ore = mineral.getRandomOre(worldObj.rand);
-		ExcavatorHandler.depleteMinerals(worldObj, wheel.x>>4, wheel.z>>4);
+		vein.deplete();
 		if(ore==null)
 			return null;
-		if(worldObj.rand.nextFloat()<mineral.failChance)
-			ore = new ItemStack(Blocks.cobblestone);
+		if(worldObj.rand.nextFloat()<mineral.failChance || worldObj.rand.nextFloat()<vein.getFailChance(wheel.x, wheel.z))
+			ore = mineral.getRandomSpoil(worldObj.rand);
+		if(ore==null)
+			return null;
 		Block block = Block.getBlockFromItem(ore.getItem());
 		if(block!=Blocks.air)
 		{
@@ -229,12 +235,16 @@ public class TileEntityExcavator extends TileEntityMachine
 		if(getWheel()==null)
 			return 0;
 		Cell wheel = toWorld(WHEEL_CENTER);
-		ExcavatorHandler.MineralWorldInfo info = ExcavatorHandler.getMineralWorldInfo(worldObj, wheel.x>>4, wheel.z>>4);
-		if(info==null||info.mineral==null&&info.mineralOverride==null)
+		MineralWorldInfo info = ExcavatorHandler.getMineralWorldInfo(worldObj, wheel.x, wheel.z);
+		if(info==null || info.veins.isEmpty())
 			return 0;
-		if(ExcavatorHandler.mineralVeinCapacity<0)
+		if(ExcavatorHandler.mineralVeinYield<=0)
 			return 15;
-		return MathHelper.ceiling_double_int(Math.max(0, ExcavatorHandler.mineralVeinCapacity-info.depletion)/(double)Math.max(1, ExcavatorHandler.mineralVeinCapacity)*15);
+		long depletion = 0;
+		for(MineralVein vein : info.veins)
+			depletion += vein.getDepletion();
+		depletion /= info.veins.size();
+		return MathHelper.ceiling_float_int(Math.max(ExcavatorHandler.mineralVeinYield-depletion, 0)/(float)ExcavatorHandler.mineralVeinYield*15);
 	}
 
 	@Override

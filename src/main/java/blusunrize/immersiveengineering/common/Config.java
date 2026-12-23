@@ -169,8 +169,10 @@ public class Config
 		setInt("excavator_consumption", config.get("machines", "Excavator: Consumed", 4096, "The RF per tick the Excavator will consume to dig").getInt());
 		setDouble("excavator_speed", config.get("machines", "Excavator: Speed", 1d, "The speed of the Excavator. Basically translates to how many degrees per tick it will turn.").getDouble());
 		setBoolean("excavator_particles", config.get("machines", "Excavator: Particles", true, "Set this to false to disable the ridiculous amounts of particles the Excavator spawns").getBoolean());
-		setInt("excavator_depletion", config.get("machines", "Excavator: Mineral Depletion", 38400, "The maximum amount of yield one can get out of a chunk with the excavator. Set a number smaller than zero to make it infinite").getInt());
-		setInt("excavator_depletion_days", getInt("excavator_depletion")*45/24000);
+		setInt("excavator_yield", config.get("machines", "Excavator: Vein Yield", 38400, "The maximum amount of yield one can get out of a vein with the excavator. Set zero or less to make it infinite").getInt());
+		setDouble("excavator_chance", config.get("machines", "Excavator: Vein Threshold", .9, "What the noise has to exceed for a mineral vein to be generated, from 0 to 1. Higher means less likely.").getDouble());
+		setDouble("excavator_initial_depletion", config.get("machines", "Excavator: Initial Depletion", .2, "The maximum depletion a vein can start with, from 0 to 1. A random part up to this value is depleted from a new vein.").getDouble());
+		setInt("excavator_depletion_days", getInt("excavator_yield")*45/24000);
 
 		setInt("coredrill_time", config.get("machines", "Core Sample Drill: Evaluation Time", 200, "The length in ticks it takes for the Core Sample Drill to figure out which mineral is found in a chunk").getInt());
 		setInt("coredrill_consumption", config.get("machines", "Core Sample Drill: Consumption", 40, "The RF per tick consumed by the Core Sample Drill").getInt());

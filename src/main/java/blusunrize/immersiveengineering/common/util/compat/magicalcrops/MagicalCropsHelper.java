@@ -1,6 +1,6 @@
 package blusunrize.immersiveengineering.common.util.compat.magicalcrops;
 
-import blusunrize.immersiveengineering.api.crafting.ClocheRecipe.ChanceOutput;
+import blusunrize.immersiveengineering.api.crafting.StackWithChance;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -90,7 +90,7 @@ public class MagicalCropsHelper extends IECompatModule
 					continue;
 
 				Item drop = (Item)dropValue;
-				ClocheRecipe.addRecipe(new ClocheRecipe(Collections.singletonList(new ChanceOutput(new ItemStack(drop), 1)), new ItemStack(seed), new ItemStack(Blocks.dirt), 800, null, new ClocheRenderFunction.Crop(crop, 7)));
+				ClocheRecipe.addRecipe(new ClocheRecipe(Collections.singletonList(new StackWithChance(new ItemStack(drop), 1)), new ItemStack(seed), new ItemStack(Blocks.dirt), 800, null, new ClocheRenderFunction.Crop(crop, 7)));
 				count++;
 			}
 		}
