@@ -42,10 +42,10 @@ effect	slippery	PRESENT	IEPotions.slippery	S	push .005 and 1/300 item drop both 
 effect	sticky	PRESENT	IEPotions.sticky	S	speed and jump -.2 per level
 effect	stunned	PRESENT	-	S	like canon
 entity	bulwark	ADAPT	-	M	24 HP, armour 17, toughness 4 (no toughness in 1.7.10), speed .25, ignited ethanol chemthrower + shield; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
-entity	cart_metalbarrel	PRESENT	-	S	canonical size, contents and look; shader follows in phase 8
-entity	cart_reinforcedcrate	PRESENT	-	S	canonical size, contents and look; shader follows in phase 8
-entity	cart_woodenbarrel	PRESENT	-	S	canonical size, contents and look; shader follows in phase 8
-entity	cart_woodencrate	PRESENT	-	S	canonical size, contents and look; shader follows in phase 8
+entity	cart_metalbarrel	PRESENT	-	S	canonical size, contents and look
+entity	cart_reinforcedcrate	PRESENT	-	S	canonical size, contents and look
+entity	cart_woodenbarrel	PRESENT	-	S	canonical size, contents and look
+entity	cart_woodencrate	PRESENT	-	S	canonical size, contents and look
 entity	chemthrower_shot	PRESENT	EntityChemthrowerShot	M	ChemthrowerEffects.java has all canonical effects
 entity	commando	ADAPT	-	M	24 HP, speed .35, revolver + shield, 4 rounds (8 buffed), 10% dragon breath, 2% firework; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
 entity	explosive	PRESENT	EntityGunpowderBarrel	S	GunpowderBarrelEntity: EntityTNTPrimed clone, fuse 80, size 8 (barrel), flaming and drop mode flags
@@ -68,15 +68,15 @@ item	armor_steel_chestplate	PRESENT	-	S	ItemIEArmor; same armour, durability and
 item	armor_steel_helmet	PRESENT	-	S	ItemIEArmor; same armour, durability and repair
 item	armor_steel_leggings	PRESENT	-	S	ItemIEArmor; same armour, durability and repair
 item	axe_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
-item	bannerpattern_bevels	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
-item	bannerpattern_hammer	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
-item	bannerpattern_ornate	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
-item	bannerpattern_screwdriver	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
-item	bannerpattern_treated_wood	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
-item	bannerpattern_warning	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
-item	bannerpattern_windmill	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
-item	bannerpattern_wirecutter	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
-item	bannerpattern_wolf	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
+item	bannerpattern_bevels	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_hammer	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_ornate	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_screwdriver	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_treated_wood	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_warning	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_windmill	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_wirecutter	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_wolf	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
 item	biodiesel_bucket	PRESENT	fluidContainers:7	S	1000 mB, stack 1, returns bucket
 item	blueprint	PARTIAL	blueprint	S	categories components, molds, bullet, specialBullet, warning_sign, bannerpatterns, automatons as canon; electrode stays until the bottling machine makes the electrodes
 item	bullet_armor_piercing	PRESENT	bullet:3	S	damage 10/10, ignores armour in both
@@ -214,69 +214,69 @@ item	rockcutter	PRESENT	-	S	ItemSawblade.java, works in sawmill, buzzsaw and rai
 item	sawblade	PRESENT	-	S	ItemSawblade.java, works in sawmill, buzzsaw and railgun
 item	screwdriver	PRESENT	-	S	tool:4
 item	seed	PRESENT	seed:0	S	hemp seed, stack 64; grass drop
-item	shader	PARTIAL	shader	M	cases revolver, chemthrower, drill, railgun, minecart, balloon; missing buzzsaw, shield, banner, item; no replication cost, no dynamic or block-scaled layers, no effect function; name is stored by display string
-item	shader_acepride	MISSING	-	S	one addShader line (overlay 8, epic, bg/primary/secondary/blade ff510053,ffffffff,ff6c6c6c,ff6c6c6c, texture 1_2)
-item	shader_ancient	MISSING	-	S	one addShader line (overlay 6, masterwork, bg/primary/secondary/blade ff9c3a2d,ff514848,fff6ae4a,ff80fcf2); masterwork, pulsing 1_6 layer, drill head layer
-item	shader_angelsthesis	PARTIAL	shader "Angel's Thesis"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_argo	PARTIAL	shader "Argo"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_astartes	MISSING	-	S	one addShader line (overlay 3, rare, bg/primary/secondary/blade ff212429,ff8e3334,ff7b7e87,ff7b7e87)
-item	shader_bag	PARTIAL	shaderBag	S	rarity in NBT; no masterwork bag
-item	shader_bag_common	PRESENT	shaderBag	S	weight 9 both, rarity in NBT
-item	shader_bag_epic	PRESENT	shaderBag	S	weight 3 both, rarity in NBT
-item	shader_bag_immersiveengineering_masterwork	MISSING	-	S	weight 1, gold; EnumHelper.addRarity
-item	shader_bag_rare	PRESENT	shaderBag	S	weight 5 both, rarity in NBT
-item	shader_bag_uncommon	PRESENT	shaderBag	S	weight 7 both, rarity in NBT
-item	shader_bipride	MISSING	-	S	one addShader line (overlay 8, epic, bg/primary/secondary/blade ff0035a9,ff9c4e97,ffd70071,ff0035a9)
-item	shader_chloris	PARTIAL	shader "Chloris"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_crescentrose	PARTIAL	shader "Crescent Rose"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_crimsonlotus	MISSING	-	S	one addShader line (overlay 3, masterwork, bg/primary/secondary/blade ffd83239,ffd83239,ff4e4f53,ff2ff177, texture whitestripe); masterwork
-item	shader_darkfire	MISSING	-	S	one addShader line (overlay 5, epic, bg/primary/secondary/blade ff1e131b,ff211633,ff330812,ff412965); greyscale fire layer
-item	shader_dominator	MISSING	-	S	one addShader line (overlay 1, uncommon, bg/primary/secondary/blade ff4c311f,ff2a2c36,ff5bfffb,ff2a2c36, texture 1_3)
-item	shader_dragonsbreath	PARTIAL	shader "Dragon's Breath"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_enbypride	MISSING	-	S	one addShader line (overlay 8, epic, bg/primary/secondary/blade ff282828,ff282828,ff9d59d2,ffffffff, texture 1_2)
-item	shader_erruption	MISSING	-	S	one addShader line (overlay 5, rare, bg/primary/secondary/blade ff2b160b,ff58432f,80bf301f,ff58432f); destroy_stage layer
-item	shader_exia	MISSING	-	S	one addShader line (overlay 8, rare, bg/primary/secondary/blade ffb2220c,ff5571d2,ffece7e1,ffc0fdc7, texture whitestripe)
-item	shader_eyas	MISSING	-	S	one addShader line (overlay 3, common, bg/primary/secondary/blade ff52534e,ff7a2a08,ff2d2d2d,fff4eeeb)
-item	shader_felix	PARTIAL	shader "Felix"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_fox	PARTIAL	shader "Fox"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_gaypride	MISSING	-	S	one addShader line (overlay 8, epic, bg/primary/secondary/blade ff5049cc,ff26ceaa,ff7bade2,00ffffff, texture whitestripe)
-item	shader_glacis	PARTIAL	shader "Glacis"	S	colours ours ff499bc2,c876d0f9,c8bdfffd,c8bdfffd canon ff499bc2,3376d0f9,33bdfffd,33bdfffd
-item	shader_harrowed	PARTIAL	shader "Harrowed"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_hawk	PARTIAL	shader "Falconmoon"	S	same colours, overlay and rarity, old name; map the NBT name to hawk
-item	shader_hollow	PARTIAL	shader "Hollow"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_ikelos	MISSING	-	S	one addShader line (overlay 2, masterwork, bg/primary/secondary/blade ff74665d,ff424348,ff424348,ff313131); masterwork, pulsing circuit layer, fractal particles
-item	shader_kindled	MISSING	-	S	one addShader line (overlay 5, epic, bg/primary/secondary/blade ff2b160b,ff3a3a3a,80bf541f,ff4f4f4f); fire layer
-item	shader_lesbianpride	MISSING	-	S	one addShader line (overlay 8, epic, bg/primary/secondary/blade ffa50062,ffd462a5,ffff9b55,ffa50062, texture 1_2)
-item	shader_locus	PARTIAL	shader "Locus"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_lususnaturae	MISSING	-	S	one addShader line (overlay 0, epic, bg/primary/secondary/blade ff141919,ff141919,ffadb4bf,ffadb4bf); needs block-scaled destroy_stage layer
-item	shader_magnum	PARTIAL	shader "Magnum"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_massfusion	PARTIAL	shader "Mass Fusion"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_matrix	PARTIAL	shader "Matrix"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_microshark	MISSING	-	S	one addShader line (overlay 8, rare, bg/primary/secondary/blade ff775054,fff7f6cf,ff936267,ff936267, texture shark)
-item	shader_milo	PARTIAL	shader "Milo"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_n7	MISSING	-	S	one addShader line (overlay 2, epic, bg/primary/secondary/blade ff13171b,ff524d4a,ffe01919,ff8a8684, texture whitestripe)
-item	shader_netherforged	MISSING	-	S	one addShader line (overlay 0, epic, bg/primary/secondary/blade ff575046,ff323c2c,80bf541f,ff4f4f4f); magma layer (own texture in 1.7.10)
-item	shader_normandy	MISSING	-	S	one addShader line (overlay 8, rare, bg/primary/secondary/blade ffffffff,ff1a1a1a,ffffffff,ffffffff, texture whitestripe)
-item	shader_omnitool	MISSING	-	S	one addShader line (overlay 2, rare, bg/primary/secondary/blade 40ff952c,30ff952c,40ff952c,20ff952c)
-item	shader_phoenix	PARTIAL	shader "Phoenix"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_qrow	PARTIAL	shader "Qrow"	S	colours ours ff6d1c11,ffd8d7d0,ff313640,ffb1a7a3 canon ff6d1c11,ffd8d7d0,ff313640,ff730008
-item	shader_radiant	PARTIAL	shader "Radiant"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_regal	PARTIAL	shader "Regal"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_rosequartz	PARTIAL	shader "Rosequartz"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_sharkface	PARTIAL	shader "Sharkface"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_sponsor	PARTIAL	shader "Sponsor"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_stormflower	PARTIAL	shader "StormFlower"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_sunstrike	PARTIAL	shader "Sunstrike"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_sutherland	MISSING	-	S	one addShader line (overlay 0, rare, bg/primary/secondary/blade ff44404f,ff6b5eae,ff702739,ff44404f, texture whitestripe)
-item	shader_taken	PARTIAL	shader "Taken"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_transpride	MISSING	-	S	one addShader line (overlay 2, epic, bg/primary/secondary/blade fff5abb9,ff5bcffa,fff5abb9,ffffffff, texture whitestripe)
-item	shader_trident	PARTIAL	shader "Trident"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_twili	PARTIAL	shader "Twili"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_usurper	PARTIAL	shader "Usurper"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_vanguard	PARTIAL	shader "Vanguard"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_vaulttec	PARTIAL	shader "Vault-Tec"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shader_waaagh	MISSING	-	S	one addShader line (overlay 5, rare, bg/primary/secondary/blade ff0f0f0f,ffdea712,ffc15b09,ff2f2f2f, texture 1_7)
-item	shader_warbird	PARTIAL	shader "Warbird"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
+item	shader	PRESENT	-	M	IEShaders.java
+item	shader_acepride	PRESENT	-	S	IEShaders.java
+item	shader_ancient	PRESENT	-	S	IEShaders.java
+item	shader_angelsthesis	PRESENT	-	S	IEShaders.java
+item	shader_argo	PRESENT	-	S	IEShaders.java
+item	shader_astartes	PRESENT	-	S	IEShaders.java
+item	shader_bag	PRESENT	-	S	ItemShaderBag.java
+item	shader_bag_common	PRESENT	-	S	ItemShaderBag.java
+item	shader_bag_epic	PRESENT	-	S	ItemShaderBag.java
+item	shader_bag_immersiveengineering_masterwork	PRESENT	-	S	ItemShaderBag.java
+item	shader_bag_rare	PRESENT	-	S	ItemShaderBag.java
+item	shader_bag_uncommon	PRESENT	-	S	ItemShaderBag.java
+item	shader_bipride	PRESENT	-	S	IEShaders.java
+item	shader_chloris	PRESENT	-	S	IEShaders.java
+item	shader_crescentrose	PRESENT	-	S	IEShaders.java
+item	shader_crimsonlotus	PRESENT	-	S	IEShaders.java
+item	shader_darkfire	PRESENT	-	S	IEShaders.java
+item	shader_dominator	PRESENT	-	S	IEShaders.java
+item	shader_dragonsbreath	PRESENT	-	S	IEShaders.java
+item	shader_enbypride	PRESENT	-	S	IEShaders.java
+item	shader_erruption	PRESENT	-	S	IEShaders.java
+item	shader_exia	PRESENT	-	S	IEShaders.java
+item	shader_eyas	PRESENT	-	S	IEShaders.java
+item	shader_felix	PRESENT	-	S	IEShaders.java
+item	shader_fox	PRESENT	-	S	IEShaders.java
+item	shader_gaypride	PRESENT	-	S	IEShaders.java
+item	shader_glacis	PRESENT	-	S	IEShaders.java
+item	shader_harrowed	PRESENT	-	S	IEShaders.java
+item	shader_hawk	PRESENT	-	S	IEShaders.java
+item	shader_hollow	PRESENT	-	S	IEShaders.java
+item	shader_ikelos	PRESENT	-	S	IEShaders.java
+item	shader_kindled	PRESENT	-	S	IEShaders.java
+item	shader_lesbianpride	PRESENT	-	S	IEShaders.java
+item	shader_locus	PRESENT	-	S	IEShaders.java
+item	shader_lususnaturae	PRESENT	-	S	IEShaders.java
+item	shader_magnum	PRESENT	-	S	IEShaders.java
+item	shader_massfusion	PRESENT	-	S	IEShaders.java
+item	shader_matrix	PRESENT	-	S	IEShaders.java
+item	shader_microshark	PRESENT	-	S	IEShaders.java
+item	shader_milo	PRESENT	-	S	IEShaders.java
+item	shader_n7	PRESENT	-	S	IEShaders.java
+item	shader_netherforged	PRESENT	-	S	IEShaders.java
+item	shader_normandy	PRESENT	-	S	IEShaders.java
+item	shader_omnitool	PRESENT	-	S	IEShaders.java
+item	shader_phoenix	PRESENT	-	S	IEShaders.java
+item	shader_qrow	PRESENT	-	S	IEShaders.java
+item	shader_radiant	PRESENT	-	S	IEShaders.java
+item	shader_regal	PRESENT	-	S	IEShaders.java
+item	shader_rosequartz	PRESENT	-	S	IEShaders.java
+item	shader_sharkface	PRESENT	-	S	IEShaders.java
+item	shader_sponsor	PRESENT	-	S	IEShaders.java
+item	shader_stormflower	PRESENT	-	S	IEShaders.java
+item	shader_sunstrike	PRESENT	-	S	IEShaders.java
+item	shader_sutherland	PRESENT	-	S	IEShaders.java
+item	shader_taken	PRESENT	-	S	IEShaders.java
+item	shader_transpride	PRESENT	-	S	IEShaders.java
+item	shader_trident	PRESENT	-	S	IEShaders.java
+item	shader_twili	PRESENT	-	S	IEShaders.java
+item	shader_usurper	PRESENT	-	S	IEShaders.java
+item	shader_vanguard	PRESENT	-	S	IEShaders.java
+item	shader_vaulttec	PRESENT	-	S	IEShaders.java
+item	shader_waaagh	PRESENT	-	S	IEShaders.java
+item	shader_warbird	PRESENT	-	S	IEShaders.java
 item	shield	PRESENT	-	M	ItemShield.java blocks from the front half through LivingAttackEvent; iron ingots stand in for the vanilla shield of its recipe
 item	shovel_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
 item	skyhook	PRESENT	skyhook	M	ItemSkyhook.java with its three upgrades
@@ -363,7 +363,7 @@ mixin	HeroGiftsTaskAccess	NA	-	S	no Hero of the Village in 1.7.10
 mixin	ItemEntityAccess	ADAPT	-	S	item age for vertical conveyors and chutes: EntityItem.age is public in 1.7.10
 mixin	ItemModelGeneratorsAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	MinecartRendererAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
-mixin	MinecartRendererMixin	PRESENT	EntityPropertiesShaderCart.java, MessageMinecartShaderSync.java	S	shader on minecarts already drawn without a mixin
+mixin	MinecartRendererMixin	PRESENT	-	S	ModelShaderMinecart.java, without a mixin
 mixin	MinecraftAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
 mixin	PaletteAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	ParticleManagerAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
@@ -385,14 +385,14 @@ mixin	TrimModelDataAccess	NA	-	S	accessor to modern-engine internals or datagen;
 mixin	WallMixin	ADAPT	-	S	visual: walls connect to IE windows. UniMixins on BlockWall.canConnectWallTo; only after windows exist
 mixin	WaterwheelBoundsMixin	ADAPT	-	S	gameplay, minor: water cannot flow under the wheel. Needs UniMixins on BlockDynamicLiquid, or skip
 mixin	WorldRendererAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
-shadercase	ShaderCase	PARTIAL	api/shader/ShaderCase.java	M	int[] colours per pass; canon ShaderLayer list with texture bounds, cutout bounds and dynamic colour
-shadercase	ShaderCaseBalloon	PARTIAL	api/shader/ShaderCaseBalloon.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
-shadercase	ShaderCaseBanner	MISSING	-	S	with the shader banner block
-shadercase	ShaderCaseBuzzsaw	MISSING	-	S	with the buzzsaw
-shadercase	ShaderCaseChemthrower	PARTIAL	api/shader/ShaderCaseChemthrower.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
-shadercase	ShaderCaseDrill	PARTIAL	api/shader/ShaderCaseDrill.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
-shadercase	ShaderCaseItem	PARTIAL	ItemShader.java	S	3 tinted layers drawn by the item itself, not by a case
-shadercase	ShaderCaseMinecart	PARTIAL	api/shader/ShaderCaseMinecart.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
-shadercase	ShaderCaseRailgun	PARTIAL	api/shader/ShaderCaseRailgun.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
-shadercase	ShaderCaseRevolver	PARTIAL	api/shader/ShaderCaseRevolver.java	S	base layers exist; missing texture/cutout bounds, block-scaled and dynamic layers
-shadercase	ShaderCaseShield	MISSING	-	S	with the shield
+shadercase	ShaderCase	PRESENT	-	M	api/shader/impl
+shadercase	ShaderCaseBalloon	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseBanner	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseBuzzsaw	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseChemthrower	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseDrill	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseItem	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseMinecart	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseRailgun	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseRevolver	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseShield	PRESENT	-	S	api/shader/impl

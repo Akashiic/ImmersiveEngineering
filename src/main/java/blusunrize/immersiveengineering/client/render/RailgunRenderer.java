@@ -11,7 +11,7 @@ public class RailgunRenderer extends ShadedToolRenderer
 {
 	public RailgunRenderer()
 	{
-		super("railgun", "railgun");
+		super("railgun");
 	}
 
 	@Override
@@ -24,9 +24,9 @@ public class RailgunRenderer extends ShadedToolRenderer
 	protected void render(ItemStack stack, Place place, EntityLivingBase holder)
 	{
 		NBTTagCompound upgrades = ((ItemRailgun)stack.getItem()).getUpgrades(stack);
-		drawShaded(stack, place, null, "frame", "grip", "tubes", "barrel_bottom", "wire_top_back_wires.002", "new_power_capacitors.001", "wire_bottom_wires");
-		drawShaded(stack, place, null, upgrades.getFloat("speed") > 0?"upgrade_speed": "barrel_top");
+		drawShaded(stack, null, "frame", "grip", "tubes", "barrel_bottom", "wire_top_back_wires.002", "new_power_capacitors.001", "wire_bottom_wires");
+		drawShaded(stack, null, upgrades.getFloat("speed") > 0?"upgrade_speed": "barrel_top");
 		if(upgrades.getBoolean("scope"))
-			drawShaded(stack, place, null, "upgrade_scope");
+			drawShaded(stack, null, "upgrade_scope");
 	}
 }

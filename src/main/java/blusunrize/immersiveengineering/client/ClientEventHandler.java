@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.common.items.BannerPattern;
+import blusunrize.immersiveengineering.common.items.ItemShader;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry.ShaderRegistryEntry;
 import java.util.ArrayList;
 import java.util.Map;
 
@@ -92,10 +95,6 @@ import blusunrize.immersiveengineering.common.wires.WireLink;
 
 public class ClientEventHandler
 {
-	public static IIcon iconItemBlank;
-	public static int itemSheetWidth;
-	public static int itemSheetHeight;
-
 	@SubscribeEvent()
 	public void textureStich(TextureStitchEvent.Pre event)
 	{
@@ -109,13 +108,6 @@ public class ClientEventHandler
 			TileRenderArcFurnace.hotMetal_flow = event.map.registerIcon("immersiveengineering:fluid/hot_metal_flow");
 			TileRenderArcFurnace.hotMetal_still = event.map.registerIcon("immersiveengineering:fluid/hot_metal_still");
 		}
-		if(event.map.getTextureType()==1)
-		{
-			iconItemBlank = event.map.registerIcon("immersiveengineering:white");
-		}
-		for(ShaderRegistry.ShaderRegistryEntry entry : ShaderRegistry.shaderRegistry.values())
-			for(ShaderCase sCase : entry.getCases())
-				sCase.stichTextures(event.map, event.map.getTextureType());
 	}
 	@SubscribeEvent()
 	public void textureStich(TextureStitchEvent.Post event)
@@ -126,11 +118,6 @@ public class ClientEventHandler
 				WavefrontObject model = modelIE.rebindModel();
 				rebindUVsToIcon(model, modelIE);
 			}
-		if(event.map.getTextureType()==1)
-		{
-			itemSheetWidth = GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D, 0, GL11.GL_TEXTURE_WIDTH);
-			itemSheetHeight = GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D, 0, GL11.GL_TEXTURE_HEIGHT);
-		}
 	}
 
 	void rebindUVsToIcon(WavefrontObject model, ModelIEObj modelIE)
@@ -206,6 +193,11 @@ public class ClientEventHandler
 			event.toolTip.add(EnumChatFormatting.GRAY+powerpack.getDisplayName());
 			event.toolTip.add(EnumChatFormatting.GRAY.toString()+IEContent.itemPowerpack.getEnergyStored(powerpack)+"/"+IEContent.itemPowerpack.getMaxEnergyStored(powerpack)+" RF");
 		}
+		ShaderRegistryEntry shader = ShaderRegistry.getStoredShader(event.itemStack);
+		if(shader!=null)
+			event.toolTip.add(EnumChatFormatting.DARK_GRAY+ItemShader.getTranslatedName(shader.getName()));
+		if(BannerPattern.isAvailable())
+			BannerPattern.translateTooltip(event.toolTip);
 		ItemStack earmuffs = AttachedItems.EARMUFFS.get(event.itemStack);
 		if(earmuffs!=null)
 			event.toolTip.add(EnumChatFormatting.GRAY+earmuffs.getDisplayName());

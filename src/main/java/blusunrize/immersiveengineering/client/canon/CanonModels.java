@@ -1,5 +1,9 @@
 package blusunrize.immersiveengineering.client.canon;
 
+import blusunrize.immersiveengineering.api.shader.ShaderLayer;
+import blusunrize.immersiveengineering.api.shader.ShaderCase;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry.ShaderRegistryEntry;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
@@ -65,6 +69,12 @@ public class CanonModels
 				register.registerIcon(texture);
 			for(String texture : TOOL_HEADS)
 				register.registerIcon("immersiveengineering:item/"+texture);
+			for(ShaderRegistryEntry shader : ShaderRegistry.shaderRegistry.values())
+				for(ShaderCase shaderCase : shader.getCases())
+					if(shaderCase.stitchIntoSheet())
+						for(ShaderLayer layer : shaderCase.getLayers())
+							if(layer.getTexture()!=null)
+								register.registerIcon(layer.getTexture().toString());
 		} catch(IOException e)
 		{
 			IELogger.error("The block models could not be read: "+e);
@@ -140,6 +150,17 @@ public class CanonModels
 			CanonQuad[][][] all = Arrays.copyOf(first, first.length+others.length);
 			System.arraycopy(others, 0, all, first.length, others.length);
 			return all;
+		}
+		split = look.indexOf('#');
+		if(split>=0)
+		{
+			int layer = Integer.parseInt(look.substring(split+1));
+			CanonQuad[][][] parts = find(look.substring(0, split));
+			for(CanonQuad[][] part : parts)
+				for(CanonQuad[] quads : part)
+					for(int i=0; i<quads.length; i++)
+						quads[i] = quads[i].toLayer(layer);
+			return parts;
 		}
 		split = look.indexOf('~');
 		if(split>=0)
@@ -305,6 +326,42 @@ public class CanonModels
 		}
 	}
 
+	/** @return how a part of a model gets the texture of a layer, for the looks */
+	public static String getPart(String part, ShaderLayer layer, String ownTexture)
+	{
+		String texture = layer.getTexture()==null?ownTexture: layer.getTexture().toString();
+		if(texture==null)
+			return part;
+		StringBuilder builder = new StringBuilder(part).append('=').append(texture);
+		if(layer.getTexture()!=null && layer.getTextureBounds()!=null)
+		{
+			for(double bound : layer.getTextureBounds())
+				builder.append(';').append(bound);
+			if(layer.getCutoutBounds()!=null)
+				for(double bound : layer.getCutoutBounds())
+					builder.append(';').append(bound);
+		}
+		return builder.toString();
+	}
+	/**
+	 * Puts a texture that is only for a part of the sheet onto a face
+	 * @param bounds the part of the sheet that the texture is for, and maybe the part of the texture that goes there
+	 * @return whether the face is in that part
+	 */
+	private static boolean fit(float[] corners, float[] bounds)
+	{
+		for(int i=0; i<20; i+=5)
+			if(corners[i+3]<bounds[0] || corners[i+3]>bounds[2] || corners[i+4]<bounds[1] || corners[i+4]>bounds[3])
+				return false;
+		for(int i=0; i<20; i+=5)
+			for(int axis=0; axis<2; axis++)
+			{
+				float pos = (corners[i+3+axis]-bounds[axis])/(bounds[axis+2]-bounds[axis]);
+				corners[i+3+axis] = bounds.length<8?pos: bounds[axis+4]+pos*(bounds[axis+6]-bounds[axis+4]);
+			}
+		return true;
+	}
+
 	/** @param texture its name, "top:" and a block with its damage value, or "fluid:" and a fluid */
 	public static IIcon findIcon(String texture)
 	{
@@ -358,10 +415,21 @@ public class CanonModels
 				if(cell!=null && split>=0 && !name.endsWith(cell) || visible!=null && !visible.containsKey(part))
 					continue;
 				String texture = visible==null?null: visible.get(part);
+				float[] bounds = null;
+				if(texture!=null && texture.indexOf(';')>=0)
+				{
+					String[] numbers = texture.split(";");
+					texture = numbers[0];
+					bounds = new float[numbers.length-1];
+					for(int i=0; i<bounds.length; i++)
+						bounds[i] = Float.parseFloat(numbers[i+1]);
+				}
 				IIcon icon = texture==null?null: findIcon(texture);
 				for(float[] quad : entry.getValue())
 				{
 					float[] corners = Arrays.copyOfRange(quad, 4, 24);
+					if(bounds!=null && !fit(corners, bounds))
+						continue;
 					if(cell!=null && split>=0)
 					{
 						String[] offset = cell.substring(1).split(",");

@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -242,7 +243,7 @@ public abstract class IESlot extends Slot
 	}
 	public static class Shader extends IESlot
 	{
-		ItemStack tool;
+		private final ItemStack tool;
 		public Shader(Container container, IInventory inv, int id, int x, int y, ItemStack tool)
 		{
 			super(container, inv, id, x, y);
@@ -255,7 +256,7 @@ public abstract class IESlot extends Slot
 		{
 			if(itemStack==null || !(itemStack.getItem() instanceof IShaderItem) || tool==null || !(tool.getItem() instanceof IShaderEquipableItem))
 				return false;
-			return ((IShaderItem)itemStack.getItem()).getShaderCase(itemStack, tool, ((IShaderEquipableItem)tool.getItem()).getShaderType())!=null;
+			return ShaderRegistry.getShader(((IShaderItem)itemStack.getItem()).getShaderName(itemStack), ((IShaderEquipableItem)tool.getItem()).getShaderType())!=null;
 		}
 		@Override
 		public int getSlotStackLimit()
@@ -263,7 +264,6 @@ public abstract class IESlot extends Slot
 			return 1;
 		}
 	}
-	/** For the tool or blueprint in a workbench */
 	/** A container whose slots depend on the tool in one of them */
 	public interface ToolContainer
 	{

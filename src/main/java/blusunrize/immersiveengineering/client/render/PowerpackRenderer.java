@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.client.render;
 
+import blusunrize.immersiveengineering.common.items.BannerPattern;
 import blusunrize.immersiveengineering.api.shader.IShaderItem;
 import blusunrize.immersiveengineering.api.wires.CatenaryData;
 import blusunrize.immersiveengineering.api.wires.Connection;
@@ -194,13 +195,19 @@ public class PowerpackRenderer extends ToolRenderer
 				+"hh half_horizontal,vhr half_vertical_right,hhb half_horizontal_bottom,bo border,cbo curly_border,cre creeper,gra gradient,gru gradient_up,bri bricks,sku skull,"
 				+"flo flower,moj mojang").split(","))
 			PATTERNS.put(pattern.split(" ")[0], pattern.split(" ")[1]);
+		for(BannerPattern pattern : BannerPattern.values())
+			PATTERNS.put(pattern.id, pattern.texture);
 	}
 
 	/** Draws the cloth with the textures of the mod that the banner is from */
 	private static void drawBanner(ItemStack banner)
 	{
 		if(banner.getItem() instanceof IShaderItem)
+		{
+			if(ShaderTexture.bindBanner(((IShaderItem)banner.getItem()).getShaderName(banner)))
+				drawCloth();
 			return;
+		}
 		NBTTagCompound tag = banner.hasTagCompound()?banner.getTagCompound(): new NBTTagCompound();
 		if(tag.hasKey("BlockEntityTag"))
 			tag = tag.getCompoundTag("BlockEntityTag");
@@ -222,7 +229,7 @@ public class PowerpackRenderer extends ToolRenderer
 	private static void drawCloth(String texture, int dye)
 	{
 		ClientUtils.bindTexture("textures/entity/banner/"+texture+".png");
-		int colour = RedstoneChannels.getColour(15-dye&15);
+		int colour = RedstoneChannels.getColour(dye&15);
 		GL11.glColor4f((colour>>16&255)/255f, (colour>>8&255)/255f, (colour&255)/255f, 1);
 		drawCloth();
 	}

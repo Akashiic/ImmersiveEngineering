@@ -1,31 +1,31 @@
-banner	bevels	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/bevels.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	hammer	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/hammer.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	hammer_grip	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/hammer_grip.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	hammer_head	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/hammer_head.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	ornate	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/ornate.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	screwdriver	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/screwdriver.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	screwdriver_grip	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/screwdriver_grip.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	screwdriver_head	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/screwdriver_head.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	treated_wood	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/treated_wood.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning_cat	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_cat.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning_cold	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_cold.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning_ear_defenders	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_ear_defenders.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning_electric	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_electric.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning_falling	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_falling.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning_fire	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_fire.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning_hot	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_hot.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning_magnet	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_magnet.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning_sound	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_sound.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning_turret	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_turret.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	warning_warden	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/warning_warden.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	windmill	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/windmill.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	wirecutter	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wirecutter.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	wirecutter_grip	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wirecutter_grip.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	wirecutter_head	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wirecutter_head.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	wolf	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wolf.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	wolf_l	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wolf_l.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
-banner	wolf_r	ADAPT	-	S	no banner patterns in 1.7.10; texture textures/entity/banner/wolf_r.png; register through Et Futurum BannerPatternHelper.addPattern, or in our own banner block
+banner	bevels	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	hammer	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	hammer_grip	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	hammer_head	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	ornate	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	screwdriver	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	screwdriver_grip	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	screwdriver_head	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	treated_wood	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_cat	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_cold	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_ear_defenders	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_electric	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_falling	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_fire	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_hot	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_magnet	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_sound	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_turret	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_warden	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	windmill	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wirecutter	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wirecutter_grip	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wirecutter_head	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wolf	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wolf_l	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wolf_r	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
 block	alloybrick	PRESENT	stoneDecoration2:0	S	strength, texture, shape and drops as canon
 block	alu_catwalk	PRESENT	aluminumCatwalk:0	M	3/15, as treated_catwalk plus 16 dye colours; 16 dyes x 16 railings needs a TE
 block	alu_catwalk_stairs	PRESENT	aluminumCatwalkStairs:0	M	3/15, as treated_catwalk_stairs plus 16 dye colours; needs a TE
@@ -107,8 +107,8 @@ block	reinforced_window	PRESENT	reinforcedWindow:0	S	20/1200, wither_immune, win
 block	resonanz_engineering	PRESENT	metalEngineering:0	S	3/15, cube, animated texture (frametime 10, interpolated; 1.7.10 mcmeta cannot interpolate); free metalDecoration2 meta
 block	rs_engineering	PRESENT	metalDecoration2:3	S	strength, texture, shape and drops as canon
 block	sawdust	PRESENT	sawdust:0	S	0.5, 9 layers = metas 0-8, first layer no collision, passable, needs solid face or full layer below, flammability 60/60, drops one per layer
-block	shader_banner	ADAPT	-	M	1.0, no collision, drops a white banner; 1.7.10 has no banners; own banner block/TESR taking IE shaders, or Et Futurum banner when present
-block	shader_banner_wall	ADAPT	-	M	1.0, no collision, drops a white banner; 1.7.10 has no banners; own banner block/TESR taking IE shaders, or Et Futurum banner when present
+block	shader_banner	PRESENT	-	M	BlockShaderBanner.java: from a banner of Et Futurum
+block	shader_banner_wall	PRESENT	-	M	BlockShaderBanner.java: from a banner of Et Futurum
 block	sheetmetal_aluminum	PRESENT	metalDecoration2:0	S	strength, texture, shape and drops as canon
 block	sheetmetal_colored_black	PRESENT	sheetmetalColored:15	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
 block	sheetmetal_colored_blue	PRESENT	sheetmetalColored:11	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block

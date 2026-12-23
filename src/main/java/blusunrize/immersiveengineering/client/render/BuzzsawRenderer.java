@@ -15,19 +15,19 @@ public class BuzzsawRenderer extends ShadedToolRenderer
 
 	public BuzzsawRenderer()
 	{
-		super("buzzsaw", "buzzsaw");
+		super("buzzsaw");
 	}
 
 	@Override
 	protected void render(ItemStack stack, Place place, EntityLivingBase holder)
 	{
 		ItemBuzzsaw buzzsaw = (ItemBuzzsaw)stack.getItem();
-		drawShaded(stack, place, null, "body", "grip");
+		drawShaded(stack, null, "body", "grip");
 		if(buzzsaw.getUpgrades(stack).getBoolean("oiled"))
-			drawShaded(stack, place, null, "upgrade_lube");
+			drawShaded(stack, null, "upgrade_lube");
 		if(buzzsaw.hasQuiver(stack))
 		{
-			drawShaded(stack, place, null, "upgrade_blades0");
+			drawShaded(stack, null, "upgrade_blades0");
 			drawBlade(stack, place, 1, "upgrade_blades1");
 			drawBlade(stack, place, 2, "upgrade_blades2");
 		}
@@ -42,6 +42,6 @@ public class BuzzsawRenderer extends ShadedToolRenderer
 	{
 		ItemStack blade = ((ItemBuzzsaw)stack.getItem()).getSawblade(stack, spare);
 		if(blade!=null)
-			drawShaded(stack, place, ((ItemSawblade)blade.getItem()).getTexture(), part);
+			drawShaded(stack, ((ItemSawblade)blade.getItem()).getTexture(), part);
 	}
 }

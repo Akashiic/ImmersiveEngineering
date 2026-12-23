@@ -1,5 +1,10 @@
 package blusunrize.immersiveengineering.common.blocks.cloth;
 
+import blusunrize.immersiveengineering.client.canon.CanonModels;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseBalloon;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
+import blusunrize.immersiveengineering.api.shader.ShaderCase;
+import net.minecraft.util.ResourceLocation;
 import java.util.List;
 
 import net.minecraft.entity.item.EntityItem;
@@ -19,11 +24,12 @@ import blusunrize.immersiveengineering.common.util.Utils;
 
 public class TileEntityBalloon extends TileEntityWired
 {
+	private static final String[] PARTS = {"base", "balloon0_0", "balloon0_1", "balloon1_0", "balloon1_1"};
 	/** 0 has upright stripes, 1 has a band around it */
 	private int style = 0;
 	/** Channels of {@link RedstoneChannels}, or -1 for the plain cloth */
 	private final int[] colours = {-1, -1};
-	private String shader = "";
+	private ResourceLocation shader;
 
 	@Override
 	public boolean canUpdate()
@@ -38,7 +44,18 @@ public class TileEntityBalloon extends TileEntityWired
 	@Override
 	public String getLook(String canonId)
 	{
-		return canonId+"[]";
+		ShaderCase shaderCase = getShaderCase();
+		if(shaderCase==null)
+			return canonId+"[]";
+		StringBuilder look = new StringBuilder();
+		for(int i = 0; i<shaderCase.getLayers().length; i++)
+		{
+			look.append(i>0?"+": "").append(canonId).append("[]{");
+			for(int j = 0; j<PARTS.length; j++)
+				look.append(j>0?",": "").append(CanonModels.getPart(PARTS[j], shaderCase.getLayers()[i], null));
+			look.append("}#").append(i);
+		}
+		return look.toString();
 	}
 	@Override
 	public int getTint(String part)
@@ -81,7 +98,7 @@ public class TileEntityBalloon extends TileEntityWired
 		}
 		if(held!=null && held.getItem() instanceof IShaderItem)
 		{
-			shader = ItemNBTHelper.getString(held, "shader_name");
+			shader = ((IShaderItem)held.getItem()).getShaderName(held);
 			changed();
 			return true;
 		}
@@ -114,10 +131,20 @@ public class TileEntityBalloon extends TileEntityWired
 			sendUpdate();
 		}
 	}
-	/** @return the name of the shader on this, or "" */
-	public String getShader()
+	/** @return the name of the shader on this, or null */
+	public ResourceLocation getShader()
 	{
 		return shader;
+	}
+	private ShaderCase getShaderCase()
+	{
+		return shader==null?null: ShaderRegistry.getShader(shader, ShaderCaseBalloon.TYPE);
+	}
+	/** @return ARGB */
+	public int getLayerColour(int layer)
+	{
+		ShaderCase shaderCase = getShaderCase();
+		return shaderCase==null||layer>=shaderCase.getLayers().length?-1: shaderCase.getLayers()[layer].getColour();
 	}
 	@Override
 	public boolean canConnectCable(WireType cableType, ConnectionPoint target, ChunkCoordinates offset)
@@ -141,7 +168,7 @@ public class TileEntityBalloon extends TileEntityWired
 		style = nbt.getInteger("style");
 		for(int i = 0; i<2; i++)
 			colours[i] = nbt.hasKey("colour"+i)?nbt.getInteger("colour"+i): -1;
-		shader = nbt.getString("shader");
+		shader = nbt.hasKey("shader")?new ResourceLocation(nbt.getString("shader")): null;
 	}
 	@Override
 	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
@@ -150,6 +177,7 @@ public class TileEntityBalloon extends TileEntityWired
 		nbt.setInteger("style", style);
 		for(int i = 0; i<2; i++)
 			nbt.setInteger("colour"+i, colours[i]);
-		nbt.setString("shader", shader);
+		if(shader!=null)
+			nbt.setString("shader", shader.toString());
 	}
 }

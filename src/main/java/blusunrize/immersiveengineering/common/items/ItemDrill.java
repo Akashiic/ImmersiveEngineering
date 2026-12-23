@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.util.ResourceLocation;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseDrill;
 import java.util.List;
 import java.util.Set;
 
@@ -39,17 +41,12 @@ public class ItemDrill extends ItemDieselTool
 	@Override
 	public int getInternalSlots(ItemStack stack)
 	{
-		return 5;
-	}
-	@Override
-	protected int getShaderSlot()
-	{
 		return 4;
 	}
 	@Override
-	public String getShaderType()
+	public ResourceLocation getShaderType()
 	{
-		return "drill";
+		return ShaderCaseDrill.TYPE;
 	}
 	@Override
 	public Slot[] getWorkbenchSlots(Container container, ItemStack stack, IInventory invItem)
@@ -58,8 +55,7 @@ public class ItemDrill extends ItemDieselTool
 				new IESlot.DrillHead(container, invItem, 0, 98, 22),
 				new IESlot.Upgrades(container, invItem, 1, 78, 52, "DRILL", stack, true),
 				new IESlot.Upgrades(container, invItem, 2, 98, 52, "DRILL", stack, true),
-				new IESlot.Upgrades(container, invItem, 3, 118, 52, "DRILL", stack, true),
-				new IESlot.Shader(container, invItem, 4, 130, 32, stack)
+				new IESlot.Upgrades(container, invItem, 3, 118, 52, "DRILL", stack, true)
 		};
 	}
 	@Override

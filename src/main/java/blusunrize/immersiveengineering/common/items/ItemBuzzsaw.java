@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.util.ResourceLocation;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseBuzzsaw;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -28,7 +30,6 @@ public class ItemBuzzsaw extends ItemDieselTool implements IScrollwheel
 	private static final String BLADES = "blades";
 	/** The slots of the blade in use and of the spare ones */
 	private static final int[] BLADE_SLOTS = {0, 3, 4};
-	private static final int SHADER = 5;
 
 	public ItemBuzzsaw()
 	{
@@ -40,17 +41,12 @@ public class ItemBuzzsaw extends ItemDieselTool implements IScrollwheel
 	@Override
 	public int getInternalSlots(ItemStack stack)
 	{
-		return 6;
+		return 5;
 	}
 	@Override
-	protected int getShaderSlot()
+	public ResourceLocation getShaderType()
 	{
-		return SHADER;
-	}
-	@Override
-	public String getShaderType()
-	{
-		return "buzzsaw";
+		return ShaderCaseBuzzsaw.TYPE;
 	}
 	public static boolean isSawblade(ItemStack stack)
 	{
@@ -77,7 +73,6 @@ public class ItemBuzzsaw extends ItemDieselTool implements IScrollwheel
 			slots.add(new IESlot.Sawblade(container, invItem, 3, 108, 12));
 			slots.add(new IESlot.Sawblade(container, invItem, 4, 108, 32));
 		}
-		slots.add(new IESlot.Shader(container, invItem, SHADER, 130, 32, stack));
 		return slots.toArray(new Slot[slots.size()]);
 	}
 	/** The quiver takes the spare blades along */

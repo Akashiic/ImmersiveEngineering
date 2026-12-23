@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.util.ResourceLocation;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseChemthrower;
 import java.util.List;
 
 import blusunrize.immersiveengineering.api.shader.IShaderEquipableItem;
@@ -32,7 +34,6 @@ public class ItemChemthrower extends ItemUpgradeableTool implements IShaderEquip
 	private static final int CAPACITY = 2000;
 	/** Only the first one is filled and used. The others come with an upgrade. */
 	private static final String[] TANKS = {"fluid", "fluid1", "fluid2"};
-	private static final int SHADER_SLOT = 3;
 
 	public ItemChemthrower()
 	{
@@ -43,9 +44,6 @@ public class ItemChemthrower extends ItemUpgradeableTool implements IShaderEquip
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced)
 	{
-		ItemStack shader = getShaderItem(stack);
-		if(shader!=null)
-			list.add(EnumChatFormatting.DARK_GRAY+shader.getDisplayName());
 		for(int i = 0; i < (hasMultitank(stack)?TANKS.length: 1); i++)
 		{
 			FluidStack fluid = getFluid(stack, i);
@@ -210,21 +208,9 @@ public class ItemChemthrower extends ItemUpgradeableTool implements IShaderEquip
 	}
 
 	@Override
-	public void setShaderItem(ItemStack stack, ItemStack shader)
+	public ResourceLocation getShaderType()
 	{
-		ItemStack[] contained = getContainedItems(stack);
-		contained[SHADER_SLOT] = shader;
-		setContainedItems(stack, contained);
-	}
-	@Override
-	public ItemStack getShaderItem(ItemStack stack)
-	{
-		return getContainedItems(stack)[SHADER_SLOT];
-	}
-	@Override
-	public String getShaderType()
-	{
-		return "chemthrower";
+		return ShaderCaseChemthrower.TYPE;
 	}
 
 	@Override
@@ -237,14 +223,13 @@ public class ItemChemthrower extends ItemUpgradeableTool implements IShaderEquip
 	{
 		return new Slot[]{
 				new IESlot.Upgrades(container, invItem, 0, 80, 32, "CHEMTHROWER", stack, true),
-				new IESlot.Upgrades(container, invItem, 1, 100, 32, "CHEMTHROWER", stack, true),
-				new IESlot.Shader(container, invItem, SHADER_SLOT, 130, 32, stack)
+				new IESlot.Upgrades(container, invItem, 1, 100, 32, "CHEMTHROWER", stack, true)
 		};
 	}
 	@Override
 	public int getInternalSlots(ItemStack stack)
 	{
-		return SHADER_SLOT+1;
+		return 3;
 	}
 	@Override
 	public boolean isTool(ItemStack item)

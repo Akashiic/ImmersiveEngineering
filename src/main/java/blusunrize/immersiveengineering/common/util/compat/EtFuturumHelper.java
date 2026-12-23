@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.util.compat;
 
+import blusunrize.immersiveengineering.common.items.BannerPattern;
 import java.util.Random;
 import java.lang.reflect.Field;
 
@@ -104,6 +105,7 @@ public class EtFuturumHelper extends IECompatModule
 	public void init()
 	{
 		Config.setBoolean("etfuturumBullets", true);
+		BannerPattern.register();
 		try{
 			c_EntityLingeringEffect = Class.forName("ganymedes01.etfuturum.entities.EntityLingeringEffect");
 		}catch(Exception e){

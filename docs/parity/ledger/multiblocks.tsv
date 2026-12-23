@@ -82,7 +82,7 @@ renderer	MixerRenderer	PRESENT	-	S	same movement
 renderer	ModWorkbenchRenderer	PARTIAL	client/render/TileRenderWorkbench.java	S	So desenha o item central; faltam linhas do projeto e ingredientes nos slots 1+. client/render/tile/ModWorkbenchRenderer.java
 renderer	SampleDrillRenderer	PRESENT	client/render/TileRenderSampleDrill.java	S	baked canonical model, same movement
 renderer	SawmillRenderer	PRESENT	-	S	same movement
-renderer	ShaderBannerRenderer	MISSING	-	S	Nao existe estandarte de shader; ModelBase de estandarte necessario (1.7.10 nao tem banner). client/render/tile/ShaderBannerRenderer.java
+renderer	ShaderBannerRenderer	PRESENT	-	S	TileRenderShaderBanner.java, ShaderTexture.java
 renderer	SheetmetalTankRenderer	PRESENT	client/render/TileRenderSheetmetalTank.java	S	Refeito com o modelo do canônico.
 renderer	SiloRenderer	PRESENT	client/render/TileRenderSilo.java	S	Refeito com o modelo do canônico.
 renderer	SqueezerRenderer	PRESENT	-	S	TileRenderSqueezer.

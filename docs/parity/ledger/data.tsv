@@ -161,15 +161,15 @@ recipe	blastfurnace/fuel_coke	PRESENT	canon/recipes	S	loaded from the canonical 
 recipe	blastfurnace/fuel_coke_block	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blastfurnace/steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blastfurnace/steel_block	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	blueprint/banner_bevels	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|#plates] result=bannerpattern_bevels
-recipe	blueprint/banner_hammer	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|hammer] result=bannerpattern_hammer
-recipe	blueprint/banner_ornate	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|#dusts/silver] result=bannerpattern_ornate
-recipe	blueprint/banner_screwdriver	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|screwdriver] result=bannerpattern_screwdriver
-recipe	blueprint/banner_treatedwood	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|#treated_wood] result=bannerpattern_treated_wood
-recipe	blueprint/banner_warning	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|[warning_sign_attention|warning_sign_magnet|warning_sign_cold|warning_sign_electric|warning_sign_hot|warning_sign_fire|warning_sign_falling|warning_sign_sound|warning_sign_ear_defenders|warning_sign_cat|warning_s...
-recipe	blueprint/banner_windmill	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|windmill] result=bannerpattern_windmill
-recipe	blueprint/banner_wirecutter	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|wirecutter] result=bannerpattern_wirecutter
-recipe	blueprint/banner_wolf	ADAPT	-	S	needs bannerpattern item; 1.7.10 vanilla has no banners: only useful with Et Futurum banners; canon inputs=[#paper|bullet_wolfpack] result=bannerpattern_wolf
+recipe	blueprint/banner_bevels	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_hammer	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_ornate	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_screwdriver	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_treatedwood	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_warning	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_windmill	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_wirecutter	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_wolf	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
 recipe	blueprint/bullet_armorpiercing	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_armorpiercing_netherite	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_buckshot	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -1193,7 +1193,7 @@ recipe	sawmill/warped_log	ADAPT	-	S	wood type not in 1.7.10; register for the sa
 recipe	sawmill/warped_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	sawmill/warped_stairs	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
 recipe	sawmill/warped_wood	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
-recipe	shaderbag_downgrading	PARTIAL	RecipeShaderBags.java	S	bag -> 2 of the next lower rarity matches; ours also turns an unwanted shader into 1 lower bag
+recipe	shaderbag_downgrading	PRESENT	-	S	RecipeShaderBags.java
 recipe	smelting/concrete_brick_cracked	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/copper_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/copper_ingot_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (copper_ingot_from_dust); no faster tier

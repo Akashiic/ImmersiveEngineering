@@ -3,7 +3,6 @@ package blusunrize.immersiveengineering.common;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.Queue;
@@ -19,6 +18,7 @@ import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent.ItemPickupEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent.ItemCraftedEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent;
@@ -31,7 +31,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureType;
-import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityMinecart;
@@ -69,7 +68,8 @@ import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.oredict.OreDictionary;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.shader.IShaderItem;
-import blusunrize.immersiveengineering.api.shader.ShaderCaseMinecart;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseMinecart;
 import blusunrize.immersiveengineering.api.tool.IDrillHead;
 import blusunrize.immersiveengineering.api.tool.INoisyTool;
 import blusunrize.immersiveengineering.api.wires.utils.IElectricDamageSource;
@@ -156,7 +156,7 @@ public class EventHandler
 	public void onEntityJoiningWorld(EntityJoinWorldEvent event)
 	{
 		if(event.entity.worldObj.isRemote && event.entity instanceof EntityMinecart && event.entity.getExtendedProperties(EntityPropertiesShaderCart.PROPERTY_NAME)!=null)
-			ImmersiveEngineering.packetHandler.sendToServer(new MessageMinecartShaderSync(event.entity,null));
+			ImmersiveEngineering.packetHandler.sendToServer(new MessageMinecartShaderSync(event.entity));
 	}
 	@SubscribeEvent
 	public void onLivingUpdate(LivingEvent.LivingUpdateEvent event)
@@ -192,11 +192,12 @@ public class EventHandler
 			event.setCanceled(true);
 		if(!event.entityPlayer.worldObj.isRemote && event.target instanceof EntityMinecart && event.entityPlayer.getCurrentEquippedItem()!=null && event.entityPlayer.getCurrentEquippedItem().getItem() instanceof IShaderItem)
 		{
-			EntityPropertiesShaderCart properties = (EntityPropertiesShaderCart)event.target.getExtendedProperties(EntityPropertiesShaderCart.PROPERTY_NAME);
+			EntityPropertiesShaderCart properties = EntityPropertiesShaderCart.get(event.target);
 			if(properties!=null)
 			{
-				properties.setShader(Utils.copyStackWithAmount(event.entityPlayer.getCurrentEquippedItem(), 1));
-				ImmersiveEngineering.packetHandler.sendTo(new MessageMinecartShaderSync(event.target,properties), (EntityPlayerMP)event.entityPlayer);
+				ItemStack held = event.entityPlayer.getCurrentEquippedItem();
+				properties.setShader(((IShaderItem)held.getItem()).getShaderName(held));
+				ImmersiveEngineering.packetHandler.sendToDimension(new MessageMinecartShaderSync(event.target), event.target.dimension);
 				event.setCanceled(true);
 			}
 		}
@@ -257,6 +258,17 @@ public class EventHandler
 		}
 	}
 
+	/** Bags prefer shaders that a player never had */
+	@SubscribeEvent
+	public void onItemPickup(ItemPickupEvent event)
+	{
+		ItemStack stack = event.pickedUp.getEntityItem();
+		if(!event.player.worldObj.isRemote&&stack!=null&&stack.getItem() instanceof IShaderItem&&((IShaderItem)stack.getItem()).getShaderName(stack)!=null)
+		{
+			ShaderRegistry.markShaderReceived(event.player.getUniqueID(), ((IShaderItem)stack.getItem()).getShaderName(stack));
+			IESaveData.setDirty(0);
+		}
+	}
 	@SubscribeEvent
 	public void onPlayerTick(TickEvent.PlayerTickEvent event)
 	{
@@ -317,10 +329,6 @@ public class EventHandler
 
 	/** Where the things go that mobs drop when a machine kills them */
 	public static HashMap<UUID, Consumer<ItemStack>> crusherMap = new HashMap<UUID, Consumer<ItemStack>>();
-	public static HashSet<Class<? extends EntityLiving>> listOfBoringBosses = new HashSet();
-	static{
-		listOfBoringBosses.add(EntityWither.class);
-	}
 	@SubscribeEvent(priority=EventPriority.LOWEST)
 	public void onLivingDropsLowest(LivingDropsEvent event)
 	{
@@ -342,21 +350,12 @@ public class EventHandler
 	{
 		if(!event.isCanceled() && event.entityLiving instanceof IBossDisplayData)
 		{
-			EnumRarity r = EnumRarity.epic;
-			for(Class<? extends EntityLiving> boring : listOfBoringBosses)
-				if(boring.isAssignableFrom(event.entityLiving.getClass()))
-				{
-					r = EnumRarity.rare;
-					break;
-				}
 			String entityName = event.entityLiving.getClass().getSimpleName().toLowerCase();
 			for(String name : Config.getStringArray("blacklistBosses"))
 				if(name.toLowerCase(Locale.US).equals(entityName))
 					return;
 
-			ItemStack bag = new ItemStack(IEContent.itemShaderBag);
-			ItemNBTHelper.setString(bag, "rarity", r.toString());
-			event.drops.add(new EntityItem(event.entityLiving.worldObj, event.entityLiving.posX,event.entityLiving.posY,event.entityLiving.posZ, bag));
+			event.drops.add(new EntityItem(event.entityLiving.worldObj, event.entityLiving.posX,event.entityLiving.posY,event.entityLiving.posZ, ShaderRegistry.makeShaderBag(EnumRarity.epic)));
 		}
 	}
 

@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.common.util.ShaderEffects;
+import net.minecraft.util.ResourceLocation;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseRevolver;
 import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
 import java.util.ArrayList;
@@ -62,7 +65,7 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 	@Override
 	public int getInternalSlots(ItemStack stack)
 	{
-		return 18+2+1;
+		return 18+2;
 	}
 	@Override
 	public Slot[] getWorkbenchSlots(Container container, ItemStack stack, IInventory invItem)
@@ -70,8 +73,7 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 		return new Slot[]
 				{
 				new IESlot.Upgrades(container, invItem,18+0, 80,32, "REVOLVER", stack, true),
-				new IESlot.Upgrades(container, invItem,18+1,100,32, "REVOLVER", stack, true),
-				new IESlot.Shader(container, invItem,20,130,32, stack)
+				new IESlot.Upgrades(container, invItem,18+1,100,32, "REVOLVER", stack, true)
 				};
 	}
 	@Override
@@ -81,22 +83,9 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 	}
 
 	@Override
-	public void setShaderItem(ItemStack stack, ItemStack shader)
+	public ResourceLocation getShaderType()
 	{
-		ItemStack[] contained = this.getContainedItems(stack);
-		contained[20] =  shader;
-		this.setContainedItems(stack, contained);
-	}
-	@Override
-	public ItemStack getShaderItem(ItemStack stack)
-	{
-		ItemStack[] contained = this.getContainedItems(stack);
-		return contained[20];
-	}
-	@Override
-	public String getShaderType()
-	{
-		return "revolver";
+		return ShaderCaseRevolver.TYPE;
 	}
 
 	@Override
@@ -109,9 +98,6 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 			tag = ItemNBTHelper.getString(stack, "flavour");
 		list.add(StatCollector.translateToLocal(Lib.DESC_FLAVOUR+"revolver"+(tag.isEmpty()?"": "."+tag)));
 		RevolverPerk.addTooltip(stack, list);
-		ItemStack shader = getShaderItem(stack);
-		if(shader!=null)
-			list.add(EnumChatFormatting.DARK_GRAY+shader.getDisplayName());
 	}
 	@Override
 	public String getItemStackDisplayName(ItemStack stack)
@@ -175,6 +161,7 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 			{
 				float noise = fireProjectile(world, player, revolver, bullet, bullets[0]);
 				Utils.attractEnemies(player, 64*noise);
+				ShaderEffects.show(world, revolver, Utils.getLivingFrontPos(player, .75), player.getLookVec(), .125f);
 			}
 			bullets[0] = bullet.getCasing(bullets[0]);
 		}

@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering;
 
+import blusunrize.immersiveengineering.common.util.network.MessageFractal;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.util.Arrays;
@@ -153,6 +154,7 @@ public class ImmersiveEngineering
 		packetHandler.registerMessage(MessageGlide.Handler.class, MessageGlide.class, messageId++, Side.SERVER);
 		packetHandler.registerMessage(MessageItemCooldown.Handler.class, MessageItemCooldown.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessagePowerpackAntenna.Handler.class, MessagePowerpackAntenna.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessageFractal.Handler.class, MessageFractal.class, messageId++, Side.CLIENT);
 	}
 	@Mod.EventHandler
 	public void postInit(FMLPostInitializationEvent event)

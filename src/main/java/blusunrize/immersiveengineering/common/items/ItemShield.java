@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.shader.IShaderEquipableItem;
+import net.minecraft.util.ResourceLocation;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseShield;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.common.gui.IESlot;
 import blusunrize.immersiveengineering.common.util.IEDamageSources;
@@ -35,7 +38,7 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import java.util.List;
 
 /** Holds off everything that comes from the front, like the shields of later versions */
-public class ItemShield extends ItemUpgradeableTool implements IEnergyContainerItem
+public class ItemShield extends ItemUpgradeableTool implements IShaderEquipableItem, IEnergyContainerItem
 {
 	public static final String TYPE = "SHIELD";
 	private static final String ENERGY = "energy";
@@ -55,6 +58,11 @@ public class ItemShield extends ItemUpgradeableTool implements IEnergyContainerI
 		setMaxDamage(1024);
 	}
 
+	@Override
+	public ResourceLocation getShaderType()
+	{
+		return ShaderCaseShield.TYPE;
+	}
 	@Override
 	public int getInternalSlots(ItemStack stack)
 	{

@@ -52,7 +52,7 @@ block	sorter	PRESENT	metalDevice:13 TileEntityConveyorSorter	M	own block, filter
 block	item_batcher	PRESENT	-	M	like canon
 block	crate	PRESENT	woodenDevice:4 TileEntityWoodenCrate	S	own block, keeps its contents
 block	reinforced_crate	PRESENT	-	S	explosion proof, keeps its contents
-block	workbench	PARTIAL	woodenDevice:5 TileEntityModWorkbench	M	own block, screen; config widgets and shader slot follow in phase 8
+block	workbench	PRESENT	-	M	own block, screen, config widgets and shader slot
 block	craftingtable	PRESENT	-	M	like canon
 block	circuit_table	PRESENT	-	L	like canon
 block	logic_unit	PRESENT	-	M	like canon
@@ -66,7 +66,7 @@ block	chute_steel	PRESENT	-	S	like canon, hammer
 block	chute_aluminum	PRESENT	-	S	like canon, hammer
 block	chute_copper	PRESENT	-	S	like canon, hammer
 block	chute_colored_*	PRESENT	-	S	16 colours
-block	balloon	PARTIAL	blockClothDevice:0 TileEntityBalloon	S	own block, styles, dyes, pops from projectiles; shader follows in phase 8
+block	balloon	PRESENT	-	S	own block, styles, dyes, shader, pops from projectiles
 block	conveyor_basic	PRESENT	metalDevice:11 TileEntityConveyorBelt	M	own type system, canonical models
 block	conveyor_dropper	PRESENT	metalDevice:15 TileEntityConveyorBelt(dropping)	S	like canon
 block	conveyor_vertical	PRESENT	-	M	like canon

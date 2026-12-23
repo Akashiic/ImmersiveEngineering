@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.shader.IShaderEquipableItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Slot;
@@ -55,7 +56,7 @@ public class ContainerModWorkbench extends ContainerMachine<TileEntityModWorkben
 				for(Slot slot : slots)
 					addSlotToContainer(slot);
 		}
-		else if(!(tool instanceof IConfigurableTool))
+		else if(!(tool instanceof IConfigurableTool||tool instanceof IShaderEquipableItem))
 		{
 			if(tool instanceof ItemEngineersBlueprint)
 			{
@@ -71,6 +72,8 @@ public class ContainerModWorkbench extends ContainerMachine<TileEntityModWorkben
 			if(outputs!=null)
 				outputs.updateOutputs(machine.inventory);
 		}
+		if(tool instanceof IShaderEquipableItem)
+			addSlotToContainer(new IESlot.Shader(this, new ShaderInventory(this, stack), 0, 130, 32, stack));
 		while(inventorySlots.size()<DYNAMIC_SLOTS)
 			addSlotToContainer(new IESlot.AlwaysEmpty(this, HIDDEN, HIDDEN));
 		addPlayerSlots(player, 8, 87);

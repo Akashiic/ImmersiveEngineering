@@ -30,6 +30,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -60,6 +61,7 @@ import blusunrize.immersiveengineering.api.wires.Connection;
 import blusunrize.immersiveengineering.client.fx.EntityFXBubble;
 import blusunrize.immersiveengineering.client.fx.EntityFXChimneySmoke;
 import blusunrize.immersiveengineering.client.fx.EntityFXFluidSplash;
+import blusunrize.immersiveengineering.client.fx.EntityFXFractal;
 import blusunrize.immersiveengineering.client.fx.EntityFXSparks;
 import blusunrize.immersiveengineering.client.fx.EntityFXVibration;
 import blusunrize.immersiveengineering.client.gui.DeviceGuis;
@@ -106,6 +108,7 @@ import blusunrize.immersiveengineering.client.render.TileRenderMill;
 import blusunrize.immersiveengineering.client.render.TileRenderMixer;
 import blusunrize.immersiveengineering.client.render.TileRenderSampleDrill;
 import blusunrize.immersiveengineering.client.render.TileRenderSawmill;
+import blusunrize.immersiveengineering.client.render.TileRenderShaderBanner;
 import blusunrize.immersiveengineering.client.render.TileRenderSheetmetalTank;
 import blusunrize.immersiveengineering.client.render.TileRenderSign;
 import blusunrize.immersiveengineering.client.render.TileRenderSilo;
@@ -121,6 +124,7 @@ import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.IERecipes;
 import blusunrize.immersiveengineering.common.blocks.ICanonBlock;
 import blusunrize.immersiveengineering.common.blocks.TileEntityImmersiveConnectable;
+import blusunrize.immersiveengineering.common.blocks.cloth.TileEntityShaderBanner;
 import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDecoration;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
@@ -204,6 +208,7 @@ public class ClientProxy extends CommonProxy
 		FMLCommonHandler.instance().bus().register(new ClientWires());
 		RenderingRegistry.registerBlockHandler(new BlockRenderMetalDecoration());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityChargingStation.class, new TileRenderChargingStation());
+		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityShaderBanner.class, new TileRenderShaderBanner());
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntitySampleDrill.class, new TileRenderSampleDrill());
 		CoresampleRenderer coresample = new CoresampleRenderer();
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityCoresample.class, coresample);
@@ -324,6 +329,28 @@ public class ClientProxy extends CommonProxy
 		TileScreens.open(tile);
 	}
 
+	private static void addShaderPages()
+	{
+		ShaderRegistry.compileWeight();
+		List<ItemStack> bags = new ArrayList<ItemStack>();
+		List<PositionedItemStack[]> recipes = new ArrayList<PositionedItemStack[]>();
+		for(EnumRarity rarity : ShaderRegistry.sortedRarityMap)
+		{
+			ItemStack bag = ShaderRegistry.makeShaderBag(rarity);
+			bags.add(bag);
+			EnumRarity lower = ShaderRegistry.getLowerRarity(rarity);
+			if(lower!=null)
+			{
+				ItemStack result = ShaderRegistry.makeShaderBag(lower);
+				result.stackSize = 2;
+				recipes.add(new PositionedItemStack[]{new PositionedItemStack(bag, 33, 0), new PositionedItemStack(result, 69, 0)});
+			}
+		}
+		ManualHelper.addEntry("shader", ManualHelper.CAT_GENERAL,
+				new ManualPages.Text(ManualHelper.getManual(), "shader0"),
+				new ManualPages.ItemDisplay(ManualHelper.getManual(), "shader1", bags.toArray(new ItemStack[0])),
+				new ManualPages.CraftingMulti(ManualHelper.getManual(), "shader2", (Object[])recipes.toArray(new PositionedItemStack[0][])));
+	}
 	@Override
 	public void postInit()
 	{
@@ -387,12 +414,9 @@ public class ClientProxy extends CommonProxy
 				new ManualPages.Crafting(ManualHelper.getManual(), "alloyKiln1", new ItemStack(IEContent.blockStoneDecoration2,1,0)),
 				new ManualPageMultiblock(ManualHelper.getManual(), "alloyKiln2", IEMultiblocks.ALLOY_SMELTER));
 		MineralManual.addPages();
+		addShaderPages();
 		int blueprint = BlueprintCraftingRecipe.blueprintCategories.indexOf("electrode");
 		ManualHelper.addEntry("graphite", ManualHelper.CAT_GENERAL, new ManualPages.Text(ManualHelper.getManual(), "graphite0"),new ManualPages.Crafting(ManualHelper.getManual(), "graphite1", new ItemStack(IEContent.itemBlueprint,1,blueprint)));
-		ManualHelper.addEntry("shader", ManualHelper.CAT_GENERAL, new ManualPages.Text(ManualHelper.getManual(), "shader0"), new ManualPages.ItemDisplay(ManualHelper.getManual(), "shader1"), new ManualPages.CraftingMulti(ManualHelper.getManual(), "shader2"));
-		ShaderRegistry.manualEntry = ManualHelper.getManual().getEntry("shader");
-		ShaderRegistry.itemShader = IEContent.itemShader;
-		ShaderRegistry.itemShaderBag = IEContent.itemShaderBag;
 
 		ManualHelper.addEntry("treatedwood", ManualHelper.CAT_CONSTRUCTION,
 				new ManualPages.Text(ManualHelper.getManual(), "treatedwood0"), 
@@ -750,6 +774,12 @@ public class ClientProxy extends CommonProxy
 	public void spawnVibrationFX(World world, double x, double y, double z, double targetX, double targetY, double targetZ, int time)
 	{
 		ClientUtils.mc().effectRenderer.addEffect(new EntityFXVibration(world, x, y, z, targetX, targetY, targetZ, time));
+	}
+	@Override
+	public void spawnFractalFX(double x, double y, double z, Vec3 dir, double scale, int colourOut, int colourIn)
+	{
+		if(ClientUtils.mc().theWorld!=null)
+			ClientUtils.mc().effectRenderer.addEffect(new EntityFXFractal(ClientUtils.mc().theWorld, x, y, z, dir, scale, colourOut, colourIn));
 	}
 	@Override
 	public void spawnBubbleFX(World world, double x, double y, double z)

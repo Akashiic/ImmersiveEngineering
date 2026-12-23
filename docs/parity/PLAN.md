@@ -94,3 +94,16 @@ Feita: a logística do canônico como blocos próprios em `common/blocks/devices
 - [x] Os blocos antigos `metalDevice`, `metalDevice2` e `woodenDevice` saíram.
 - Fica para a fase 8: shaders do balão e dos carrinhos, telas de configuração da bancada, roupa de Faraday e o que pede mixin (guardar o item do cursor na caixa de ferramentas, projéteis da vanilla no balão, marcas em mapas emoldurados).
 - Fica para a fase 9: veios em chunks já gerados. Até lá, um mundo antigo só ganha veios em chunks novos ou por `/ie mineral put`.
+
+## Fase 8, em detalhe
+
+Feita: ferramentas, armas, armaduras, munições e shaders do canônico.
+
+- [x] Martelo e alicate são itens próprios (`hammer`, `wirecutter`); outros mods devem perguntar por `Utils.isHammer`. Voltímetro, chave de fenda, ferramentas e armaduras de aço, roupa de Faraday.
+- [x] Revólver com peças de atributos, todas as balas, tubo de recarga; furadeira 3×3, serra elétrica que derruba árvores, lança-químicos e railgun.
+- [x] Mochila de energia com antena, planador, escudo, abafador, kit de manutenção, tubo fluorescente, luvas magnéticas e lobo com armadura.
+- [x] 56 shaders em camadas (`api/shader`), com cores que pulsam, limites na textura, efeitos e raridade Obra-prima. Vestem ferramentas, escudo, balão, carrinhos, estandartes e a mochila.
+- [x] Estandartes: vêm do Et Futurum. Um shader troca o bloco pelo nosso; os 9 moldes entram na receita dele. Sem o Et Futurum, essa parte fica fora do jogo.
+- UniMixins agora é obrigatório: poses dos braços, encantamentos em ferramentas, sons abafados e planador (`mixins.ImmersiveEngineering.json`).
+- Os shaders antigos do Botania (Spectral) e do Avaritia (Cosmic) saíram, porque o canônico não os tem.
+- Fica para depois: projéteis da vanilla no balão, marcas em mapas emoldurados e guardar o item do cursor na caixa de ferramentas (fase 10); peças e sacolas em baús e vilas (fase 9); recompensas em sacolas das conquistas e lista de shaders no manual (fase 10).

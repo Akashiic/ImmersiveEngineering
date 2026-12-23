@@ -184,6 +184,14 @@ public class ClientUtils
 			0xFFFF55,//YELLOW
 			0xFFFFFF//WHITE
 	};
+	/** @return the colour with an alpha that goes up and down, once in twice so many ticks */
+	public static int pulseAlpha(int argb, int ticks, float min, float max)
+	{
+		float alpha = mc().thePlayer==null?1: mc().thePlayer.ticksExisted%(ticks*2)/(float)ticks;
+		if(alpha > 1)
+			alpha = 2-alpha;
+		return argb&0xffffff|(int)(Math.max(min, Math.min(max, alpha))*255)<<24;
+	}
 	public static int getFormattingColour(EnumChatFormatting rarityColor)
 	{
 		return rarityColor.ordinal()<16?chatColours[rarityColor.ordinal()]:0;

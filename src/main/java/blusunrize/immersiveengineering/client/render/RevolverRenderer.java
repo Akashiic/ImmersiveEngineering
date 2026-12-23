@@ -46,7 +46,7 @@ public class RevolverRenderer extends ShadedToolRenderer
 
 	public RevolverRenderer()
 	{
-		super("revolver", "revolver");
+		super("revolver");
 	}
 
 	public static Collection<String> getTextures()
@@ -189,6 +189,6 @@ public class RevolverRenderer extends ShadedToolRenderer
 
 	private void draw(ItemStack stack, Place place, String... parts)
 	{
-		drawShaded(stack, place, getTexture(((ItemRevolver)stack.getItem()).getRevolverDisplayTag(stack)), parts);
+		drawShaded(stack, getTexture(((ItemRevolver)stack.getItem()).getRevolverDisplayTag(stack)), parts);
 	}
 }

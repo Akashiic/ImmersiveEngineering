@@ -80,7 +80,7 @@ public class BlockRenderCanon implements ISimpleBlockRenderingHandler
 		for(CanonQuad[][] part : CanonModels.getParts(look))
 			for(CanonQuad quad : part[part.length==1?0: BlockIEBase.getVariant(x, y, z, part.length)])
 			{
-				if(twoPasses && glass!=("glass".equals(quad.part) || "tubes".equals(quad.part)))
+				if(twoPasses && glass!=("glass".equals(quad.part) || "tubes".equals(quad.part) || quad.tint>=CanonQuad.LAYERS))
 					continue;
 				if(quad.cullSide>=0 && !block.shouldSideBeRendered(world, x+offset(quad.cullSide, 0), y+offset(quad.cullSide, 1), z+offset(quad.cullSide, 2), quad.cullSide))
 					continue;
@@ -88,12 +88,15 @@ public class BlockRenderCanon implements ISimpleBlockRenderingHandler
 				int tint = ((ICanonBlock)block).getTint(world, x, y, z, quad.tint, quad.part);
 				float r = (tint>>16&255)/255f*quad.shade, g = (tint>>8&255)/255f*quad.shade, b = (tint&255)/255f*quad.shade;
 				IIcon icon = renderer.hasOverrideBlockTexture()?renderer.overrideBlockTexture: quad.icon;
-				boolean smoothQuad = smooth && quad.borderSide>=0;
+				boolean smoothQuad = smooth && quad.borderSide>=0 && quad.tint<CanonQuad.LAYERS;
 				if(!smoothQuad)
 				{
 					tes.setBrightness(quad.borderSide<0?ownLight: block.getMixedBrightnessForBlock(world,
 							x+offset(quad.borderSide, 0), y+offset(quad.borderSide, 1), z+offset(quad.borderSide, 2)));
-					tes.setColorOpaque_F(r, g, b);
+					if(quad.tint>=CanonQuad.LAYERS)
+						tes.setColorRGBA_F(r, g, b, (tint>>>24)/255f);
+					else
+						tes.setColorOpaque_F(r, g, b);
 				}
 				for(int i=0; i<20; i+=5)
 				{

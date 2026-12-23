@@ -1,5 +1,11 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.common.util.IEShaders;
+import blusunrize.immersiveengineering.common.blocks.cloth.TileEntityShaderBanner;
+import blusunrize.immersiveengineering.common.blocks.cloth.BlockShaderBanner;
+import blusunrize.immersiveengineering.common.items.ItemBannerPattern;
+import blusunrize.immersiveengineering.common.items.BannerPattern;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -393,6 +399,9 @@ public class IEContent
 	public static Block blockCrop;
 	public static Block blockFakeLight;
 	public static BlockDevice blockBalloon;
+	/** Banners become these when they get a shader */
+	public static BlockShaderBanner blockShaderBanner;
+	public static BlockShaderBanner blockShaderBannerWall;
 	public static ItemIEBase itemMetal;
 	public static ItemIEBase itemMaterial;
 	public static ItemIEBase itemSeeds;
@@ -426,6 +435,8 @@ public class IEContent
 	public static ItemSawblade itemGrindingDisk;
 	public static ItemIEBase itemShader;
 	public static ItemIEBase itemShaderBag;
+	/** Only with Et Futurum, because the game itself has no banners */
+	public static ItemBannerPattern itemBannerPattern;
 	public static ItemIEBase itemFakeIcons;
 	public static ItemIEBase itemJerrycan;
 	public static ItemIEBase itemChemthrower;
@@ -492,6 +503,8 @@ public class IEContent
 		blockCrop = new BlockIECrop("hemp", "0B","1B","2B","3B","4B","0T");
 		blockFakeLight = new BlockFakeLight();
 		blockBalloon = new BlockBalloon();
+		blockShaderBanner = new BlockShaderBanner("shaderBanner", false);
+		blockShaderBannerWall = new BlockShaderBanner("shaderBannerWall", true);
 
 		itemMetal = new ItemIEBase("metal", 64,
 				"ingotCopper","ingotAluminum","ingotLead","ingotSilver","ingotNickel","ingotConstantan","ingotElectrum","ingotSteel",  
@@ -550,6 +563,10 @@ public class IEContent
 		itemGraphiteElectrode = new ItemGraphiteElectrode();
 		itemShader = new ItemShader();
 		itemShaderBag = new ItemShaderBag();
+		ShaderRegistry.itemShader = itemShader;
+		ShaderRegistry.itemShaderBag = itemShaderBag;
+		if(BannerPattern.isAvailable())
+			itemBannerPattern = new ItemBannerPattern();
 		itemFakeIcons =  new ItemIEBase("fakeIcon", 1, "birthday","lucky")
 		{
 			@Override
@@ -906,6 +923,7 @@ public class IEContent
 
 	public static void init()
 	{
+		IEShaders.init();
 		/**TILEENTITIES*/
 		registerTile(TileEntityIESlab.class);
 
@@ -978,6 +996,7 @@ public class IEContent
 
 
 		registerTile(TileEntityBalloon.class);
+		registerTile(TileEntityShaderBanner.class);
 
 		/**ENTITIES*/
 		EntityRegistry.registerModEntity(EntityRevolvershot.class, "revolverShot", 0, ImmersiveEngineering.instance, 64, 1, true);

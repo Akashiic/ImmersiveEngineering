@@ -2,282 +2,258 @@ package blusunrize.immersiveengineering.api.shader;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Supplier;
 
 import com.google.common.collect.ArrayListMultimap;
-
-import blusunrize.immersiveengineering.api.ManualHelper;
-import blusunrize.lib.manual.ManualInstance.ManualEntry;
-import blusunrize.lib.manual.ManualPages;
-import blusunrize.lib.manual.ManualPages.PositionedItemStack;
+import com.google.common.collect.Multimap;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.ResourceLocation;
+import blusunrize.immersiveengineering.api.crafting.IngredientStack;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseBalloon;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseBanner;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseBuzzsaw;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseChemthrower;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseDrill;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseItem;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseMinecart;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseRailgun;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseRevolver;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseShield;
 
 public class ShaderRegistry
 {
-	/**A list of shader names */
-	public static ArrayList<String> shaderList = new ArrayList<String>();
-	/**A map of shader name to ShaderRegistryEntry, which contains ShaderCases, rarity, weight and loot specifics */
-	public static HashMap<String,ShaderRegistryEntry> shaderRegistry = new HashMap<String, ShaderRegistryEntry>();
+	/** A map of shader name to ShaderRegistryEntry, which contains ShaderCases, rarity, weight and loot specifics */
+	public static Map<ResourceLocation, ShaderRegistryEntry> shaderRegistry = new LinkedHashMap<>();
+	/** A list of shader names that can generate in chests/crates. Names are added multiple times depending on their weight */
+	public static List<ResourceLocation> chestLootShaders = new ArrayList<>();
 
-	/**A list of shader names that can generate in chests/crates. Names are added multiple times depending on their weight */
-	public static ArrayList<String> chestLootShaders = new ArrayList<String>();
-
-	/**A map of EnumRarities to weight for grab bag distribution */
-	public static HashMap<EnumRarity, Integer> rarityWeightMap = new HashMap<EnumRarity, Integer>();
-	static{
+	/** A map of EnumRarities to weight for grab bag distribution */
+	public static Map<EnumRarity, Integer> rarityWeightMap = new HashMap<>();
+	static
+	{
 		rarityWeightMap.put(EnumRarity.common, 9);
 		rarityWeightMap.put(EnumRarity.uncommon, 7);
 		rarityWeightMap.put(EnumRarity.rare, 5);
 		rarityWeightMap.put(EnumRarity.epic, 3);
 	}
-	/**A list of EnumRarities sorted by their weight*/
-	public static ArrayList<EnumRarity> sortedRarityMap = new ArrayList<EnumRarity>();
+	/** A list of EnumRarities sorted by their weight */
+	public static List<EnumRarity> sortedRarityMap = new ArrayList<>();
 
+	/** A map of players to received shaders. Saved with worlddata. Designed to prioritize shaders the player has not yet received */
+	public static Multimap<UUID, ResourceLocation> receivedShaders = ArrayListMultimap.create();
+	/** The map of EnumRarities to the total weight of all shaders of that rarity or rarer */
+	public static Map<EnumRarity, Integer> totalWeight = new HashMap<>();
+	/** The total weight in relation to the player. This takes into account shaders the player has gotten, which then result in less weight */
+	public static Map<UUID, Map<EnumRarity, Integer>> playerTotalWeight = new HashMap<>();
 
-	/**A map of player names to received shaders. Saved with worlddata. Designed to prioritize shaders the player has not yet received */
-	public static ArrayListMultimap<String, String> receivedShaders = ArrayListMultimap.create();
-	/**The map of EnumRarities to the total weight of all shaders of that rarity or rarer*/
-	public static HashMap<EnumRarity,Integer> totalWeight = new HashMap<EnumRarity,Integer>();
-	/**The total weight in relation to the player. This takes into account shaders the player has gotten, which then result in less weight*/
-	public static HashMap<String, HashMap<EnumRarity,Integer>> playerTotalWeight = new HashMap<String, HashMap<EnumRarity,Integer>>();
+	/** What the replication of a shader costs, times ten minus the weight of its rarity */
+	public static String defaultReplicationCost = "dustSilver";
+	/** Bounds that all layers with a texture get, see {@link ShaderLayer#setTextureBounds} */
+	public static Map<ResourceLocation, double[]> defaultLayerBounds = new HashMap<>();
 
-
-	public static ShaderCase getShader(String name, String shaderType)
-	{
-		if(shaderRegistry.containsKey(name))
-			return shaderRegistry.get(name).getCase(shaderType);
-		return null;
-	}
-
-	public static ShaderRegistryEntry registerShader(String name, String overlayType, EnumRarity rarity, int[] colourPrimary, int[] colourSecondary, int[] colourBackground, int[] colourBlade, String additionalTexture, boolean loot, boolean bags)
-	{
-		registerShader_Revolver(name, overlayType, rarity, colourBackground, colourPrimary, colourSecondary, colourBlade, additionalTexture);
-		registerShader_Chemthrower(name, overlayType, rarity, colourBackground, colourPrimary, colourSecondary, true,false, additionalTexture);
-		registerShader_Drill(name, overlayType, rarity, colourBackground, colourPrimary, colourSecondary, additionalTexture);
-		registerShader_Railgun(name, overlayType, rarity, colourBackground, colourPrimary, colourSecondary, additionalTexture);
-		registerShader_Minecart(name, overlayType, rarity, colourBackground, colourPrimary, colourSecondary, additionalTexture);
-		registerShader_Balloon(name, overlayType, rarity, colourBackground, colourPrimary, colourSecondary, additionalTexture);
-		return shaderRegistry.get(name).setCrateLoot(loot).setBagLoot(bags);
-	}
-
-	public static ShaderCaseRevolver registerShader_Revolver(String name, String overlayType, EnumRarity rarity, int[] colourGrip, int[] colourPrimary, int[] colourSecondary, int[] colourBlade, String additionalTexture)
-	{
-		if(!shaderList.contains(name))
-			shaderList.add(name);
-		ShaderCaseRevolver shader = new ShaderCaseRevolver(overlayType, colourGrip, colourPrimary, colourSecondary, colourBlade, additionalTexture);
-		if(!shaderRegistry.containsKey(name))
-			shaderRegistry.put(name, new ShaderRegistryEntry(name, rarity, shader));
-		else
-			shaderRegistry.get(name).addCase(shader);
-		return shader;
-	}
-	public static ShaderCaseChemthrower registerShader_Chemthrower(String name, String overlayType, EnumRarity rarity, int[] colourGrip, int[] colourPrimary, int[] colourSecondary, boolean cageOnBase, boolean tanksUncoloured, String additionalTexture)
-	{
-		if(!shaderList.contains(name))
-			shaderList.add(name);
-		ShaderCaseChemthrower shader = new ShaderCaseChemthrower(overlayType, colourGrip, colourPrimary, colourSecondary, cageOnBase, tanksUncoloured, additionalTexture);
-		if(!shaderRegistry.containsKey(name))
-			shaderRegistry.put(name, new ShaderRegistryEntry(name, rarity, shader));
-		else
-			shaderRegistry.get(name).addCase(shader);
-
-		return shader;
-	}
-	public static ShaderCaseDrill registerShader_Drill(String name, String overlayType, EnumRarity rarity, int[] colourGrip, int[] colourPrimary, int[] colourSecondary, String additionalTexture)
-	{
-		if(!shaderList.contains(name))
-			shaderList.add(name);
-		ShaderCaseDrill shader = new ShaderCaseDrill(overlayType, colourGrip, colourPrimary, colourSecondary, additionalTexture);
-		if(!shaderRegistry.containsKey(name))
-			shaderRegistry.put(name, new ShaderRegistryEntry(name, rarity, shader));
-		else
-			shaderRegistry.get(name).addCase(shader);
-
-		return shader;
-	}
-	public static ShaderCaseRailgun registerShader_Railgun(String name, String overlayType, EnumRarity rarity, int[] colourGrip, int[] colourPrimary, int[] colourSecondary, String additionalTexture)
-	{
-		if(!shaderList.contains(name))
-			shaderList.add(name);
-		ShaderCaseRailgun shader = new ShaderCaseRailgun(overlayType, colourGrip, colourPrimary, colourSecondary, additionalTexture);
-		if(!shaderRegistry.containsKey(name))
-			shaderRegistry.put(name, new ShaderRegistryEntry(name, rarity, shader));
-		else
-			shaderRegistry.get(name).addCase(shader);
-
-		return shader;
-	}
-	public static ShaderCaseMinecart registerShader_Minecart(String name, String overlayType, EnumRarity rarity, int[] colourUnderlying, int[] colourPrimary, int[] colourSecondary, String additionalTexture)
-	{
-		if(!shaderList.contains(name))
-			shaderList.add(name);
-		ShaderCaseMinecart shader = new ShaderCaseMinecart(overlayType, colourUnderlying, colourPrimary, colourSecondary, additionalTexture);
-		if(!shaderRegistry.containsKey(name))
-			shaderRegistry.put(name, new ShaderRegistryEntry(name, rarity, shader));
-		else
-			shaderRegistry.get(name).addCase(shader);
-
-		return shader;
-	}
-	public static ShaderCaseBalloon registerShader_Balloon(String name, String overlayType, EnumRarity rarity, int[] colourUnderlying, int[] colourPrimary, int[] colourSecondary, String additionalTexture)
-	{
-		if(!shaderList.contains(name))
-			shaderList.add(name);
-		ShaderCaseBalloon shader = new ShaderCaseBalloon(overlayType, colourUnderlying, colourPrimary, colourSecondary, additionalTexture);
-		if(!shaderRegistry.containsKey(name))
-			shaderRegistry.put(name, new ShaderRegistryEntry(name, rarity, shader));
-		else
-			shaderRegistry.get(name).addCase(shader);
-
-		return shader;
-	}
-
-	public static ManualEntry manualEntry;
+	/** Set by IE */
 	public static Item itemShader;
 	public static Item itemShaderBag;
+	/** Items that the manual shows with each shader */
+	public static List<ItemStack> itemExamples = new ArrayList<>();
+
+	public static ShaderCase getShader(ResourceLocation name, ResourceLocation shaderType)
+	{
+		ShaderRegistryEntry entry = shaderRegistry.get(name);
+		return entry==null?null: entry.getCase(shaderType);
+	}
+
+	/**
+	 * Registers a shader for everything that IE has
+	 *
+	 * @param overlayType       the number of the pattern in the secondary colour
+	 * @param additionalTexture the end of the names of the textures of one more layer, a whole name with ':', or null
+	 * @param loot              whether crates in villages can hold it
+	 * @param bags              whether shader bags can hold it
+	 */
+	public static ShaderRegistryEntry registerShader(ResourceLocation name, String overlayType, EnumRarity rarity, int colourPrimary, int colourSecondary, int colourBackground, int colourBlade, String additionalTexture, int colourAdditional, boolean loot, boolean bags)
+	{
+		registerShaderCase(name, new ShaderCaseItem(new ShaderLayer(ieLoc("item/shader_0"), colourBackground),
+				new ShaderLayer(ieLoc("item/shader_1"), colourPrimary), new ShaderLayer(ieLoc("item/shader_2"), colourSecondary)), rarity);
+
+		List<ShaderLayer> revolver = new ArrayList<>();
+		String folder = "item/revolvers/shaders/revolver_";
+		revolver.add(new ShaderLayer(ieLoc(folder+"grip"), colourBackground));
+		revolver.add(new ShaderLayer(ieLoc(folder+"0"), colourPrimary));
+		revolver.add(new ShaderLayer(ieLoc(folder+"0"), colourBlade));
+		revolver.add(new ShaderLayer(ieLoc(folder+"1_"+overlayType), colourSecondary));
+		addAdditional(revolver, folder, additionalTexture, colourAdditional);
+		revolver.add(new ShaderLayer(ieLoc(folder+"uncoloured"), 0xffffffff));
+		registerShaderCase(name, new ShaderCaseRevolver(revolver), rarity);
+
+		registerShaderCase(name, new ShaderCaseChemthrower(getToolLayers("chemthrower", overlayType, colourBackground, colourPrimary, colourSecondary, additionalTexture, colourAdditional)), rarity);
+		registerShaderCase(name, new ShaderCaseRailgun(getToolLayers("railgun", overlayType, colourBackground, colourPrimary, colourSecondary, additionalTexture, colourAdditional)), rarity);
+		//The head and the blades keep their own texture
+		List<ShaderLayer> drill = getToolLayers("drill_diesel", overlayType, colourBackground, colourPrimary, colourSecondary, additionalTexture, colourAdditional);
+		drill.add(new ShaderLayer(null, 0xffffffff));
+		registerShaderCase(name, new ShaderCaseDrill(drill), rarity);
+		List<ShaderLayer> buzzsaw = getToolLayers("buzzsaw_diesel", overlayType, colourBackground, colourPrimary, colourSecondary, additionalTexture, colourAdditional);
+		buzzsaw.add(new ShaderLayer(null, 0xffffffff));
+		registerShaderCase(name, new ShaderCaseBuzzsaw(buzzsaw), rarity);
+
+		registerShaderCase(name, new ShaderCaseShield(getLayers("item/shaders/shield_", "", overlayType, colourPrimary, colourSecondary, additionalTexture, colourAdditional)), rarity);
+		registerShaderCase(name, new ShaderCaseBalloon(getLayers("shaders/balloon_", "", overlayType, colourPrimary, colourSecondary, additionalTexture, colourAdditional)), rarity);
+		registerShaderCase(name, new ShaderCaseBanner(getLayers("shaders/banner_", "", overlayType, colourPrimary, colourSecondary, additionalTexture, colourAdditional)), rarity);
+
+		ShaderCaseMinecart minecart = registerShaderCase(name, new ShaderCaseMinecart(getLayers("textures/models/shaders/minecart_", ".png", overlayType, colourPrimary, colourSecondary, additionalTexture, colourAdditional)), rarity);
+		if(overlayType.equals("1")||overlayType.equals("2")||overlayType.equals("7"))
+			minecart.renderSides[1][1] = minecart.renderSides[1][2] = false;
+		if(additionalTexture!=null)
+			minecart.renderSides[2][1] = minecart.renderSides[2][2] = false;
+
+		for(IShaderRegistryMethod method : shaderRegistrationMethods)
+			method.apply(name, overlayType, rarity, colourBackground, colourPrimary, colourSecondary, colourBlade, additionalTexture, colourAdditional);
+		return shaderRegistry.get(name).setCrateLoot(loot).setBagLoot(bags)
+				.setReplicationCost(() -> new IngredientStack(defaultReplicationCost, 10-rarityWeightMap.get(rarity)));
+	}
+	private static List<ShaderLayer> getToolLayers(String tool, String overlayType, int colourGrip, int colourPrimary, int colourSecondary, String additionalTexture, int colourAdditional)
+	{
+		List<ShaderLayer> layers = getLayers("item/shaders/"+tool+"_", "", overlayType, colourPrimary, colourSecondary, additionalTexture, colourAdditional);
+		layers.add(0, new ShaderLayer(ieLoc("item/shaders/"+tool+"_0"), colourGrip));
+		return layers;
+	}
+	private static List<ShaderLayer> getLayers(String start, String end, String overlayType, int colourPrimary, int colourSecondary, String additionalTexture, int colourAdditional)
+	{
+		List<ShaderLayer> layers = new ArrayList<>();
+		layers.add(new ShaderLayer(ieLoc(start+"0"+end), colourPrimary));
+		layers.add(new ShaderLayer(ieLoc(start+"1_"+overlayType+end), colourSecondary));
+		addAdditional(layers, start, additionalTexture==null?null: additionalTexture+end, colourAdditional);
+		layers.add(new ShaderLayer(ieLoc(start+"uncoloured"+end), 0xffffffff));
+		return layers;
+	}
+	private static void addAdditional(List<ShaderLayer> layers, String start, String texture, int colour)
+	{
+		if(texture!=null)
+			layers.add(new ShaderLayer(texture.indexOf(':') >= 0?new ResourceLocation(texture): ieLoc(start+texture), colour));
+	}
+	private static ResourceLocation ieLoc(String path)
+	{
+		return new ResourceLocation("immersiveengineering", path);
+	}
+
+	public static <T extends ShaderCase> T registerShaderCase(ResourceLocation name, T shader, EnumRarity rarity)
+	{
+		if(!shaderRegistry.containsKey(name))
+			shaderRegistry.put(name, new ShaderRegistryEntry(name, rarity, shader));
+		else
+			shaderRegistry.get(name).addCase(shader);
+		return shader;
+	}
+
+	/** Called for every shader that {@link #registerShader} makes, so that other mods can add their own cases */
+	public static Set<IShaderRegistryMethod> shaderRegistrationMethods = new HashSet<>();
+	public static void addRegistrationMethod(IShaderRegistryMethod method)
+	{
+		shaderRegistrationMethods.add(method);
+	}
+	public interface IShaderRegistryMethod
+	{
+		ShaderCase apply(ResourceLocation name, String overlayType, EnumRarity rarity, int colourBackground, int colourPrimary, int colourSecondary, int colourBlade, String additionalTexture, int colourAdditional);
+	}
+
 	public static void compileWeight()
 	{
 		totalWeight.clear();
 		chestLootShaders.clear();
+		addWeights(totalWeight, new HashSet<>());
 		for(ShaderRegistryEntry entry : shaderRegistry.values())
-		{
-			if(entry.getIsBagLoot())
-			{
-				int entryRarityWeight = rarityWeightMap.get(entry.getRarity());
-				for(Map.Entry<EnumRarity,Integer> weightedRarity : rarityWeightMap.entrySet())
-					if(entry.getIsInLowerBags()?(weightedRarity.getValue()>=entryRarityWeight):(weightedRarity.getValue()==entryRarityWeight))
-					{
-						int i = totalWeight.containsKey(weightedRarity.getKey())?totalWeight.get(weightedRarity.getKey()):0;
-						totalWeight.put(weightedRarity.getKey(), i+entry.getWeight() );
-					}
-			}
 			if(entry.getIsCrateLoot())
-				for(int i=0; i<entry.getWeight(); i++)
+				for(int i = 0; i < entry.getWeight(); i++)
 					chestLootShaders.add(entry.getName());
-		}
-
 
 		sortedRarityMap.clear();
-		sortedRarityMap.addAll(ShaderRegistry.rarityWeightMap.keySet());
-		Collections.sort(sortedRarityMap, new Comparator<EnumRarity>(){
-			@Override
-			public int compare(EnumRarity enum0, EnumRarity enum1)
-			{
-				return Integer.compare(ShaderRegistry.rarityWeightMap.get(enum0), ShaderRegistry.rarityWeightMap.get(enum1));
-			}});
-
-		if(manualEntry!=null)
-		{
-			ArrayList<PositionedItemStack[]> recipes = new ArrayList();
-			ItemStack[] shaderBags = new ItemStack[ShaderRegistry.sortedRarityMap.size()];
-			recipes = new ArrayList();
-			for(int i=0; i<ShaderRegistry.sortedRarityMap.size(); i++)
-			{
-				EnumRarity outputRarity = ShaderRegistry.sortedRarityMap.get(i);
-				shaderBags[i] = new ItemStack(itemShaderBag);
-				shaderBags[i].setTagCompound(new NBTTagCompound());
-				shaderBags[i].getTagCompound().setString("rarity", outputRarity.toString());
-				ArrayList<EnumRarity> upperRarities = ShaderRegistry.getHigherRarities(outputRarity);
-				if(!upperRarities.isEmpty())
-				{
-					ArrayList<ItemStack> inputList = new ArrayList();
-					for(EnumRarity r : upperRarities)
-					{
-						ItemStack bag = new ItemStack(itemShaderBag);
-						bag.setTagCompound(new NBTTagCompound());
-						bag.getTagCompound().setString("rarity",  r.toString());
-						inputList.add(bag);
-					}
-					ItemStack s0 = new ItemStack(itemShaderBag,2);
-					s0.setTagCompound(new NBTTagCompound());
-					s0.getTagCompound().setString("rarity", outputRarity.toString());
-					if(!inputList.isEmpty())
-						recipes.add(new PositionedItemStack[]{ new PositionedItemStack(inputList, 33, 0), new PositionedItemStack(s0, 69, 0)});
-					inputList = new ArrayList();
-					for(ShaderRegistryEntry entry : ShaderRegistry.shaderRegistry.values())
-						if(upperRarities.contains(entry.getRarity()))
-						{
-							ItemStack shader = new ItemStack(itemShader);
-							shader.setTagCompound(new NBTTagCompound());
-							shader.getTagCompound().setString("shader_name",  entry.getName());
-							inputList.add(shader);
-						}
-					ItemStack s1 = new ItemStack(itemShaderBag);
-					s1.setTagCompound(new NBTTagCompound());
-					s1.getTagCompound().setString("rarity", outputRarity.toString());
-					if(!inputList.isEmpty())
-						recipes.add(new PositionedItemStack[]{ new PositionedItemStack(inputList, 33, 0), new PositionedItemStack(s1, 69, 0)});
-				}
-			}
-			manualEntry.getPages()[1] = new ManualPages.ItemDisplay(ManualHelper.getManual(), "shader1", shaderBags);
-			manualEntry.getPages()[2] = new ManualPages.CraftingMulti(ManualHelper.getManual(), "shader2", (Object[])recipes.toArray(new PositionedItemStack[recipes.size()][3]));
-		}
+		sortedRarityMap.addAll(rarityWeightMap.keySet());
+		sortedRarityMap.sort((rarity0, rarity1) -> Integer.compare(rarityWeightMap.get(rarity0), rarityWeightMap.get(rarity1)));
 	}
-	public static void recalculatePlayerTotalWeight(String player)
+	/** @param received shaders that have only the least weight */
+	private static void addWeights(Map<EnumRarity, Integer> weights, Collection<ResourceLocation> received)
 	{
-		if(!playerTotalWeight.containsKey(player))
-			playerTotalWeight.put(player, new HashMap<EnumRarity, Integer>());
-		else
-			playerTotalWeight.get(player).clear();
-		List<String> received = receivedShaders.get(player);
 		for(ShaderRegistryEntry entry : shaderRegistry.values())
 			if(entry.getIsBagLoot())
-			{
-				int entryRarityWeight = rarityWeightMap.get(entry.getRarity());
-				for(Map.Entry<EnumRarity,Integer> weightedRarity : rarityWeightMap.entrySet())
-					if(entry.getIsInLowerBags()?(weightedRarity.getValue()>=entryRarityWeight):(weightedRarity.getValue()==entryRarityWeight))
-					{
-						int weight = playerTotalWeight.get(player).containsKey(weightedRarity.getKey())? playerTotalWeight.get(player).get(weightedRarity.getKey()):0;
-						int value =  entry.getWeight();
-						if(received.contains(entry.getName()))
-							value = 1;
-						playerTotalWeight.get(player).put(weightedRarity.getKey(), weight+value );
-					}
-			}
+				for(EnumRarity bag : rarityWeightMap.keySet())
+					if(entry.isInBag(bag))
+						weights.merge(bag, received.contains(entry.getName())?1: entry.getWeight(), Integer::sum);
 	}
-	public static String getRandomShader(String player, Random rand, EnumRarity minRarity, boolean addToReceived)
+	public static void recalculatePlayerTotalWeight(UUID player)
 	{
-		int total = 0;
-		if(!playerTotalWeight.containsKey(player))
-			playerTotalWeight.put(player, totalWeight);
-		total = playerTotalWeight.get(player).get(minRarity);
-
-		String shader = null;
-		int minWeight = rarityWeightMap.get(minRarity);
-		int weight = total<1?total:rand.nextInt(total);
-		for(ShaderRegistryEntry entry : shaderRegistry.values())
-			if(entry.getIsBagLoot())
-			{
-				int entryRarityWeight = rarityWeightMap.get(entry.getRarity());
-				if(entry.getIsInLowerBags()?(minWeight>=entryRarityWeight):(minWeight==entryRarityWeight))
-				{
-					int value = entry.getWeight();
-					if(receivedShaders.get(player).contains(entry.getName()))
-						value = 1;
-					weight -=value;
-					if(weight<=0)
-					{
-						shader = entry.getName();
-						break;
-					}
-				}
-			}
-		if(addToReceived&&shader!=null&&!shader.isEmpty()&&player!=null&&!player.isEmpty())
+		Map<EnumRarity, Integer> weights = new HashMap<>();
+		addWeights(weights, receivedShaders.get(player));
+		playerTotalWeight.put(player, weights);
+	}
+	public static void markShaderReceived(UUID player, ResourceLocation shader)
+	{
+		if(!receivedShaders.get(player).contains(shader))
 		{
-			if(!receivedShaders.get(player).contains(shader))
-				receivedShaders.put(player, shader);
+			receivedShaders.put(player, shader);
 			recalculatePlayerTotalWeight(player);
 		}
-		return shader;
 	}
+	/** @return a shader from a bag, or null if there are none for the rarity */
+	public static ResourceLocation getRandomShader(UUID player, Random rand, EnumRarity minRarity, boolean addToReceived)
+	{
+		Integer total = playerTotalWeight.getOrDefault(player, totalWeight).get(minRarity);
+		int weight = total==null||total < 1?0: 1+rand.nextInt(total);
+		for(ShaderRegistryEntry entry : shaderRegistry.values())
+			if(entry.getIsBagLoot()&&entry.isInBag(minRarity))
+			{
+				weight -= receivedShaders.get(player).contains(entry.getName())?1: entry.getWeight();
+				if(weight <= 0)
+				{
+					if(addToReceived)
+						markShaderReceived(player, entry.getName());
+					return entry.getName();
+				}
+			}
+		return null;
+	}
+	public static ItemStack makeShaderStack(ResourceLocation name)
+	{
+		return makeStack(itemShader, "shader_name", name.toString());
+	}
+	public static ItemStack makeShaderBag(EnumRarity rarity)
+	{
+		return makeStack(itemShaderBag, "rarity", rarity.toString());
+	}
+	private static ItemStack makeStack(Item item, String key, String value)
+	{
+		ItemStack stack = new ItemStack(item);
+		stack.setTagCompound(new NBTTagCompound());
+		stack.getTagCompound().setString(key, value);
+		return stack;
+	}
+
+	/** @return the shader that an item wears, or null */
+	public static ShaderRegistryEntry getStoredShader(ItemStack stack)
+	{
+		if(stack==null||!(stack.getItem() instanceof IShaderEquipableItem))
+			return null;
+		ResourceLocation name = ((IShaderEquipableItem)stack.getItem()).getShader(stack);
+		return name==null?null: shaderRegistry.get(name);
+	}
+	/** @return how the shader of an item looks, or null */
+	public static ShaderCase getStoredCase(ItemStack stack)
+	{
+		ShaderRegistryEntry entry = getStoredShader(stack);
+		return entry==null?null: entry.getCase(((IShaderEquipableItem)stack.getItem()).getShaderType());
+	}
+
 	public static EnumRarity getLowerRarity(EnumRarity rarity)
 	{
 		int idx = sortedRarityMap.indexOf(rarity);
@@ -338,52 +314,61 @@ public class ShaderRegistry
 
 	public static class ShaderRegistryEntry
 	{
-		public String name;
-		public HashMap<String, ShaderCase> cases = new HashMap<String, ShaderCase>();
+		private static final IShaderEffectFunction NO_EFFECT = (world, item, shaderType, pos, dir, scale) -> {
+		};
+
+		public ResourceLocation name;
+		public Map<ResourceLocation, ShaderCase> cases = new LinkedHashMap<>();
 		public EnumRarity rarity;
 		public int weight;
 		public boolean isCrateLoot;
 		public boolean isBagLoot;
 		public boolean isInLowerBags = true;
+		/** For the manual, each can be null */
+		public String infoSet;
+		public String infoReference;
+		public String infoDetails;
+		public Supplier<IngredientStack> replicationCost;
+		public IShaderEffectFunction effectFunction = NO_EFFECT;
 
-		public ShaderRegistryEntry(String name, EnumRarity rarity, List<ShaderCase> cases)
+		public ShaderRegistryEntry(ResourceLocation name, EnumRarity rarity, Collection<ShaderCase> cases)
 		{
 			this.name = name;
 			this.rarity = rarity;
 			this.weight = rarityWeightMap.get(rarity);
-			for(ShaderCase sCase :  cases)
-				this.cases.put(sCase.getShaderType(), sCase);
+			for(ShaderCase shaderCase : cases)
+				addCase(shaderCase);
 		}
-		public ShaderRegistryEntry(String name, EnumRarity rarity, ShaderCase... cases)
+		public ShaderRegistryEntry(ResourceLocation name, EnumRarity rarity, ShaderCase... cases)
 		{
 			this(name, rarity, Arrays.asList(cases));
 		}
 
-		public ShaderRegistryEntry addCase(String type, ShaderCase sCase)
+		public ShaderRegistryEntry addCase(ResourceLocation type, ShaderCase shaderCase)
 		{
-			this.cases.put(type, sCase);
+			cases.put(type, shaderCase);
 			return this;
 		}
-		public ShaderRegistryEntry addCase(ShaderCase sCase)
+		public ShaderRegistryEntry addCase(ShaderCase shaderCase)
 		{
-			return this.addCase(sCase.getShaderType(), sCase);
+			return addCase(shaderCase.getShaderType(), shaderCase);
 		}
-		public ShaderCase getCase(String type)
+		public ShaderCase getCase(ResourceLocation type)
 		{
-			return this.cases.get(type);
+			return cases.get(type);
 		}
 		public List<ShaderCase> getCases()
 		{
-			return new ArrayList(this.cases.values());
+			return new ArrayList<>(cases.values());
 		}
 
-		public String getName()
+		public ResourceLocation getName()
 		{
-			return this.name;
+			return name;
 		}
 		public EnumRarity getRarity()
 		{
-			return this.rarity;
+			return rarity;
 		}
 		public ShaderRegistryEntry setWeight(int weight)
 		{
@@ -392,34 +377,61 @@ public class ShaderRegistry
 		}
 		public int getWeight()
 		{
-			return this.weight;
+			return weight;
 		}
 		public ShaderRegistryEntry setCrateLoot(boolean b)
 		{
-			this.isCrateLoot = b;
+			isCrateLoot = b;
 			return this;
 		}
 		public boolean getIsCrateLoot()
 		{
-			return this.isCrateLoot;
+			return isCrateLoot;
 		}
 		public ShaderRegistryEntry setBagLoot(boolean b)
 		{
-			this.isBagLoot = b;
+			isBagLoot = b;
 			return this;
 		}
 		public boolean getIsBagLoot()
 		{
-			return this.isBagLoot;
+			return isBagLoot;
 		}
 		public ShaderRegistryEntry setInLowerBags(boolean b)
 		{
-			this.isInLowerBags = b;
+			isInLowerBags = b;
 			return this;
 		}
 		public boolean getIsInLowerBags()
 		{
-			return this.isInLowerBags;
+			return isInLowerBags;
+		}
+		boolean isInBag(EnumRarity bag)
+		{
+			int bagWeight = rarityWeightMap.get(bag), ownWeight = rarityWeightMap.get(rarity);
+			return isInLowerBags?bagWeight >= ownWeight: bagWeight==ownWeight;
+		}
+
+		public ShaderRegistryEntry setInfo(String set, String reference, String details)
+		{
+			infoSet = set;
+			infoReference = reference;
+			infoDetails = details;
+			return this;
+		}
+		public ShaderRegistryEntry setReplicationCost(Supplier<IngredientStack> replicationCost)
+		{
+			this.replicationCost = replicationCost;
+			return this;
+		}
+		public ShaderRegistryEntry setEffectFunction(IShaderEffectFunction effectFunction)
+		{
+			this.effectFunction = effectFunction;
+			return this;
+		}
+		public IShaderEffectFunction getEffectFunction()
+		{
+			return effectFunction;
 		}
 	}
 }

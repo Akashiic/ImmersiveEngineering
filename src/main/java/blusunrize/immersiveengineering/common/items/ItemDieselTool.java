@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.util.Vec3;
+import blusunrize.immersiveengineering.common.util.ShaderEffects;
 import java.util.List;
 import java.util.UUID;
 
@@ -53,7 +55,6 @@ public abstract class ItemDieselTool extends ItemUpgradeableTool implements ISha
 	public abstract boolean isEffective(ItemStack stack, Block block, int meta);
 	/** @return the mining level of the tool as it is now, or -1 */
 	public abstract int getMiningLevel(ItemStack stack);
-	protected abstract int getShaderSlot();
 
 	/** @return whether there is fuel and a head that is not worn out */
 	public boolean canToolBeUsed(ItemStack stack)
@@ -66,7 +67,7 @@ public abstract class ItemDieselTool extends ItemUpgradeableTool implements ISha
 		return isEffective(stack, block, meta)&&canToolBeUsed(stack)&&getMiningLevel(stack) >= block.getHarvestLevel(meta);
 	}
 
-	/* Upgrades and shader */
+	/* Upgrades */
 
 	@Override
 	public boolean canModify(ItemStack stack)
@@ -82,18 +83,6 @@ public abstract class ItemDieselTool extends ItemUpgradeableTool implements ISha
 			fuel.amount = getCapacity(stack);
 			ItemNBTHelper.setFluidStack(stack, "fuel", fuel);
 		}
-	}
-	@Override
-	public void setShaderItem(ItemStack stack, ItemStack shader)
-	{
-		ItemStack[] contained = getContainedItems(stack);
-		contained[getShaderSlot()] = shader;
-		setContainedItems(stack, contained);
-	}
-	@Override
-	public ItemStack getShaderItem(ItemStack stack)
-	{
-		return getContainedItems(stack)[getShaderSlot()];
 	}
 	/** Enchantments that come from an upgrade or a blade come and go together with it */
 	protected static void setEnchantment(ItemStack stack, int id, int level)
@@ -209,6 +198,7 @@ public abstract class ItemDieselTool extends ItemUpgradeableTool implements ISha
 			damageHead(head, damage, living);
 		setHead(stack, head.stackSize > 0?head: null);
 		drain(stack, 1, true);
+		ShaderEffects.show(world, stack, block!=null?Vec3.createVectorHelper(x+.5, y+.5, z+.5): Vec3.createVectorHelper(living.posX, living.boundingBox.minY, living.posZ), null, .375f);
 	}
 	/** Breaks one more block, as if the player had done it */
 	protected void breakExtraBlock(ItemStack stack, World world, int x, int y, int z, EntityPlayerMP player)

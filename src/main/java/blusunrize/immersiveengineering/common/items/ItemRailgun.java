@@ -1,5 +1,9 @@
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.common.util.Utils;
+import blusunrize.immersiveengineering.common.util.ShaderEffects;
+import net.minecraft.util.ResourceLocation;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseRailgun;
 import java.util.List;
 
 import blusunrize.immersiveengineering.api.shader.IShaderEquipableItem;
@@ -31,7 +35,6 @@ import net.minecraft.world.World;
 public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipableItem, IEnergyContainerItem, IZoomTool, ITool, IScrollwheel
 {
 	private static final float SPEED = 20;
-	private static final int SHADER_SLOT = 2;
 	/** Where the last projectile came from */
 	private static final String AMMO_SLOT = "ammoSlot";
 	private static final float[] ZOOM_STEPS = {.1f, .15625f, .2f, .25f, .3125f, .4f, .5f, .625f};
@@ -44,15 +47,14 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 	@Override
 	public int getInternalSlots(ItemStack stack)
 	{
-		return SHADER_SLOT+1;
+		return 2;
 	}
 	@Override
 	public Slot[] getWorkbenchSlots(Container container, ItemStack stack, IInventory invItem)
 	{
 		return new Slot[]{
 				new IESlot.Upgrades(container, invItem, 0, 80, 32, "RAILGUN", stack, true),
-				new IESlot.Upgrades(container, invItem, 1, 100, 32, "RAILGUN", stack, true),
-				new IESlot.Shader(container, invItem, SHADER_SLOT, 130, 32, stack)
+				new IESlot.Upgrades(container, invItem, 1, 100, 32, "RAILGUN", stack, true)
 		};
 	}
 	@Override
@@ -67,30 +69,15 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 	}
 
 	@Override
-	public void setShaderItem(ItemStack stack, ItemStack shader)
+	public ResourceLocation getShaderType()
 	{
-		ItemStack[] contained = getContainedItems(stack);
-		contained[SHADER_SLOT] = shader;
-		setContainedItems(stack, contained);
-	}
-	@Override
-	public ItemStack getShaderItem(ItemStack stack)
-	{
-		return getContainedItems(stack)[SHADER_SLOT];
-	}
-	@Override
-	public String getShaderType()
-	{
-		return "railgun";
+		return ShaderCaseRailgun.TYPE;
 	}
 
 	@Override
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced)
 	{
-		ItemStack shader = getShaderItem(stack);
-		if(shader!=null)
-			list.add(EnumChatFormatting.DARK_GRAY+shader.getDisplayName());
 		list.add(StatCollector.translateToLocalFormatted(Lib.CANON_DESC+"info.energyStored", getEnergyStored(stack)+"/"+getMaxEnergyStored(stack)));
 	}
 	@Override
@@ -137,7 +124,11 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 	{
 		int inUse = getMaxItemUseDuration(stack)-count;
 		if(inUse > getChargeTime(stack)&&inUse%20==itemRand.nextInt(20))
+		{
 			player.playSound("immersiveengineering:spark", .8f+.2f*itemRand.nextFloat(), .5f+.5f*itemRand.nextFloat());
+			if(!player.worldObj.isRemote)
+				ShaderEffects.show(player.worldObj, stack, Utils.getLivingFrontPos(player, .4375), null, .0625f);
+		}
 	}
 	@Override
 	public void onPlayerStoppedUsing(ItemStack stack, World world, EntityPlayer player, int timeLeft)
@@ -153,6 +144,7 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 			return;
 		fireProjectile(world, player, player.inventory.decrStackSize(slot, 1));
 		extractEnergy(stack, consumption, false);
+		ShaderEffects.show(world, stack, Utils.getLivingFrontPos(player, .75), player.getLookVec(), .125f);
 	}
 	/** Shoots without a sound */
 	public static Entity fireProjectile(World world, EntityLivingBase shooter, ItemStack ammo)

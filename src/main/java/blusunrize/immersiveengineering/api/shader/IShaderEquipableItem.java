@@ -1,6 +1,7 @@
 package blusunrize.immersiveengineering.api.shader;
 
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 
 /**
  * @author BluSunrize - 29.10.2015
@@ -10,15 +11,21 @@ import net.minecraft.item.ItemStack;
 public interface IShaderEquipableItem
 {
 	/**
-	 * @return a string representing which kind of ShaderCase this item will accept
+	 * @return which kind of ShaderCase this item will accept
 	 */
-	public String getShaderType();
+	ResourceLocation getShaderType();
 	/**
-	 * needs to be integrated with the internal inventory of the item
+	 * @param shader the name of the shader, or null to take it off
 	 */
-	public void setShaderItem(ItemStack stack, ItemStack shader);
+	default void setShader(ItemStack stack, ResourceLocation shader)
+	{
+		ShaderStorage.setShader(stack, shader);
+	}
 	/**
-	 * needs to be integrated with the internal inventory of the item
+	 * @return the name of the shader, or null
 	 */
-	public ItemStack getShaderItem(ItemStack stack);
+	default ResourceLocation getShader(ItemStack stack)
+	{
+		return ShaderStorage.getShader(stack);
+	}
 }

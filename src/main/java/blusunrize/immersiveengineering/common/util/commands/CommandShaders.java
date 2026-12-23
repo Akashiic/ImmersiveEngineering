@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.util.commands;
 
+import blusunrize.immersiveengineering.common.IESaveData;
+import net.minecraft.command.PlayerNotFoundException;
+import net.minecraft.entity.player.EntityPlayerMP;
 import java.util.ArrayList;
 
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
@@ -27,9 +30,12 @@ public class CommandShaders extends IESubCommand
 			{
 			case "clear":
 				String player = args.length>2?args[2].trim():sender.getCommandSenderName();
-				if(ShaderRegistry.receivedShaders.containsKey(player))
-					ShaderRegistry.receivedShaders.get(player).clear();
-				ShaderRegistry.recalculatePlayerTotalWeight(player);
+				EntityPlayerMP target = MinecraftServer.getServer().getConfigurationManager().func_152612_a(player);
+				if(target==null)
+					throw new PlayerNotFoundException();
+				ShaderRegistry.receivedShaders.removeAll(target.getUniqueID());
+				ShaderRegistry.recalculatePlayerTotalWeight(target.getUniqueID());
+				IESaveData.setDirty(0);
 				sender.addChatMessage(new ChatComponentTranslation(Lib.CHAT_COMMAND+getIdent()+".clear.sucess",player));
 				break;
 			default:

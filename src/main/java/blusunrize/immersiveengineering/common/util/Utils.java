@@ -1123,4 +1123,13 @@ public class Utils
 		}
 		return ret;
 	}
+
+	/** @return a point before the right hand of someone */
+	public static Vec3 getLivingFrontPos(EntityLivingBase entity, double offset)
+	{
+		double yaw = Math.toRadians(-entity.rotationYaw)-Math.PI;
+		double pitch = Math.toRadians(-entity.rotationPitch);
+		double flat = -offset*Math.cos(pitch);
+		return Vec3.createVectorHelper(entity.posX+.3125*Math.cos(yaw)+flat*Math.sin(yaw), entity.boundingBox.minY+entity.height*.75+offset*Math.sin(pitch), entity.posZ+flat*Math.cos(yaw)-.3125*Math.sin(yaw));
+	}
 }

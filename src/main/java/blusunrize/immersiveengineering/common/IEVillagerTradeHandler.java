@@ -3,10 +3,6 @@ package blusunrize.immersiveengineering.common;
 import java.util.ArrayList;
 import java.util.Random;
 
-import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
-import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
-import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
-import blusunrize.immersiveengineering.common.util.Utils;
 import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import cpw.mods.fml.common.registry.VillagerRegistry.IVillageTradeHandler;
 import net.minecraft.block.Block;
@@ -17,6 +13,10 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
+import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
+import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
+import blusunrize.immersiveengineering.common.util.Utils;
 
 public class IEVillagerTradeHandler implements IVillageTradeHandler
 {
@@ -84,9 +84,7 @@ public class IEVillagerTradeHandler implements IVillageTradeHandler
 				{
 					int w = ShaderRegistry.rarityWeightMap.get(rarity);
 					int price = highestRarityWeight-w;
-					ItemStack bag = new ItemStack(IEContent.itemShaderBag);
-					ItemNBTHelper.setString(bag, "rarity", rarity.toString());
-					addDeal(.75f*(w/(float)highestRarityWeight), Items.emerald,price,price+3, bag,1,1);
+					addDeal(.75f*(w/(float)highestRarityWeight), Items.emerald,price,price+3, ShaderRegistry.makeShaderBag(rarity),1,1);
 				}
 		}
 	}

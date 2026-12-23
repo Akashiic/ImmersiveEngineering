@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.common;
 
+import net.minecraft.util.ResourceLocation;
+import java.util.UUID;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
 import net.minecraft.nbt.NBTTagCompound;
@@ -35,20 +37,23 @@ public class IESaveData extends WorldSavedData
 				ExcavatorHandler.addVein(dimension.getInteger("dimension"), MineralVein.readFromNBT(veins.getCompoundTagAt(j)));
 		}
 
+		ShaderRegistry.receivedShaders.clear();
+		ShaderRegistry.playerTotalWeight.clear();
 		NBTTagList receivedShaderList = nbt.getTagList("receivedShaderList", 10);
 		for(int i=0; i<receivedShaderList.tagCount(); i++)
 		{
 			NBTTagCompound tag = receivedShaderList.getCompoundTagAt(i);
-			String player = tag.getString("player"); 
-			ShaderRegistry.receivedShaders.get(player).clear();
-
+			UUID player;
+			try{
+				player = UUID.fromString(tag.getString("player"));
+			}catch(IllegalArgumentException e){
+				//Old saves have the names of players
+				continue;
+			}
 			NBTTagList playerReceived = tag.getTagList("received", 8);
 			for(int j=0; j<playerReceived.tagCount(); j++)
-			{
-				String s = playerReceived.getStringTagAt(j);
-				if(s!=null && !s.isEmpty())
-					ShaderRegistry.receivedShaders.put(player, s);
-			}
+				ShaderRegistry.receivedShaders.put(player, new ResourceLocation(playerReceived.getStringTagAt(j)));
+			ShaderRegistry.recalculatePlayerTotalWeight(player);
 		}
 	}
 
@@ -69,17 +74,13 @@ public class IESaveData extends WorldSavedData
 		nbt.setTag("mineralVeins", dimensions);
 
 		NBTTagList receivedShaderList = new NBTTagList();
-		for(String player : ShaderRegistry.receivedShaders.keySet())
+		for(UUID player : ShaderRegistry.receivedShaders.keySet())
 		{
-			//just to be safe
-			if (player==null||player.isEmpty())
-				continue;
 			NBTTagCompound tag = new NBTTagCompound();
-			tag.setString("player", player);
+			tag.setString("player", player.toString());
 			NBTTagList playerReceived = new NBTTagList();
-			for(String shader : ShaderRegistry.receivedShaders.get(player))
-				if(shader!=null && !shader.isEmpty())
-					playerReceived.appendTag(new NBTTagString(shader));
+			for(ResourceLocation shader : ShaderRegistry.receivedShaders.get(player))
+				playerReceived.appendTag(new NBTTagString(shader.toString()));
 			tag.setTag("received", playerReceived);
 			receivedShaderList.appendTag(tag);
 		}
@@ -91,6 +92,8 @@ public class IESaveData extends WorldSavedData
 	public static void load(World world)
 	{
 		ExcavatorHandler.clear();
+		ShaderRegistry.receivedShaders.clear();
+		ShaderRegistry.playerTotalWeight.clear();
 		IESaveData data = (IESaveData)world.loadItemData(IESaveData.class, dataName);
 		if(data==null)
 		{

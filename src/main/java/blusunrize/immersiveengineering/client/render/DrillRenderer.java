@@ -19,7 +19,7 @@ public class DrillRenderer extends ShadedToolRenderer
 
 	public DrillRenderer()
 	{
-		super("drill", "drill");
+		super("drill");
 	}
 
 	/** @return whether the motor runs in the hand of somebody */
@@ -33,13 +33,13 @@ public class DrillRenderer extends ShadedToolRenderer
 	{
 		ItemDrill drill = (ItemDrill)stack.getItem();
 		NBTTagCompound upgrades = drill.getUpgrades(stack);
-		drawShaded(stack, place, null, "drill_frame", "drill_grip");
+		drawShaded(stack, null, "drill_frame", "drill_grip");
 		if(upgrades.getBoolean("waterproof"))
-			drawShaded(stack, place, null, "upgrade_waterproof");
+			drawShaded(stack, null, "upgrade_waterproof");
 		if(upgrades.getBoolean("oiled"))
-			drawShaded(stack, place, null, "upgrade_speed");
+			drawShaded(stack, null, "upgrade_speed");
 		if(upgrades.getBoolean("fortune"))
-			drawShaded(stack, place, null, "upgrade_fortune");
+			drawShaded(stack, null, "upgrade_fortune");
 
 		ItemStack head = drill.getHead(stack);
 		if(head==null)
@@ -78,7 +78,7 @@ public class DrillRenderer extends ShadedToolRenderer
 	{
 		if(head.getItem() instanceof ItemDrillhead)
 		{
-			drawShaded(stack, place, ((ItemDrillhead)head.getItem()).getDrillTextureName(head), part);
+			drawShaded(stack, ((ItemDrillhead)head.getItem()).getDrillTextureName(head), part);
 			return;
 		}
 		//Heads of other mods have their texture on the sheet of the items

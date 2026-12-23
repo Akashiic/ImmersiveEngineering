@@ -8,7 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import org.lwjgl.opengl.GL11;
 
-public class ShieldRenderer extends ToolRenderer
+public class ShieldRenderer extends ShadedToolRenderer
 {
 	public ShieldRenderer()
 	{
@@ -36,9 +36,9 @@ public class ShieldRenderer extends ToolRenderer
 	protected void render(ItemStack stack, Place place, EntityLivingBase holder)
 	{
 		NBTTagCompound upgrades = IEContent.itemShield.getUpgrades(stack);
-		MachineRenderer.draw(model, "shield");
+		drawShaded(stack, null, "shield");
 		for(String upgrade : new String[]{ItemShield.FLASH, ItemShield.SHOCK})
 			if(upgrades.getBoolean(upgrade))
-				MachineRenderer.draw(model, upgrade);
+				drawShaded(stack, null, upgrade);
 	}
 }

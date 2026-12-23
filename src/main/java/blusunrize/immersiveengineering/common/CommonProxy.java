@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common;
 
+import net.minecraft.util.Vec3;
 import java.util.Collection;
 import java.util.UUID;
 
@@ -121,6 +122,10 @@ public class CommonProxy implements IGuiHandler
 	}
 	/** A wave that arrives at the second place after some ticks */
 	public void spawnVibrationFX(World world, double x, double y, double z, double targetX, double targetY, double targetZ, int time)
+	{
+	}
+	/** @param dir that it lies along */
+	public void spawnFractalFX(double x, double y, double z, Vec3 dir, double scale, int colourOut, int colourIn)
 	{
 	}
 	public void spawnBubbleFX(World world, double x, double y, double z)

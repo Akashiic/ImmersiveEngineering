@@ -5,6 +5,11 @@ import net.minecraft.util.IIcon;
 /** A face of a {@link CanonModel}, placed in a block */
 public class CanonQuad
 {
+	/** The tint of the first layer of a shader */
+	public static final int LAYERS = 100;
+	/** How much closer each layer is */
+	private static final float LAYER_DISTANCE = .0005f;
+
 	/** x, y, z, u, v of each corner */
 	public final float[] corners;
 	public final IIcon icon;
@@ -56,5 +61,17 @@ public class CanonQuad
 				border = side;
 		}
 		this.borderSide = border;
+	}
+	/** @return this as one of several faces on top of each other */
+	CanonQuad toLayer(int layer)
+	{
+		float[] moved = corners.clone();
+		for(int i=0; i<20; i+=5)
+		{
+			moved[i] += normalX*layer*LAYER_DISTANCE;
+			moved[i+1] += normalY*layer*LAYER_DISTANCE;
+			moved[i+2] += normalZ*layer*LAYER_DISTANCE;
+		}
+		return new CanonQuad(moved, icon, part, LAYERS+layer, -1, shaded);
 	}
 }
