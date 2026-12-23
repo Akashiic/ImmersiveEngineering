@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.fluids;
 
+import blusunrize.immersiveengineering.common.util.IEPotions;
 import java.util.Random;
 
 import blusunrize.immersiveengineering.common.IEContent;
@@ -65,6 +66,7 @@ public class BlockIEFluidConcreteLegacy extends BlockIEFluidLegacy
 			Block target = level>=5?IEContent.blockStoneSlabs:IEContent.blockStoneDecoration;
 			int targetMeta = level>=5?1:4;
 			world.setBlock(x, y, z, target, targetMeta, 3);
+			IEPotions.applyConcreteFeet(world, x, y, z);
 			return;
 		}
 

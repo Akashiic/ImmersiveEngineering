@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.common.entities.EntitySawblade;
 import com.emoniph.witchery.util.EntityDamageSourceIndirectSilver;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -159,6 +160,10 @@ public class IEDamageSources
 		return new IEDamageSource(Lib.DMG_Crusher);
 	}
 	
+	public static DamageSource causeSawbladeDamage(EntitySawblade shot, Entity shooter)
+	{
+		return new IEDamageSource_Indirect(Lib.DMG_Sawblade, shot, shooter).setProjectile().setDamageBypassesArmor();
+	}
 	public static DamageSource causeRailgunDamage(EntityRailgunShot shot, Entity shooter)
 	{
 		return new IEDamageSource_Indirect(Lib.DMG_Railgun, shot, shooter).setProjectile().setDamageBypassesArmor();

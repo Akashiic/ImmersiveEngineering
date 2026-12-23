@@ -190,23 +190,23 @@ sound	assembler	PRESENT	-	S
 sound	birthday_party	PRESENT	birthdayParty	S	volume and pitch as in canon
 sound	bottling	PRESENT	-	S	
 sound	buzzer	PRESENT	-	S	like canon
-sound	buzzsaw_attack	MISSING	-	S	one-shot ao atacar (MessageNoisyToolAttack), attenuation 24; mesmo runtime de buzzsaw_idle
-sound	buzzsaw_busy	MISSING	-	S	loop enquanto minera, attenuation 24; mesmo runtime de buzzsaw_idle
-sound	buzzsaw_fade	MISSING	-	S	one-shot ao parar de minerar, attenuation 24; mesmo runtime de buzzsaw_idle
-sound	buzzsaw_harvest_grind	MISSING	-	S	loop no bloco com disco abrasivo (BuzzsawItem:326), attenuation 28; exige motosserra
-sound	buzzsaw_harvest_saw	MISSING	-	S	loop no bloco com lâmina de serra (BuzzsawItem:327), attenuation 28; exige motosserra
-sound	buzzsaw_idle	MISSING	-	M	loop do motor ligado na mão (NoisyToolSoundGroup), attenuation 22; exige motosserra
-sound	charge_fast	PARTIAL	chargeFast	S	one-shot 1.5/1.0 igual (RailgunItem:160). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
-sound	charge_slow	PARTIAL	chargeSlow	S	one-shot 1.5/1.0 igual (RailgunItem:160). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	buzzsaw_attack	PRESENT	-	S	NoisyToolSounds.java
+sound	buzzsaw_busy	PRESENT	-	S	NoisyToolSounds.java
+sound	buzzsaw_fade	PRESENT	-	S	NoisyToolSounds.java
+sound	buzzsaw_harvest_grind	PRESENT	-	S	NoisyToolSounds.java
+sound	buzzsaw_harvest_saw	PRESENT	-	S	NoisyToolSounds.java
+sound	buzzsaw_idle	PRESENT	-	M	NoisyToolSounds.java
+sound	charge_fast	PRESENT	chargeFast	S	same triggers, canonical mono file
+sound	charge_slow	PRESENT	chargeSlow	S	same triggers, canonical mono file
 sound	chute	MISSING	-	S	4 variantes, vol .6+.4r pitch .5+.5r (ChuteBlockEntity:150); exige calha
 sound	crusher	PARTIAL	crusher	S	loop; canônico vol 0.5 por multibloco (CrusherLogic:124); nosso vol 1 e 1 instância por nome de som. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
 sound	diesel_generator	PRESENT	dieselGenerator	S	loop vol 0.5 por máquina.
 sound	dire_switch	PRESENT	-	S	like canon
-sound	drill_attack	MISSING	-	S	one-shot ao atacar (MessageNoisyToolAttack), attenuation 24; mesmo runtime de drill_idle
-sound	drill_busy	MISSING	-	S	loop enquanto minera, attenuation 24; mesmo runtime de drill_idle
-sound	drill_fade	MISSING	-	S	one-shot ao parar de minerar, attenuation 24; mesmo runtime de drill_idle
-sound	drill_harvest	MISSING	-	S	loop no bloco minerado (NoisyToolHarvestSound), attenuation 28; mesmo runtime de drill_idle
-sound	drill_idle	MISSING	-	M	loop do motor ligado na mão (NoisyToolSoundGroup), attenuation 22; ItemDrill existe
+sound	drill_attack	PRESENT	-	S	NoisyToolSounds.java
+sound	drill_busy	PRESENT	-	S	NoisyToolSounds.java
+sound	drill_fade	PRESENT	-	S	NoisyToolSounds.java
+sound	drill_harvest	PRESENT	-	S	NoisyToolSounds.java
+sound	drill_idle	PRESENT	-	M	NoisyToolSounds.java
 sound	electromagnet	MISSING	-	S	one-shot vol .125+.25r no item puxado (ElectromagnetBlockEntity:131, PowerpackItem:318); exige eletroímã/powerpack
 sound	fermenter	PRESENT	-	S	loop vol 0.25 por máquina.
 sound	glider	MISSING	-	S	3 variantes, vol 1 (GliderItem:85); exige planador
@@ -223,7 +223,7 @@ sound	process_1	PRESENT	-	S
 sound	process_1_lift	PRESENT	-	S	
 sound	process_2	PRESENT	-	S	
 sound	process_2_lift	PRESENT	-	S	
-sound	railgun_fire	PARTIAL	railgunFire	S	one-shot vol 1 pitch .5+.5r igual (RailgunItem:211). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	railgun_fire	PRESENT	railgunFire	S	same triggers, canonical mono file
 sound	refinery	PRESENT	-	S	loop vol 0.25 por máquina.
 sound	revolver_fire	PRESENT	-	S	ItemRevolver, turret
 sound	revolver_fire_thump	PRESENT	-	S	IEBullets

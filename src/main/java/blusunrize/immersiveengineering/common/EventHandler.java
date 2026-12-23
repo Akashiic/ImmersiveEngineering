@@ -1,5 +1,15 @@
 package blusunrize.immersiveengineering.common;
 
+import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraft.util.MathHelper;
+import blusunrize.immersiveengineering.common.util.MineableBlocks;
+import blusunrize.immersiveengineering.api.wires.utils.IElectricDamageSource;
+import blusunrize.immersiveengineering.common.items.ItemSkyhook;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraft.world.WorldServer;
+import blusunrize.immersiveengineering.common.util.network.MessageNoisyToolAttack;
+import blusunrize.immersiveengineering.api.tool.INoisyTool;
+import blusunrize.immersiveengineering.common.util.TreeFeller;
 import blusunrize.immersiveengineering.common.blocks.stone.MapSamples;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -87,7 +97,6 @@ import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.compat.computercraft.TileEntityRequest;
-import blusunrize.immersiveengineering.common.util.network.MessageDrill;
 import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
 import blusunrize.immersiveengineering.common.util.network.ServerNetworkTaskQueue;
 
@@ -151,7 +160,7 @@ public class EventHandler
 			ImmersiveEngineering.packetHandler.sendToServer(new MessageMinecartShaderSync(event.entity,null));
 	}
 	@SubscribeEvent
-	public void onLivingUpdate(LivingUpdateEvent event)
+	public void onLivingUpdate(LivingEvent.LivingUpdateEvent event)
 	{
 		if(!event.entityLiving.worldObj.isRemote && event.entityLiving instanceof EntityPlayer)
 			ItemBlockCrate.updateHiding((EntityPlayer)event.entityLiving);
@@ -245,25 +254,7 @@ public class EventHandler
 				timeout--;
 				cachedRequestResults.add(req);
 			}
-			if (ItemDrill.animationTimer!=null&&event.world.getTotalWorldTime()!=ItemDrill.lastUpdate)
-			{
-				synchronized (ItemDrill.animationTimer)
-				{
-					for (String name:((Map<String, Integer>)ItemDrill.animationTimer).keySet())
-					{
-						Integer timer = ItemDrill.animationTimer.get(name);
-						timer--;
-						if (timer<=0)
-						{
-							ItemDrill.animationTimer.remove(name);
-							ImmersiveEngineering.packetHandler.sendToAll(new MessageDrill(name, false));
-						}
-						else
-							ItemDrill.animationTimer.put(name, timer);
-					}
-				}
-				ItemDrill.lastUpdate = event.world.getTotalWorldTime();
-			}
+			TreeFeller.tick(event.world);
 		}
 	}
 
@@ -369,7 +360,10 @@ public class EventHandler
 			float mod = 1.5f + ((amp*amp)*.5f);
 			event.ammount *= mod;
 		}
-		if(event.source.getDamageType().equals("flux") && event.entityLiving.getActivePotionEffect(IEPotions.conductive)!=null)
+		EntityLivingBase attacker = event.source.getSourceOfDamage() instanceof EntityLivingBase?(EntityLivingBase)event.source.getSourceOfDamage(): null;
+		if(attacker!=null)
+			event.ammount += ItemSkyhook.getFallDamage(attacker);
+		if((event.source.getDamageType().equals("flux") || event.source.getDamageType().equals(Lib.DMG_RazorShock) || event.source instanceof IElectricDamageSource) && event.entityLiving.getActivePotionEffect(IEPotions.conductive)!=null)
 		{
 			int amp = event.entityLiving.getActivePotionEffect(IEPotions.conductive).getAmplifier();
 			float mod = 1.5f + ((amp*amp)*.5f); 
@@ -381,6 +375,19 @@ public class EventHandler
 	{
 		if(event.entityLiving.getActivePotionEffect(IEPotions.sticky)!=null)
 			event.entityLiving.motionY -= (event.entityLiving.getActivePotionEffect(IEPotions.sticky).getAmplifier()+1)*0.2F;
+		else if(event.entityLiving.isPotionActive(IEPotions.concreteFeet))
+			event.entityLiving.motionX = event.entityLiving.motionY = event.entityLiving.motionZ = 0;
+	}
+
+	@SubscribeEvent
+	public void freeFromConcrete(LivingEvent.LivingUpdateEvent event)
+	{
+		EntityLivingBase living = event.entityLiving;
+		if(living.worldObj.isRemote || !living.isPotionActive(IEPotions.concreteFeet))
+			return;
+		int x = MathHelper.floor_double(living.posX), y = MathHelper.floor_double(living.boundingBox.minY), z = MathHelper.floor_double(living.posZ);
+		if(!MineableBlocks.isConcrete(living.worldObj.getBlock(x, y, z), living.worldObj.getBlockMetadata(x, y, z)))
+			living.removePotionEffect(IEPotions.concreteFeet.id);
 	}
 
 	@SubscribeEvent
@@ -500,16 +507,13 @@ public class EventHandler
 			}
 	}
 
-	@SubscribeEvent()
-	public void digSpeedEvent(PlayerEvent.BreakSpeed event)
+	@SubscribeEvent(priority=EventPriority.HIGHEST)
+	public void onToolAttack(LivingAttackEvent event)
 	{
-		ItemStack current = event.entityPlayer.getCurrentEquippedItem();
-		//Stop the combustion drill from working underwater
-		if(current!=null && current.getItem().equals(IEContent.itemDrill) && current.getItemDamage()==0 && event.entityPlayer.isInsideOfMaterial(Material.water))
-			if( ((ItemDrill)IEContent.itemDrill).getUpgrades(current).getBoolean("waterproof"))
-				event.newSpeed*=5;
-			else
-				event.setCanceled(true);
+		Entity attacker = event.source.getEntity();
+		if(attacker instanceof EntityLivingBase && !attacker.worldObj.isRemote && attacker.worldObj instanceof WorldServer && INoisyTool.isAbleNoisyTool(((EntityLivingBase)attacker).getHeldItem()))
+			for(EntityPlayer player : ((WorldServer)attacker.worldObj).getEntityTracker().getTrackingPlayers(attacker))
+				ImmersiveEngineering.packetHandler.sendTo(new MessageNoisyToolAttack((EntityLivingBase)attacker), (EntityPlayerMP)player);
 	}
 	@SubscribeEvent
 	public void onAnvilChange(AnvilUpdateEvent event)

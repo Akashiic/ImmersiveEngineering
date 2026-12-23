@@ -46,7 +46,7 @@ BLOCKS += [f'chute_colored_{colour}' for colour in ('black', 'blue', 'brown', 'c
            'light_gray', 'lime', 'magenta', 'orange', 'pink', 'purple', 'red', 'white', 'yellow')]
 
 # moving parts, which are drawn by the renderers of their blocks
-DYNAMIC = ['arc_furnace_electrodes', 'auto_workbench_animated', 'blastfurnace_preheater_fan', 'bottling_machine_dynamic', 'bucket_wheel', 'conveyor_redstone_panel',
+DYNAMIC = ['sawblade_entity', 'arc_furnace_electrodes', 'auto_workbench_animated', 'blastfurnace_preheater_fan', 'bottling_machine_dynamic', 'bucket_wheel', 'conveyor_redstone_panel',
            'crusher_barrel_left', 'crusher_barrel_right', 'diesel_gen_fan', 'metal_press_piston', 'mixer_agitator', 'sawmill_blade', 'squeezer_piston',
            'turret_chem', 'turret_gun', 'windmill', 'watermill', 'sample_drill']
 

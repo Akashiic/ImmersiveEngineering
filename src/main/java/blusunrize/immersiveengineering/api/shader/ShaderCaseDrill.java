@@ -10,7 +10,7 @@ public class ShaderCaseDrill extends ShaderCase
 
 	public ShaderCaseDrill(String overlayType, int[] colourGrip, int[] colourPrimary, int[] colourSecondary, String additionalTexture)
 	{
-		super(overlayType, colourGrip,colourPrimary,colourSecondary, "immersiveengineering:shaders/drill_diesel_");
+		super(overlayType, colourGrip,colourPrimary,colourSecondary, "immersiveengineering:item/shaders/drill_diesel_");
 		this.additionalTexture = additionalTexture;
 	}
 
@@ -76,11 +76,11 @@ public class ShaderCaseDrill extends ShaderCase
 	@Override
 	public void stichTextures(IIconRegister ir, int sheetID)
 	{
-		if(sheetID==1)
+		if(sheetID==0)
 		{
-			i_drillBase = ir.registerIcon("immersiveengineering:shaders/drill_diesel_0");
+			i_drillBase = ir.registerIcon("immersiveengineering:item/shaders/drill_diesel_0");
 			i_drillOverlay = ir.registerIcon(this.baseTexturePath+"1_"+this.overlayType);
-			i_drillUncoloured = ir.registerIcon("immersiveengineering:shaders/drill_diesel_uncoloured");
+			i_drillUncoloured = ir.registerIcon("immersiveengineering:item/shaders/drill_diesel_uncoloured");
 			if(this.additionalTexture!=null)
 				i_drillAdditional = ir.registerIcon(this.baseTexturePath+additionalTexture);
 		}

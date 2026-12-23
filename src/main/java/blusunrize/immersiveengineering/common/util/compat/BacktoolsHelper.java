@@ -20,10 +20,11 @@ public class BacktoolsHelper extends IECompatModule
 		FMLInterModComms.sendMessage("BackTools", "blacklist", new ItemStack(IEContent.itemSpeedloader));
 		FMLInterModComms.sendMessage("BackTools", "blacklist", new ItemStack(IEContent.itemChemthrower,1,OreDictionary.WILDCARD_VALUE));
 		FMLInterModComms.sendMessage("BackTools", "blacklist", new ItemStack(IEContent.itemRailgun,1,OreDictionary.WILDCARD_VALUE));
+		FMLInterModComms.sendMessage("BackTools", "blacklist", new ItemStack(IEContent.itemBuzzsaw,1,OreDictionary.WILDCARD_VALUE));
 	}
 
 	@Override
 	public void postInit()
 	{
 	}
-}
+}

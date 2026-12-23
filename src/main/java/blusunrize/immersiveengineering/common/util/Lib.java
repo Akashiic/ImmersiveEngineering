@@ -67,6 +67,7 @@ public class Lib
 	public static final String DMG_TeslaPrimary = "ieTeslaPrimary";
 	public static String DMG_Acid="ieAcid";
 	public static String DMG_Railgun = "ieRailgun";
+	public static final String DMG_Sawblade = "ieSawblade";
 	
 	public static boolean IC2 = false;
 	public static boolean GREG = false;

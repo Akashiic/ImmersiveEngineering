@@ -1,5 +1,9 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.common.entities.EntitySawblade;
+import blusunrize.immersiveengineering.common.items.RailgunProjectiles;
+import blusunrize.immersiveengineering.common.items.ChemthrowerEffects;
+import blusunrize.immersiveengineering.common.items.ItemBuzzsaw;
 import blusunrize.immersiveengineering.common.entities.EntityFireworkShot;
 import blusunrize.immersiveengineering.common.entities.EntityRevolvershotFlare;
 import blusunrize.immersiveengineering.common.items.ItemRevolverPart;
@@ -402,6 +406,7 @@ public class IEContent
 	public static ItemIEBase itemFluidContainers;
 	public static ItemIEBase itemDrill;
 	public static ItemIEBase itemDrillhead;
+	public static ItemBuzzsaw itemBuzzsaw;
 	public static ItemIEBase itemToolUpgrades;
 	public static ItemIEBase itemSkyhook;
 	public static ItemIEBase itemBlueprint;
@@ -518,13 +523,14 @@ public class IEContent
 		itemFluidContainers = new ItemFluidContainers();
 		itemDrill = new ItemDrill();
 		itemDrillhead = new ItemDrillhead();
+		itemBuzzsaw = new ItemBuzzsaw();
 		itemToolUpgrades = new ItemToolUpgrade();
 		itemSkyhook = new ItemSkyhook();
 		itemBlueprint = new ItemEngineersBlueprint();
 		itemPotionBucket = new ItemPotionBucket();
 		itemSawblade = new ItemSawblade("sawblade", 10000, 8, 9);
-		itemRockcutter = new ItemSawblade("rockcutter", 5000, 8, 9);
-		itemGrindingDisk = new ItemSawblade("grindingdisk", 4000, 20, 9);
+		itemRockcutter = new ItemSawblade.Rockcutter("rockcutter", 5000, 8, 9);
+		itemGrindingDisk = new ItemSawblade.GrindingDisk("grindingdisk", 4000, 20, 9);
 		itemGraphiteElectrode = new ItemGraphiteElectrode();
 		itemShader = new ItemShader();
 		itemShaderBag = new ItemShaderBag();
@@ -960,6 +966,7 @@ public class IEContent
 		EntityRegistry.registerModEntity(EntityFireworkShot.class, "revolverShotFirework", 8, ImmersiveEngineering.instance, 64, 1, true);
 		EntityRegistry.registerModEntity(EntityChemthrowerShot.class, "chemthrowerShot", 5, ImmersiveEngineering.instance, 64, 1, true);
 		EntityRegistry.registerModEntity(EntityRailgunShot.class, "railgunShot", 6, ImmersiveEngineering.instance, 64, 5, true);
+		EntityRegistry.registerModEntity(EntitySawblade.class, "sawblade", 9, ImmersiveEngineering.instance, 64, 5, true);
 		EntityRegistry.registerModEntity(EntityMinecartCrate.class, "cartWoodenCrate", 30, ImmersiveEngineering.instance, 80, 3, true);
 		EntityRegistry.registerModEntity(EntityMinecartCrate.Reinforced.class, "cartReinforcedCrate", 31, ImmersiveEngineering.instance, 80, 3, true);
 		EntityRegistry.registerModEntity(EntityMinecartBarrel.class, "cartWoodenBarrel", 32, ImmersiveEngineering.instance, 80, 3, true);
@@ -1005,13 +1012,7 @@ public class IEContent
 		DieselHandler.registerFuel(FluidRegistry.getFluid("fuel"), 375);
 		DieselHandler.registerFuel(FluidRegistry.getFluid("diesel"), 175);
 
-		ChemthrowerHandler.registerEffect(FluidRegistry.WATER, new ChemthrowerEffect_Extinguish());
-		ChemthrowerHandler.registerEffect(fluidPotion, new FluidPotion.ChemthrowerEffect());
-		ChemthrowerHandler.registerEffect(fluidCreosote, new ChemthrowerEffect_Potion(null,0, IEPotions.flammable,140,0));
-		ChemthrowerHandler.registerFlammable(fluidCreosote);
-		ChemthrowerHandler.registerEffect(fluidBiodiesel, new ChemthrowerEffect_Potion(null,0, IEPotions.flammable,140,1));
-		ChemthrowerHandler.registerFlammable(fluidBiodiesel);
-		ChemthrowerHandler.registerFlammable(fluidEthanol);
+		ChemthrowerEffects.register();
 		ChemthrowerHandler.registerEffect("oil", new ChemthrowerEffect_Potion(null,0, new PotionEffect(IEPotions.flammable.id,140,0),new PotionEffect(Potion.blindness.id,80,1)));
 		ChemthrowerHandler.registerFlammable("oil");
 		ChemthrowerHandler.registerEffect("fuel", new ChemthrowerEffect_Potion(null,0, IEPotions.flammable,100,1));
@@ -1025,10 +1026,7 @@ public class IEContent
 		ChemthrowerHandler.registerEffect("rocket_fuel", new ChemthrowerEffect_Potion(null,0, IEPotions.flammable,60,2));
 		ChemthrowerHandler.registerFlammable("rocket_fuel");
 
-		RailgunHandler.registerProjectileProperties(new ComparableItemStack("stickIron"), 16, 1.25).setColourMap(new int[][]{{0xd8d8d8,0xd8d8d8,0xd8d8d8,0xa8a8a8,0x686868,0x686868}});
-		RailgunHandler.registerProjectileProperties(new ComparableItemStack("stickSteel"), 24, 1.25).setColourMap(new int[][]{{0xb4b4b4,0xb4b4b4,0xb4b4b4,0x7a7a7a,0x555555,0x555555}});
-		RailgunHandler.registerProjectileProperties(new ComparableItemStack("stickAluminum"), 10, 1.05).setColourMap(new int[][]{{0xd9ecea,0xd9ecea,0xd9ecea,0xaebebc,0x9aa7a6,0x9aa7a6}});
-		RailgunHandler.registerProjectileProperties(new ComparableItemStack(new ItemStack(itemGraphiteElectrode)), 30, .9).setColourMap(new int[][]{{0x242424,0x242424,0x242424,0x171717,0x171717,0x0a0a0a}});
+		RailgunProjectiles.register();
 
 		ExternalHeaterHandler.defaultFurnaceEnergyCost = Config.getInt("heater_consumption");
 		ExternalHeaterHandler.defaultFurnaceSpeedupCost= Config.getInt("heater_speedupConsumption");

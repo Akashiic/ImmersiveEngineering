@@ -22,7 +22,7 @@ public class EntityRenderRailgunShot extends Render
 		double pitch = entity.prevRotationPitch + (entity.rotationPitch - entity.prevRotationPitch) * f1;
 
 		ItemStack ammo = ((EntityRailgunShot)entity).getAmmo();
-		int[][] colourMap = {{0x777777,0xa4a4a4}};
+		int[][] colourMap = {{0x686868,0xa4a4a4,0xa4a4a4,0xa4a4a4,0x686868}};
 		if(ammo!=null)
 		{
 			RailgunHandler.RailgunProjectileProperties prop = RailgunHandler.getProjectileProperties(ammo);

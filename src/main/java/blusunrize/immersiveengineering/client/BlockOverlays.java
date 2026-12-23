@@ -1,5 +1,10 @@
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.common.items.ItemDrill;
+import blusunrize.immersiveengineering.api.tool.IDrillHead;
+import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.client.renderer.DestroyBlockProgress;
+import net.minecraft.client.renderer.RenderGlobal;
 import org.lwjgl.opengl.GL11;
 
 import net.minecraft.block.Block;
@@ -26,6 +31,10 @@ import blusunrize.immersiveengineering.common.util.Utils;
 /** What is shown about the block that a player looks at: texts, and arrows for tools */
 public class BlockOverlays
 {
+	/** The cracks in blocks are listed by the entities that dig them. These numbers belong to none. */
+	private static final int FIRST_DRILLED = -1000;
+	private static int drilled = 0;
+
 	private static final float[][] QUARTER_ARROW = {{.375f, 0}, {.5f, -.125f}, {.4375f, -.125f}, {.4375f, -.25f}, {.25f, -.4375f}, {0, -.4375f}, {0, -.3125f}, {.1875f, -.3125f}, {.3125f, -.1875f}, {.3125f, -.125f}, {.25f, -.125f}};
 	private static final float[][] HALF_ARROW = {{.375f, 0}, {.5f, -.125f}, {.4375f, -.125f}, {.4375f, -.25f}, {.25f, -.4375f}, {-.25f, -.4375f}, {-.4375f, -.25f}, {-.4375f, -.0625f}, {-.3125f, -.0625f}, {-.3125f, -.1875f}, {-.1875f, -.3125f}, {.1875f, -.3125f}, {.3125f, -.1875f}, {.3125f, -.125f}, {.25f, -.125f}};
 	/** The corners of an arrow, forwards on one side of it and backwards on the other */
@@ -103,6 +112,54 @@ public class BlockOverlays
 		GL11.glShadeModel(GL11.GL_FLAT);
 		GL11.glEnable(GL11.GL_ALPHA_TEST);
 		GL11.glEnable(GL11.GL_TEXTURE_2D);
+	}
+
+	/** Shows the other blocks that a drill would dig */
+	static void drawDrilledBlocks(EntityPlayer player, MovingObjectPosition target, float partialTicks)
+	{
+		clearDrilledBlocks();
+		ItemStack drill = player.getCurrentEquippedItem();
+		if(drill==null || !(drill.getItem() instanceof ItemDrill) || player.isSneaking() || ItemDrill.isSingleBlockMode(drill))
+			return;
+		ItemStack head = ((ItemDrill)drill.getItem()).getHead(drill);
+		World world = player.worldObj;
+		if(head==null || !((ItemDrill)drill.getItem()).isEffective(drill, world.getBlock(target.blockX, target.blockY, target.blockZ), world.getBlockMetadata(target.blockX, target.blockY, target.blockZ)))
+			return;
+		RenderGlobal renderer = ClientUtils.mc().renderGlobal;
+		DestroyBlockProgress progress = ClientUtils.mc().playerController.isHittingBlock?(DestroyBlockProgress)renderer.damagedBlocks.get(player.getEntityId()): null;
+		double x = player.lastTickPosX+(player.posX-player.lastTickPosX)*partialTicks;
+		double y = player.lastTickPosY+(player.posY-player.lastTickPosY)*partialTicks;
+		double z = player.lastTickPosZ+(player.posZ-player.lastTickPosZ)*partialTicks;
+		GL11.glEnable(GL11.GL_BLEND);
+		OpenGlHelper.glBlendFunc(770, 771, 1, 0);
+		GL11.glColor4f(0, 0, 0, .4f);
+		GL11.glLineWidth(2);
+		GL11.glDisable(GL11.GL_TEXTURE_2D);
+		GL11.glDepthMask(false);
+		for(ChunkCoordinates pos : ((IDrillHead)head.getItem()).getExtraBlocksDug(head, world, player, target))
+		{
+			if(!((ItemDrill)drill.getItem()).canBreakExtraBlock(world, pos.posX, pos.posY, pos.posZ, player, drill, head))
+				continue;
+			Block block = world.getBlock(pos.posX, pos.posY, pos.posZ);
+			block.setBlockBoundsBasedOnState(world, pos.posX, pos.posY, pos.posZ);
+			RenderGlobal.drawOutlinedBoundingBox(block.getSelectedBoundingBoxFromPool(world, pos.posX, pos.posY, pos.posZ).expand(.002, .002, .002).getOffsetBoundingBox(-x, -y, -z), -1);
+			if(progress!=null)
+			{
+				int id = FIRST_DRILLED-drilled++;
+				DestroyBlockProgress extra = new DestroyBlockProgress(id, pos.posX, pos.posY, pos.posZ);
+				extra.setPartialBlockDamage(progress.getPartialBlockDamage());
+				renderer.damagedBlocks.put(id, extra);
+			}
+		}
+		GL11.glDepthMask(true);
+		GL11.glEnable(GL11.GL_TEXTURE_2D);
+		GL11.glDisable(GL11.GL_BLEND);
+	}
+	/** Takes the cracks off the blocks around that which is being dug */
+	static void clearDrilledBlocks()
+	{
+		while(drilled>0)
+			ClientUtils.mc().renderGlobal.damagedBlocks.remove(FIRST_DRILLED-(--drilled));
 	}
 
 	/** Shows how a tool or a block in the hand would be used. The offsets are from the block to the eyes. */

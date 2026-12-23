@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.util.compat;
 
+import java.util.Random;
 import java.lang.reflect.Field;
 
 import org.apache.logging.log4j.Level;
@@ -49,6 +50,41 @@ public class EtFuturumHelper extends IECompatModule
 
 	}
 	
+	/** @return whether there was a log with bark, which is off now */
+	public static boolean stripLog(World world, int x, int y, int z)
+	{
+		if(!Loader.isModLoaded("etfuturum"))
+			return false;
+		Block block = world.getBlock(x, y, z);
+		int meta = world.getBlockMetadata(x, y, z);
+		try{
+			//The upper two bits say how the log lies
+			Object stripped = Class.forName("ganymedes01.etfuturum.api.StrippedLogRegistry").getMethod("getLog", Block.class, int.class).invoke(null, block, meta&3);
+			if(stripped==null)
+				return false;
+			Block log = (Block)stripped.getClass().getMethod("getObject").invoke(stripped);
+			int logMeta = (Integer)stripped.getClass().getMethod("getMeta").invoke(stripped);
+			return world.isRemote||world.setBlock(x, y, z, log, logMeta|meta&12, 3);
+		}catch(Exception e){
+			return false;
+		}
+	}
+
+	/** Gives copper a chance to weather */
+	public static void weatherCopper(World world, int x, int y, int z)
+	{
+		if(world.isRemote||!Loader.isModLoaded("etfuturum"))
+			return;
+		Block block = world.getBlock(x, y, z);
+		try{
+			Class<?> degradable = Class.forName("ganymedes01.etfuturum.blocks.IDegradable");
+			if(degradable.isInstance(block))
+				degradable.getMethod("tickDegradation", World.class, int.class, int.class, int.class, Random.class).invoke(block, world, x, y, z, world.rand);
+		}catch(Exception e){
+			IELogger.error("Copper could not be weathered: "+e);
+		}
+	}
+
 	/** Makes Et Futurum's deepslate replace an ore with its deepslate version */
 	public static void addDeepslateOre(Block ore, int oreMeta, Block deepslateOre, int deepslateMeta)
 	{

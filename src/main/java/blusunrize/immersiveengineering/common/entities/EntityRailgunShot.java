@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.entity.Entity;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.Vec3;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler.RailgunProjectileProperties;
 import blusunrize.immersiveengineering.common.Config;
@@ -29,17 +32,21 @@ public class EntityRailgunShot extends EntityIEProjectile
 		this.ammo = ammo;
 		this.setAmmoSynced();
 	}
-	public EntityRailgunShot(World world, EntityLivingBase living, double ax, double ay, double az, ItemStack ammo)
+	/** Shoots to where somebody looks */
+	public EntityRailgunShot(World world, EntityLivingBase living, float velocity, ItemStack ammo)
 	{
-		super(world, living, ax, ay, az);
+		super(world, living, 0, 0, 0);
 		this.setSize(.5f, .5f);
+		this.setPosition(living.posX, living.posY+living.getEyeHeight()-.1, living.posZ);
 		//the parent constructor slows every projectile to 3 blocks per tick and adds spread
-		this.motionX = ax;
-		this.motionY = ay;
-		this.motionZ = az;
+		Vec3 look = living.getLookVec();
+		this.motionX = look.xCoord*velocity;
+		this.motionY = look.yCoord*velocity;
+		this.motionZ = look.zCoord*velocity;
 		this.ammo = ammo;
 		this.setAmmoSynced();
 	}
+
 	@Override
 	protected void entityInit()
 	{
@@ -82,12 +89,7 @@ public class EntityRailgunShot extends EntityIEProjectile
 	@Override
 	public void onEntityUpdate()
 	{
-		// For testign Desync
-		//		if(worldObj instanceof WorldServer)
-		//			((WorldServer)worldObj).func_147487_a("flame", posX,posY,posZ, 0, 0,0,0, 1);
-		//		else
-		//			worldObj.spawnParticle("smoke", posX, posY, posZ, 0, 0, 0);
-		if(this.getAmmo() == null && this.worldObj.isRemote)
+		if(this.getAmmo()==null && this.worldObj.isRemote)
 			this.ammo = getAmmoSynced();
 		super.onEntityUpdate();
 	}
@@ -95,19 +97,27 @@ public class EntityRailgunShot extends EntityIEProjectile
 	@Override
 	public void onImpact(MovingObjectPosition mop)
 	{
-		if(!this.worldObj.isRemote && getAmmo()!=null)
+		RailgunProjectileProperties properties = this.worldObj.isRemote||getAmmo()==null?null: getAmmoProperties();
+		if(properties==null)
+			return;
+		Entity hit = mop.entityHit;
+		if(hit!=null)
 		{
-			if(mop.entityHit!=null)
+			if(!properties.overrideHitEntity(hit, getShooter()))
 			{
-				if(getAmmoProperties()!=null)
-				{
-					if(!getAmmoProperties().overrideHitEntity(mop.entityHit, getShooter()))
-						mop.entityHit.attackEntityFrom(IEDamageSources.causeRailgunDamage(this, getShooter()), (float)(getAmmoProperties().damage*Config.getDouble("railgun_damage_multiplier")));
-				}
+				double damage = properties.getDamage(this.worldObj, hit, getShooter(), this);
+				DamageSource source = properties.getDamageSource(this.worldObj, hit, getShooter(), this);
+				if(source==null)
+					source = IEDamageSources.causeRailgunDamage(this, getShooter());
+				if(getShooter() instanceof EntityLivingBase)
+					((EntityLivingBase)getShooter()).setLastAttacker(hit);
+				hit.attackEntityFrom(source, (float)(damage*Config.getDouble("railgun_damage_multiplier")));
 			}
 		}
+		else if(this.rand.nextDouble()<=properties.getBreakChance(getShooter(), getAmmo()))
+			this.setDead();
+		properties.onHitTarget(this.worldObj, mop, getShooter(), this);
 	}
-
 	@Override
     public void onCollideWithPlayer(EntityPlayer player)
     {

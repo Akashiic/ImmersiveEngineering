@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.common.util.network.MessageScrollwheelItem;
+import blusunrize.immersiveengineering.api.tool.IScrollwheel;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
 import cpw.mods.fml.client.registry.ClientRegistry;
@@ -16,8 +19,12 @@ public class IEKeybinds
 	private static final int MIDDLE_MOUSE = -98;
 	public static final SharedKey railgunZoom = new SharedKey("key.immersiveengineering.railgunZoom", MIDDLE_MOUSE);
 
+	/** Does the same as turning the mouse wheel */
+	public static final SharedKey chemthrowerSwitch = new SharedKey("key.immersiveengineering.chemthrowerSwitch", Keyboard.KEY_NONE);
+
 	public static void register()
 	{
+		ClientRegistry.registerKeyBinding(chemthrowerSwitch);
 		ClientRegistry.registerKeyBinding(railgunZoom);
 	}
 
@@ -25,6 +32,9 @@ public class IEKeybinds
 	static void update(Minecraft mc)
 	{
 		EntityPlayer player = mc.thePlayer;
+		ItemStack held = player==null?null: player.getCurrentEquippedItem();
+		if(chemthrowerSwitch.wasPressed(mc)&&held!=null&&held.getItem() instanceof IScrollwheel)
+			ImmersiveEngineering.packetHandler.sendToServer(new MessageScrollwheelItem(true));
 		if(railgunZoom.wasPressed(mc)&&getZoomSteps(player)!=null)
 		{
 			ZoomHandler.isZooming = !ZoomHandler.isZooming;

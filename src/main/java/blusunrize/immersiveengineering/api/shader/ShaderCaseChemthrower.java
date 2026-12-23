@@ -13,7 +13,7 @@ public class ShaderCaseChemthrower extends ShaderCase
 
 	public ShaderCaseChemthrower(String overlayType, int[] colourGrip, int[] colourPrimary, int[] colourSecondary, boolean cageOnBase, boolean tanksUncoloured, String additionalTexture)
 	{
-		super(overlayType, colourGrip,colourPrimary,colourSecondary,"immersiveengineering:shaders/chemthrower_");
+		super(overlayType, colourGrip,colourPrimary,colourSecondary,"immersiveengineering:item/shaders/chemthrower_");
 		this.additionalTexture = additionalTexture;
 		this.renderCageOnBase = cageOnBase;
 		this.tanksUncoloured = tanksUncoloured;
@@ -88,11 +88,11 @@ public class ShaderCaseChemthrower extends ShaderCase
 	@Override
 	public void stichTextures(IIconRegister ir, int sheetID)
 	{
-		if(sheetID==1)
+		if(sheetID==0)
 		{
-			i_chemthrowerBase = ir.registerIcon("immersiveengineering:shaders/chemthrower_0");
+			i_chemthrowerBase = ir.registerIcon("immersiveengineering:item/shaders/chemthrower_0");
 			i_chemthrowerOverlay = ir.registerIcon(this.baseTexturePath+"1_"+this.overlayType);
-			i_chemthrowerUncoloured = ir.registerIcon("immersiveengineering:shaders/chemthrower_uncoloured");
+			i_chemthrowerUncoloured = ir.registerIcon("immersiveengineering:item/shaders/chemthrower_uncoloured");
 			if(this.additionalTexture!=null)
 				i_chemthrowerAdditional = ir.registerIcon(this.baseTexturePath+additionalTexture);
 		}

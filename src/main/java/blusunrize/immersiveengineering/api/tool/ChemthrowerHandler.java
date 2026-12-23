@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.api.tool;
 
+import net.minecraft.util.EntityDamageSource;
+import net.minecraft.entity.Entity;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -113,7 +115,18 @@ public class ChemthrowerHandler
 			applyToEntity(target, shooter, thrower, fluid.getFluid());
 		}
 
+		/** @param projectile can be null */
+		public void applyToEntity(EntityLivingBase target, EntityPlayer shooter, Entity projectile, ItemStack thrower, FluidStack fluid)
+		{
+			applyToEntity(target, shooter, thrower, fluid);
+		}
+
 		public abstract void applyToBlock(World worldObj, MovingObjectPosition mop, EntityPlayer shooter, ItemStack thrower, Fluid fluid);
+		/** @param projectile can be null */
+		public void applyToBlock(World world, MovingObjectPosition mop, EntityPlayer shooter, Entity projectile, ItemStack thrower, FluidStack fluid)
+		{
+			applyToBlock(world, mop, shooter, thrower, fluid.getFluid());
+		}
 	}
 	public static class ChemthrowerEffect_Damage extends ChemthrowerEffect
 	{
@@ -181,6 +194,16 @@ public class ChemthrowerHandler
 	}
 	public static class ChemthrowerEffect_Extinguish extends ChemthrowerEffect
 	{
+		private static void solidifyConcretePowder(World world, int x, int y, int z)
+		{
+			String name = Block.blockRegistry.getNameForObject(world.getBlock(x, y, z));
+			if(name==null||!name.endsWith(":concrete_powder"))
+				return;
+			Block concrete = Block.getBlockFromName(name.substring(0, name.length()-"_powder".length()));
+			if(concrete!=null)
+				world.setBlock(x, y, z, concrete, world.getBlockMetadata(x, y, z), 3);
+		}
+
 		@Override
 		public void applyToEntity(EntityLivingBase target, EntityPlayer shooter, ItemStack thrower, Fluid fluid)
 		{
@@ -188,12 +211,13 @@ public class ChemthrowerHandler
 				target.extinguish();
 
 			if(target instanceof EntityBlaze || target instanceof EntityEnderman)
-				if(target.attackEntityFrom(DamageSource.drown, 3))
+				if(target.attackEntityFrom(shooter==null?DamageSource.drown: new EntityDamageSource("drown", shooter).setDamageBypassesArmor(), 3))
 					target.hurtResistantTime = (int)(target.hurtResistantTime*.75);
 		}
 		@Override
 		public void applyToBlock(World worldObj, MovingObjectPosition mop, EntityPlayer shooter, ItemStack thrower, Fluid fluid)
 		{
+			solidifyConcretePowder(worldObj, mop.blockX, mop.blockY, mop.blockZ);
 			ForgeDirection fd = ForgeDirection.getOrientation(mop.sideHit);
 			Block b = worldObj.getBlock(mop.blockX+fd.offsetX, mop.blockY+fd.offsetY, mop.blockZ+fd.offsetZ);
 			if(b instanceof BlockFire)

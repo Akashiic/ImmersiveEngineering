@@ -1,5 +1,14 @@
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.common.util.IEPotions;
+import net.minecraft.potion.PotionEffect;
+import net.minecraftforge.client.event.EntityViewRenderEvent;
+import cpw.mods.fml.common.eventhandler.EventPriority;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import blusunrize.immersiveengineering.common.items.ItemRailgun;
+import blusunrize.immersiveengineering.common.items.ItemDieselTool;
+import blusunrize.immersiveengineering.common.util.network.MessageScrollwheelItem;
+import blusunrize.immersiveengineering.api.tool.IScrollwheel;
 import net.minecraft.client.settings.GameSettings;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.common.util.network.MessageRevolverRotate;
@@ -177,39 +186,6 @@ public class ClientEventHandler
 		}
 	}
 
-	@SubscribeEvent
-	public void onPlayerTick(TickEvent.PlayerTickEvent event)
-	{
-		if(event.side.isClient() && event.phase == TickEvent.Phase.END && event.player!=null)
-		{
-			EntityPlayer player = event.player;
-			ItemStack stack = player.getCurrentEquippedItem();
-			boolean twohanded = stack!=null && (stack.getItem() instanceof ItemDrill);
-			if(twohanded && (player!=ClientUtils.mc().renderViewEntity||ClientUtils.mc().gameSettings.thirdPersonView!=0))
-			{
-				if(player.getItemInUseCount() <= 0)
-				{
-					player.clearItemInUse();
-					player.setItemInUse(stack, Integer.MAX_VALUE);
-				}
-			}
-			if (!Minecraft.getMinecraft().isIntegratedServerRunning()&&ItemDrill.animationTimer!=null&&ItemDrill.animationTimer.containsKey(player.getCommandSenderName()))
-			{
-				synchronized (ItemDrill.animationTimer)
-				{
-					Integer timer = ItemDrill.animationTimer.get(player.getCommandSenderName());
-					timer--;
-					if (timer < 18&&timer>15)
-						timer = 20;
-					if (timer>0)
-						ItemDrill.animationTimer.put(player.getCommandSenderName(), timer);
-					else
-						ItemDrill.animationTimer.remove(player.getCommandSenderName());
-				}
-			}
-		}
-	}
-
 	/** The server doesn't send recipes: what can be recycled is found out here as well */
 	@SubscribeEvent
 	public void onServerJoined(FMLNetworkEvent.ClientConnectedToServerEvent event)
@@ -352,86 +328,12 @@ public class ClientEventHandler
 				}
 				else if(equipped.getItem() instanceof IBulletContainer)
 					ItemOverlays.drawBullets(equipped, event.resolution);
-				else if((equipped.getItem() instanceof ItemDrill && equipped.getItemDamage()==0)
-						||equipped.getItem() instanceof ItemChemthrower)
-				{
-					boolean drill = equipped.getItem() instanceof ItemDrill;
-					ClientUtils.bindTexture("immersiveengineering:textures/gui/hudElements.png");
-					GL11.glColor4f(1, 1, 1, 1);
-					float dx = event.resolution.getScaledWidth()-16;
-					float dy = event.resolution.getScaledHeight();
-					GL11.glPushMatrix();
-					GL11.glTranslatef(dx, dy, 0);
-					int w = 31;
-					int h = 62;
-					double uMin = 179/256f;
-					double uMax = 210/256f;
-					double vMin = 9/256f;
-					double vMax = 71/256f;
-					ClientUtils.drawTexturedRect(-24,-68, w,h, uMin,uMax,vMin,vMax);
-
-					GL11.glTranslatef(-23,-37,0);
-					FluidStack fuel = ((IFluidContainerItem)equipped.getItem()).getFluid(equipped);
-					int amount = fuel!=null?fuel.amount:0;
-					if(!drill && player.isUsingItem())
-						amount -= player.getItemInUseDuration()*Config.getInt("chemthrower_consumption");
-					float cap = (float)((IFluidContainerItem)equipped.getItem()).getCapacity(equipped);
-					float angle = 83-(166* amount/cap);
-					GL11.glRotatef(angle, 0f, 0f, 1f);
-					ClientUtils.drawTexturedRect(6,-2, 24,4, 91/256f,123/256f, 80/256f,87/256f);
-					GL11.glRotatef(-angle, 0f, 0f, 1f);
-					//					for(int i=0; i<=8; i++)
-					//					{
-					//						float angle = 83-(166/8f)*i;
-					//						GL11.glRotatef(angle, 0f, 0f, 1f);
-					//						ClientUtils.drawTexturedRect(6,-2, 24,4, 91/256f,123/256f, 80/96f,87/96f);
-					//						GL11.glRotatef(-angle, 0f, 0f, 1f);
-					//					}
-					GL11.glTranslatef(23,37,0);
-					if(drill)
-					{
-						ClientUtils.drawTexturedRect(-54,-73, 66,72, 108/256f,174/256f, 4/256f,76/256f);
-						RenderItem ir = RenderItem.getInstance();
-						ItemStack head = ((ItemDrill)equipped.getItem()).getHead(equipped);
-						if(head!=null)
-						{
-							ir.renderItemIntoGUI(ClientUtils.mc().fontRenderer, ClientUtils.mc().renderEngine, head, -51,-45);
-							ir.renderItemOverlayIntoGUI(ClientUtils.font(), ClientUtils.mc().renderEngine, head, -51,-45);
-							RenderHelper.disableStandardItemLighting();
-						}
-					}
-					else
-					{
-						ClientUtils.drawTexturedRect(-41,-73, 53,72, 8/256f,61/256f, 4/256f,76/256f);
-						boolean ignite = ItemNBTHelper.getBoolean(equipped, "ignite");
-						ClientUtils.drawTexturedRect(-32,-43, 12,12, 66/256f,78/256f, (ignite?21:9)/256f,(ignite?33:21)/256f);
-
-					}
-					GL11.glPopMatrix();
-				}
-				//				else if(equipped.getItem() instanceof ItemRailgun)
-				//				{
-				//					float dx = event.resolution.getScaledWidth()-32-48;
-				//					float dy = event.resolution.getScaledHeight()-40;
-				//					ClientUtils.bindTexture("immersiveengineering:textures/gui/hudElements.png");
-				//					GL11.glColor4f(1, 1, 1, 1);
-				//					GL11.glPushMatrix();
-				//					GL11.glEnable(GL11.GL_BLEND);
-				//					GL11.glTranslatef(dx, dy, 0);
-				//
-				//					int duration = player.getItemInUseDuration();
-				//					int chargeTime = ((ItemRailgun)equipped.getItem()).getChargeTime(equipped);
-				//					int chargeLevel = Math.min(99, (int)(duration/(float)chargeTime*100));
-				//					//					ClientUtils.drawTexturedRect(0,0, 64,32, 0/256f,64/256f, 96/256f,128/256f);
-				//
-				//					GL11.glScalef(1.5f,1.5f,1.5f);
-				//					int col = Config.getBoolean("nixietubeFont")?Lib.colour_nixieTubeText:0xffffff;
-				//					ClientProxy.nixieFont.setDrawTubeFlag(false);
-				//					//					ClientProxy.nixieFont.drawString((chargeLevel<10?"0"+chargeLevel:""+chargeLevel), 19,3, col);
-				//					ClientProxy.nixieFont.setDrawTubeFlag(true);
-				//
-				//					GL11.glPopMatrix();
-				//				}
+				else if(equipped.getItem() instanceof ItemDieselTool)
+					ItemOverlays.drawDieselTool(equipped, event.resolution);
+				else if(equipped.getItem() instanceof ItemChemthrower)
+					ItemOverlays.drawChemthrower(equipped, player, event.resolution);
+				else if(equipped.getItem() instanceof ItemRailgun)
+					ItemOverlays.drawRailgun(equipped, player, event.resolution);
 
 				if(equipped.getItem()==IEContent.itemTool && equipped.getItemDamage()==2)
 					VoltmeterOverlay.draw(player, ClientUtils.mc().objectMouseOver, event.resolution);
@@ -444,6 +346,9 @@ public class ClientEventHandler
 	@SubscribeEvent()
 	public void onFOVUpdate(FOVUpdateEvent event)
 	{
+		//Concrete makes slow, but that shall not change the view
+		if(event.entity.isPotionActive(IEPotions.concreteFeet))
+			event.newfov = 1;
 		if(!ZoomHandler.isZooming)
 			return;
 		if(IEKeybinds.getZoomSteps(ClientUtils.mc().thePlayer)!=null)
@@ -477,6 +382,37 @@ public class ClientEventHandler
 	{
 		if(event.phase==TickEvent.Phase.END)
 			IEKeybinds.update(ClientUtils.mc());
+			NoisyToolSounds.tick(ClientUtils.mc());
+			BlockOverlays.clearDrilledBlocks();
+	}
+	/** Those who are flashed see nothing but white, which goes away slowly */
+	@SubscribeEvent
+	public void onFogRender(EntityViewRenderEvent.RenderFogEvent event)
+	{
+		PotionEffect effect = event.entity.getActivePotionEffect(IEPotions.flashed);
+		if(effect==null)
+			return;
+		int timeLeft = effect.getDuration();
+		float saturation = Math.max(.25f, 1-timeLeft/(float)(80+40*effect.getAmplifier()));
+		float end = -2.5f+15*saturation;
+		if(timeLeft<20)
+			end += event.farPlaneDistance/4*(1-timeLeft/20f);
+		GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
+		GL11.glFogf(GL11.GL_FOG_START, .25f*end);
+		GL11.glFogf(GL11.GL_FOG_END, end);
+	}
+	@SubscribeEvent
+	public void onFogColour(EntityViewRenderEvent.FogColors event)
+	{
+		if(event.entity.isPotionActive(IEPotions.flashed))
+			event.red = event.green = event.blue = 1;
+	}
+
+	@SubscribeEvent(priority=EventPriority.LOWEST)
+	public void onAttack(AttackEntityEvent event)
+	{
+		if(event.entityPlayer.worldObj.isRemote && event.target instanceof EntityLivingBase)
+			NoisyToolSounds.attack(event.entityPlayer);
 	}
 	@SubscribeEvent
 	public void onMouseEvent(MouseEvent event)
@@ -494,6 +430,11 @@ public class ClientEventHandler
 					ZoomHandler.fovZoom = steps[step];
 				event.setCanceled(true);
 			}
+		}
+		else if(Config.getBoolean("chemthrower_scroll") && player.isSneaking() && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof IScrollwheel)
+		{
+			ImmersiveEngineering.packetHandler.sendToServer(new MessageScrollwheelItem(event.dwheel<0));
+			event.setCanceled(true);
 		}
 		else if(player.isSneaking() && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemRevolver)
 		{
@@ -550,70 +491,7 @@ public class ClientEventHandler
 
 			BlockOverlays.drawHints(event.player, event.target, event.target.blockX-d0, event.target.blockY-d1, event.target.blockZ-d2);
 
-			ItemStack stack = event.player.getCurrentEquippedItem();
-			World world = event.player.worldObj;
-			if(stack!=null && stack.getItem() instanceof ItemDrill && ((ItemDrill)stack.getItem()).isEffective(world.getBlock(event.target.blockX,event.target.blockY,event.target.blockZ).getMaterial()))
-			{
-				ItemStack head = ((ItemDrill)stack.getItem()).getHead(stack);
-				if(head!=null)
-				{
-					int side = event.target.sideHit;
-					int diameter = ((IDrillHead)head.getItem()).getMiningSize(head)+((ItemDrill)stack.getItem()).getUpgrades(stack).getInteger("size");
-					int depth = ((IDrillHead)head.getItem()).getMiningDepth(head)+((ItemDrill)stack.getItem()).getUpgrades(stack).getInteger("depth");
-
-					int startX=event.target.blockX;
-					int startY=event.target.blockY;
-					int startZ=event.target.blockZ;
-					if(diameter%2==0)//even numbers
-					{
-						float hx = (float)event.target.hitVec.xCoord-event.target.blockX;
-						float hy = (float)event.target.hitVec.yCoord-event.target.blockY;
-						float hz = (float)event.target.hitVec.zCoord-event.target.blockZ;
-						if((side<2&&hx<.5)||(side<4&&hx<.5))
-							startX-= diameter/2;
-						if(side>1&&hy<.5)
-							startY-= diameter/2;
-						if((side<2&&hz<.5)||(side>3&&hz<.5))
-							startZ-= diameter/2;
-					}
-					else//odd numbers
-					{
-						startX-=(side==4||side==5?0: diameter/2);
-						startY-=(side==0||side==1?0: diameter/2);
-						startZ-=(side==2||side==3?0: diameter/2);
-					}
-
-					GL11.glColor4f(0.1F, 0.1F, 0.1F, 0.4F);
-					GL11.glLineWidth(1F);
-					GL11.glDisable(GL11.GL_TEXTURE_2D);
-
-					//					AxisAlignedBB aabb = AxisAlignedBB.getBoundingBox(startX,startY,startZ, startX+(side==4||side==5?1:diameter),startY+(side==0||side==1?1:diameter),startZ+(side==2||side==3?1: diameter));
-					//					RenderGlobal.drawOutlinedBoundingBox(aabb.expand((double)f1, (double)f1, (double)f1).getOffsetBoundingBox(-d0, -d1, -d2), -1);
-					for(int dd=0; dd<depth; dd++)
-						for(int dw=0; dw<diameter; dw++)
-							for(int dh=0; dh<diameter; dh++)
-							{
-								int x = startX+ (side==4||side==5?dd: dw);
-								int y = startY+ (side==0||side==1?dd: dh);
-								int z = startZ+ (side==0||side==1?dh: side==4||side==5?dw: dd);
-								Block block = event.player.worldObj.getBlock(x,y,z);
-								if(block!=null && !block.isAir(world, x, y, z) && block.getPlayerRelativeBlockHardness(event.player, world, x, y, z) != 0)
-								{
-									if(!((ItemDrill)stack.getItem()).canBreakExtraBlock(world, block, x, y, z, world.getBlockMetadata(x,y,z), event.player, stack, head, false))
-										continue;
-									AxisAlignedBB aabb = block.getSelectedBoundingBoxFromPool(event.player.worldObj, x,y,z);
-									if(aabb!=null)
-									{
-										RenderGlobal.drawOutlinedBoundingBox(aabb.expand((double)f1, (double)f1, (double)f1).getOffsetBoundingBox(-d0, -d1, -d2), -1);
-									}
-								}
-							}
-					GL11.glDepthMask(true);
-					GL11.glEnable(GL11.GL_TEXTURE_2D);
-					GL11.glDisable(GL11.GL_BLEND);
-				}
-			}
-
+			BlockOverlays.drawDrilledBlocks(event.player, event.target, event.partialTicks);
 		}
 	}
 

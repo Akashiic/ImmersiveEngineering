@@ -37,6 +37,9 @@ public class CanonModels
 	private static final String FOLDER = "canon/";
 	private static final JsonObject CONVEYOR_DISPLAY = new JsonParser().parse(ConveyorModels.DISPLAY).getAsJsonObject();
 	private static final Map<String, JsonObject> states = new HashMap<String, JsonObject>();
+	/** Textures that no model has of its own */
+	private static final String[] TOOL_HEADS = {"drill_iron", "sawblade_blade", "rockcutter_blade", "grindingdisk_blade"};
+
 	private static final Map<String, Model> models = new HashMap<String, Model>();
 	private static final Map<String, CanonQuad[][][]> looks = new ConcurrentHashMap<String, CanonQuad[][][]>();
 
@@ -60,6 +63,8 @@ public class CanonModels
 				register.registerIcon(texture);
 			for(String texture : RevolverRenderer.getTextures())
 				register.registerIcon(texture);
+			for(String texture : TOOL_HEADS)
+				register.registerIcon("immersiveengineering:item/"+texture);
 		} catch(IOException e)
 		{
 			IELogger.error("The block models could not be read: "+e);
@@ -301,7 +306,7 @@ public class CanonModels
 	}
 
 	/** @param texture its name, "top:" and a block with its damage value, or "fluid:" and a fluid */
-	private static IIcon findIcon(String texture)
+	public static IIcon findIcon(String texture)
 	{
 		if(texture.startsWith("top:"))
 		{

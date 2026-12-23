@@ -10,8 +10,6 @@ import java.util.Set;
 
 import org.lwjgl.opengl.GL11;
 
-import blusunrize.immersiveengineering.api.shader.IShaderItem;
-import blusunrize.immersiveengineering.api.shader.ShaderCase;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.gui.ContainerRevolver;
@@ -21,10 +19,9 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.IIcon;
 
 /** The revolver, with the parts of its upgrades, and folded open to be loaded */
-public class RevolverRenderer extends ToolRenderer
+public class RevolverRenderer extends ShadedToolRenderer
 {
 	private static final String TEXTURE = "immersiveengineering:item/revolvers/revolver";
 	/** How far the revolver is folded open, in degrees */
@@ -49,7 +46,7 @@ public class RevolverRenderer extends ToolRenderer
 
 	public RevolverRenderer()
 	{
-		super("revolver");
+		super("revolver", "revolver");
 	}
 
 	public static Collection<String> getTextures()
@@ -192,29 +189,6 @@ public class RevolverRenderer extends ToolRenderer
 
 	private void draw(ItemStack stack, Place place, String... parts)
 	{
-		ItemRevolver revolver = (ItemRevolver)stack.getItem();
-		ItemStack shader = revolver.getShaderItem(stack);
-		ShaderCase shaderCase = shader!=null&&shader.getItem() instanceof IShaderItem?((IShaderItem)shader.getItem()).getShaderCase(shader, stack, "revolver"): null;
-		String texture = getTexture(revolver.getRevolverDisplayTag(stack));
-		if(shaderCase==null)
-		{
-			String[] textured = new String[parts.length];
-			for(int i=0; i<parts.length; i++)
-				textured[i] = parts[i]+"="+texture;
-			MachineRenderer.draw(model, textured);
-			return;
-		}
-		for(String part : parts)
-			for(int pass=0; pass<shaderCase.getPasses(shader, stack, part); pass++)
-			{
-				IIcon icon = shaderCase.getReplacementIcon(shader, stack, part, pass);
-				int[] colour = shaderCase.getRGBAColourModifier(shader, stack, part, pass);
-				if(colour==null||colour.length < 4)
-					colour = new int[]{255, 255, 255, 255};
-				shaderCase.modifyRender(shader, stack, part, pass, true, place==Place.GUI);
-				GL11.glColor4f(colour[0]/255f, colour[1]/255f, colour[2]/255f, colour[3]/255f);
-				MachineRenderer.draw(model, part+"="+(icon==null?texture: icon.getIconName()));
-				shaderCase.modifyRender(shader, stack, part, pass, false, place==Place.GUI);
-			}
+		drawShaded(stack, place, getTexture(((ItemRevolver)stack.getItem()).getRevolverDisplayTag(stack)), parts);
 	}
 }

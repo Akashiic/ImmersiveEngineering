@@ -1,32 +1,33 @@
 package blusunrize.immersiveengineering.common.gui;
 
-import java.util.function.Predicate;
-import blusunrize.immersiveengineering.api.tool.IConfigurableTool;
-import net.minecraft.inventory.InventoryBasic;
 import java.util.List;
+import java.util.function.Predicate;
 
-import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
-import blusunrize.immersiveengineering.api.crafting.BlastFurnaceRecipe;
-import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
-import blusunrize.immersiveengineering.api.shader.IShaderEquipableItem;
-import blusunrize.immersiveengineering.api.shader.IShaderItem;
-import blusunrize.immersiveengineering.api.tool.BulletHandler.IBulletItem;
-import blusunrize.immersiveengineering.api.tool.IDrillHead;
-import blusunrize.immersiveengineering.api.tool.IUpgrade;
-import blusunrize.immersiveengineering.api.tool.IUpgradeableTool;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.items.ItemEngineersBlueprint;
-import blusunrize.immersiveengineering.common.util.IEAchievements;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.InventoryBasic;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.oredict.OreDictionary;
+import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
+import blusunrize.immersiveengineering.api.crafting.BlastFurnaceRecipe;
+import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
+import blusunrize.immersiveengineering.api.shader.IShaderEquipableItem;
+import blusunrize.immersiveengineering.api.shader.IShaderItem;
+import blusunrize.immersiveengineering.api.tool.BulletHandler.IBulletItem;
+import blusunrize.immersiveengineering.api.tool.IConfigurableTool;
+import blusunrize.immersiveengineering.api.tool.IDrillHead;
+import blusunrize.immersiveengineering.api.tool.IUpgrade;
+import blusunrize.immersiveengineering.api.tool.IUpgradeableTool;
+import blusunrize.immersiveengineering.common.IEContent;
+import blusunrize.immersiveengineering.common.items.ItemBuzzsaw;
+import blusunrize.immersiveengineering.common.items.ItemEngineersBlueprint;
+import blusunrize.immersiveengineering.common.util.IEAchievements;
 
 public abstract class IESlot extends Slot
 {
@@ -169,19 +170,74 @@ public abstract class IESlot extends Slot
 			this.upgradeableTool = upgradeableTool;
 			this.preventDoubles = preventDoubles;
 		}
+		private IUpgradeableTool getTool()
+		{
+			return (IUpgradeableTool)upgradeableTool.getItem();
+		}
 		@Override
 		public boolean isItemValid(ItemStack itemStack)
 		{
+			if(itemStack==null || !(itemStack.getItem() instanceof IUpgrade))
+				return false;
 			if(preventDoubles)
 				for(Slot slot : (List<Slot>)container.inventorySlots)
-					if(slot instanceof IESlot.Upgrades && ((IESlot.Upgrades)slot).preventDoubles && OreDictionary.itemMatches(slot.getStack(), itemStack, true))
+					if(slot!=this && slot instanceof IESlot.Upgrades && OreDictionary.itemMatches(slot.getStack(), itemStack, true))
 						return false;
-			return itemStack!=null && itemStack.getItem() instanceof IUpgrade && ((IUpgrade)itemStack.getItem()).getUpgradeTypes(itemStack).contains(type) && ((IUpgrade)itemStack.getItem()).canApplyUpgrades(upgradeableTool, itemStack);
+			IUpgrade upgrade = (IUpgrade)itemStack.getItem();
+			return upgrade.getUpgradeTypes(itemStack).contains(type) && upgrade.canApplyUpgrades(upgradeableTool, itemStack);
 		}
 		@Override
 		public int getSlotStackLimit()
 		{
 			return 64;
+		}
+		@Override
+		public ItemStack getStack()
+		{
+			ItemStack stack = super.getStack();
+			return stack==null?null: getTool().getUpgradeAfterRemoval(upgradeableTool, stack);
+		}
+		@Override
+		public ItemStack decrStackSize(int amount)
+		{
+			ItemStack stack = super.decrStackSize(amount);
+			return stack==null?null: getTool().getUpgradeAfterRemoval(upgradeableTool, stack);
+		}
+		@Override
+		public void onPickupFromSlot(EntityPlayer player, ItemStack stack)
+		{
+			getTool().removeUpgrade(upgradeableTool, player, stack);
+			super.onPickupFromSlot(player, stack);
+			rebind();
+		}
+		@Override
+		public void onSlotChanged()
+		{
+			super.onSlotChanged();
+			rebind();
+		}
+		/** Upgrades can bring more slots with them */
+		private void rebind()
+		{
+			if(container instanceof ContainerModWorkbench)
+				((ContainerModWorkbench)container).rebindSlots();
+		}
+	}
+	public static class Sawblade extends IESlot
+	{
+		public Sawblade(Container container, IInventory inv, int id, int x, int y)
+		{
+			super(container, inv, id, x, y);
+		}
+		@Override
+		public boolean isItemValid(ItemStack itemStack)
+		{
+			return ItemBuzzsaw.isSawblade(itemStack);
+		}
+		@Override
+		public int getSlotStackLimit()
+		{
+			return 1;
 		}
 	}
 	public static class Shader extends IESlot

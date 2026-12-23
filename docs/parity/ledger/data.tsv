@@ -342,7 +342,7 @@ recipe	crafting/blueprint_shelf	PRESENT	canon/recipes	S	loaded from the canonica
 recipe	crafting/blueprint_warning_sign	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/breaker_switch	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/bullet_firework	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/buzzsaw	MISSING	-	S	needs buzzsaw; canon   g/rhg/r   g=wooden_grip h=heavy_engineering r=#rods/steel -> buzzsaw
+recipe	crafting/buzzsaw	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/cagelamp	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/capacitor_hv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/capacitor_lv	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -778,29 +778,29 @@ recipe	crafting/tesla_coil	PRESENT	canon/recipes	S	loaded from the canonical fil
 recipe	crafting/thermoelectric_generator	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/tinted_glass_lead_wire	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolbox	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/toolupgrade_buzzsaw_spareblades	MISSING	-	S	needs toolupgrade_buzzsaw_spareblades; canon rht/rt  h=#fiber_hemp r=#rods/iron t=#treated_wood -> toolupgrade_buzzsaw_spareblades
+recipe	crafting/toolupgrade_buzzsaw_spareblades	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_chemthrower_focus	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/toolupgrade_chemthrower_multitank	MISSING	-	S	needs toolupgrade_chemthrower_multitank; canon  p /tct c=component_iron p=fluid_pipe t=toolupgrade_drill_capacity -> toolupgrade_chemthrower_multitank
+recipe	crafting/toolupgrade_chemthrower_multitank	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_drill_capacity	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_drill_damage	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/toolupgrade_drill_fortune	MISSING	-	S	needs toolupgrade_drill_fortune; canon ai /iai/ppc a=#redstone_acid{type=fluid_stack,amount=1000} c=component_steel i=#plates/steel p=fluid_pipe -> toolupgrade_drill_fortune
-recipe	crafting/toolupgrade_drill_lube	PARTIAL	common/IERecipes.java	S	ours plant oil container + iron ingots + component_iron; canon  i /ioi/ ip i=#plates/iron o=#plantoil{type=fluid_stack,amount=1000} p=fluid_pipe -> toolupgrade_drill_lube
+recipe	crafting/toolupgrade_drill_fortune	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_drill_lube	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_drill_waterproof	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/toolupgrade_powerpack_antenna	MISSING	-	S	needs toolupgrade_powerpack_antenna; canon www/rww/c   c=connector_lv r=#rods/aluminum w=#wires/aluminum -> toolupgrade_powerpack_antenna
-recipe	crafting/toolupgrade_powerpack_induction	MISSING	-	S	needs toolupgrade_powerpack_induction; canon ttt/wew e=component_electronic t=electron_tube w=wirecoil_electrum_ins -> toolupgrade_powerpack_induction
-recipe	crafting/toolupgrade_powerpack_magnet	MISSING	-	S	needs toolupgrade_powerpack_magnet; canon rer/wiw/ w  e=component_electronic_adv i=#ingots/iron r=#rods/steel w=wirecoil_copper -> toolupgrade_powerpack_magnet
-recipe	crafting/toolupgrade_powerpack_tesla	MISSING	-	S	needs toolupgrade_powerpack_tesla; canon iii/wfw/wew e=component_electronic_adv f=treated_fence i=#plates/aluminum w=wirecoil_electrum -> toolupgrade_powerpack_tesla
+recipe	crafting/toolupgrade_powerpack_antenna	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_powerpack_induction	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_powerpack_magnet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_powerpack_tesla	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_railgun_capacitors	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_railgun_scope	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_revolver_bayonet	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_revolver_electro	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_revolver_magazine	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/toolupgrade_shield_flash	MISSING	-	S	needs toolupgrade_shield_flash; canon  p /pep e=light_bulb p=#plates/silver -> toolupgrade_shield_flash
-recipe	crafting/toolupgrade_shield_magnet	MISSING	-	S	needs toolupgrade_shield_magnet; canon   l/lc /lil c=coil_lv i=#ingots/iron l=#leathers -> toolupgrade_shield_magnet
-recipe	crafting/toolupgrade_shield_shock	MISSING	-	S	needs toolupgrade_shield_shock; canon crc/crc/crc c=connector_lv r=#rods/iron -> toolupgrade_shield_shock
-recipe	crafting/toolupgrade_skyhook_insulation	MISSING	-	S	needs toolupgrade_skyhook_insulation; canon rrd/dgg d=#plates/plastic g=wooden_grip r=#rods/aluminum -> toolupgrade_skyhook_insulation
-recipe	crafting/toolupgrade_skyhook_mace	ADAPT	-	S	netherite not in 1.7.10; only if a mod provides it; canon  n / mn/n   m=component_steel n=#ingots/netherite -> toolupgrade_skyhook_mace
-recipe	crafting/toolupgrade_skyhook_slope	MISSING	-	S	needs toolupgrade_skyhook_slope; canon  we/ mw/r   e=component_electronic m=component_steel r=#rods/steel w=wirecoil_copper -> toolupgrade_skyhook_slope
+recipe	crafting/toolupgrade_shield_flash	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_shield_magnet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_shield_shock	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_skyhook_insulation	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_skyhook_mace	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_skyhook_slope	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/torch	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/transformer	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/transformer_hv	PRESENT	canon/recipes	S	loaded from the canonical file

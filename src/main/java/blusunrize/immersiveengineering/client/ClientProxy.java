@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.client.render.EntityRenderSawblade;
+import blusunrize.immersiveengineering.common.entities.EntitySawblade;
+import blusunrize.immersiveengineering.client.render.BuzzsawRenderer;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -80,9 +83,9 @@ import blusunrize.immersiveengineering.client.render.EntityRenderNone;
 import blusunrize.immersiveengineering.client.render.EntityRenderRailgunShot;
 import blusunrize.immersiveengineering.client.render.EntityRenderRevolvershot;
 import blusunrize.immersiveengineering.client.render.ItemRenderCanon;
-import blusunrize.immersiveengineering.client.render.ItemRenderChemthrower;
-import blusunrize.immersiveengineering.client.render.ItemRenderDrill;
-import blusunrize.immersiveengineering.client.render.ItemRenderRailgun;
+import blusunrize.immersiveengineering.client.render.ChemthrowerRenderer;
+import blusunrize.immersiveengineering.client.render.DrillRenderer;
+import blusunrize.immersiveengineering.client.render.RailgunRenderer;
 import blusunrize.immersiveengineering.client.render.RevolverRenderer;
 import blusunrize.immersiveengineering.client.render.TileRenderArcFurnace;
 import blusunrize.immersiveengineering.client.render.TileRenderAutoWorkbench;
@@ -232,11 +235,12 @@ public class ClientProxy extends CommonProxy
 		RenderingRegistry.registerEntityRenderingHandler(EntityFireworkShot.class, new RenderSnowball(Items.fireworks));
 		IEKeybinds.register();
 		//DRILL
-		MinecraftForgeClient.registerItemRenderer(IEContent.itemDrill, new ItemRenderDrill());
+		MinecraftForgeClient.registerItemRenderer(IEContent.itemDrill, new DrillRenderer());
+		MinecraftForgeClient.registerItemRenderer(IEContent.itemBuzzsaw, new BuzzsawRenderer());
 		//ZIPLINE
 		RenderingRegistry.registerEntityRenderingHandler(EntitySkylineHook.class, new EntityRenderNone());
 		//CHEMTHROWER
-		MinecraftForgeClient.registerItemRenderer(IEContent.itemChemthrower, new ItemRenderChemthrower());
+		MinecraftForgeClient.registerItemRenderer(IEContent.itemChemthrower, new ChemthrowerRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityChemthrowerShot.class, new EntityRenderChemthrowerShot());
 		//VOLTMETER
 		MinecraftForgeClient.registerItemRenderer(IEContent.itemTool, new ToolRenderer("voltmeter")
@@ -250,8 +254,9 @@ public class ClientProxy extends CommonProxy
 		//TOOLBOX
 		MinecraftForgeClient.registerItemRenderer(IEContent.itemToolbox, new ItemRenderCanon(IEContent.blockToolbox));
 		//RAILGUN
-		MinecraftForgeClient.registerItemRenderer(IEContent.itemRailgun, new ItemRenderRailgun());
+		MinecraftForgeClient.registerItemRenderer(IEContent.itemRailgun, new RailgunRenderer());
 		RenderingRegistry.registerEntityRenderingHandler(EntityRailgunShot.class, new EntityRenderRailgunShot());
+		RenderingRegistry.registerEntityRenderingHandler(EntitySawblade.class, new EntityRenderSawblade());
 		/** TODO when there is an actual model for it =P
 		MinecraftForgeClient.registerItemRenderer(IEContent.itemSkyhook, new ItemRenderSkyhook());
 		 */

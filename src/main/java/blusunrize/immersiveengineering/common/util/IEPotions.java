@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.util;
 
+import net.minecraft.potion.PotionEffect;
+import net.minecraft.world.World;
+import net.minecraft.util.AxisAlignedBB;
 import java.lang.reflect.Field;
 import java.util.UUID;
 
@@ -20,6 +23,10 @@ public class IEPotions
 	public static Potion sticky;
 	/** Keeps endermen from teleporting */
 	public static Potion stunned;
+	/** On those who stand in concrete that has set */
+	public static Potion concreteFeet;
+	/** Blinded by a shield */
+	public static Potion flashed;
 	public static Potion incognito;
 
 	public static void init()
@@ -44,7 +51,20 @@ public class IEPotions
 		potionID = getPotionID(potionID, "Stunned");
 		stunned = new IEPotion(potionID, true,0x624a98,0, false,4).setPotionName("effect.immersiveengineering.stunned");
 
+		potionID = getPotionID(potionID, "Concrete Feet");
+		concreteFeet = new IEPotion(potionID, true,0x624a98,0, false,5).setPotionName("effect.immersiveengineering.concrete_feet").func_111184_a(SharedMonsterAttributes.movementSpeed, new UUID(potionUUIDBase,03L).toString(), -2, 2);
+
+		potionID = getPotionID(potionID, "Flashed");
+		flashed = new IEPotion(potionID, true,0x624a98,0, false,6).setPotionName("effect.immersiveengineering.flashed").func_111184_a(SharedMonsterAttributes.movementSpeed, new UUID(potionUUIDBase,04L).toString(), -0.15, 2);
+
 		IEApi.potions = new Potion[]{flammable,slippery,conductive,sticky};
+	}
+
+	/** Until they leave the concrete */
+	public static void applyConcreteFeet(World world, int x, int y, int z)
+	{
+		for(Object living : world.getEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(x, y, z, x+1, y+1, z+1)))
+			((EntityLivingBase)living).addPotionEffect(new PotionEffect(concreteFeet.id, Integer.MAX_VALUE));
 	}
 
 	public static int getPotionID(int id, String name)

@@ -10,7 +10,7 @@ public class ShaderCaseRailgun extends ShaderCase
 
 	public ShaderCaseRailgun(String overlayType, int[] colourGrip, int[] colourPrimary, int[] colourSecondary, String additionalTexture)
 	{
-		super(overlayType, colourGrip,colourPrimary,colourSecondary, "immersiveengineering:shaders/railgun_");
+		super(overlayType, colourGrip,colourPrimary,colourSecondary, "immersiveengineering:item/shaders/railgun_");
 		this.additionalTexture = additionalTexture;
 	}
 
@@ -78,11 +78,11 @@ public class ShaderCaseRailgun extends ShaderCase
 	@Override
 	public void stichTextures(IIconRegister ir, int sheetID)
 	{
-		if(sheetID==1)
+		if(sheetID==0)
 		{
-			i_railgunBase = ir.registerIcon("immersiveengineering:shaders/railgun_0");
+			i_railgunBase = ir.registerIcon("immersiveengineering:item/shaders/railgun_0");
 			i_railgunOverlay = ir.registerIcon(this.baseTexturePath+"1_"+this.overlayType);
-			i_railgunUncoloured = ir.registerIcon("immersiveengineering:shaders/railgun_uncoloured");
+			i_railgunUncoloured = ir.registerIcon("immersiveengineering:item/shaders/railgun_uncoloured");
 			if(this.additionalTexture!=null)
 				i_railgunAdditional = ir.registerIcon(this.baseTexturePath+additionalTexture);
 		}

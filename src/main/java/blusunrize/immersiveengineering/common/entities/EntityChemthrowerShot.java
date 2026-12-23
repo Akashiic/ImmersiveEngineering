@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.entities;
 
+import cpw.mods.fml.relauncher.SideOnly;
+import cpw.mods.fml.relauncher.Side;
+import net.minecraft.util.MathHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
@@ -99,11 +102,26 @@ public class EntityChemthrowerShot extends EntityIEProjectile
 	}
 
 	@Override
+	public void setFire(int seconds)
+	{
+		if(this.canIgnite())
+			super.setFire(seconds);
+	}
+	@Override
+	@SideOnly(Side.CLIENT)
+	public int getBrightnessForRender(float partialTicks)
+	{
+		int brightness = super.getBrightnessForRender(partialTicks);
+		int own = this.isBurning()?15: getFluid()!=null?getFluid().getLuminosity(): 0;
+		return Math.max(brightness&0xffff, own<<4)|brightness&0xffff0000;
+	}
+
+	@Override
 	public void onEntityUpdate()
 	{
 		if(this.getFluid() == null && this.worldObj.isRemote)
 			this.fluid = getFluidSynced();
-		Block b = worldObj.getBlock((int)posX, (int)posY, (int)posZ);
+		Block b = worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ));
 		if(b!=null && this.canIgnite() && (b.getMaterial()==Material.fire||b.getMaterial()==Material.lava))
 			this.setFire(6);
 		super.onEntityUpdate();
@@ -119,14 +137,14 @@ public class EntityChemthrowerShot extends EntityIEProjectile
 			if(effect!=null)
 			{
 				ItemStack thrower = null;
-				EntityPlayer shooter = (EntityPlayer)this.getShooter();
+				EntityPlayer shooter = this.getShooter() instanceof EntityPlayer?(EntityPlayer)this.getShooter(): null;
 				if(shooter!=null)
 					thrower = shooter.getCurrentEquippedItem();
 
-				if(mop.typeOfHit==MovingObjectType.ENTITY)
-					effect.applyToEntity((EntityLivingBase)mop.entityHit, shooter, thrower, getFluidStack());
+				if(mop.entityHit instanceof EntityLivingBase)
+					effect.applyToEntity((EntityLivingBase)mop.entityHit, shooter, this, thrower, getFluidStack());
 				else if(mop.typeOfHit==MovingObjectType.BLOCK)
-					effect.applyToBlock(worldObj, mop, shooter, thrower, fluid);
+					effect.applyToBlock(worldObj, mop, shooter, this, thrower, getFluidStack());
 			}
 			else if(mop.entityHit!=null && getFluid().getTemperature()>500)
 			{

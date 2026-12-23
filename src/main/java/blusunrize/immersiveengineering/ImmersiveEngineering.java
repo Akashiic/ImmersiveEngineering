@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering;
 
+import blusunrize.immersiveengineering.common.util.TreeFeller;
+import blusunrize.immersiveengineering.common.util.network.MessageScrollwheelItem;
 import blusunrize.immersiveengineering.common.util.network.MessageRevolverRotate;
 import blusunrize.immersiveengineering.common.util.network.MessageBirthdayParty;
 import java.io.InputStreamReader;
@@ -44,7 +46,7 @@ import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.commands.CommandHandler;
 import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
-import blusunrize.immersiveengineering.common.util.network.MessageDrill;
+import blusunrize.immersiveengineering.common.util.network.MessageNoisyToolAttack;
 import blusunrize.immersiveengineering.common.util.network.MessageGuiState;
 import blusunrize.immersiveengineering.common.util.network.MessageIncognitoSync;
 import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
@@ -130,7 +132,7 @@ public class ImmersiveEngineering
 		packetHandler.registerMessage(MessageMinecartShaderSync.HandlerServer.class, MessageMinecartShaderSync.class, messageId++, Side.SERVER);
 		packetHandler.registerMessage(MessageMinecartShaderSync.HandlerClient.class, MessageMinecartShaderSync.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageRequestBlockUpdate.Handler.class, MessageRequestBlockUpdate.class, messageId++, Side.SERVER);
-		packetHandler.registerMessage(MessageDrill.Handler.class, MessageDrill.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessageNoisyToolAttack.Handler.class, MessageNoisyToolAttack.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageGuiState.Handler.class, MessageGuiState.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageWireSync.Handler.class, MessageWireSync.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageObstructedConnection.Handler.class, MessageObstructedConnection.class, messageId++, Side.CLIENT);
@@ -140,6 +142,7 @@ public class ImmersiveEngineering
 		packetHandler.registerMessage(MessageTileUpdate.Handler.class, MessageTileUpdate.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageBirthdayParty.Handler.class, MessageBirthdayParty.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageRevolverRotate.Handler.class, MessageRevolverRotate.class, messageId++, Side.SERVER);
+		packetHandler.registerMessage(MessageScrollwheelItem.Handler.class, MessageScrollwheelItem.class, messageId++, Side.SERVER);
 	}
 	@Mod.EventHandler
 	public void postInit(FMLPostInitializationEvent event)
@@ -174,6 +177,7 @@ public class ImmersiveEngineering
 	public void serverStopped(FMLServerStoppedEvent event)
 	{
 		WireSyncManager.onServerStopped();
+		TreeFeller.clear();
 	}
 
 	public static CreativeTabs creativeTab = new CreativeTabs(MODID)

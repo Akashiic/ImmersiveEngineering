@@ -1,5 +1,14 @@
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.common.items.ItemRailgun;
+import blusunrize.immersiveengineering.common.items.ItemChemthrower;
+import blusunrize.immersiveengineering.common.items.ItemDieselTool;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.Config;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.client.gui.FontRenderer;
+import org.lwjgl.opengl.GL12;
 import blusunrize.immersiveengineering.api.tool.IBulletContainer;
 import blusunrize.immersiveengineering.common.gui.ContainerRevolver;
 import blusunrize.immersiveengineering.common.util.ItemCooldowns;
@@ -51,6 +60,95 @@ public class ItemOverlays
 			GL11.glEnable(GL11.GL_LIGHTING);
 		if(depth)
 			GL11.glEnable(GL11.GL_DEPTH_TEST);
+		GL11.glPopMatrix();
+	}
+
+	private static void drawSprite(String name, int x, int y, int width, int height)
+	{
+		ClientUtils.bindTexture("immersiveengineering:textures/gui/hud/"+name+".png");
+		ClientUtils.drawTexturedRect(x, y, width, height, 0., 1., 0., 1.);
+	}
+	private static void drawItem(ItemStack stack, int x, int y)
+	{
+		RenderHelper.enableGUIStandardItemLighting();
+		GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+		RenderItem.getInstance().renderItemAndEffectIntoGUI(ClientUtils.font(), ClientUtils.mc().renderEngine, stack, x, y);
+		RenderItem.getInstance().renderItemOverlayIntoGUI(ClientUtils.font(), ClientUtils.mc().renderEngine, stack, x, y);
+		GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+		RenderHelper.disableStandardItemLighting();
+		GL11.glEnable(GL11.GL_BLEND);
+		OpenGlHelper.glBlendFunc(770, 771, 1, 0);
+		GL11.glColor4f(1, 1, 1, 1);
+	}
+	/** Moves the origin to where the gauge is, near the lower right corner */
+	private static void startGauge(ScaledResolution resolution, float amount, float capacity)
+	{
+		GL11.glPushMatrix();
+		GL11.glTranslatef(resolution.getScaledWidth()-16, resolution.getScaledHeight(), 0);
+		GL11.glEnable(GL11.GL_BLEND);
+		OpenGlHelper.glBlendFunc(770, 771, 1, 0);
+		GL11.glColor4f(1, 1, 1, 1);
+		drawSprite("gauge_full_empty", -24, -68, 31, 62);
+		GL11.glPushMatrix();
+		GL11.glTranslatef(-23, -37, 0);
+		GL11.glRotatef(83-166*amount/capacity, 0, 0, 1);
+		drawSprite("gauge_pointer", 6, -2, 24, 4);
+		GL11.glPopMatrix();
+	}
+
+	/** Draws the fuel gauge of the drill or buzzsaw, and its head */
+	static void drawDieselTool(ItemStack equipped, ScaledResolution resolution)
+	{
+		ItemDieselTool tool = (ItemDieselTool)equipped.getItem();
+		FluidStack fuel = tool.getFluid(equipped);
+		startGauge(resolution, fuel==null?0: fuel.amount, tool.getCapacity(equipped));
+		drawSprite("gauge_with_item", -54, -73, 66, 72);
+		ItemStack head = tool.getHead(equipped);
+		if(head!=null)
+			drawItem(head, -51, -45);
+		GL11.glDisable(GL11.GL_BLEND);
+		GL11.glPopMatrix();
+	}
+
+	static void drawChemthrower(ItemStack equipped, EntityPlayer player, ScaledResolution resolution)
+	{
+		ItemChemthrower chemthrower = (ItemChemthrower)equipped.getItem();
+		FluidStack fluid = chemthrower.getFluid(equipped);
+		int amount = fluid==null?0: fluid.amount;
+		if(player.isUsingItem())
+			amount = Math.max(0, amount-player.getItemInUseDuration()*Config.getInt("chemthrower_consumption"));
+		startGauge(resolution, amount, chemthrower.getCapacity(equipped));
+		drawSprite("gauge_no_item", -41, -73, 53, 72);
+		drawSprite(ItemChemthrower.isIgniteEnabled(equipped)?"with_flame": "no_flame", -32, -43, 12, 12);
+		drawSprite("text_label", -52, -93, 64, 16);
+		if(fluid!=null)
+		{
+			FontRenderer font = ClientUtils.font();
+			String name = font.trimStringToWidth(fluid.getLocalizedName(), 50).trim();
+			font.drawString(name, -20-font.getStringWidth(name)/2, -88, 0x333333);
+			GL11.glColor4f(1, 1, 1, 1);
+		}
+		GL11.glDisable(GL11.GL_BLEND);
+		GL11.glPopMatrix();
+	}
+
+	static void drawRailgun(ItemStack equipped, EntityPlayer player, ScaledResolution resolution)
+	{
+		int charge = player.isUsingItem()?Math.min(99, player.getItemInUseDuration()*100/((ItemRailgun)equipped.getItem()).getChargeTime(equipped)): 0;
+		GL11.glPushMatrix();
+		GL11.glTranslatef(resolution.getScaledWidth()-24-64, resolution.getScaledHeight()-16, 0);
+		GL11.glEnable(GL11.GL_BLEND);
+		OpenGlHelper.glBlendFunc(770, 771, 1, 0);
+		GL11.glColor4f(1, 1, 1, 1);
+		drawSprite("railgun_base", 0, -32, 64, 32);
+		ItemStack ammo = ItemRailgun.findAmmo(equipped, player);
+		if(ammo!=null)
+			drawItem(ammo, 6, -22);
+		GL11.glTranslatef(30, -27.5f, 0);
+		GL11.glScalef(1.5f, 1.5f, 1);
+		ClientUtils.font().drawStringWithShadow(charge/10+" "+charge%10, 0, 0, 0xfff78034);
+		GL11.glColor4f(1, 1, 1, 1);
+		GL11.glDisable(GL11.GL_BLEND);
 		GL11.glPopMatrix();
 	}
 
