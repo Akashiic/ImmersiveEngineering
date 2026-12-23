@@ -15,6 +15,13 @@ import cpw.mods.fml.common.Loader;
 
 public class EtFuturumHelper extends IECompatModule
 {
+	/** Potions that leave a cloud */
+	public static boolean isLingeringPotion(ItemStack potion)
+	{
+		String name = potion==null?"": potion.getItem().getClass().getName();
+		return name.startsWith("ganymedes01.etfuturum")&&name.endsWith("LingeringPotion");
+	}
+
 	static Class c_EntityLingeringEffect;
 	public static void createLingeringPotionEffect(World world, double x, double y, double z, ItemStack potion, EntityLivingBase thrower)
 	{

@@ -325,7 +325,7 @@ public class EntitySkylineHook extends Entity
 		}
 		if(player instanceof EntityPlayerMP)
 			((EntityPlayerMP)player).playerNetServerHandler.sendPacket(new S12PacketEntityVelocity(player));
-		SkyhookUser.get(player).onDismounted(this, worldObj.getTotalWorldTime());
+		SkyhookUser.get(player).onDismounted(this, player);
 	}
 
 	@Override

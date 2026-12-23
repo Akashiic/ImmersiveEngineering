@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.client.gui;
 
+import blusunrize.immersiveengineering.api.tool.IBulletContainer;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.world.World;
@@ -16,8 +17,8 @@ public class GuiRevolver extends GuiContainer
 	public GuiRevolver(InventoryPlayer inventoryPlayer, World world)
 	{
 		super(new ContainerRevolver(inventoryPlayer, world));
-		if(inventoryPlayer.player.getCurrentEquippedItem()!=null && inventoryPlayer.player.getCurrentEquippedItem().getItem() instanceof ItemRevolver)
-			bullets =  ((ItemRevolver)inventoryPlayer.player.getCurrentEquippedItem().getItem()).getBulletSlotAmount(inventoryPlayer.player.getCurrentEquippedItem());
+		if(inventoryPlayer.player.getCurrentEquippedItem()!=null && inventoryPlayer.player.getCurrentEquippedItem().getItem() instanceof IBulletContainer)
+			bullets =  ((IBulletContainer)inventoryPlayer.player.getCurrentEquippedItem().getItem()).getBulletCount(inventoryPlayer.player.getCurrentEquippedItem());
 	}
 
 	@Override

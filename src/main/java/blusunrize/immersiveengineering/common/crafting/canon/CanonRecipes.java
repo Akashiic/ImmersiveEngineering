@@ -1,5 +1,12 @@
 package blusunrize.immersiveengineering.common.crafting.canon;
 
+import blusunrize.immersiveengineering.common.items.bullets.IEBullets;
+import blusunrize.immersiveengineering.common.items.bullets.FlareBullet;
+import blusunrize.immersiveengineering.api.tool.BulletHandler;
+import blusunrize.immersiveengineering.common.crafting.RecipeRevolverCycle;
+import blusunrize.immersiveengineering.common.crafting.RecipeSpeedloader;
+import blusunrize.immersiveengineering.common.crafting.RecipePotionBullet;
+import blusunrize.immersiveengineering.common.crafting.RecipeColouring;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -197,6 +204,14 @@ public class CanonRecipes
 			return addCloche(json);
 		case "fertilizer":
 			return addFertilizer(json);
+		case "crafting_special_flare_bullet_color":
+			return addSpecial(new RecipeColouring(BulletHandler.getBulletStack(IEBullets.FLARE), FlareBullet.COLOUR, FlareBullet.DEFAULT_COLOUR));
+		case "crafting_special_potion_bullet_fill":
+			return addSpecial(new RecipePotionBullet());
+		case "crafting_special_speedloader_load":
+			return addSpecial(new RecipeSpeedloader());
+		case "revolver_cycle":
+			return addSpecial(new RecipeRevolverCycle());
 		case "windmill_biome":
 			return addWindmillBiome(json);
 		default:
@@ -206,6 +221,12 @@ public class CanonRecipes
 
 	/* CRAFTING */
 
+	private Outcome addSpecial(IRecipe recipe)
+	{
+		RecipeSorter.register("immersiveengineering:"+recipe.getClass().getSimpleName(), recipe.getClass(), RecipeSorter.Category.SHAPELESS, "after:forge:shapelessore");
+		crafting.add(recipe);
+		return Outcome.LOADED;
+	}
 	private Outcome addCrafting(JsonObject json, List<IRecipe> recipes)
 	{
 		String result = json.getAsJsonObject("result").toString().replaceAll("\"count\":\\d+,?", "");
@@ -241,6 +262,11 @@ public class CanonRecipes
 			copyNBT = new int[slots.size()];
 			for(int i=0; i<copyNBT.length; i++)
 				copyNBT[i] = slots.get(i).getAsInt();
+		}
+		if(json.get("type").getAsString().endsWith(":revolver_assembly"))
+		{
+			recipes.add(new RevolverAssemblyRecipe(result, pattern, key));
+			return recipes;
 		}
 		recipes.add(new CanonShapedRecipe(result, pattern, key, copyNBT));
 		String[] turned = json.has("quarter_turn")?CanonShapedRecipe.turnQuarter(pattern):
@@ -306,6 +332,7 @@ public class CanonRecipes
 				replaced.add(recipe);
 		CraftingManager.getInstance().getRecipeList().removeAll(replaced);
 		RecipeSorter.register("immersiveengineering:canonShaped", CanonShapedRecipe.class, RecipeSorter.Category.SHAPED, "after:forge:shapedore");
+		RecipeSorter.register("immersiveengineering:revolverAssembly", RevolverAssemblyRecipe.class, RecipeSorter.Category.SHAPED, "after:forge:shapedore");
 		for(IRecipe recipe : crafting)
 			GameRegistry.addRecipe(recipe);
 		FMLCommonHandler.instance().bus().register(containerless);
@@ -796,6 +823,15 @@ public class CanonRecipes
 			if(!BlueprintCraftingRecipe.blueprintCategories.contains(category))
 				return false;
 			stack.setItemDamage(BlueprintCraftingRecipe.blueprintCategories.indexOf(category));
+			return true;
+		}
+		if(components.has("immersiveengineering:flare")&&BulletHandler.getBullet(stack) instanceof FlareBullet)
+		{
+			JsonObject colour = components.getAsJsonObject("immersiveengineering:flare");
+			int rgb = 0;
+			for(String channel : new String[]{"r", "g", "b"})
+				rgb = rgb<<8|Math.round(colour.get(channel).getAsFloat()*255);
+			FlareBullet.setFlareColour(stack, rgb);
 			return true;
 		}
 		if(components.has("immersiveengineering:default_cover"))

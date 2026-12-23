@@ -7,34 +7,27 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.Vec3;
 import blusunrize.immersiveengineering.api.wires.Connection;
 import blusunrize.immersiveengineering.api.wires.utils.WireUtils;
+import blusunrize.immersiveengineering.common.IEContent;
+import blusunrize.immersiveengineering.common.util.ItemCooldowns;
 
 /** What a player does with a skyhook */
 public class SkyhookUser
 {
 	private static final int COOLDOWN = 10;
-	private static final Map<EntityPlayer, SkyhookUser> USERS = new WeakHashMap<EntityPlayer, SkyhookUser>();
+	//The player of the client and the one of the server are equal, so they can't share a map
+	private static final Map<EntityPlayer, SkyhookUser> CLIENT = new WeakHashMap<EntityPlayer, SkyhookUser>();
+	private static final Map<EntityPlayer, SkyhookUser> SERVER = new WeakHashMap<EntityPlayer, SkyhookUser>();
 
 	private EntitySkylineHook hook;
 	/** Whether the hook still looks for a wire while the player holds it */
 	private boolean connecting = false;
 	private Vec3 lastEyes;
-	private long usableAgain = Long.MIN_VALUE;
 
 	public static SkyhookUser get(EntityPlayer player)
 	{
-		synchronized(USERS)
-		{
-			SkyhookUser user = USERS.get(player);
-			if(user==null)
-				USERS.put(player, user = new SkyhookUser());
-			return user;
-		}
+		return (player.worldObj.isRemote?CLIENT: SERVER).computeIfAbsent(player, p -> new SkyhookUser());
 	}
 
-	public boolean isOnCooldown(long time)
-	{
-		return time<usableAgain && usableAgain-time<=COOLDOWN;
-	}
 	/** @return whether the player was riding */
 	public boolean dismount()
 	{
@@ -67,11 +60,11 @@ public class SkyhookUser
 		this.hook = hook;
 		connecting = false;
 	}
-	void onDismounted(EntitySkylineHook left, long time)
+	void onDismounted(EntitySkylineHook left, EntityPlayer player)
 	{
 		if(hook==left)
 			hook = null;
 		connecting = false;
-		usableAgain = time+COOLDOWN;
+		ItemCooldowns.add(player, IEContent.itemSkyhook, COOLDOWN);
 	}
 }

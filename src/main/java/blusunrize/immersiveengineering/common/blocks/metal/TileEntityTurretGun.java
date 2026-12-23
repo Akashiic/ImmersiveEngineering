@@ -1,11 +1,13 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
+import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.WorldServer;
-import blusunrize.immersiveengineering.api.tool.IBullet;
+import blusunrize.immersiveengineering.api.tool.BulletHandler;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.util.FakePlayerUtil;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.ItemPort;
@@ -28,7 +30,8 @@ public class TileEntityTurretGun extends TileEntityTurret
 	}
 	public static boolean isBullet(ItemStack stack)
 	{
-		return stack!=null && stack.getItem() instanceof IBullet && ((IBullet)stack.getItem()).canSpawnBullet(stack) && ((IBullet)stack.getItem()).isValidForTurret(stack);
+		IBullet bullet = BulletHandler.getBullet(stack);
+		return bullet!=null && bullet.isValidForTurret();
 	}
 
 	@Override
@@ -66,7 +69,7 @@ public class TileEntityTurretGun extends TileEntityTurret
 		int consumption = Config.getInt("turret_gun_consumption");
 		if(!isBullet(bullet) || energyStorage.extractEnergy(consumption, true)<consumption)
 			return;
-		IBullet type = (IBullet)bullet.getItem();
+		IBullet type = BulletHandler.getBullet(bullet);
 		ItemStack casing = type.getCasing(bullet);
 		if(casing!=null && !expelCasings && casings!=null && (!ItemPort.areSame(casing, casings) || casings.stackSize+casing.stackSize>casings.getMaxStackSize()))
 			return;
@@ -75,7 +78,7 @@ public class TileEntityTurretGun extends TileEntityTurret
 		message.setBoolean("cycle", true);
 		MessageTileUpdate.send(this, message);
 		Vec3 gun = getGunPosition(), direction = getWay(target).normalize();
-		type.spawnBullet(worldObj, FakePlayerUtil.getFakePlayer((WorldServer)worldObj), gun, direction, bullet, false);
+		EntityRevolvershot.shoot(worldObj, null, gun, direction, bullet, false);
 		decrStackSize(BULLETS, 1);
 		if(casing!=null)
 		{
@@ -92,7 +95,7 @@ public class TileEntityTurretGun extends TileEntityTurret
 			else
 				casings.stackSize += casing.stackSize;
 		}
-		worldObj.playSoundEffect(xCoord+.5, yCoord+.5, zCoord+.5, type.getSound(bullet), 1, 1);
+		worldObj.playSoundEffect(xCoord+.5, yCoord+.5, zCoord+.5, type.getSound()==null?"immersiveengineering:revolver_fire": type.getSound(), 1, 1);
 		markDirty();
 	}
 

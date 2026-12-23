@@ -1,0 +1,94 @@
+package blusunrize.immersiveengineering.client;
+
+import blusunrize.immersiveengineering.api.tool.ZoomHandler;
+import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
+import cpw.mods.fml.client.registry.ClientRegistry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import org.lwjgl.input.Keyboard;
+import org.lwjgl.input.Mouse;
+
+public class IEKeybinds
+{
+	private static final String CATEGORY = "key.categories.immersiveengineering";
+	private static final int MIDDLE_MOUSE = -98;
+	public static final SharedKey railgunZoom = new SharedKey("key.immersiveengineering.railgunZoom", MIDDLE_MOUSE);
+
+	public static void register()
+	{
+		ClientRegistry.registerKeyBinding(railgunZoom);
+	}
+
+	/** Called every tick */
+	static void update(Minecraft mc)
+	{
+		EntityPlayer player = mc.thePlayer;
+		if(railgunZoom.wasPressed(mc)&&getZoomSteps(player)!=null)
+		{
+			ZoomHandler.isZooming = !ZoomHandler.isZooming;
+			float[] steps = getZoomSteps(player);
+			if(ZoomHandler.isZooming&&steps.length > 0)
+				ZoomHandler.fovZoom = steps[ZoomHandler.getCurrentZoomStep(steps)];
+		}
+	}
+
+	/** @return the steps of what the player holds, or null if it can't zoom */
+	static float[] getZoomSteps(EntityPlayer player)
+	{
+		ItemStack held = player==null?null: player.getCurrentEquippedItem();
+		if(held==null||!(held.getItem() instanceof IZoomTool)||!((IZoomTool)held.getItem()).canZoom(held, player))
+			return null;
+		float[] steps = ((IZoomTool)held.getItem()).getZoomSteps(held, player);
+		return steps==null?new float[0]: steps;
+	}
+
+	/**
+	 * In this version only one binding gets the presses of a key, and the default keys here are also those for picking
+	 * blocks and walking backwards. So the game doesn't get to know the key, and this looks at the keyboard and mouse itself.
+	 */
+	public static class SharedKey extends KeyBinding
+	{
+		private final int defaultKey;
+		private int key;
+		private boolean wasDown = false;
+
+		SharedKey(String name, int key)
+		{
+			super(name, Keyboard.KEY_NONE, CATEGORY);
+			this.defaultKey = this.key = key;
+		}
+
+		@Override
+		public int getKeyCode()
+		{
+			return key;
+		}
+		@Override
+		public void setKeyCode(int key)
+		{
+			this.key = key;
+		}
+		@Override
+		public int getKeyCodeDefault()
+		{
+			return defaultKey;
+		}
+
+		public boolean isDown(Minecraft mc)
+		{
+			if(key==Keyboard.KEY_NONE||mc.currentScreen!=null)
+				return false;
+			return key < 0?Mouse.isButtonDown(key+100): Keyboard.isKeyDown(key);
+		}
+		/** Has to be asked once per tick */
+		boolean wasPressed(Minecraft mc)
+		{
+			boolean down = isDown(mc);
+			boolean pressed = down&&!wasDown;
+			wasDown = down;
+			return pressed;
+		}
+	}
+}

@@ -1,18 +1,8 @@
 package blusunrize.immersiveengineering.common.items;
 
-import net.minecraft.util.ChatComponentTranslation;
-import blusunrize.immersiveengineering.common.entities.SkyhookUser;
-import blusunrize.immersiveengineering.api.wires.Connection;
 import java.util.List;
 
 import com.google.common.collect.Multimap;
-
-import blusunrize.immersiveengineering.api.tool.ITool;
-import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
-import blusunrize.immersiveengineering.common.gui.IESlot;
-import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
-import blusunrize.immersiveengineering.common.util.Lib;
-import blusunrize.immersiveengineering.common.util.SkylineHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
@@ -21,8 +11,18 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.api.tool.ITool;
+import blusunrize.immersiveengineering.api.wires.Connection;
+import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
+import blusunrize.immersiveengineering.common.entities.SkyhookUser;
+import blusunrize.immersiveengineering.common.gui.IESlot;
+import blusunrize.immersiveengineering.common.util.ItemCooldowns;
+import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.SkylineHelper;
 
 public class ItemSkyhook extends ItemUpgradeableTool implements ITool
 {
@@ -71,7 +71,7 @@ public class ItemSkyhook extends ItemUpgradeableTool implements ITool
 	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player)
 	{
 		SkyhookUser user = SkyhookUser.get(player);
-		if(user.isOnCooldown(world.getTotalWorldTime()))
+		if(ItemCooldowns.isActive(player, this))
 			return stack;
 		if(player.isSneaking())
 		{

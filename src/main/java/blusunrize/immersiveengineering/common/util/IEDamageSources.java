@@ -1,25 +1,36 @@
 package blusunrize.immersiveengineering.common.util;
 
-import blusunrize.immersiveengineering.api.wires.utils.IElectricDamageSource;
-import blusunrize.immersiveengineering.api.tool.IElectricEquipment.ElectricSource;
-import blusunrize.immersiveengineering.api.tool.IElectricEquipment;
 import com.emoniph.witchery.util.EntityDamageSourceIndirectSilver;
-
-import blusunrize.immersiveengineering.common.entities.EntityRailgunShot;
-import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSource;
 import net.minecraft.util.EntityDamageSourceIndirect;
+import net.minecraft.util.IChatComponent;
+import blusunrize.immersiveengineering.api.tool.IElectricEquipment;
+import blusunrize.immersiveengineering.api.tool.IElectricEquipment.ElectricSource;
+import blusunrize.immersiveengineering.api.wires.utils.IElectricDamageSource;
+import blusunrize.immersiveengineering.common.entities.EntityRailgunShot;
 
 public class IEDamageSources
 {
+	/** What nobody shot was shot by a turret */
+	private static IChatComponent turretMessage(DamageSource source, EntityLivingBase victim)
+	{
+		return new ChatComponentTranslation("death.attack."+source.damageType+".turret", victim.func_145748_c_());
+	}
+
 	public static class IEDamageSource_Indirect extends EntityDamageSourceIndirect
 	{
 		public IEDamageSource_Indirect(String tag, Entity shot, Entity shooter)
 		{
 			super(tag, shot, shooter);
+		}
+		@Override
+		public IChatComponent func_151519_b(EntityLivingBase victim)
+		{
+			return getEntity()==null?turretMessage(this, victim): super.func_151519_b(victim);
 		}
 	}
 	public static class IEDamageSource_Direct extends EntityDamageSource
@@ -37,38 +48,45 @@ public class IEDamageSources
 		}
 	}
 
-	public static DamageSource causeCasullDamage(EntityRevolvershot shot, Entity shooter)
+	public static DamageSource causeCasullDamage(Entity shot, Entity shooter)
 	{
 		return new IEDamageSource_Indirect(Lib.DMG_RevolverCasull, shot, shooter).setProjectile();
 	}
-	public static DamageSource causePiercingDamage(EntityRevolvershot shot, Entity shooter)
+	public static DamageSource causePiercingDamage(Entity shot, Entity shooter)
 	{
 		return new IEDamageSource_Indirect(Lib.DMG_RevolverAP, shot, shooter).setProjectile().setDamageBypassesArmor();
 	}
-	public static DamageSource causeBuckshotDamage(EntityRevolvershot shot, Entity shooter)
+	public static DamageSource causeBuckshotDamage(Entity shot, Entity shooter)
 	{
 		return new IEDamageSource_Indirect(Lib.DMG_RevolverBuck, shot, shooter).setProjectile();
 	}
-	public static DamageSource causeDragonsbreathDamage(EntityRevolvershot shot, Entity shooter)
+	public static DamageSource causeDragonsbreathDamage(Entity shot, Entity shooter)
 	{
 		return new IEDamageSource_Indirect(Lib.DMG_RevolverDragon, shot, shooter).setProjectile().setFireDamage();
 	}
-	public static DamageSource causeHomingDamage(EntityRevolvershot shot, Entity shooter)
+	public static DamageSource causeHomingDamage(Entity shot, Entity shooter)
 	{
 		return new IEDamageSource_Indirect(Lib.DMG_RevolverHoming, shot, shooter).setProjectile();
 	}
-	public static DamageSource causeWolfpackDamage(EntityRevolvershot shot, Entity shooter)
+	public static DamageSource causeWolfpackDamage(Entity shot, Entity shooter)
 	{
 		return new IEDamageSource_Indirect(Lib.DMG_RevolverWolfpack, shot, shooter).setProjectile();
 	}
-	public static DamageSource causeSilverDamage(EntityRevolvershot shot, Entity shooter)
+	public static DamageSource causeSilverDamage(Entity shot, Entity shooter)
 	{
-		EntityDamageSourceIndirectSilver silver = new EntityDamageSourceIndirectSilver(shot, shooter);
+		EntityDamageSourceIndirectSilver silver = new EntityDamageSourceIndirectSilver(shot, shooter)
+		{
+			@Override
+			public IChatComponent func_151519_b(EntityLivingBase victim)
+			{
+				return getEntity()==null?turretMessage(this, victim): super.func_151519_b(victim);
+			}
+		};
 		silver.setProjectile();
 		silver.damageType = Lib.DMG_RevolverSilver;
 		return silver;
 	}
-	public static DamageSource causePotionDamage(EntityRevolvershot shot, EntityLivingBase shooter)
+	public static DamageSource causePotionDamage(Entity shot, Entity shooter)
 	{
 		return new IEDamageSource_Indirect(Lib.DMG_RevolverPotion, shot, shooter).setProjectile();
 	}

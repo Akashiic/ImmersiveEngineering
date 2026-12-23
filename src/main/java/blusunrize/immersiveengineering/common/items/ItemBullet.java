@@ -1,225 +1,112 @@
 package blusunrize.immersiveengineering.common.items;
 
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.world.World;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.ai.attributes.AttributeModifier;
-import net.minecraft.entity.ai.attributes.IAttribute;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemPotion;
-import net.minecraft.item.ItemStack;
-import net.minecraft.potion.Potion;
-import net.minecraft.potion.PotionEffect;
-import net.minecraft.potion.PotionHelper;
-import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.util.IIcon;
-import net.minecraft.util.StatCollector;
-import net.minecraft.util.Vec3;
-import blusunrize.immersiveengineering.api.tool.IBullet;
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
-import blusunrize.immersiveengineering.common.entities.EntityRevolvershotHoming;
-import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
-
-import com.google.common.collect.HashMultimap;
-
-import cpw.mods.fml.common.Loader;
+import blusunrize.immersiveengineering.api.tool.BulletHandler;
+import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
+import blusunrize.immersiveengineering.api.tool.BulletHandler.IBulletItem;
+import blusunrize.immersiveengineering.common.items.bullets.IEBullets;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.IIcon;
+import net.minecraft.util.StatCollector;
 
-public class ItemBullet extends ItemIEBase implements IBullet
+import java.util.List;
+
+/** The cartridges of the {@link BulletHandler}, and what is left of them */
+public class ItemBullet extends ItemIEBase implements IBulletItem
 {
+	public static final int EMPTY_CASING = 0;
+	public static final int EMPTY_SHELL = 1;
 	public static final int POTION = 10;
-	IIcon iconPotion;
+	public static final int FLARE = 11;
+	public static final int FIREWORK = 12;
+	private static final String[] BULLETS = {
+			null, null, IEBullets.CASULL, IEBullets.ARMOR_PIERCING, IEBullets.BUCKSHOT, IEBullets.HIGH_EXPLOSIVE, IEBullets.DRAGONS_BREATH,
+			IEBullets.HOMING, IEBullets.WOLFPACK, IEBullets.SILVER, IEBullets.POTION, IEBullets.FLARE, IEBullets.FIREWORK
+	};
+	private IIcon iconPotion;
+	private IIcon iconFlare;
+
 	public ItemBullet()
 	{
-		super("bullet", 64, "emptyCasing","emptyShell","casull","armorPiercing","buckshot","HE","dragonsbreath","homing","wolfpack","silver","potion");
+		super("bullet", 64, "emptyCasing", "emptyShell", "casull", "armorPiercing", "buckshot", "HE", "dragonsbreath", "homing", "wolfpack", "silver", "potion", "flare", "firework");
+		IEBullets.init();
+		BulletHandler.emptyCasing = new ItemStack(this, 1, EMPTY_CASING);
+		BulletHandler.emptyShell = new ItemStack(this, 1, EMPTY_SHELL);
+		for(int meta = 0; meta < BULLETS.length; meta++)
+			if(BULLETS[meta]!=null)
+				BulletHandler.registerBulletStack(BULLETS[meta], new ItemStack(this, 1, meta));
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
-	public void getSubItems(Item item, CreativeTabs tab, List list)
+	public IBullet getBullet(ItemStack stack)
 	{
-		for(int i=0;i<getSubNames().length;i++)
-			if((i!=7&&i!=8) || (Loader.isModLoaded("Botania")&&Config.getBoolean("compat_Botania")))
-				list.add(new ItemStack(this,1,i));
+		int meta = stack.getItemDamage();
+		return meta >= 0&&meta < BULLETS.length&&BULLETS[meta]!=null?BulletHandler.getBullet(BULLETS[meta]): null;
 	}
 
-	@SideOnly(Side.CLIENT)
 	@Override
+	@SideOnly(Side.CLIENT)
+	@SuppressWarnings("unchecked")
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced)
 	{
-		if(stack.getItemDamage()==10)
-		{
-			ItemStack pot = ItemNBTHelper.getItemStack(stack, "potion");
-			if(pot!=null && pot.getItem() instanceof ItemPotion)
-			{
-				List effects = ((ItemPotion)pot.getItem()).getEffects(pot);
-				HashMultimap hashmultimap = HashMultimap.create();
-				Iterator iterator1;
-				if(effects != null && !effects.isEmpty())
-				{
-					iterator1 = effects.iterator();
-					while(iterator1.hasNext())
-					{
-						PotionEffect potioneffect = (PotionEffect)iterator1.next();
-						String s1 = StatCollector.translateToLocal(potioneffect.getEffectName()).trim();
-						Potion potion = Potion.potionTypes[potioneffect.getPotionID()];
-						Map map = potion.func_111186_k();
-
-						if(map!=null && map.size()>0)
-						{
-							Iterator iterator = map.entrySet().iterator();
-							while (iterator.hasNext())
-							{
-								Entry entry = (Entry)iterator.next();
-								AttributeModifier attributemodifier = (AttributeModifier)entry.getValue();
-								AttributeModifier attributemodifier1 = new AttributeModifier(attributemodifier.getName(), potion.func_111183_a(potioneffect.getAmplifier(), attributemodifier), attributemodifier.getOperation());
-								hashmultimap.put(((IAttribute)entry.getKey()).getAttributeUnlocalizedName(), attributemodifier1);
-							}
-						}
-
-						if (potioneffect.getAmplifier()>0)
-							s1 = s1 + " " + StatCollector.translateToLocal("potion.potency." + potioneffect.getAmplifier()).trim();
-						if (potioneffect.getDuration()>20)
-							s1 = s1 + " (" + Potion.getDurationString(potioneffect) + ")";
-						if (potion.isBadEffect())
-							list.add(EnumChatFormatting.RED + s1);
-						else
-							list.add(EnumChatFormatting.GRAY + s1);
-					}
-				}
-				else
-				{
-					String s = StatCollector.translateToLocal("potion.empty").trim();
-					list.add(EnumChatFormatting.GRAY + s);
-				}
-				if(!hashmultimap.isEmpty())
-				{
-					list.add("");
-					list.add(EnumChatFormatting.DARK_PURPLE + StatCollector.translateToLocal("potion.effects.whenDrank"));
-					iterator1 = hashmultimap.entries().iterator();
-
-					while(iterator1.hasNext())
-					{
-						Entry entry1 = (Entry)iterator1.next();
-						AttributeModifier attributemodifier2 = (AttributeModifier)entry1.getValue();
-						double d0 = attributemodifier2.getAmount();
-						double d1;
-
-						if(attributemodifier2.getOperation()!=1 && attributemodifier2.getOperation()!=2)
-							d1 = attributemodifier2.getAmount();
-						else
-							d1 = attributemodifier2.getAmount() * 100.0D;
-
-						if (d0>0.0D)
-							list.add(EnumChatFormatting.BLUE + StatCollector.translateToLocalFormatted("attribute.modifier.plus." + attributemodifier2.getOperation(), new Object[] {ItemStack.field_111284_a.format(d1), StatCollector.translateToLocal("attribute.name." + (String)entry1.getKey())}));
-						else if(d0<0.0D)
-						{
-							d1 *= -1.0D;
-							list.add(EnumChatFormatting.RED + StatCollector.translateToLocalFormatted("attribute.modifier.take." + attributemodifier2.getOperation(), new Object[] {ItemStack.field_111284_a.format(d1), StatCollector.translateToLocal("attribute.name." + (String)entry1.getKey())}));
-						}
-					}
-				}
-			}
-		}
+		IBullet bullet = getBullet(stack);
+		if(bullet!=null)
+			bullet.addTooltip(stack, player, list, advanced);
 	}
+
 	@Override
 	public String getItemStackDisplayName(ItemStack stack)
 	{
-		if(stack.getItemDamage()==10)
+		IBullet bullet = getBullet(stack);
+		if(bullet!=null)
 		{
-			String s = this.getUnlocalizedNameInefficiently(stack);
-			ItemStack pot = ItemNBTHelper.getItemStack(stack, "potion");
-			if(pot!=null)
-				if(pot.getItem().getClass().getName().equalsIgnoreCase("ganymedes01.etfuturum.items.LingeringPotion"))
-					s+=".linger";
-				else if(ItemPotion.isSplash(pot.getItemDamage()))
-					s+=".splash";
-			return StatCollector.translateToLocal(s+".name").trim();
+			String base = "item.immersiveengineering.bullet_"+BULLETS[stack.getItemDamage()];
+			String key = bullet.getTranslationKey(stack, base);
+			if(!key.equals(base)&&StatCollector.canTranslate(key))
+				return StatCollector.translateToLocal(key);
 		}
 		return super.getItemStackDisplayName(stack);
 	}
 
 	@Override
+	@SideOnly(Side.CLIENT)
 	public void registerIcons(IIconRegister ir)
 	{
 		super.registerIcons(ir);
 		this.iconPotion = ir.registerIcon("immersiveengineering:bullet_potion_layer");
+		this.iconFlare = ir.registerIcon("immersiveengineering:bullet_flare_layer");
 	}
+
 	@Override
-	public IIcon getIconFromDamageForRenderPass(int meta, int pass)
-	{
-		if(meta==10 && pass==0)
-			return iconPotion;
-		return super.getIconFromDamageForRenderPass(meta, pass);
-	}
-	@Override
+	@SideOnly(Side.CLIENT)
 	public boolean requiresMultipleRenderPasses()
 	{
 		return true;
 	}
+
 	@Override
-	public int getRenderPasses(int metadata)
+	public int getRenderPasses(int meta)
 	{
-		return metadata==10?2:1;
-	}
-	@Override
-	public int getColorFromItemStack(ItemStack stack, int pass)
-	{
-		if(stack.getItemDamage()==10 && pass==0)
-		{
-			ItemStack pot = ItemNBTHelper.getItemStack(stack, "potion");
-			return PotionHelper.func_77915_a(pot!=null?pot.getItemDamage():0, false);
-		}
-		return super.getColorFromItemStack(stack, pass);
+		return meta==POTION||meta==FLARE?2: 1;
 	}
 
 	@Override
-	public ItemStack getCasing(ItemStack stack)
+	@SideOnly(Side.CLIENT)
+	public IIcon getIconFromDamageForRenderPass(int meta, int pass)
 	{
-		return new ItemStack(this, 1, stack.getItemDamage()==1||stack.getItemDamage()==4||stack.getItemDamage()==5||stack.getItemDamage()==6||stack.getItemDamage()==8?1:0);
+		if(pass==1)
+			return meta==POTION?iconPotion: iconFlare;
+		return getIconFromDamage(meta);
 	}
+
 	@Override
-	public boolean canSpawnBullet(ItemStack bulletStack)
+	@SideOnly(Side.CLIENT)
+	public int getColorFromItemStack(ItemStack stack, int pass)
 	{
-		return bulletStack!=null && bulletStack.getItemDamage()>1 && (bulletStack.getItemDamage()!=10||ItemNBTHelper.getItemStack(bulletStack, "potion")!=null);
-	}
-	@Override
-	public void spawnBullet(EntityPlayer player, ItemStack bulletStack, boolean electro)
-	{
-		spawnBullet(player.worldObj, player, Vec3.createVectorHelper(player.posX, player.posY+player.getEyeHeight(), player.posZ), player.getLookVec(), bulletStack, electro);
-	}
-	@Override
-	public void spawnBullet(World world, EntityLivingBase shooter, Vec3 start, Vec3 direction, ItemStack bulletStack, boolean electro)
-	{
-		int type = bulletStack.getItemDamage()-2;
-		int count = type==2?10: type==4?30: 1;
-		for(int i=0; i<count; i++)
-		{
-			Vec3 dir = count==1?direction: direction.addVector(world.rand.nextGaussian()*.1, world.rand.nextGaussian()*.1, world.rand.nextGaussian()*.1);
-			double x = start.xCoord+dir.xCoord*1.5, y = start.yCoord+dir.yCoord*1.5, z = start.zCoord+dir.zCoord*1.5;
-			EntityRevolvershot bullet = type==5?new EntityRevolvershotHoming(world, x, y, z, 0, 0, 0, type): new EntityRevolvershot(world, x, y, z, 0, 0, 0, type);
-			bullet.shootingEntity = shooter;
-			bullet.rotationYaw = shooter.rotationYaw;
-			bullet.rotationPitch = shooter.rotationPitch;
-			bullet.setFlightDirection(dir);
-			bullet.bulletElectro = electro;
-			if(type==4)
-			{
-				bullet.setTickLimit(10);
-				bullet.setFire(3);
-			}
-			if(type==8)
-				bullet.bulletPotion = ItemNBTHelper.getItemStack(bulletStack, "potion");
-			world.spawnEntityInWorld(bullet);
-		}
+		IBullet bullet = getBullet(stack);
+		return bullet!=null?bullet.getColour(stack, pass): 0xffffff;
 	}
 }

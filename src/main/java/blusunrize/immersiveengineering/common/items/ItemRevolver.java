@@ -1,14 +1,19 @@
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
+import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
+import com.google.common.collect.ArrayListMultimap;
+import com.google.common.collect.Multimap;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.item.EntityItem;
@@ -18,55 +23,40 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.EnumAction;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.shader.IShaderEquipableItem;
-import blusunrize.immersiveengineering.api.tool.IBullet;
+import blusunrize.immersiveengineering.api.tool.BulletHandler;
+import blusunrize.immersiveengineering.api.tool.IBulletContainer;
 import blusunrize.immersiveengineering.api.tool.ITool;
+import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
 import blusunrize.immersiveengineering.common.gui.IESlot;
 import blusunrize.immersiveengineering.common.util.IEAchievements;
+import blusunrize.immersiveengineering.common.util.ItemCooldowns;
 import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.network.MessageSpeedloaderSync;
 
-import com.google.common.collect.ArrayListMultimap;
-import com.google.common.collect.Multimap;
-
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-
-public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipableItem, ITool
+public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipableItem, ITool, IBulletContainer, IZoomTool
 {
+	private static final String RELOAD_END = "reloadEnd";
+	private static final int RELOAD_TIME = 60;
+
 	public ItemRevolver()
 	{
-		super("revolver", 1, "REVOLVER", "normal","speedloader");
+		super("revolver", 1, "REVOLVER");
 	}
 
 	@Override
+	@SideOnly(Side.CLIENT)
 	public void registerIcons(IIconRegister ir)
 	{
-		this.icons[1] = ir.registerIcon("immersiveengineering:"+itemName+"_"+"speedloader");
-	}
-
-	public HashMap<String, IIcon> revolverIcons = new HashMap();
-	public IIcon revolverDefaultTexture;
-	public void stichRevolverTextures(IIconRegister ir)
-	{
-		revolverDefaultTexture = ir.registerIcon("immersiveengineering:revolver");
-		for(String key : specialRevolversByTag.keySet())
-			if(!key.isEmpty() && !specialRevolversByTag.get(key).tag.isEmpty())
-			{
-				int split = key.lastIndexOf("_");
-				if(split<0)
-					split = key.length();
-				revolverIcons.put(key, ir.registerIcon("immersiveengineering:revolver_"+key.substring(0,split)));
-			}
 	}
 
 	@Override
@@ -87,9 +77,8 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 	@Override
 	public boolean canModify(ItemStack stack)
 	{
-		return stack.getItemDamage()!=1;
+		return true;
 	}
-
 
 	@Override
 	public void setShaderItem(ItemStack stack, ItemStack shader)
@@ -112,46 +101,24 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void getSubItems(Item item, CreativeTabs tab, List list)
-	{
-		for(int i=0;i<2;i++)
-			list.add(new ItemStack(this,1,i));
-		//		for(Map.Entry<String, SpecialRevolver> e : specialRevolversByTag.entrySet())
-		//		{
-		//			ItemStack stack = new ItemStack(this,1,0);
-		//			applySpecialCrafting(stack, e.getValue());
-		//			this.recalculateUpgrades(stack);
-		//			list.add(stack);
-		//		}
-	}
-	@Override
+	@SuppressWarnings("unchecked")
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv)
 	{
-		if(stack.getItemDamage()!=1)
-		{
-			String tag = getRevolverDisplayTag(stack);
-			if(!tag.isEmpty())
-				list.add(StatCollector.translateToLocal(Lib.DESC_FLAVOUR+"revolver."+tag));
-			else if(ItemNBTHelper.hasKey(stack, "flavour"))
-				list.add(StatCollector.translateToLocal(Lib.DESC_FLAVOUR+"revolver."+ItemNBTHelper.getString(stack, "flavour")));
-			else if(stack.getItemDamage()==0)
-				list.add(StatCollector.translateToLocal(Lib.DESC_FLAVOUR+"revolver"));
-
-			ItemStack shader = getShaderItem(stack);
-			if(shader!=null)
-				list.add(EnumChatFormatting.DARK_GRAY+shader.getDisplayName());
-		}
+		String tag = getRevolverDisplayTag(stack);
+		if(tag.isEmpty())
+			tag = ItemNBTHelper.getString(stack, "flavour");
+		list.add(StatCollector.translateToLocal(Lib.DESC_FLAVOUR+"revolver"+(tag.isEmpty()?"": "."+tag)));
+		RevolverPerk.addTooltip(stack, list);
+		ItemStack shader = getShaderItem(stack);
+		if(shader!=null)
+			list.add(EnumChatFormatting.DARK_GRAY+shader.getDisplayName());
 	}
 	@Override
-	public String getUnlocalizedName(ItemStack stack)
+	public String getItemStackDisplayName(ItemStack stack)
 	{
-		if(stack.getItemDamage()!=1)
-		{
-			String tag = getRevolverDisplayTag(stack);
-			if(!tag.isEmpty())
-				return this.getUnlocalizedName()+"."+tag;
-		}
-		return super.getUnlocalizedName(stack);
+		String tag = getRevolverDisplayTag(stack);
+		String key = "item.immersiveengineering.revolver."+tag;
+		return !tag.isEmpty()&&StatCollector.canTranslate(key)?StatCollector.translateToLocal(key): super.getItemStackDisplayName(stack);
 	}
 	@Override
 	public boolean isFull3D()
@@ -179,116 +146,150 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 	}
 
 	@Override
-	public void onUpdate(ItemStack stack, World world, Entity ent, int slot, boolean inHand)
-	{
-		if(!world.isRemote && stack.getItemDamage()!=1 && ent!=null && ItemNBTHelper.hasKey(stack, "blocked"))
-		{
-			int l = ItemNBTHelper.handleDelayedSoundsForStack(stack, "casings", ent);
-			if(l==0)
-				ItemNBTHelper.setDelayedSoundsForStack(stack, "cylinderFill", "tile.piston.in",.3f,3, 1,6,1);
-			l = ItemNBTHelper.handleDelayedSoundsForStack(stack, "cylinderFill", ent);
-			if(l==0)
-				ItemNBTHelper.setDelayedSoundsForStack(stack, "cylinderClose", "fire.ignite",.6f,5, 1,6,1);
-			l = ItemNBTHelper.handleDelayedSoundsForStack(stack, "cylinderClose", ent);
-			if(l==0)
-				ItemNBTHelper.setDelayedSoundsForStack(stack, "cylinderSpin", "note.hat",.1f,5, 5,8,1);
-			l = ItemNBTHelper.handleDelayedSoundsForStack(stack, "cylinderSpin", ent);
-			if(l==0)
-				ItemNBTHelper.remove(stack, "blocked");
-		}
-	}
-	@Override
 	public ItemStack onItemRightClick(ItemStack revolver, World world, EntityPlayer player)
 	{
-		if(!world.isRemote)
+		if(player.isSneaking())
 		{
-			if(player.isSneaking() || revolver.getItemDamage()==1)
-				player.openGui(ImmersiveEngineering.instance, Lib.GUIID_Revolver, world, (int)player.posX,(int)player.posY,(int)player.posZ);
-			else if(this.getUpgrades(revolver).getBoolean("nerf"))
-				world.playSoundAtEntity(player, "random.pop", 1F, .6f);
-			else
-			{
-				ItemStack[] bullets = getBullets(revolver);
-
-				if(isEmpty(revolver))
-				{
-					for(int i=0; i<player.inventory.getSizeInventory(); i++)
-					{
-						ItemStack loader = player.inventory.getStackInSlot(i);
-						if(loader!=null && loader.getItem() == this && loader.getItemDamage()==1 && !isEmpty(loader))
-						{
-							int dc = 0;
-							for(ItemStack b : bullets)
-								if(b!=null)
-								{
-									world.spawnEntityInWorld(new EntityItem(world, player.posX,player.posY,player.posZ, b ));
-									dc++;
-								}
-							world.playSoundAtEntity(player, "fire.ignite", .5f, 3);
-							ItemNBTHelper.setDelayedSoundsForStack(revolver, "casings", "random.successful_hit",.05f,5, dc/2, 8,2);
-							setBullets(revolver, getBullets(loader));
-							setBullets(loader, new ItemStack[8]);
-							player.inventory.setInventorySlotContents(i, loader);
-							player.inventory.markDirty();
-							if (player instanceof EntityPlayerMP)
-								ImmersiveEngineering.packetHandler.sendTo(new MessageSpeedloaderSync(i), (EntityPlayerMP)player);
-
-							ItemNBTHelper.setBoolean(revolver, "blocked", true);
-							return revolver;
-						}
-					}
-				}
-
-				if(!ItemNBTHelper.getBoolean(revolver, "blocked"))
-				{
-					if(bullets[0]!=null && bullets[0].getItem() instanceof IBullet && ((IBullet)bullets[0].getItem()).canSpawnBullet(bullets[0]))
-					{
-						((IBullet)bullets[0].getItem()).spawnBullet(player, bullets[0], getUpgrades(revolver).getBoolean("electro"));
-						bullets[0]= ((IBullet)bullets[0].getItem()).getCasing(bullets[0]);
-						world.playSoundAtEntity(player, "fireworks.blast", .6f, 1);
-						world.playSoundAtEntity(player, "mob.wither.shoot", .3f, 5f);
-					}
-					else
-						world.playSoundAtEntity(player, "note.hat", .6f, 3);
-
-					ItemStack[] cycled = new ItemStack[getBulletSlotAmount(revolver)];
-					for(int i=1; i<cycled.length; i++)
-						cycled[i-1] = bullets[i];
-					cycled[cycled.length-1] = bullets[0];
-					setBullets(revolver, cycled);
-				}
-			}
+			if(!world.isRemote)
+				player.openGui(ImmersiveEngineering.instance, Lib.GUIID_Revolver, world, (int)player.posX, (int)player.posY, (int)player.posZ);
+			return revolver;
 		}
+		if(this.getUpgrades(revolver).getBoolean("nerf"))
+		{
+			if(!world.isRemote)
+				world.playSoundAtEntity(player, "random.pop", 1, .6f);
+			return revolver;
+		}
+		if(ItemCooldowns.isActive(player, this))
+			return revolver;
+		ItemStack[] bullets = getBullets(revolver);
+		boolean empty = true;
+		for(ItemStack bullet : bullets)
+			empty &= BulletHandler.getBullet(bullet)==null;
+		if(empty&&useSpeedloader(world, player, revolver, bullets))
+			return revolver;
+		IBullet bullet = BulletHandler.getBullet(bullets[0]);
+		if(bullet!=null)
+		{
+			if(!world.isRemote)
+			{
+				float noise = fireProjectile(world, player, revolver, bullet, bullets[0]);
+				Utils.attractEnemies(player, 64*noise);
+			}
+			bullets[0] = bullet.getCasing(bullets[0]);
+		}
+		else if(!world.isRemote)
+			world.playSoundAtEntity(player, "note.hat", 1, 1);
+		rotateCylinder(revolver, player, true, bullets);
+		ItemCooldowns.add(player, this, getMaxShootCooldown(revolver));
 		return revolver;
 	}
 
-	public boolean isEmpty(ItemStack stack)
+	/** Drops the casings and takes the cartridges of a speedloader in the inventory, if there is one */
+	private boolean useSpeedloader(World world, EntityPlayer player, ItemStack revolver, ItemStack[] casings)
 	{
-		ItemStack[] bullets = getBullets(stack);
-		boolean empty = true;
-		for(ItemStack b : bullets)
-			if(b!=null && b.getItem() instanceof IBullet && ((IBullet)b.getItem()).canSpawnBullet(b))
-				empty=false;
-		return empty;
+		for(int i = 0; i < player.inventory.getSizeInventory(); i++)
+		{
+			ItemStack stack = player.inventory.getStackInSlot(i);
+			if(stack==null||!(stack.getItem() instanceof ItemSpeedloader)||((ItemSpeedloader)stack.getItem()).isEmpty(stack))
+				continue;
+			if(!world.isRemote)
+			{
+				for(ItemStack casing : casings)
+					if(casing!=null)
+						world.spawnEntityInWorld(new EntityItem(world, player.posX, player.posY, player.posZ, casing));
+				ItemStack[] loaded = ((ItemSpeedloader)stack.getItem()).getBullets(stack);
+				//the magazine is not filled
+				int extra = getBulletCount(revolver)-loaded.length;
+				ItemStack[] bullets = new ItemStack[getBulletCount(revolver)];
+				for(int j = 0; j < loaded.length; j++)
+					bullets[j < 2?j: j+extra] = loaded[j];
+				setBullets(revolver, bullets);
+				((ItemSpeedloader)stack.getItem()).setContainedItems(stack, new ItemStack[loaded.length]);
+				player.inventory.markDirty();
+				if(player instanceof EntityPlayerMP)
+					ImmersiveEngineering.packetHandler.sendTo(new MessageSpeedloaderSync(i), (EntityPlayerMP)player);
+			}
+			revolver.getTagCompound().setLong(RELOAD_END, world.getTotalWorldTime()+RELOAD_TIME);
+			ItemCooldowns.add(player, this, RELOAD_TIME);
+			return true;
+		}
+		return false;
 	}
-	public ItemStack[] getBullets(ItemStack revolver)
+	/** @return how many ticks are left until the revolver is closed again */
+	public static float getReloadTimer(ItemStack revolver, World world, float partialTicks)
 	{
-		ItemStack[] stackList = this.getContainedItems(revolver);
-		ItemStack[] bullets = new ItemStack[getBulletSlotAmount(revolver)];
-		System.arraycopy(stackList,0, bullets,0, bullets.length);
-		return bullets;
+		if(world==null||!revolver.hasTagCompound()||!revolver.getTagCompound().hasKey(RELOAD_END))
+			return 0;
+		float left = revolver.getTagCompound().getLong(RELOAD_END)-world.getTotalWorldTime()-partialTicks;
+		return left > RELOAD_TIME?0: Math.max(0, left);
 	}
-	public void setBullets(ItemStack revolver, ItemStack[] bullets)
+
+	/** @return how loud it was */
+	public static float fireProjectile(World world, EntityPlayer shooter, ItemStack revolver, IBullet bullet, ItemStack cartridge)
 	{
-		ItemStack[] stackList = this.getContainedItems(revolver);
-		for(int i=0; i<bullets.length; i++)
-			stackList[i] = bullets[i];
-		this.setContainedItems(revolver, stackList);
+		ItemRevolver item = (ItemRevolver)revolver.getItem();
+		EntityRevolvershot.shoot(world, shooter, Vec3.createVectorHelper(shooter.posX, shooter.posY+shooter.getEyeHeight(), shooter.posZ),
+				shooter.getLookVec(), cartridge, item.getUpgrades(revolver).getBoolean("electro"));
+		float noise = (float)item.getUpgraded(revolver, RevolverPerk.NOISE)/2;
+		String sound = bullet.getSound();
+		world.playSoundAtEntity(shooter, sound==null?"immersiveengineering:revolver_fire": sound, noise, 1);
+		return noise;
 	}
-	public int getBulletSlotAmount(ItemStack revolver)
+	/** @return the value of upgrades and perks together */
+	private double getUpgraded(ItemStack revolver, RevolverPerk perk)
+	{
+		String key = perk.name().toLowerCase(Locale.US);
+		NBTTagCompound upgrades = getUpgrades(revolver);
+		return perk.concat(upgrades.hasKey(key)?upgrades.getDouble(key): perk.median, RevolverPerk.getValue(revolver, perk));
+	}
+	public int getMaxShootCooldown(ItemStack stack)
+	{
+		return (int)Math.ceil(15*getUpgraded(stack, RevolverPerk.COOLDOWN));
+	}
+
+	@Override
+	public int getBulletCount(ItemStack revolver)
 	{
 		return 8+this.getUpgrades(revolver).getInteger("bullets");
 	}
+	@Override
+	public ItemStack[] getBullets(ItemStack revolver)
+	{
+		return Arrays.copyOf(this.getContainedItems(revolver), getBulletCount(revolver));
+	}
+	public void setBullets(ItemStack revolver, ItemStack[] bullets)
+	{
+		ItemStack[] contained = this.getContainedItems(revolver);
+		for(int i = 0; i < 18; i++)
+			contained[i] = i < bullets.length?bullets[i]: null;
+		this.setContainedItems(revolver, contained);
+	}
+	private void rotateCylinder(ItemStack revolver, EntityPlayer player, boolean forward, ItemStack[] bullets)
+	{
+		ItemStack[] turned = new ItemStack[bullets.length];
+		for(int i = 0; i < turned.length; i++)
+			turned[(i+(forward?-1: 1)+turned.length)%turned.length] = bullets[i];
+		setBullets(revolver, turned);
+		player.inventory.markDirty();
+	}
+	public void rotateCylinder(ItemStack revolver, EntityPlayer player, boolean forward)
+	{
+		rotateCylinder(revolver, player, forward, getBullets(revolver));
+	}
+
+	private static final float[] ZOOM_STEPS = {.3125f, .4f, .5f, .625f};
+	@Override
+	public boolean canZoom(ItemStack stack, EntityPlayer player)
+	{
+		return getUpgrades(stack).getBoolean("scope");
+	}
+	@Override
+	public float[] getZoomSteps(ItemStack stack, EntityPlayer player)
+	{
+		return ZOOM_STEPS;
+	}
+
 	public NBTTagCompound getUpgradeBase(ItemStack stack)
 	{
 		return ItemNBTHelper.getTagCompound(stack, "baseUpgrades");
@@ -307,53 +308,15 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 		return "";
 	}
 
-	public IIcon getRevolverIcon(ItemStack revolver)
+	/** @return the parts that are only on special revolvers */
+	public String[] getRenderAdditions(ItemStack revolver)
 	{
-		String tag = ItemNBTHelper.getString(revolver, "elite");
-		if(!tag.isEmpty())
-			return this.revolverIcons.get(tag);
-		else
-			return this.revolverDefaultTexture;
+		String key = ItemNBTHelper.getString(revolver, "elite");
+		if(key.isEmpty())
+			key = ItemNBTHelper.getString(revolver, "flavour");
+		SpecialRevolver special = specialRevolversByTag.get(key);
+		return special==null||special.renderAdditions==null?new String[0]: special.renderAdditions;
 	}
-
-	public String[] compileRender(ItemStack revolver)
-	{
-		HashSet<String> render = new HashSet<String>();
-		render.add("revolver_frame");
-		render.add("barrel");
-		render.add("cosmetic_compensator");
-		String tag = ItemNBTHelper.getString(revolver, "elite");
-		String flavour = ItemNBTHelper.getString(revolver, "flavour");
-		if(tag!=null && !tag.isEmpty() && specialRevolversByTag.containsKey(tag))
-		{
-			SpecialRevolver r = specialRevolversByTag.get(tag);
-			if(r!=null && r.renderAdditions!=null)
-				for(String ss : r.renderAdditions)
-					render.add(ss);
-		}
-		else if(flavour!=null && !flavour.isEmpty() && specialRevolversByTag.containsKey(flavour))
-		{
-			SpecialRevolver r = specialRevolversByTag.get(flavour);
-			if(r!=null && r.renderAdditions!=null)
-				for(String ss : r.renderAdditions)
-					render.add(ss);
-		}
-		NBTTagCompound upgrades = this.getUpgrades(revolver);
-		if(upgrades.getInteger("bullets")>0 && !render.contains("dev_mag"))
-			render.add("player_mag");
-		if(upgrades.getDouble("melee")>0 && !render.contains("dev_bayonet"))
-		{
-			render.add("bayonet_attachment");
-			render.add("player_bayonet");
-		}
-		if(upgrades.getBoolean("electro"))
-		{
-			render.add("player_electro_0");
-			render.add("player_electro_1");
-		}
-		return render.toArray(new String[render.size()]);
-	}
-
 
 	@Override
 	public void onCreated(ItemStack stack, World world, EntityPlayer player)
@@ -361,8 +324,6 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 		if(stack==null || player==null)
 			return;
 
-		if(stack.getItemDamage()==1)
-			return;
 		String uuid = player.getUniqueID().toString();
 		if(specialRevolvers.containsKey(uuid))
 		{
@@ -426,7 +387,6 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 	public static final ArrayListMultimap<String, SpecialRevolver> specialRevolvers = ArrayListMultimap.create();
 	public static final Map<String, SpecialRevolver> specialRevolversByTag = new HashMap<String, SpecialRevolver>();
 
-
 	public static class SpecialRevolver
 	{
 		public final String[] uuid;
@@ -444,10 +404,9 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 		}
 	}
 
-
 	@Override
 	public boolean isTool(ItemStack item)
 	{
-		return item.getItemDamage()!=1;
+		return true;
 	}
 }

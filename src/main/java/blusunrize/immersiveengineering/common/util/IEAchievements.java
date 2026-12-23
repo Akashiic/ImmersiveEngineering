@@ -97,8 +97,7 @@ public class IEAchievements
 		((ItemRevolver)IEContent.itemRevolver).setContainedItems(revolver, upgrades);
 		((ItemRevolver)IEContent.itemRevolver).recalculateUpgrades(revolver);
 		upgradeRevolver = new AchievementIE("upgradeRevolver", 4, -6, revolver, craftRevolver);
-		if(Loader.isModLoaded("Botania")&&Config.getBoolean("compat_Botania"))
-			craftWolfPack = new AchievementIE("craftWolfPack", 6, -7, new ItemStack(IEContent.itemBullet,1,8), craftRevolver).setNormalCrafting().setSpecial();
+		craftWolfPack = new AchievementIE("craftWolfPack", 6, -7, new ItemStack(IEContent.itemBullet,1,8), craftRevolver).setNormalCrafting().setSpecial();
 		
 		ItemStack drill = new ItemStack(IEContent.itemDrill);
 		((ItemDrill)IEContent.itemDrill).setHead(drill, new ItemStack(IEContent.itemDrillhead));

@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.api.tool.IBulletContainer;
 import java.util.Collection;
 import java.util.UUID;
 
@@ -43,7 +44,7 @@ public class CommonProxy implements IGuiHandler
 			if(container!=null)
 				return container;
 		}
-		if(ID==Lib.GUIID_Revolver && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemRevolver)
+		if(ID==Lib.GUIID_Revolver && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof IBulletContainer)
 			return new ContainerRevolver(player.inventory, world);
 		if(ID==Lib.GUIID_Device && te instanceof TileEntityDevice)
 			return ((TileEntityDevice)te).createContainer(player.inventory);

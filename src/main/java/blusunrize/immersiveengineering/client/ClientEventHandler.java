@@ -1,5 +1,9 @@
 package blusunrize.immersiveengineering.client;
 
+import net.minecraft.client.settings.GameSettings;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.common.util.network.MessageRevolverRotate;
+import blusunrize.immersiveengineering.api.tool.IBulletContainer;
 import net.minecraft.util.MovingObjectPosition.MovingObjectType;
 import java.util.ArrayList;
 import java.util.Map;
@@ -105,11 +109,6 @@ public class ClientEventHandler
 		{
 			iconItemBlank = event.map.registerIcon("immersiveengineering:white");
 		}
-		if(event.map.getTextureType()==Config.getInt("revolverSheetID"))
-		{
-			IELogger.info("Stitching Revolver Textures!");
-			((ItemRevolver)IEContent.itemRevolver).stichRevolverTextures(event.map);
-		}
 		for(ShaderRegistry.ShaderRegistryEntry entry : ShaderRegistry.shaderRegistry.values())
 			for(ShaderCase sCase : entry.getCases())
 				sCase.stichTextures(event.map, event.map.getTextureType());
@@ -128,24 +127,6 @@ public class ClientEventHandler
 			itemSheetWidth = GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D, 0, GL11.GL_TEXTURE_WIDTH);
 			itemSheetHeight = GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D, 0, GL11.GL_TEXTURE_HEIGHT);
 		}
-		//
-		//		if(event.map.getTextureType()==Config.getInt("revolverSheetID"))
-		//		{
-		//			try {
-		//				IELogger.debug("TEST-udafe");
-		//				TextureAtlasSprite tal = (TextureAtlasSprite)event.map.registerIcon("immersiveengineering:revolver");
-		//				URL url = new URL("http://i.imgur.com/bU3bEDe.png");
-		//				BufferedImage img = ImageIO.read(url);
-		//				IELogger.debug("url = "+url);
-		//				IELogger.debug("img = "+img);
-		//				IELogger.debug("Loading sprite");
-		//				tal.loadSprite(new BufferedImage[]{img}, null, false);
-		//				IELogger.debug("sprite loaded");
-		//				((ItemRevolver)IEContent.itemRevolver).revolverDefaultTexture=tal;
-		//			} catch (Exception e) {
-		//				e.printStackTrace();
-		//			}
-		//		}
 	}
 
 	void rebindUVsToIcon(WavefrontObject model, ModelIEObj modelIE)
@@ -369,56 +350,8 @@ public class ClientEventHandler
 						ClientUtils.font().drawString(s, event.resolution.getScaledWidth()/2 - ClientUtils.font().getStringWidth(s)/2, event.resolution.getScaledHeight()-GuiIngameForge.left_height-10, colour, true);
 					}
 				}
-				else if(equipped.getItem() instanceof ItemRevolver && equipped.getItemDamage()!=2)
-				{
-					ClientUtils.bindTexture("immersiveengineering:textures/gui/revolver.png");
-					ItemStack[] bullets = ((ItemRevolver)equipped.getItem()).getBullets(equipped);
-					int bulletAmount = bullets.length;
-					float dx = event.resolution.getScaledWidth()-32-48;
-					float dy = event.resolution.getScaledHeight()-64;
-					GL11.glPushMatrix();
-					GL11.glEnable(GL11.GL_BLEND);
-					GL11.glTranslatef(dx, dy, 0);
-					GL11.glScalef(.5f, .5f, 1);
-
-					ClientUtils.drawTexturedRect(0,1,74,74, 0/256f,74/256f, 51/256f,125/256f);
-					if(bulletAmount>=18)
-						ClientUtils.drawTexturedRect(47,1,103,74, 74/256f,177/256f, 51/256f,125/256f);
-					else if(bulletAmount>8)
-						ClientUtils.drawTexturedRect(57,1,79,39, 57/256f,136/256f, 12/256f,51/256f);
-
-					RenderItem ir = RenderItem.getInstance();
-					int[][] slots = ContainerRevolver.slotPositions[bulletAmount>=18?2: bulletAmount>8?1: 0];
-					for(int i=0; i<bulletAmount; i++)
-					{
-						if(bullets[i]!=null)
-						{
-							int x = 0; 
-							int y = 0;
-							if(i==0)
-							{
-								x = 29;
-								y = 3;
-							}
-							else if(i-1<slots.length)
-							{
-								x = slots[i-1][0];
-								y = slots[i-1][1];
-							}
-							else
-							{
-								int ii = i-(slots.length+1);
-								x = ii==0?48: ii==1?29: ii==3?2: 10;
-								y = ii==1?57: ii==3?30: ii==4?11: 49;
-							}
-
-							ir.renderItemIntoGUI(ClientUtils.mc().fontRenderer, ClientUtils.mc().renderEngine, bullets[i], x,y);
-						}
-					}
-					RenderHelper.disableStandardItemLighting();
-					GL11.glDisable(GL11.GL_BLEND);
-					GL11.glPopMatrix();
-				}
+				else if(equipped.getItem() instanceof IBulletContainer)
+					ItemOverlays.drawBullets(equipped, event.resolution);
 				else if((equipped.getItem() instanceof ItemDrill && equipped.getItemDamage()==0)
 						||equipped.getItem() instanceof ItemChemthrower)
 				{
@@ -511,82 +444,63 @@ public class ClientEventHandler
 	@SubscribeEvent()
 	public void onFOVUpdate(FOVUpdateEvent event)
 	{
-		EntityPlayer player = ClientUtils.mc().thePlayer;
-		if(player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof IZoomTool)
-		{
-			if(player.isSneaking() && player.onGround)
-			{
-				ItemStack equipped = player.getCurrentEquippedItem();
-				IZoomTool tool = (IZoomTool)equipped.getItem();
-				if(tool.canZoom(equipped, player))
-				{
-					if(!ZoomHandler.isZooming)
-					{
-						float[] steps = tool.getZoomSteps(equipped, player);
-						if(steps!=null && steps.length>0)
-						{
-							int curStep = -1;
-							float dist=0;
-							for(int i=0; i<steps.length; i++)
-								if(curStep==-1 || Math.abs(steps[i]-ZoomHandler.fovZoom)<dist)
-								{
-									curStep = i;
-									dist = Math.abs(steps[i]-ZoomHandler.fovZoom);
-								}
-							if(curStep!=-1)
-								ZoomHandler.fovZoom = steps[curStep];
-							else 
-								ZoomHandler.fovZoom = event.fov;
-						}
-						ZoomHandler.isZooming = true;
-					}
-					event.newfov = ZoomHandler.fovZoom;
-				}
-				else if(ZoomHandler.isZooming)
-					ZoomHandler.isZooming = false;
-			}
-			else if(ZoomHandler.isZooming)
-				ZoomHandler.isZooming = false;
-		}
-		else if(ZoomHandler.isZooming)
+		if(!ZoomHandler.isZooming)
+			return;
+		if(IEKeybinds.getZoomSteps(ClientUtils.mc().thePlayer)!=null)
+			event.newfov = ZoomHandler.fovZoom;
+		else
 			ZoomHandler.isZooming = false;
+	}
+	private float unzoomedSensitivity = -1;
+	@SubscribeEvent
+	public void onRenderTick(TickEvent.RenderTickEvent event)
+	{
+		GameSettings settings = ClientUtils.mc().gameSettings;
+		if(event.phase==TickEvent.Phase.START)
+		{
+			ItemOverlays.setPartialTicks(event.renderTickTime);
+			if(ZoomHandler.isZooming && IEKeybinds.getZoomSteps(ClientUtils.mc().thePlayer)!=null)
+			{
+				//The view turns with the third power of this, and has to be slower the closer everything looks
+				unzoomedSensitivity = settings.mouseSensitivity;
+				settings.mouseSensitivity = (float)((unzoomedSensitivity*.6+.2)*Math.cbrt(ZoomHandler.fovZoom)-.2)/.6f;
+			}
+		}
+		else if(unzoomedSensitivity>=0)
+		{
+			settings.mouseSensitivity = unzoomedSensitivity;
+			unzoomedSensitivity = -1;
+		}
+	}
+	@SubscribeEvent
+	public void onClientTick(TickEvent.ClientTickEvent event)
+	{
+		if(event.phase==TickEvent.Phase.END)
+			IEKeybinds.update(ClientUtils.mc());
 	}
 	@SubscribeEvent
 	public void onMouseEvent(MouseEvent event)
 	{
-		if(event.dwheel != 0)
+		EntityPlayer player = ClientUtils.mc().thePlayer;
+		if(event.dwheel==0 || player==null)
+			return;
+		if(ZoomHandler.isZooming)
 		{
-			EntityPlayer player = ClientUtils.mc().thePlayer;
-			if(player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof IZoomTool && player.isSneaking())
+			float[] steps = IEKeybinds.getZoomSteps(player);
+			if(steps!=null && steps.length>0)
 			{
-				ItemStack equipped = player.getCurrentEquippedItem();
-				IZoomTool tool = (IZoomTool)equipped.getItem();
-				if(tool.canZoom(equipped, player))
-				{
-					float[] steps = tool.getZoomSteps(equipped, player);
-					if(steps!=null && steps.length>0)
-					{
-						int curStep = -1;
-						float dist=0;
-						for(int i=0; i<steps.length; i++)
-							if(curStep==-1 || Math.abs(steps[i]-ZoomHandler.fovZoom)<dist)
-							{
-								curStep = i;
-								dist = Math.abs(steps[i]-ZoomHandler.fovZoom);
-							}
-						if(curStep!=-1)
-						{
-							int newStep = curStep+(event.dwheel>0?-1:1);
-							if(newStep>=0 && newStep<steps.length)
-								ZoomHandler.fovZoom = steps[newStep];
-							event.setCanceled(true);
-						}
-					}
-				}
+				int step = ZoomHandler.getCurrentZoomStep(steps)+(event.dwheel>0?-1: 1);
+				if(step>=0 && step<steps.length)
+					ZoomHandler.fovZoom = steps[step];
+				event.setCanceled(true);
 			}
 		}
+		else if(player.isSneaking() && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemRevolver)
+		{
+			ImmersiveEngineering.packetHandler.sendToServer(new MessageRevolverRotate(event.dwheel<0));
+			event.setCanceled(true);
+		}
 	}
-
 
 	@SubscribeEvent()
 	public void renderAdditionalBlockBounds(DrawBlockHighlightEvent event)

@@ -187,7 +187,7 @@ manual	windows	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canôn
 sound	alert	MISSING	-	S	one-shot vol 1 (EventHandler:144); exige caixa vestível (easter egg Snake)
 sound	arc_furnace	PRESENT	-	S	Tocado pela máquina como no canônico.
 sound	assembler	PRESENT	-	S	
-sound	birthday_party	PARTIAL	birthdayParty	S	one-shot; canônico vol 1, pitch 1.2/(rand*0.2+0.9), do servidor (RevolvershotEntity:152); nosso vol 1.5 pitch 1. ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
+sound	birthday_party	PRESENT	birthdayParty	S	volume and pitch as in canon
 sound	bottling	PRESENT	-	S	
 sound	buzzer	PRESENT	-	S	like canon
 sound	buzzsaw_attack	MISSING	-	S	one-shot ao atacar (MessageNoisyToolAttack), attenuation 24; mesmo runtime de buzzsaw_idle
@@ -225,9 +225,9 @@ sound	process_2	PRESENT	-	S
 sound	process_2_lift	PRESENT	-	S	
 sound	railgun_fire	PARTIAL	railgunFire	S	one-shot vol 1 pitch .5+.5r igual (RailgunItem:211). ogg nosso é estéreo (OpenAL não o posiciona nem atenua); canônico é mono: trocar o ogg
 sound	refinery	PRESENT	-	S	loop vol 0.25 por máquina.
-sound	revolver_fire	MISSING	-	S	RevolverItem:351 vol noise/2 pitch 1; nosso usa fireworks.blast .6 + mob.wither.shoot .3; também torreta
-sound	revolver_fire_thump	MISSING	-	S	som próprio dos cartuchos em IEBullets:124 e FireworkBullet:66; exige IBullet.getSound
-sound	revolver_reload	MISSING	-	S	MessageSpeedloaderSync:44 vol 1; exige speedloader (nosso toca note.hat/fire.ignite no lugar)
+sound	revolver_fire	PRESENT	-	S	ItemRevolver, turret
+sound	revolver_fire_thump	PRESENT	-	S	IEBullets
+sound	revolver_reload	PRESENT	-	S	MessageSpeedloaderSync
 sound	saw_empty	PRESENT	-	S	like canon
 sound	saw_full	PRESENT	-	S	like canon
 sound	saw_shutdown	PRESENT	-	S	like canon

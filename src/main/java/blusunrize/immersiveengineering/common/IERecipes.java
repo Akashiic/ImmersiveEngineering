@@ -32,8 +32,6 @@ import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDecoration2
 import blusunrize.immersiveengineering.common.blocks.shaped.BlockStripCurtain;
 import blusunrize.immersiveengineering.common.crafting.RecipeColouring;
 import blusunrize.immersiveengineering.common.crafting.RecipeJerrycan;
-import blusunrize.immersiveengineering.common.crafting.RecipePotionBullets;
-import blusunrize.immersiveengineering.common.crafting.RecipeRevolver;
 import blusunrize.immersiveengineering.common.crafting.RecipeShaderBags;
 import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.compat.NetherOresHelper;
@@ -66,10 +64,8 @@ public class IERecipes
 		addOredictRecipe(new ItemStack(IEContent.itemWirecutter), "SI"," S", 'I',"ingotIron", 'S',"treatedStick").setMirrored(true);
 		addOredictRecipe(new ItemStack(IEContent.itemTool,1,2), " P ","SCS", 'C',"ingotCopper", 'P',Items.compass, 'S',"treatedStick");
 		addShapelessOredictRecipe(new ItemStack(IEContent.itemTool,1,3), Items.book,Blocks.lever);
-		addOredictRecipe(new ItemStack(IEContent.itemRevolver,1,0), " I ","HDB","GIG", 'I',"ingotIron",'B',new ItemStack(IEContent.itemMaterial,1,7),'D',new ItemStack(IEContent.itemMaterial,1,8),'G',new ItemStack(IEContent.itemMaterial,1,9),'H',new ItemStack(IEContent.itemMaterial,1,10)).setMirrored(true);
-		addOredictRecipe(new ItemStack(IEContent.itemRevolver,1,1), "  I","IIS","  I", 'I',"ingotIron",'S',"ingotSteel");
-		GameRegistry.addRecipe(new RecipeRevolver());
-		RecipeSorter.register(ImmersiveEngineering.MODID+":revolverLoop", RecipeRevolver.class, RecipeSorter.Category.SHAPELESS, "after:forge:shapelessore");
+		addOredictRecipe(new ItemStack(IEContent.itemRevolver,1,0), " I ","HDB","GIG", 'I',"ingotIron",'B',new ItemStack(IEContent.itemRevolverPart,1,0),'D',new ItemStack(IEContent.itemRevolverPart,1,1),'G',new ItemStack(IEContent.itemMaterial,1,9),'H',new ItemStack(IEContent.itemRevolverPart,1,2)).setMirrored(true);
+		addOredictRecipe(new ItemStack(IEContent.itemSpeedloader), "  I","IIS","  I", 'I',"ingotIron",'S',"ingotSteel");
 
 		addOredictRecipe(new ItemStack(IEContent.itemBullet,3,0), "I I","I I"," I ", 'I',"ingotCopper");
 		addOredictRecipe(new ItemStack(IEContent.itemBullet,3,1), "PDP","PDP"," I ", 'I',"ingotCopper",'P',Items.paper,'D',"dyeRed");
@@ -85,8 +81,6 @@ public class IERecipes
 
 		BlueprintCraftingRecipe.addVillagerTrade("bullet", new ItemStack(Items.emerald,2));
 		BlueprintCraftingRecipe.addVillagerTrade("specialBullet", new ItemStack(Items.emerald,7));
-		GameRegistry.addRecipe(new RecipePotionBullets());
-		RecipeSorter.register(ImmersiveEngineering.MODID+":potionBullet", RecipePotionBullets.class, RecipeSorter.Category.SHAPELESS, "after:forge:shapelessore");
 
 		int blueprint = BlueprintCraftingRecipe.blueprintCategories.indexOf("bullet");
 		addOredictRecipe(new ItemStack(IEContent.itemBlueprint,1,blueprint), "JKL","DDD","PPP", 'J',Items.gunpowder,'K',"ingotCopper",'L',Items.gunpowder, 'D',"dyeBlue",'P',Items.paper);
@@ -107,7 +101,7 @@ public class IERecipes
 
 		addOredictRecipe(new ItemStack(IEContent.itemChemthrower,1,0), " OG"," EG","PB ", 'P',new ItemStack(IEContent.blockFluidPipe), 'O',new ItemStack(IEContent.itemToolUpgrades,1,0), 'B',Items.bucket, 'E',new ItemStack(IEContent.blockMetalDecoration,1,BlockMetalDecoration.META_heavyEngineering), 'G',new ItemStack(IEContent.itemMaterial,1,9));
 
-		addOredictRecipe(new ItemStack(IEContent.itemRailgun,1,0), " HG","CBH","BC ", 'C',electrumCoil, 'H',new ItemStack(IEContent.blockCapacitorHV), 'B',new ItemStack(IEContent.itemMaterial,1,7), 'G',new ItemStack(IEContent.itemMaterial,1,9));
+		addOredictRecipe(new ItemStack(IEContent.itemRailgun,1,0), " HG","CBH","BC ", 'C',electrumCoil, 'H',new ItemStack(IEContent.blockCapacitorHV), 'B',new ItemStack(IEContent.itemRevolverPart,1,0), 'G',new ItemStack(IEContent.itemMaterial,1,9));
 
 		addOredictRecipe(new ItemStack(IEContent.itemToolUpgrades,1,0), "BI ","IBI"," IC", 'B',Items.bucket, 'I',"dyeBlue", 'C',componentIron);
 		for (ItemStack container : Utils.getContainersFilledWith(new FluidStack(IEContent.fluidPlantoil,1000)))
@@ -130,10 +124,10 @@ public class IERecipes
 		addShapelessOredictRecipe(new ItemStack(Items.string), new ItemStack(IEContent.itemMaterial,1,3),new ItemStack(IEContent.itemMaterial,1,3),new ItemStack(IEContent.itemMaterial,1,3));
 		addOredictRecipe(new ItemStack(IEContent.itemMaterial,1,4), "HHH","HSH","HHH", 'H',new ItemStack(IEContent.itemMaterial,1,3), 'S',"stickWood");
 		addShapelessOredictRecipe(new ItemStack(IEContent.itemMaterial,1,5), new ItemStack(IEContent.itemMaterial,1,2),"fabricHemp","fabricHemp","fabricHemp","fabricHemp");
-		addOredictRecipe(new ItemStack(IEContent.itemMaterial,1,7), "III", 'I',"ingotSteel");
-		addOredictRecipe(new ItemStack(IEContent.itemMaterial,1,8), " I ","ICI"," I ", 'I',"ingotSteel",'C',componentIron);
+		addOredictRecipe(new ItemStack(IEContent.itemRevolverPart,1,0), "III", 'I',"ingotSteel");
+		addOredictRecipe(new ItemStack(IEContent.itemRevolverPart,1,1), " I ","ICI"," I ", 'I',"ingotSteel",'C',componentIron);
 		addOredictRecipe(new ItemStack(IEContent.itemMaterial,1,9), "SS","IS","SS", 'I',"ingotCopper",'S',"treatedStick");
-		addOredictRecipe(new ItemStack(IEContent.itemMaterial,1,10), "I  ","II "," II", 'I',"ingotSteel");
+		addOredictRecipe(new ItemStack(IEContent.itemRevolverPart,1,2), "I  ","II "," II", 'I',"ingotSteel");
 		addOredictRecipe(componentIron, "I I"," C ","I I", 'I',"ingotIron",'C',"ingotCopper");
 		addOredictRecipe(componentSteel, "I I"," C ","I I", 'I',"ingotSteel",'C',"ingotCopper");
 		addOredictRecipe(new ItemStack(IEContent.itemMaterial,4,14), "I","I", 'I',"ingotIron");

@@ -17,7 +17,7 @@ public class ShaderCaseRevolver extends ShaderCase
 
 	public ShaderCaseRevolver(String overlayType, int[] colourGrip, int[] colourPrimary, int[] colourSecondary, int[] colourBlade, String additionalTexture)
 	{
-		super(overlayType, colourGrip,colourPrimary,colourSecondary, "immersiveengineering:shaders/revolver_");
+		super(overlayType, colourGrip,colourPrimary,colourSecondary, "immersiveengineering:item/revolvers/shaders/revolver_");
 		this.colourBlade = colourBlade;
 		this.additionalTexture = additionalTexture;
 	}
@@ -52,7 +52,7 @@ public class ShaderCaseRevolver extends ShaderCase
 
 		switch(modelPart)
 		{
-		case "revolver_frame":
+		case "frame":
 			return pass==0?i_revolverGrip: pass==1?i_revolverBase: i_revolverOverlay;
 		case "barrel":
 		case "dev_scope":
@@ -99,7 +99,7 @@ public class ShaderCaseRevolver extends ShaderCase
 		int i=0; //0 == grip, 1==main, 2==detail, 3==blade
 		switch(modelPart)
 		{
-		case "revolver_frame":
+		case "frame":
 			i=pass;
 			break;
 		case "barrel":
@@ -133,12 +133,12 @@ public class ShaderCaseRevolver extends ShaderCase
 	@Override
 	public void stichTextures(IIconRegister ir, int sheetID)
 	{
-		if(sheetID==IEApi.revolverTextureSheetID)
+		if(sheetID==0)
 		{
-			i_revolverBase = ir.registerIcon("immersiveengineering:shaders/revolver_0");
+			i_revolverBase = ir.registerIcon("immersiveengineering:item/revolvers/shaders/revolver_0");
 			i_revolverOverlay = ir.registerIcon(this.baseTexturePath+"1_"+this.overlayType);
-			i_revolverGrip = ir.registerIcon("immersiveengineering:shaders/revolver_grip");
-			i_revolverUncoloured = ir.registerIcon("immersiveengineering:shaders/revolver_uncoloured");
+			i_revolverGrip = ir.registerIcon("immersiveengineering:item/revolvers/shaders/revolver_grip");
+			i_revolverUncoloured = ir.registerIcon("immersiveengineering:item/revolvers/shaders/revolver_uncoloured");
 			if(this.additionalTexture!=null)
 				i_revolverAdditional = ir.registerIcon(this.baseTexturePath+additionalTexture);
 		}

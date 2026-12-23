@@ -1,5 +1,9 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.common.entities.EntityFireworkShot;
+import blusunrize.immersiveengineering.common.entities.EntityRevolvershotFlare;
+import blusunrize.immersiveengineering.common.items.ItemRevolverPart;
+import blusunrize.immersiveengineering.common.items.ItemSpeedloader;
 import blusunrize.immersiveengineering.common.items.IEMaterials;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -392,6 +396,8 @@ public class IEContent
 	public static ItemIEBase itemMinecart;
 	public static ItemIEBase itemLogicCircuit;
 	public static ItemIEBase itemRevolver;
+	public static ItemIEBase itemSpeedloader;
+	public static ItemIEBase itemRevolverPart;
 	public static ItemIEBase itemBullet;
 	public static ItemIEBase itemFluidContainers;
 	public static ItemIEBase itemDrill;
@@ -482,7 +488,7 @@ public class IEContent
 				"componentIron","componentSteel","slag", "stickIron","stickSteel","stickAluminum",
 				"dustSaltpeter","dustSulfur","dustWood","ersatzLeather","plateDuroplast",
 				"electronTube","circuitBoard","componentElectronic","componentElectronicAdv","lightBulb",
-				"wireCopper","wireElectrum","wireAluminum","wireSteel","wireLead","stickNetherite");
+				"wireCopper","wireElectrum","wireAluminum","wireSteel","wireLead","stickNetherite").setMetaHidden(7, 8, 10);
 
 		itemSeeds = new ItemIESeed(blockCrop,"hemp");
 		MinecraftForge.addGrassSeed(new ItemStack(itemSeeds), 5);
@@ -506,6 +512,8 @@ public class IEContent
 		itemMinecart = new ItemIEMinecart();
 		itemLogicCircuit = new ItemLogicCircuitBoard();
 		itemRevolver = new ItemRevolver();
+		itemSpeedloader = new ItemSpeedloader();
+		itemRevolverPart = new ItemRevolverPart();
 		itemBullet = new ItemBullet();
 		itemFluidContainers = new ItemFluidContainers();
 		itemDrill = new ItemDrill();
@@ -947,7 +955,9 @@ public class IEContent
 		EntityRegistry.registerModEntity(EntitySkylineHook.class, "skylineHook", 1, ImmersiveEngineering.instance, 64, 1, true);
 		EntityRegistry.registerModEntity(EntityGunpowderBarrel.class, "gunpowderBarrel", 20, ImmersiveEngineering.instance, 64, 10, true);
 		EntityRegistry.registerModEntity(EntityRevolvershotHoming.class, "revolverShotHoming", 3, ImmersiveEngineering.instance, 64, 1, true);
-		EntityRegistry.registerModEntity(EntityWolfpackShot.class, "revolverShotWolfpack", 4, ImmersiveEngineering.instance, 64, 1, true);		
+		EntityRegistry.registerModEntity(EntityWolfpackShot.class, "revolverShotWolfpack", 4, ImmersiveEngineering.instance, 64, 1, true);
+		EntityRegistry.registerModEntity(EntityRevolvershotFlare.class, "revolverShotFlare", 7, ImmersiveEngineering.instance, 128, 1, true);
+		EntityRegistry.registerModEntity(EntityFireworkShot.class, "revolverShotFirework", 8, ImmersiveEngineering.instance, 64, 1, true);
 		EntityRegistry.registerModEntity(EntityChemthrowerShot.class, "chemthrowerShot", 5, ImmersiveEngineering.instance, 64, 1, true);
 		EntityRegistry.registerModEntity(EntityRailgunShot.class, "railgunShot", 6, ImmersiveEngineering.instance, 64, 5, true);
 		EntityRegistry.registerModEntity(EntityMinecartCrate.class, "cartWoodenCrate", 30, ImmersiveEngineering.instance, 80, 3, true);

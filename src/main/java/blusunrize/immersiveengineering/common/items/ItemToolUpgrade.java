@@ -52,6 +52,8 @@ public class ItemToolUpgrade extends ItemIEBase implements IUpgrade {
 			return ImmutableSet.of("REVOLVER");
 		else if(upgrade.getItemDamage()==7)
 			return ImmutableSet.of("CHEMTHROWER");
+		else if(upgrade.getItemDamage()==8)
+			return ImmutableSet.of("RAILGUN","REVOLVER");
 		else
 			return ImmutableSet.of("RAILGUN");
 	}

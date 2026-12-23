@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering;
 
+import blusunrize.immersiveengineering.common.util.network.MessageRevolverRotate;
+import blusunrize.immersiveengineering.common.util.network.MessageBirthdayParty;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.util.Arrays;
@@ -136,6 +138,8 @@ public class ImmersiveEngineering
 		packetHandler.registerMessage(MessageVoltmeter.HandlerServer.class, MessageVoltmeter.class, messageId++, Side.SERVER);
 		packetHandler.registerMessage(MessageVoltmeter.HandlerClient.class, MessageVoltmeter.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageTileUpdate.Handler.class, MessageTileUpdate.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessageBirthdayParty.Handler.class, MessageBirthdayParty.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessageRevolverRotate.Handler.class, MessageRevolverRotate.class, messageId++, Side.SERVER);
 	}
 	@Mod.EventHandler
 	public void postInit(FMLPostInitializationEvent event)

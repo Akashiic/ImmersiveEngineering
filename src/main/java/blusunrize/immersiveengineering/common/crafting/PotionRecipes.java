@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.crafting;
 
+import blusunrize.immersiveengineering.common.items.bullets.PotionBullet;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -71,7 +72,7 @@ public class PotionRecipes
 			}
 			ItemStack bullet = new ItemStack(IEContent.itemBullet, 1, ItemBullet.POTION);
 			ItemStack filled = bullet.copy();
-			ItemNBTHelper.setItemStack(filled, "potion", new ItemStack(Items.potionitem, 1, potion));
+			PotionBullet.setPotion(filled, new ItemStack(Items.potionitem, 1, potion));
 			BottlingMachineRecipe.addRecipe(filled, bullet, FluidPotion.getStack(potion, BOTTLE));
 		}
 		IELogger.info("Found "+drinkable.size()+" potions for the mixer");

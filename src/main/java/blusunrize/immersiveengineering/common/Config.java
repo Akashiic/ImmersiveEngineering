@@ -110,8 +110,6 @@ public class Config
 		setBoolean("blocksBreakWires", config.get("general", "Blocks Break Wires", true, "If this is enabled, placing a block in a wire will break it (drop the wire coil)").getBoolean());
 		WireLogger.enabled = config.get("general", "Wire Logger", false, "Enable detailed logging for the wire network. This can be useful for developers to track down issues related to wires.").getBoolean();
 
-		setInt("revolverSheetID", config.get("general", "TextureSheet: Revolvers", 94, "The ID of the texture sheet used for revolvers. This should probably never conflict since not many mods do custom sheets.").getInt());
-		IEApi.revolverTextureSheetID = getInt("revolverSheetID");
 		setBoolean("increasedRenderboxes", config.get("general", "Increased Renderboxes", true, "By default all devices that accept cables have increased renderbounds to show cables even if the block itself is not in view. Disabling this reduces them to their minimum sizes, which might improve FPS on low-power PCs").getBoolean());
 		setBoolean("showTextOverlay", config.get("general", "Show Text Overlay", true, "Show the text overlay for various blocks, such as the configuration of capacitors or pumps").getBoolean());
 		setBoolean("nixietubeFont", config.get("general", "NixietubeFont", true, "Set this to false to disable the super awesome looking nixie tube front for the voltmeter and other things").getBoolean());

@@ -176,9 +176,9 @@ recipe	blueprint/bullet_buckshot	PRESENT	canon/recipes	S	loaded from the canonic
 recipe	blueprint/bullet_casull	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_dragonsbreath	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_explosive	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	blueprint/bullet_flare_green	MISSING	-	S	needs flare bullet; canon inputs=[4xempty_shell|#gunpowders|#dusts/aluminum|#dyes/green] result=4xbullet_flare{components={immersiveengineering:flare={a=1.0,b=0.043137256,g=0.6392157,r=0.17254902}}}
-recipe	blueprint/bullet_flare_red	MISSING	-	S	needs flare bullet; canon inputs=[4xempty_shell|#gunpowders|#dusts/aluminum|#dyes/red] result=4xbullet_flare
-recipe	blueprint/bullet_flare_yellow	MISSING	-	S	needs flare bullet; canon inputs=[4xempty_shell|#gunpowders|#dusts/aluminum|#dyes/yellow] result=4xbullet_flare{components={immersiveengineering:flare={a=1.0,b=0.50980395,g=1.0,r=1.0}}}
+recipe	blueprint/bullet_flare_green	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_flare_red	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_flare_yellow	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_homing	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_potion	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/bullet_silver	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -341,7 +341,7 @@ recipe	crafting/blueprint_molds	PRESENT	canon/recipes	S	loaded from the canonica
 recipe	crafting/blueprint_shelf	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blueprint_warning_sign	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/breaker_switch	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/bullet_firework	MISSING	-	S	needs bullet_firework; canon f/c c=empty_shell f=firework_rocket -> bullet_firework {copyNBT=[0]}
+recipe	crafting/bullet_firework	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/buzzsaw	MISSING	-	S	needs buzzsaw; canon   g/rhg/r   g=wooden_grip h=heavy_engineering r=#rods/steel -> buzzsaw
 recipe	crafting/cagelamp	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/capacitor_hv	PRESENT	canon/recipes	S	loaded from the canonical file

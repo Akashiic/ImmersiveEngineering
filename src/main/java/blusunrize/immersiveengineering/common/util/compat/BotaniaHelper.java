@@ -43,13 +43,6 @@ public class BotaniaHelper extends IECompatModule
 	@Override
 	public void init()
 	{
-		if(Config.getBoolean("hardmodeBulletRecipes"))
-			BlueprintCraftingRecipe.addRecipe("specialBullet", new ItemStack(IEContent.itemBullet,1,7), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"ingotTerrasteel");
-		else
-			BlueprintCraftingRecipe.addRecipe("specialBullet", new ItemStack(IEContent.itemBullet,1,7), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"nuggetTerrasteel","nuggetTerrasteel");
-		BlueprintCraftingRecipe.addRecipe("specialBullet", new ItemStack(IEContent.itemBullet,1,8), new ItemStack(IEContent.itemBullet,1,1),Items.gunpowder, new ItemStack(IEContent.itemBullet,4,7));
-		Config.setBoolean("botaniaBullets", true);
-
 		if(Utils.getModVersion("Botania").startsWith("r1.8"))
 		{
 			for(ConveyorType type : ConveyorHandler.getTypes())

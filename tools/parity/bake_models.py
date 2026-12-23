@@ -50,12 +50,18 @@ DYNAMIC = ['arc_furnace_electrodes', 'auto_workbench_animated', 'blastfurnace_pr
            'crusher_barrel_left', 'crusher_barrel_right', 'diesel_gen_fan', 'metal_press_piston', 'mixer_agitator', 'sawmill_blade', 'squeezer_piston',
            'turret_chem', 'turret_gun', 'windmill', 'watermill', 'sample_drill']
 
+# items with a model of their own, which their renderers show in the way the model says for each place
+TOOLS = ['revolver', 'drill', 'buzzsaw', 'chemthrower', 'railgun', 'shield', 'powerpack', 'fluorescent_tube', 'voltmeter']
+
 # vanilla textures that 1.7.10 lacks -> (canonical texture to start from, its new average colour)
 STAND_INS = {'minecraft:block/netherite_block': ('metal/storage_steel', (66, 61, 63)),
              'minecraft:block/calibrated_sculk_sensor_amethyst': ('metal/storage_silver', (165, 124, 214))}
 
 # vanilla textures that 1.7.10 has -> their names there
 VANILLA = {'minecraft:block/flower_pot': 'flower_pot', 'minecraft:block/dirt': 'dirt'}
+
+# materials that name no texture, as the canonical code always replaces it
+NAMED_BY_CODE = {'immersiveengineering:revolvers/revolver': 'immersiveengineering:item/revolvers/revolver'}
 
 SIDES = ['down', 'up', 'north', 'south', 'west', 'east']
 
@@ -97,7 +103,8 @@ def texture(model, name):
         if not name.startswith('#'):
             break
         name = model['textures'].get(name[1:], 'minecraft:missingno')
-    return name if ':' in name else 'minecraft:' + name
+    name = name if ':' in name else 'minecraft:' + name
+    return NAMED_BY_CODE.get(name, name)
 
 
 def corners(side, a, b):
@@ -376,6 +383,12 @@ def feedthrough_model(connector, kind):
     return {'textures': connector['textures'], 'parts': parts}
 
 
+def display(places):
+    """How an item is moved, turned and scaled where it is shown. There is no left hand."""
+    return {place: {key: [round(n, 4) + 0. for n in values] for key, values in how.items() if key != 'right_rotation' or any(map(bool, values))}
+            for place, how in places.items() if 'left' not in place}
+
+
 def stand_in(canon, tex):
     base, colour = STAND_INS[tex]
     name = os.path.basename(tex)
@@ -399,8 +412,16 @@ def main(root, vanilla):
         write(f'{out}/states/{block}.json', state(canon, block, models))
     write(f'{out}/states/feedthrough.json', feedthrough_state(canon, models))
     models.update({f'dynamic_{name}': f'immersiveengineering:dynamic/{name}' for name in DYNAMIC})
+    models.update({f'tool_{name}': f'immersiveengineering:item/{name}' for name in TOOLS})
     for name, theirs in sorted(models.items()):
         baked = bake(canon, theirs)
+        if name.startswith('tool_'):
+            # The banners on the powerpack have textures that only the game knows
+            of_game = [i for i, tex in enumerate(baked['textures']) if tex.startswith('minecraft:entity/')]
+            baked['parts'] = {part: [[q[0] - sum(i < q[0] for i in of_game)] + q[1:] for q in quads if q[0] not in of_game]
+                              for part, quads in baked['parts'].items()}
+            baked['textures'] = [tex for i, tex in enumerate(baked['textures']) if i not in of_game]
+            baked['display'] = display(canon.model(theirs)['display'])
         names = []
         for tex in baked['textures']:
             domain, _, path = tex.partition(':')

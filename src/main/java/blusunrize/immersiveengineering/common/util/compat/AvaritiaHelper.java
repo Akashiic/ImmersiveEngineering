@@ -250,7 +250,7 @@ public class AvaritiaHelper extends IECompatModule
 		public IIcon getReplacementIcon(ItemStack shader, ItemStack item, String modelPart, int pass)
 		{
 			IIcon icon = super.getReplacementIcon(shader, item, modelPart, pass);
-			if(modelPart.equals("revolver_frame"))
+			if(modelPart.equals("frame"))
 				pass--;
 			if(modelPart.equals("player_bayonet")||modelPart.equals("dev_bayonet") || modelPart.equals("player_mag")||modelPart.equals("dev_mag"))
 				pass++;
@@ -261,7 +261,7 @@ public class AvaritiaHelper extends IECompatModule
 		@Override
 		public void modifyRender(ItemStack shader, ItemStack item, String modelPart, int pass, boolean pre, boolean inventory)
 		{
-			if(modelPart.equals("revolver_frame"))
+			if(modelPart.equals("frame"))
 				pass--;
 			if(modelPart.equals("player_bayonet")||modelPart.equals("dev_bayonet") || modelPart.equals("player_mag")||modelPart.equals("dev_mag"))
 				pass++;
@@ -275,7 +275,7 @@ public class AvaritiaHelper extends IECompatModule
 				ClientUtils.bindAtlas(1);
 				applyCosmicShader(pre, inventory);
 				if(!pre)
-					ClientUtils.mc().renderEngine.bindTexture(ClientProxy.revolverTextureResource);
+					ClientUtils.bindAtlas(0);
 			}
 		}
 	}

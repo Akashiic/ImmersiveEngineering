@@ -25,6 +25,7 @@ import net.minecraft.util.Vec3;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidRegistry;
 import blusunrize.immersiveengineering.client.render.MachineRenderer;
+import blusunrize.immersiveengineering.client.render.RevolverRenderer;
 import blusunrize.immersiveengineering.common.blocks.ICanonBlock;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
@@ -57,6 +58,8 @@ public class CanonModels
 				register.registerIcon(texture);
 			for(String texture : ConveyorModels.ICONS)
 				register.registerIcon(texture);
+			for(String texture : RevolverRenderer.getTextures())
+				register.registerIcon(texture);
 		} catch(IOException e)
 		{
 			IELogger.error("The block models could not be read: "+e);
@@ -83,6 +86,12 @@ public class CanonModels
 			return CONVEYOR_DISPLAY;
 		JsonObject state = states.get(look);
 		return state==null?null: state.getAsJsonObject("display");
+	}
+	/** How a tool is shown in each place, or null */
+	public static JsonObject getToolDisplay(String model)
+	{
+		Model found = models.get(model);
+		return found==null?null: found.display;
 	}
 	/** An icon for particles, and wherever else a block needs one */
 	public static IIcon getIcon(String look)
@@ -307,10 +316,13 @@ public class CanonModels
 	private static class Model
 	{
 		private final IIcon[] icons;
+		/** Only tools have one */
+		private final JsonObject display;
 		private final Map<String, float[][]> parts = new HashMap<String, float[][]>();
 
 		Model(JsonObject json, IIconRegister register)
 		{
+			display = json.getAsJsonObject("display");
 			JsonArray textures = json.getAsJsonArray("textures");
 			icons = new IIcon[textures.size()];
 			for(int i=0; i<icons.length; i++)

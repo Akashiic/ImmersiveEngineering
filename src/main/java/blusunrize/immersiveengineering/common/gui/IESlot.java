@@ -10,7 +10,7 @@ import blusunrize.immersiveengineering.api.crafting.BlastFurnaceRecipe;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.shader.IShaderEquipableItem;
 import blusunrize.immersiveengineering.api.shader.IShaderItem;
-import blusunrize.immersiveengineering.api.tool.IBullet;
+import blusunrize.immersiveengineering.api.tool.BulletHandler.IBulletItem;
 import blusunrize.immersiveengineering.api.tool.IDrillHead;
 import blusunrize.immersiveengineering.api.tool.IUpgrade;
 import blusunrize.immersiveengineering.api.tool.IUpgradeableTool;
@@ -131,7 +131,7 @@ public abstract class IESlot extends Slot
 		public boolean isItemValid(ItemStack itemStack)
 		{
 			//			return true;
-			return itemStack!=null && itemStack.getItem() instanceof IBullet;
+			return itemStack!=null && itemStack.getItem() instanceof IBulletItem;
 			//itemStack!=null && itemStack.getItem().equals(IEContent.itemBullet);
 		}
 		@Override

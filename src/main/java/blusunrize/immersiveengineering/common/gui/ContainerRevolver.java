@@ -1,5 +1,7 @@
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.tool.IInternalStorageItem;
+import blusunrize.immersiveengineering.api.tool.IBulletContainer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
@@ -54,10 +56,9 @@ public class ContainerRevolver extends Container
 		this.worldObj = world;
 		this.player = iinventory.player;
 		this.revolver = iinventory.getCurrentItem();
-		this.revolverSlots = ((ItemRevolver)revolver.getItem()).getInternalSlots(revolver);
 		this.input = new InventoryStorageItem(this, revolver);
 
-		int bullets = ((ItemRevolver)revolver.getItem()).getBulletSlotAmount(revolver);
+		int bullets = ((IBulletContainer)revolver.getItem()).getBulletCount(revolver);
 		int i=0;
 		int w = bullets>=18?150: bullets>8?136: 74;
 		int off = (176-w)/2;
@@ -73,6 +74,7 @@ public class ContainerRevolver extends Container
 		this.addSlotToContainer(new IESlot.Bullet(this, this.input,i++, off+ 10, 11, 1));
 
 
+		this.revolverSlots = i;
 		this.blockedSlot = (iinventory.currentItem + 27 + i);
 
 
@@ -80,7 +82,7 @@ public class ContainerRevolver extends Container
 
 		if (!world.isRemote)
 			try {
-				((InventoryStorageItem)this.input).stackList = ((ItemRevolver)this.revolver.getItem()).getContainedItems(this.revolver);
+				((InventoryStorageItem)this.input).stackList = ((IInternalStorageItem)this.revolver.getItem()).getContainedItems(this.revolver);
 			}
 		catch (Exception e)
 		{
@@ -115,17 +117,6 @@ public class ContainerRevolver extends Container
 			}
 			else
 			{
-				//				boolean b = true;
-				//				for(int i=0;i<revolverSlots;i++)
-				//					if(this.getSlot(i).isItemValid(stackInSlot))
-				//						if(this.mergeItemStack(Utils.copyStackWithAmount(stackInSlot,1), i,i+1, false))
-				//						{
-				//							stackInSlot.stackSize--;
-				//							stack.stackSize--;
-				//							b=false;
-				//							break;
-				//						}
-				//				if(b)
 				return null;
 			}
 
@@ -154,7 +145,7 @@ public class ContainerRevolver extends Container
 	{
 		if(par1 == this.blockedSlot || (par3==2&&par2==par4EntityPlayer.inventory.currentItem))
 			return null;		
-		((ItemRevolver)this.revolver.getItem()).setBullets(this.revolver, ((InventoryStorageItem)this.input).stackList);
+		((IInternalStorageItem)this.revolver.getItem()).setContainedItems(this.revolver, ((InventoryStorageItem)this.input).stackList);
 
 		return super.slotClick(par1, par2, par3, par4EntityPlayer);
 	}
@@ -165,7 +156,7 @@ public class ContainerRevolver extends Container
 		super.onContainerClosed(par1EntityPlayer);
 		if (!this.worldObj.isRemote)
 		{
-			((ItemRevolver)this.revolver.getItem()).setBullets(this.revolver, ((InventoryStorageItem)this.input).stackList);
+			((IInternalStorageItem)this.revolver.getItem()).setContainedItems(this.revolver, ((InventoryStorageItem)this.input).stackList);
 			ItemStack hand = this.player.getCurrentEquippedItem();
 			if (hand!=null&&!hand.equals(this.revolver))
 				this.player.setCurrentItemOrArmor(0, this.revolver);

@@ -1,6 +1,5 @@
 package blusunrize.immersiveengineering.common.util;
 
-import blusunrize.immersiveengineering.common.util.inventory.IItemRouter;
 import java.lang.reflect.Method;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -18,7 +17,11 @@ import cpw.mods.fml.common.registry.GameData;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IEntityOwnable;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
@@ -34,6 +37,7 @@ import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.scoreboard.Team;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
@@ -56,6 +60,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.DirectionalChunkCoords;
 import blusunrize.immersiveengineering.common.fluids.FluidPotion;
+import blusunrize.immersiveengineering.common.util.inventory.IItemRouter;
 
 public class Utils
 {
@@ -337,6 +342,45 @@ public class Utils
 		if(angleZ!=0)
 			vec1.rotateAroundZ((float)angleZ);
 		return vec1;
+	}
+
+	/** @return whether they are the same, on allied teams, or the target belongs to the entity or to an ally of it */
+	public static boolean isAllied(Entity entity, Entity target)
+	{
+		if(entity.equals(target))
+			return true;
+		if(!(entity instanceof EntityLivingBase))
+			return false;
+		Team team = ((EntityLivingBase)entity).getTeam();
+		if(team!=null&&target instanceof EntityLivingBase&&team.isSameTeam(((EntityLivingBase)target).getTeam()))
+			return true;
+		Entity owner = target instanceof IEntityOwnable?((IEntityOwnable)target).getOwner(): null;
+		if(owner==null)
+			return false;
+		return entity.equals(owner)||team!=null&&owner instanceof EntityLivingBase&&team.isSameTeam(((EntityLivingBase)owner).getTeam());
+	}
+
+	/** All monsters in reach go for the target */
+	@SuppressWarnings("unchecked")
+	public static void attractEnemies(EntityLivingBase target, float radius)
+	{
+		for(EntityCreature mob : (List<EntityCreature>)target.worldObj.getEntitiesWithinAABB(EntityCreature.class, target.boundingBox.expand(radius, radius, radius)))
+			if(mob instanceof IMob)
+			{
+				mob.setAttackTarget(target);
+				mob.setTarget(target);
+				mob.faceEntity(target, 180, 0);
+			}
+	}
+
+	public static double generateLuckInfluencedDouble(double median, double deviation, double luck, Random rng, boolean isBad, double luckScale)
+	{
+		double number = rng.nextDouble()*deviation;
+		if(isBad)
+			number = -number;
+		number += luckScale*luck;
+		number = deviation<0?Math.max(number, deviation): Math.min(number, deviation);
+		return median+number;
 	}
 
 	public static boolean isVecInEntityHead(EntityLivingBase entity, Vec3 vec)

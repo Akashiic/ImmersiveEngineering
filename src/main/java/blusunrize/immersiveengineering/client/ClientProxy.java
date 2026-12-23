@@ -1,9 +1,5 @@
 package blusunrize.immersiveengineering.client;
 
-import blusunrize.immersiveengineering.client.render.CoresampleRenderer;
-import blusunrize.immersiveengineering.client.render.TileRenderSampleDrill;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySampleDrill;
-import blusunrize.immersiveengineering.common.blocks.stone.TileEntityCoresample;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -29,10 +25,11 @@ import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.particle.EntityReddustFX;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.texture.TextureMap;
+import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -57,6 +54,7 @@ import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.energy.DieselHandler;
 import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
+import blusunrize.immersiveengineering.api.tool.IBulletContainer;
 import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
 import blusunrize.immersiveengineering.api.wires.Connection;
 import blusunrize.immersiveengineering.client.fx.EntityFXBubble;
@@ -75,6 +73,7 @@ import blusunrize.immersiveengineering.client.render.BlockRenderCanon;
 import blusunrize.immersiveengineering.client.render.BlockRenderFeedthrough;
 import blusunrize.immersiveengineering.client.render.BlockRenderMetalDecoration;
 import blusunrize.immersiveengineering.client.render.BlockRenderWoodenDecoration;
+import blusunrize.immersiveengineering.client.render.CoresampleRenderer;
 import blusunrize.immersiveengineering.client.render.EntityRenderChemthrowerShot;
 import blusunrize.immersiveengineering.client.render.EntityRenderGunpowderBarrel;
 import blusunrize.immersiveengineering.client.render.EntityRenderNone;
@@ -84,8 +83,7 @@ import blusunrize.immersiveengineering.client.render.ItemRenderCanon;
 import blusunrize.immersiveengineering.client.render.ItemRenderChemthrower;
 import blusunrize.immersiveengineering.client.render.ItemRenderDrill;
 import blusunrize.immersiveengineering.client.render.ItemRenderRailgun;
-import blusunrize.immersiveengineering.client.render.ItemRenderRevolver;
-import blusunrize.immersiveengineering.client.render.ItemRenderVoltmeter;
+import blusunrize.immersiveengineering.client.render.RevolverRenderer;
 import blusunrize.immersiveengineering.client.render.TileRenderArcFurnace;
 import blusunrize.immersiveengineering.client.render.TileRenderAutoWorkbench;
 import blusunrize.immersiveengineering.client.render.TileRenderBlastFurnacePreheater;
@@ -98,6 +96,7 @@ import blusunrize.immersiveengineering.client.render.TileRenderDieselGenerator;
 import blusunrize.immersiveengineering.client.render.TileRenderMetalPress;
 import blusunrize.immersiveengineering.client.render.TileRenderMill;
 import blusunrize.immersiveengineering.client.render.TileRenderMixer;
+import blusunrize.immersiveengineering.client.render.TileRenderSampleDrill;
 import blusunrize.immersiveengineering.client.render.TileRenderSawmill;
 import blusunrize.immersiveengineering.client.render.TileRenderSheetmetalTank;
 import blusunrize.immersiveengineering.client.render.TileRenderSign;
@@ -106,6 +105,7 @@ import blusunrize.immersiveengineering.client.render.TileRenderSqueezer;
 import blusunrize.immersiveengineering.client.render.TileRenderTeslaCoil;
 import blusunrize.immersiveengineering.client.render.TileRenderTurret;
 import blusunrize.immersiveengineering.client.render.TileRenderWorkbench;
+import blusunrize.immersiveengineering.client.render.ToolRenderer;
 import blusunrize.immersiveengineering.client.render.WireRenderer;
 import blusunrize.immersiveengineering.common.CommonProxy;
 import blusunrize.immersiveengineering.common.Config;
@@ -126,6 +126,7 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityDieselGenerator;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalPress;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMixer;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySampleDrill;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySawmill;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySheetmetalTank;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySilo;
@@ -138,11 +139,13 @@ import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorDro
 import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.shaped.TileEntityIESign;
+import blusunrize.immersiveengineering.common.blocks.stone.TileEntityCoresample;
 import blusunrize.immersiveengineering.common.blocks.wooden.ItemBlockCrate;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWatermill;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWindmill;
 import blusunrize.immersiveengineering.common.entities.EntityChemthrowerShot;
+import blusunrize.immersiveengineering.common.entities.EntityFireworkShot;
 import blusunrize.immersiveengineering.common.entities.EntityGunpowderBarrel;
 import blusunrize.immersiveengineering.common.entities.EntityMinecartCrate;
 import blusunrize.immersiveengineering.common.entities.EntityRailgunShot;
@@ -150,7 +153,6 @@ import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
 import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
 import blusunrize.immersiveengineering.common.gui.ContainerMachine;
 import blusunrize.immersiveengineering.common.gui.ContainerToolbox;
-import blusunrize.immersiveengineering.common.items.ItemRevolver;
 import blusunrize.immersiveengineering.common.items.ItemToolbox;
 import blusunrize.immersiveengineering.common.util.IESound;
 import blusunrize.immersiveengineering.common.util.Lib;
@@ -163,8 +165,6 @@ import blusunrize.lib.manual.ManualPages.PositionedItemStack;
 
 public class ClientProxy extends CommonProxy
 {
-	public static TextureMap revolverTextureMap;
-	public static final ResourceLocation revolverTextureResource = new ResourceLocation("textures/atlas/immersiveengineering/revolvers.png");
 	public static FontRenderer nixieFontOptional;
 	public static IENixieFontRender nixieFont;
 	public static boolean isThorfusionLoaded;
@@ -221,9 +221,7 @@ public class ClientProxy extends CommonProxy
 		//CLOTH
 
 		//REVOLVER
-		revolverTextureMap = new TextureMap(Config.getInt("revolverSheetID"), "textures/revolvers");
-		ClientUtils.mc().renderEngine.loadTextureMap(revolverTextureResource, revolverTextureMap);
-		MinecraftForgeClient.registerItemRenderer(IEContent.itemRevolver, new ItemRenderRevolver());
+		MinecraftForgeClient.registerItemRenderer(IEContent.itemRevolver, new RevolverRenderer());
 		for(Object block : Block.blockRegistry)
 			if(block instanceof ICanonBlock&&Item.getItemFromBlock((Block)block)!=null)
 				MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock((Block)block), new ItemRenderCanon(block==IEContent.blockStripCurtain));
@@ -231,6 +229,8 @@ public class ClientProxy extends CommonProxy
 		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityIESign.class, new TileRenderSign());
 		RenderingRegistry.registerEntityRenderingHandler(EntityGunpowderBarrel.class, new EntityRenderGunpowderBarrel());
 		RenderingRegistry.registerEntityRenderingHandler(EntityRevolvershot.class, new EntityRenderRevolvershot());
+		RenderingRegistry.registerEntityRenderingHandler(EntityFireworkShot.class, new RenderSnowball(Items.fireworks));
+		IEKeybinds.register();
 		//DRILL
 		MinecraftForgeClient.registerItemRenderer(IEContent.itemDrill, new ItemRenderDrill());
 		//ZIPLINE
@@ -239,7 +239,14 @@ public class ClientProxy extends CommonProxy
 		MinecraftForgeClient.registerItemRenderer(IEContent.itemChemthrower, new ItemRenderChemthrower());
 		RenderingRegistry.registerEntityRenderingHandler(EntityChemthrowerShot.class, new EntityRenderChemthrowerShot());
 		//VOLTMETER
-		MinecraftForgeClient.registerItemRenderer(IEContent.itemTool, new ItemRenderVoltmeter());
+		MinecraftForgeClient.registerItemRenderer(IEContent.itemTool, new ToolRenderer("voltmeter")
+		{
+			@Override
+			public boolean handleRenderType(ItemStack stack, ItemRenderType type)
+			{
+				return stack.getItemDamage()==2&&super.handleRenderType(stack, type);
+			}
+		});
 		//TOOLBOX
 		MinecraftForgeClient.registerItemRenderer(IEContent.itemToolbox, new ItemRenderCanon(IEContent.blockToolbox));
 		//RAILGUN
@@ -483,7 +490,7 @@ public class ClientProxy extends CommonProxy
 				new ManualPages.Crafting(ManualHelper.getManual(), "drill5", new ItemStack(IEContent.itemToolUpgrades,1,3)));
 		int blueprint_bullet = BlueprintCraftingRecipe.blueprintCategories.indexOf("bullet");
 		ManualHelper.addEntry("revolver", ManualHelper.CAT_MACHINES,
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "revolver0", new ItemStack(IEContent.itemRevolver,1,0), new ItemStack(IEContent.itemMaterial,1,7),new ItemStack(IEContent.itemMaterial,1,8),new ItemStack(IEContent.itemMaterial,1,9),new ItemStack(IEContent.itemMaterial,1,10)),
+				new ManualPages.CraftingMulti(ManualHelper.getManual(), "revolver0", new ItemStack(IEContent.itemRevolver,1,0), new ItemStack(IEContent.itemRevolverPart,1,0),new ItemStack(IEContent.itemRevolverPart,1,1),new ItemStack(IEContent.itemMaterial,1,9),new ItemStack(IEContent.itemRevolverPart,1,2)),
 				new ManualPages.CraftingMulti(ManualHelper.getManual(), "revolver1", new ItemStack(IEContent.itemRevolver,1,1)),
 				//				new ManualPages.CraftingMulti(ManualHelper.getManual(), "revolver2", new ItemStack(IEContent.itemBlueprint,1,blueprint_bullet)),
 				//				new ManualPages.Text(ManualHelper.getManual(), "revolver3"),
@@ -500,11 +507,8 @@ public class ClientProxy extends CommonProxy
 		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bullets5", new ItemStack(IEContent.itemBullet,1,9)));
 		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bullets6", new ItemStack(IEContent.itemBullet,1,6)));
 		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bullets7", new ItemStack(IEContent.itemBullet,1,10)));
-		if(Config.getBoolean("botaniaBullets"))
-		{
-			pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bulletsBotania0", new ItemStack(IEContent.itemBullet,1,7)));
-			pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bulletsBotania1", new ItemStack(IEContent.itemBullet,1,8)));
-		}
+		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bulletsBotania0", new ItemStack(IEContent.itemBullet,1,7)));
+		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bulletsBotania1", new ItemStack(IEContent.itemBullet,1,8)));
 		ManualHelper.addEntry("bullets", ManualHelper.CAT_MACHINES, pages.toArray(new IManualPage[pages.size()]));
 
 		pages = new ArrayList<IManualPage>();
@@ -593,7 +597,7 @@ public class ClientProxy extends CommonProxy
 			if(gui!=null)
 				return gui;
 		}
-		if(ID==Lib.GUIID_Revolver && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemRevolver)
+		if(ID==Lib.GUIID_Revolver && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof IBulletContainer)
 			return new GuiRevolver(player.inventory, world);
 		if(ID==Lib.GUIID_Manual && ManualHelper.getManual()!=null && player.getCurrentEquippedItem()!=null && OreDictionary.itemMatches(new ItemStack(IEContent.itemTool,1,3), player.getCurrentEquippedItem(), false))
 			return ManualHelper.getManual().getGui();

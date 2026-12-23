@@ -8,5 +8,7 @@
 	"mixins": [
 		"EnchantmentMixin"
 	],
-	"client": []
+	"client": [
+		"client.RenderItemMixin"
+	]
 }
