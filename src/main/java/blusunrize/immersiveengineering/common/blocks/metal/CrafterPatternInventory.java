@@ -32,6 +32,8 @@ public class CrafterPatternInventory implements IInventory
 	public final ItemStack[] inv = new ItemStack[OUTPUT+1];
 	public IRecipe recipe;
 	private List<Query> queries;
+	/** To go through all recipes takes long, so it is only done after a change */
+	private boolean searched;
 
 	public CrafterPatternInventory(TileEntityAssembler machine)
 	{
@@ -88,16 +90,25 @@ public class CrafterPatternInventory implements IInventory
 	public void recalculateOutput()
 	{
 		queries = null;
+		searched = false;
 		if(machine.getWorldObj()==null)
 			return;
+		searched = true;
 		InventoryCrafting grid = getGrid();
-		recipe = Utils.findRecipe(grid, machine.getWorldObj());
+		recipe = isEmpty()?null: Utils.findRecipe(grid, machine.getWorldObj());
 		inv[OUTPUT] = recipe!=null?recipe.getCraftingResult(grid): null;
+	}
+	private boolean isEmpty()
+	{
+		for(int i=0; i<OUTPUT; i++)
+			if(inv[i]!=null)
+				return false;
+		return true;
 	}
 	/** @return null if there is nothing to craft */
 	public List<Query> getQueries()
 	{
-		if(recipe==null)
+		if(!searched)
 			recalculateOutput();
 		if(recipe==null)
 			return null;
@@ -160,6 +171,7 @@ public class CrafterPatternInventory implements IInventory
 		ItemStack[] loaded = Utils.readInventory(nbt, inv.length);
 		System.arraycopy(loaded, 0, inv, 0, inv.length);
 		recipe = null;
+		searched = false;
 	}
 
 	@Override
