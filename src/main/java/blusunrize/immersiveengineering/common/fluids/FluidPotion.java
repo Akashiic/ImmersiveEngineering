@@ -73,7 +73,7 @@ public class FluidPotion extends Fluid
 	@Override
 	public int getColor(FluidStack stack)
 	{
-		return PotionHelper.func_77915_a(getPotion(stack), false);
+		return PotionHelper.calcPotionLiquidColor(getEffects(getPotion(stack)));
 	}
 	@Override
 	public String getLocalizedName(FluidStack stack)

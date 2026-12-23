@@ -93,7 +93,7 @@ public class ItemPotionBucket extends ItemIEBase implements IFluidContainerItem
 	@SideOnly(Side.CLIENT)
 	public int getColorFromItemStack(ItemStack stack, int pass)
 	{
-		return pass==0?0xffffff: PotionHelper.func_77915_a(getPotion(stack), false);
+		return pass==0?0xffffff: PotionHelper.calcPotionLiquidColor(FluidPotion.getEffects(getPotion(stack)));
 	}
 
 	@Override

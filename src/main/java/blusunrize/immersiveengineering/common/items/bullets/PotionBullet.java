@@ -1,6 +1,7 @@
 package blusunrize.immersiveengineering.common.items.bullets;
 
 import blusunrize.immersiveengineering.api.tool.BulletHandler.DamagingBullet;
+import blusunrize.immersiveengineering.common.fluids.FluidPotion;
 import blusunrize.immersiveengineering.common.util.IEDamageSources;
 import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import blusunrize.immersiveengineering.common.util.compat.EtFuturumHelper;
@@ -114,7 +115,7 @@ public class PotionBullet extends DamagingBullet
 		if(layer!=1)
 			return 0xffffff;
 		ItemStack potion = getPotion(cartridge);
-		return PotionHelper.func_77915_a(potion!=null?potion.getItemDamage(): 0, false);
+		return PotionHelper.calcPotionLiquidColor(FluidPotion.getEffects(potion!=null?potion.getItemDamage(): 0));
 	}
 
 	@Override
