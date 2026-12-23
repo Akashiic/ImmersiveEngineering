@@ -1122,6 +1122,7 @@ public class IEContent
 
 	public static void postInit()
 	{
+		IEPotions.postInit();
 		ClocheRecipe.registerSoilTexture(new ItemStack(Blocks.dirt, 1, 0), Blocks.farmland, 7);
 		ClocheRecipe.registerSoilTexture(new ItemStack(Blocks.dirt, 1, 1), Blocks.farmland, 7);
 		ClocheRecipe.registerSoilTexture(new ItemStack(Blocks.grass), Blocks.farmland, 7);

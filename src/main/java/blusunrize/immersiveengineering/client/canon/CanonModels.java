@@ -121,6 +121,9 @@ public class CanonModels
 	public static CanonQuad[][][] getParts(String look)
 	{
 		CanonQuad[][][] parts = looks.get(look);
+		// some mods ask for icons before there are any
+		if(parts==null && models.isEmpty())
+			return new CanonQuad[0][][];
 		if(parts==null)
 		{
 			try

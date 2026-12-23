@@ -35,6 +35,11 @@ public class EntityRobotWolf extends EntityWolf
 		setHealth(HEALTH);
 	}
 	@Override
+	public String getCommandSenderName()
+	{
+		return hasCustomNameTag()?getCustomNameTag(): new ItemStack(IEContent.itemRobotWolf).getDisplayName();
+	}
+	@Override
 	protected void applyEntityAttributes()
 	{
 		super.applyEntityAttributes();

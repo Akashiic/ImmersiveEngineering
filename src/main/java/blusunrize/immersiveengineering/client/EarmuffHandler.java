@@ -10,13 +10,14 @@ import net.minecraft.client.audio.SoundCategory;
 import net.minecraft.item.ItemStack;
 
 import java.util.Arrays;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.Map;
 
 /** How much of each kind of sound comes through the earmuffs of the player */
 public class EarmuffHandler
 {
-	private static final Map<SoundCategory, Float> MULTIPLIERS = new EnumMap<SoundCategory, Float>(SoundCategory.class);
+	/** No EnumMap: some mods add categories after it was made */
+	private static final Map<SoundCategory, Float> MULTIPLIERS = new HashMap<SoundCategory, Float>();
 
 	static void update(Minecraft mc)
 	{

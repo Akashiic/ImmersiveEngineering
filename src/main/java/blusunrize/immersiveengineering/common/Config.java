@@ -320,6 +320,10 @@ public class Config
 		return config_stringArray.get(key);
 	}
 
+	public static void removePotionID(String key)
+	{
+		config.getCategory("potions").remove(key);
+	}
 	public static int getPotionID(int base, String key)
 	{
 //		config.load();
