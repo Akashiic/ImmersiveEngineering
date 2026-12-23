@@ -1,52 +1,40 @@
 package blusunrize.immersiveengineering.client;
 
-import blusunrize.immersiveengineering.common.util.IEPotions;
-import net.minecraft.potion.PotionEffect;
-import net.minecraftforge.client.event.EntityViewRenderEvent;
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import blusunrize.immersiveengineering.common.items.ItemRailgun;
-import blusunrize.immersiveengineering.common.items.ItemDieselTool;
-import blusunrize.immersiveengineering.common.util.network.MessageScrollwheelItem;
-import blusunrize.immersiveengineering.api.tool.IScrollwheel;
-import net.minecraft.client.settings.GameSettings;
-import blusunrize.immersiveengineering.ImmersiveEngineering;
-import blusunrize.immersiveengineering.common.util.network.MessageRevolverRotate;
-import blusunrize.immersiveengineering.api.tool.IBulletContainer;
-import net.minecraft.util.MovingObjectPosition.MovingObjectType;
 import java.util.ArrayList;
 import java.util.Map;
 
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.FMLNetworkEvent;
 import cpw.mods.fml.relauncher.Side;
 import net.minecraft.block.Block;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelVillager;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.RenderGlobal;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.client.renderer.entity.RendererLivingEntity;
 import net.minecraft.client.renderer.texture.TextureMap;
+import net.minecraft.client.settings.GameSettings;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
-import net.minecraft.world.World;
 import net.minecraftforge.client.GuiIngameForge;
 import net.minecraftforge.client.event.DrawBlockHighlightEvent;
+import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.client.event.FOVUpdateEvent;
 import net.minecraftforge.client.event.MouseEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
@@ -59,17 +47,19 @@ import net.minecraftforge.client.model.obj.GroupObject;
 import net.minecraftforge.client.model.obj.TextureCoordinate;
 import net.minecraftforge.client.model.obj.WavefrontObject;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.IFluidContainerItem;
 import net.minecraftforge.oredict.OreDictionary;
 import org.lwjgl.opengl.GL11;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.AdvancedAABB;
 import blusunrize.immersiveengineering.api.crafting.BlastFurnaceRecipe;
 import blusunrize.immersiveengineering.api.shader.ShaderCase;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
-import blusunrize.immersiveengineering.api.tool.IDrillHead;
+import blusunrize.immersiveengineering.api.tool.IBulletContainer;
+import blusunrize.immersiveengineering.api.tool.IScrollwheel;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
 import blusunrize.immersiveengineering.api.wires.IWireCoil;
@@ -81,18 +71,23 @@ import blusunrize.immersiveengineering.client.gui.GuiBlastFurnace;
 import blusunrize.immersiveengineering.client.models.ModelIEObj;
 import blusunrize.immersiveengineering.client.render.TileRenderArcFurnace;
 import blusunrize.immersiveengineering.client.render.WireRenderer;
+import blusunrize.immersiveengineering.client.render.WornItemRenderer;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces;
 import blusunrize.immersiveengineering.common.blocks.wooden.ItemBlockCrate;
 import blusunrize.immersiveengineering.common.crafting.ArcRecycling;
-import blusunrize.immersiveengineering.common.gui.ContainerRevolver;
 import blusunrize.immersiveengineering.common.items.ItemChemthrower;
-import blusunrize.immersiveengineering.common.items.ItemDrill;
+import blusunrize.immersiveengineering.common.items.ItemDieselTool;
+import blusunrize.immersiveengineering.common.items.ItemRailgun;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
-import blusunrize.immersiveengineering.common.util.IELogger;
-import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
+import blusunrize.immersiveengineering.common.items.ItemShield;
+import blusunrize.immersiveengineering.common.util.AttachedItems;
+import blusunrize.immersiveengineering.common.util.GliderFlight;
+import blusunrize.immersiveengineering.common.util.IEPotions;
 import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.network.MessageRevolverRotate;
+import blusunrize.immersiveengineering.common.util.network.MessageScrollwheelItem;
 import blusunrize.immersiveengineering.common.wires.WireLink;
 
 public class ClientEventHandler
@@ -204,6 +199,16 @@ public class ClientEventHandler
 				&& ClientUtils.mc().currentScreen instanceof GuiBlastFurnace
 				&& BlastFurnaceRecipe.isValidBlastFuel(event.itemStack))
 			event.toolTip.add(EnumChatFormatting.GRAY+StatCollector.translateToLocalFormatted("desc.ImmersiveEngineering.info.blastFuelTime", BlastFurnaceRecipe.getBlastFuelTime(event.itemStack)));
+		ItemStack powerpack = AttachedItems.POWERPACK.get(event.itemStack);
+		if(powerpack!=null)
+		{
+			event.toolTip.add("");
+			event.toolTip.add(EnumChatFormatting.GRAY+powerpack.getDisplayName());
+			event.toolTip.add(EnumChatFormatting.GRAY.toString()+IEContent.itemPowerpack.getEnergyStored(powerpack)+"/"+IEContent.itemPowerpack.getMaxEnergyStored(powerpack)+" RF");
+		}
+		ItemStack earmuffs = AttachedItems.EARMUFFS.get(event.itemStack);
+		if(earmuffs!=null)
+			event.toolTip.add(EnumChatFormatting.GRAY+earmuffs.getDisplayName());
 		//		for(int oid : OreDictionary.getOreIDs(event.itemStack))
 		//			event.toolTip.add(OreDictionary.getOreName(oid));
 	}
@@ -334,6 +339,8 @@ public class ClientEventHandler
 					ItemOverlays.drawChemthrower(equipped, player, event.resolution);
 				else if(equipped.getItem() instanceof ItemRailgun)
 					ItemOverlays.drawRailgun(equipped, player, event.resolution);
+				else if(equipped.getItem() instanceof ItemShield)
+					ItemOverlays.drawShield(equipped, event.resolution);
 
 				if(equipped.getItem()==IEContent.itemTool && equipped.getItemDamage()==2)
 					VoltmeterOverlay.draw(player, ClientUtils.mc().objectMouseOver, event.resolution);
@@ -381,9 +388,22 @@ public class ClientEventHandler
 	public void onClientTick(TickEvent.ClientTickEvent event)
 	{
 		if(event.phase==TickEvent.Phase.END)
+		{
+			EntityPlayerSP player = ClientUtils.mc().thePlayer;
 			IEKeybinds.update(ClientUtils.mc());
+			if(player!=null)
+				GliderFlight.onInput(player, player.movementInput.jump);
 			NoisyToolSounds.tick(ClientUtils.mc());
 			BlockOverlays.clearDrilledBlocks();
+		}
+		else
+			EarmuffHandler.update(ClientUtils.mc());
+	}
+	@SubscribeEvent
+	public void onRocketUsed(PlayerInteractEvent event)
+	{
+		if(event.world.isRemote && event.action==PlayerInteractEvent.Action.RIGHT_CLICK_AIR && event.entityPlayer==ClientUtils.mc().thePlayer)
+			GliderFlight.useRocket(event.entityPlayer);
 	}
 	/** Those who are flashed see nothing but white, which goes away slowly */
 	@SubscribeEvent
@@ -599,6 +619,8 @@ public class ClientEventHandler
 	@SubscribeEvent
 	public void onRenderPlayerSpecials(RenderPlayerEvent.Specials.Pre event)
 	{
+		if(!event.entityPlayer.isInvisible())
+			WornItemRenderer.render(event.entityPlayer, event.renderer.modelBipedMain, event.partialRenderTick);
 		ItemStack crate = getCrateOver(event.entityPlayer);
 		if(crate==null)
 			return;

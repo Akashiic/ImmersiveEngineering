@@ -1,6 +1,5 @@
 package blusunrize.immersiveengineering.common;
 
-import blusunrize.immersiveengineering.api.tool.IBulletContainer;
 import java.util.Collection;
 import java.util.UUID;
 
@@ -8,25 +7,27 @@ import com.mojang.authlib.GameProfile;
 import cpw.mods.fml.common.network.IGuiHandler;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
+import net.minecraft.item.Item;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.FluidStack;
+import blusunrize.immersiveengineering.api.tool.IBulletContainer;
 import blusunrize.immersiveengineering.api.wires.Connection;
 import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
-import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkbench;
 import blusunrize.immersiveengineering.common.entities.EntityMinecartCrate;
 import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
 import blusunrize.immersiveengineering.common.gui.ContainerCrate;
-import blusunrize.immersiveengineering.common.gui.ContainerModWorkbench;
+import blusunrize.immersiveengineering.common.gui.ContainerMaintenanceKit;
 import blusunrize.immersiveengineering.common.gui.ContainerRevolver;
 import blusunrize.immersiveengineering.common.gui.ContainerToolbox;
-import blusunrize.immersiveengineering.common.items.ItemRevolver;
+import blusunrize.immersiveengineering.common.items.ItemMaintenanceKit;
 import blusunrize.immersiveengineering.common.items.ItemToolbox;
 import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.network.MessagePowerpackAntenna;
 import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
 import blusunrize.immersiveengineering.common.util.network.MessageWireSync;
 
@@ -52,6 +53,8 @@ public class CommonProxy implements IGuiHandler
 			return new ContainerCrate(player.inventory, ((EntityMinecartCrate)world.getEntityByID(x)).getContents(), world.getEntityByID(x));
 		//		if(ID==Lib.GUIID_Workbench && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemDrill)
 		//			return new ContainerDrill(player.inventory, world);
+		if(ID==Lib.GUIID_MaintenanceKit && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemMaintenanceKit)
+			return new ContainerMaintenanceKit(player.inventory);
 		if(ID==Lib.GUIID_Toolbox && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemToolbox)
 			return ContainerToolbox.ofHeld(player.inventory);
 		return null;
@@ -64,6 +67,12 @@ public class CommonProxy implements IGuiHandler
 	}
 
 	public void postInit()
+	{
+	}
+	public void startItemCooldown(Item item, int ticks)
+	{
+	}
+	public void receiveAntenna(MessagePowerpackAntenna message)
 	{
 	}
 	public void setPlayerHidden(int entity, boolean hidden)

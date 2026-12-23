@@ -1,6 +1,6 @@
 config	IEClientConfig.badEyesight	MISSING	-	S	bold/dark manual text, default false
 config	IEClientConfig.disableFancyTESR	MISSING	-	S	default false; only affects turrets and cloche
-config	IEClientConfig.earDefenders_SoundBlacklist	MISSING	-	S	needs earmuffs
+config	IEClientConfig.earDefenders_SoundBlacklist	PRESENT	-	S	config "Earmuffs Blacklist"
 config	IEClientConfig.enableVBO	MISSING	-	S	default true; ours uses display lists/tessellator
 config	IEClientConfig.fancyItemHolding	MISSING	-	S	default true; third-person holding poses
 config	IEClientConfig.fluidFractions	MISSING	-	S	default true; manual fluid display
@@ -198,7 +198,7 @@ recipe	blueprint/mold_plate	PRESENT	canon/recipes	S	loaded from the canonical fi
 recipe	blueprint/mold_rod	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/mold_unpacking	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/mold_wire	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	blueprint/robot_wolf	MISSING	-	S	needs robot_wolf; canon inputs=[thermoelectric_generator|radiator|3x#ingots/uranium|2x#plates/steel|component_electronic_adv|2xcomponent_steel] result=robot_wolf
+recipe	blueprint/robot_wolf	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/warning_sign_arrow_double_down	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/warning_sign_arrow_double_left	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	blueprint/warning_sign_arrow_double_right	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -448,14 +448,14 @@ recipe	crafting/copper_ingot_to_nugget_copper	PRESENT	canon/recipes	S	loaded fro
 recipe	crafting/craftingtable	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/crate	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/current_transformer	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/curtain_colour	MISSING	-	S	needs strip_curtain/earmuffs item and an RGB dye recipe class
+recipe	crafting/curtain_colour	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/cushion	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/drill	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/drillhead_iron	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/drillhead_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/dynamo	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/earmuffs	MISSING	-	S	needs earmuffs; canon  S /S S/W W S=#rods/iron W=#wool -> earmuffs
-recipe	crafting/earmuffs_colour	MISSING	-	S	needs strip_curtain/earmuffs item and an RGB dye recipe class
+recipe	crafting/earmuffs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/earmuffs_colour	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/electric_lantern	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/electromagnet	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/electrum_mix	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -469,10 +469,10 @@ recipe	crafting/fluid_pipe	PRESENT	canon/recipes	S	loaded from the canonical fil
 recipe	crafting/fluid_placer	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fluid_pump	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/fluid_sorter	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/fluorescent_tube	MISSING	-	S	needs fluorescent_tube; canon GeG/GgG/GgG G=#glass_blocks e=graphite_electrode g=#dusts/glowstone -> fluorescent_tube
+recipe	crafting/fluorescent_tube	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/furnace_heater	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/generator	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/glider	MISSING	-	S	needs glider; canon  f /rcr/frf c=leather_chestplate f=#fabric_hemp r=#rods/aluminum -> glider
+recipe	crafting/glider	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/grit_sand	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/gunpart_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/gunpart_drum	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -531,7 +531,7 @@ recipe	crafting/lead_white	PRESENT	canon/recipes	S	loaded from the canonical fil
 recipe	crafting/light_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/logic_unit	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/machine_interface	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/maintenance_kit	MISSING	-	S	needs maintenance_kit; canon baseRecipe={type=crafting_shaped,category=misc,key={c=wirecutter,f=#fabric_hemp,s=screwdriver},pattern=[sc |fff],result=maintenance_kit}
+recipe	crafting/maintenance_kit	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/manual	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/metal_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/metal_ladder_alu	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -566,7 +566,7 @@ recipe	crafting/plate_nickel_hammering	PRESENT	canon/recipes	S	loaded from the c
 recipe	crafting/plate_silver_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/plate_steel_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/plate_uranium_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/powerpack	MISSING	-	S	needs powerpack; canon srs/clc/wrw c=connector_lv l=#leathers r=#rods/steel s=#rods/treated_wood w=wirecoil_copper_ins -> powerpack
+recipe	crafting/powerpack	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/radiator	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/railgun	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/raw_aluminum_to_raw_block_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -691,7 +691,7 @@ recipe	crafting/sheetmetal_steel_to_slab	PRESENT	canon/recipes	S	loaded from the
 recipe	crafting/sheetmetal_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_uranium_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_uranium_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/shield	MISSING	-	S	needs shield; canon sws/scs/sws c=shield s=#plates/steel w=#treated_wood -> shield
+recipe	crafting/shield	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/shovel_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/siren	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/skyhook	PRESENT	canon/recipes	S	loaded from the canonical file

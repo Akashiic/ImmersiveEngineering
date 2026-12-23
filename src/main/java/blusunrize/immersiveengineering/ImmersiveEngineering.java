@@ -1,9 +1,5 @@
 package blusunrize.immersiveengineering;
 
-import blusunrize.immersiveengineering.common.util.TreeFeller;
-import blusunrize.immersiveengineering.common.util.network.MessageScrollwheelItem;
-import blusunrize.immersiveengineering.common.util.network.MessageRevolverRotate;
-import blusunrize.immersiveengineering.common.util.network.MessageBirthdayParty;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.util.Arrays;
@@ -44,14 +40,23 @@ import blusunrize.immersiveengineering.common.crafting.ArcRecycling;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.TreeFeller;
 import blusunrize.immersiveengineering.common.util.commands.CommandHandler;
 import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
-import blusunrize.immersiveengineering.common.util.network.MessageNoisyToolAttack;
+import blusunrize.immersiveengineering.common.util.network.MessageBirthdayParty;
+import blusunrize.immersiveengineering.common.util.network.MessageGlide;
 import blusunrize.immersiveengineering.common.util.network.MessageGuiState;
 import blusunrize.immersiveengineering.common.util.network.MessageIncognitoSync;
+import blusunrize.immersiveengineering.common.util.network.MessageItemCooldown;
+import blusunrize.immersiveengineering.common.util.network.MessageMagnetEquip;
+import blusunrize.immersiveengineering.common.util.network.MessageMaintenanceKit;
 import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
+import blusunrize.immersiveengineering.common.util.network.MessageNoisyToolAttack;
 import blusunrize.immersiveengineering.common.util.network.MessageObstructedConnection;
+import blusunrize.immersiveengineering.common.util.network.MessagePowerpackAntenna;
 import blusunrize.immersiveengineering.common.util.network.MessageRequestBlockUpdate;
+import blusunrize.immersiveengineering.common.util.network.MessageRevolverRotate;
+import blusunrize.immersiveengineering.common.util.network.MessageScrollwheelItem;
 import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
 import blusunrize.immersiveengineering.common.util.network.MessageSpeedloaderSync;
 import blusunrize.immersiveengineering.common.util.network.MessageTileSync;
@@ -143,6 +148,11 @@ public class ImmersiveEngineering
 		packetHandler.registerMessage(MessageBirthdayParty.Handler.class, MessageBirthdayParty.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageRevolverRotate.Handler.class, MessageRevolverRotate.class, messageId++, Side.SERVER);
 		packetHandler.registerMessage(MessageScrollwheelItem.Handler.class, MessageScrollwheelItem.class, messageId++, Side.SERVER);
+		packetHandler.registerMessage(MessageMagnetEquip.Handler.class, MessageMagnetEquip.class, messageId++, Side.SERVER);
+		packetHandler.registerMessage(MessageMaintenanceKit.Handler.class, MessageMaintenanceKit.class, messageId++, Side.SERVER);
+		packetHandler.registerMessage(MessageGlide.Handler.class, MessageGlide.class, messageId++, Side.SERVER);
+		packetHandler.registerMessage(MessageItemCooldown.Handler.class, MessageItemCooldown.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessagePowerpackAntenna.Handler.class, MessagePowerpackAntenna.class, messageId++, Side.CLIENT);
 	}
 	@Mod.EventHandler
 	public void postInit(FMLPostInitializationEvent event)

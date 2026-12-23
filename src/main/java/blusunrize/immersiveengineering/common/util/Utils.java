@@ -39,6 +39,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.scoreboard.Team;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
@@ -108,6 +109,27 @@ public class Utils
 		return s2;
 	}
 	static String[] dyeNames = {"Black","Red","Green","Brown","Blue","Purple","Cyan","LightGray","Gray","Pink","Lime","Yellow","LightBlue","Magenta","Orange","White"};
+	/** @return who is in a cone from start along the direction, but for its first part of the given length */
+	public static List<EntityLivingBase> getTargetsInCone(World world, Vec3 start, Vec3 direction, float spread, float truncation)
+	{
+		double length = direction.lengthVector();
+		Vec3 axis = direction.normalize();
+		double radius = Math.tan(spread/2)*length;
+		Vec3 end = start.addVector(direction.xCoord, direction.yCoord, direction.zCoord);
+		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(Math.min(start.xCoord, end.xCoord), Math.min(start.yCoord, end.yCoord), Math.min(start.zCoord, end.zCoord),
+				Math.max(start.xCoord, end.xCoord), Math.max(start.yCoord, end.yCoord), Math.max(start.zCoord, end.zCoord)).expand(radius, radius, radius);
+		List<EntityLivingBase> targets = new ArrayList<EntityLivingBase>();
+		for(Object o : world.getEntitiesWithinAABB(EntityLivingBase.class, box))
+		{
+			EntityLivingBase entity = (EntityLivingBase)o;
+			Vec3 way = Vec3.createVectorHelper(entity.posX-start.xCoord, entity.boundingBox.minY-start.yCoord, entity.posZ-start.zCoord);
+			double along = way.dotProduct(axis);
+			double aside = Math.sqrt(Math.max(0, way.dotProduct(way)-along*along));
+			if(along > truncation&&along < length&&aside < along/length*radius)
+				targets.add(entity);
+		}
+		return targets;
+	}
 	public static int getDye(ItemStack stack)
 	{
 		if(stack==null)

@@ -143,10 +143,6 @@ public class IERecipes
 		addOredictRecipe(new ItemStack(IEContent.itemWireCoil,4,4), " I ","ISI"," I ", 'I',"ingotSteel", 'S',"stickWood");
 
 		addOredictRecipe(new ItemStack(IEContent.itemJerrycan), " II","IBB","IBB", 'I',"ingotIron",'B',Items.bucket);
-		GameRegistry.addRecipe(new RecipeColouring(Item.getItemFromBlock(IEContent.blockStripCurtain), BlockStripCurtain.COLOUR));
-		RecipeSorter.register(ImmersiveEngineering.MODID+":colouring", RecipeColouring.class, RecipeSorter.Category.SHAPELESS, "after:forge:shapelessore");
-		GameRegistry.addRecipe(new RecipeJerrycan());
-		RecipeSorter.register(ImmersiveEngineering.MODID+":jerrycan", RecipeJerrycan.class, RecipeSorter.Category.SHAPELESS, "after:forge:shapelessore");
 
 		addOredictRecipe(new ItemStack(IEContent.itemToolbox), "PPP","RCR", 'P',"plateAluminum",'C',new ItemStack(IEContent.blockCrate),'R',"dyeRed");
 		if(OreDictionary.doesOreNameExist("plateAluminium"))

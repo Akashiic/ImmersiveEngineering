@@ -219,8 +219,8 @@ public abstract class IESlot extends Slot
 		/** Upgrades can bring more slots with them */
 		private void rebind()
 		{
-			if(container instanceof ContainerModWorkbench)
-				((ContainerModWorkbench)container).rebindSlots();
+			if(container instanceof ToolContainer)
+				((ToolContainer)container).rebindSlots();
 		}
 	}
 	public static class Sawblade extends IESlot
@@ -264,9 +264,28 @@ public abstract class IESlot extends Slot
 		}
 	}
 	/** For the tool or blueprint in a workbench */
+	/** A container whose slots depend on the tool in one of them */
+	public interface ToolContainer
+	{
+		void rebindSlots();
+	}
+	/** For tools only */
+	public static class Maintenance extends ModWorkbench
+	{
+		public Maintenance(Container container, IInventory inv, int id, int x, int y)
+		{
+			super(container, inv, id, x, y);
+		}
+		@Override
+		public boolean isItemValid(ItemStack stack)
+		{
+			return stack!=null&&!(stack.getItem() instanceof ItemEngineersBlueprint)&&super.isItemValid(stack);
+		}
+	}
+	/** Has to be in a {@link ToolContainer} */
 	public static class ModWorkbench extends IESlot
 	{
-		public ModWorkbench(ContainerModWorkbench container, IInventory inv, int id, int x, int y)
+		public ModWorkbench(Container container, IInventory inv, int id, int x, int y)
 		{
 			super(container, inv, id, x, y);
 		}
@@ -290,7 +309,7 @@ public abstract class IESlot extends Slot
 		public void onSlotChanged()
 		{
 			super.onSlotChanged();
-			((ContainerModWorkbench)container).rebindSlots();
+			((ToolContainer)container).rebindSlots();
 		}
 		@Override
 		public boolean canTakeStack(EntityPlayer player)

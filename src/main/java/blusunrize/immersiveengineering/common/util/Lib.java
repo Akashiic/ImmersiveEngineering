@@ -43,6 +43,7 @@ public class Lib
 	public static final int GUIID_RadioTower = 19;
 	public static final int GUIID_Device = 20;
 	public static final int GUIID_CartCrate = 21;
+	public static final int GUIID_MaintenanceKit = 22;
 	
 	/** Keeps magnets away from an entity */
 	public static final String MAGNET_PREVENT_NBT = "PreventRemoteMovement";

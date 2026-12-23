@@ -12,7 +12,7 @@ import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityModWorkben
 import blusunrize.immersiveengineering.common.items.ItemEngineersBlueprint;
 
 /** Which slots there are depends on the tool or blueprint in the first one */
-public class ContainerModWorkbench extends ContainerMachine<TileEntityModWorkbench>
+public class ContainerModWorkbench extends ContainerMachine<TileEntityModWorkbench> implements IESlot.ToolContainer
 {
 	/** The slots of the player always have to come after so many others, so that both sides mean the same ones */
 	private static final int DYNAMIC_SLOTS = 36;
@@ -34,6 +34,7 @@ public class ContainerModWorkbench extends ContainerMachine<TileEntityModWorkben
 		rebindSlots();
 	}
 
+	@Override
 	public void rebindSlots()
 	{
 		inventorySlots.clear();

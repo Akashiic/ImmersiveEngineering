@@ -1,30 +1,16 @@
 package blusunrize.immersiveengineering.common;
 
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraft.util.MathHelper;
-import blusunrize.immersiveengineering.common.util.MineableBlocks;
-import blusunrize.immersiveengineering.api.wires.utils.IElectricDamageSource;
-import blusunrize.immersiveengineering.common.items.ItemSkyhook;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraft.world.WorldServer;
-import blusunrize.immersiveengineering.common.util.network.MessageNoisyToolAttack;
-import blusunrize.immersiveengineering.api.tool.INoisyTool;
-import blusunrize.immersiveengineering.common.util.TreeFeller;
-import blusunrize.immersiveengineering.common.blocks.stone.MapSamples;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
-import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.Queue;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Locale;
-import java.util.Map;
-import java.util.Map.Entry;
+import java.util.Queue;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.function.Consumer;
 
 import WayofTime.alchemicalWizardry.api.event.TeleposeEvent;
@@ -38,7 +24,6 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent;
 import cpw.mods.fml.relauncher.Side;
-import net.minecraft.block.material.Material;
 import net.minecraft.client.model.ModelMinecart;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderMinecart;
@@ -60,13 +45,17 @@ import net.minecraft.tileentity.TileEntityFlowerPot;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.EntityEvent.EntityConstructing;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -82,22 +71,32 @@ import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.shader.IShaderItem;
 import blusunrize.immersiveengineering.api.shader.ShaderCaseMinecart;
 import blusunrize.immersiveengineering.api.tool.IDrillHead;
+import blusunrize.immersiveengineering.api.tool.INoisyTool;
+import blusunrize.immersiveengineering.api.wires.utils.IElectricDamageSource;
 import blusunrize.immersiveengineering.client.models.ModelShaderMinecart;
 import blusunrize.immersiveengineering.common.blocks.BlockIEBase;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.ISpawnInterdiction;
 import blusunrize.immersiveengineering.common.blocks.TileEntityImmersiveConnectable;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMultiblockPart;
+import blusunrize.immersiveengineering.common.blocks.stone.MapSamples;
 import blusunrize.immersiveengineering.common.blocks.wooden.ItemBlockCrate;
+import blusunrize.immersiveengineering.common.crafting.RecipeAttachment;
 import blusunrize.immersiveengineering.common.entities.EntityPropertiesShaderCart;
-import blusunrize.immersiveengineering.common.items.ItemDrill;
+import blusunrize.immersiveengineering.common.items.ItemShield;
+import blusunrize.immersiveengineering.common.items.ItemSkyhook;
+import blusunrize.immersiveengineering.common.util.GliderFlight;
 import blusunrize.immersiveengineering.common.util.IEAchievements;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.IEPotions;
 import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.MineableBlocks;
+import blusunrize.immersiveengineering.common.util.TreeFeller;
 import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.compat.computercraft.TileEntityRequest;
 import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
+import blusunrize.immersiveengineering.common.util.network.MessageNoisyToolAttack;
 import blusunrize.immersiveengineering.common.util.network.ServerNetworkTaskQueue;
 
 public class EventHandler
@@ -261,6 +260,16 @@ public class EventHandler
 	@SubscribeEvent
 	public void onPlayerTick(TickEvent.PlayerTickEvent event)
 	{
+		if(event.phase==TickEvent.Phase.START)
+		{
+			ItemShield.keepRaised(event.player);
+			GliderFlight.onTickStart(event.player);
+		}
+		else
+		{
+			IEContent.itemPowerpack.tickAttached(event.player);
+			GliderFlight.onTickEnd(event.player);
+		}
 		if(event.phase==TickEvent.Phase.END && !event.player.worldObj.isRemote && event.player.ticksExisted%20==0)
 			for(ItemStack stack : event.player.inventory.mainInventory)
 				MapSamples.refresh(stack, event.player.worldObj);
@@ -363,6 +372,8 @@ public class EventHandler
 		EntityLivingBase attacker = event.source.getSourceOfDamage() instanceof EntityLivingBase?(EntityLivingBase)event.source.getSourceOfDamage(): null;
 		if(attacker!=null)
 			event.ammount += ItemSkyhook.getFallDamage(attacker);
+		if(event.entityLiving instanceof EntityPlayer && !event.entityLiving.worldObj.isRemote)
+			IEContent.itemPowerpack.onAttacked((EntityPlayer)event.entityLiving, event.source.getEntity());
 		if((event.source.getDamageType().equals("flux") || event.source.getDamageType().equals(Lib.DMG_RazorShock) || event.source instanceof IElectricDamageSource) && event.entityLiving.getActivePotionEffect(IEPotions.conductive)!=null)
 		{
 			int amp = event.entityLiving.getActivePotionEffect(IEPotions.conductive).getAmplifier();
@@ -454,6 +465,8 @@ public class EventHandler
 	@SubscribeEvent
 	public void onItemCrafted(ItemCraftedEvent event)
 	{
+		if(event.crafting!=null)
+			RecipeAttachment.leaveAttached(event.crafting, event.craftMatrix);
 		if(event.player!=null)
 			for(IEAchievements.AchievementIE achievement : IEAchievements.normalCraftingAchievements)
 			{
@@ -514,6 +527,11 @@ public class EventHandler
 		if(attacker instanceof EntityLivingBase && !attacker.worldObj.isRemote && attacker.worldObj instanceof WorldServer && INoisyTool.isAbleNoisyTool(((EntityLivingBase)attacker).getHeldItem()))
 			for(EntityPlayer player : ((WorldServer)attacker.worldObj).getEntityTracker().getTrackingPlayers(attacker))
 				ImmersiveEngineering.packetHandler.sendTo(new MessageNoisyToolAttack((EntityLivingBase)attacker), (EntityPlayerMP)player);
+	}
+	@SubscribeEvent
+	public void onShieldHit(LivingAttackEvent event)
+	{
+		ItemShield.onAttack(event);
 	}
 	@SubscribeEvent
 	public void onAnvilChange(AnvilUpdateEvent event)

@@ -1,8 +1,5 @@
 package blusunrize.immersiveengineering.client;
 
-import blusunrize.immersiveengineering.client.render.EntityRenderSawblade;
-import blusunrize.immersiveengineering.common.entities.EntitySawblade;
-import blusunrize.immersiveengineering.client.render.BuzzsawRenderer;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -67,6 +64,7 @@ import blusunrize.immersiveengineering.client.fx.EntityFXSparks;
 import blusunrize.immersiveengineering.client.fx.EntityFXVibration;
 import blusunrize.immersiveengineering.client.gui.DeviceGuis;
 import blusunrize.immersiveengineering.client.gui.GuiCrate;
+import blusunrize.immersiveengineering.client.gui.GuiMaintenanceKit;
 import blusunrize.immersiveengineering.client.gui.GuiRevolver;
 import blusunrize.immersiveengineering.client.gui.GuiToolbox;
 import blusunrize.immersiveengineering.client.gui.MachineGuis;
@@ -76,17 +74,24 @@ import blusunrize.immersiveengineering.client.render.BlockRenderCanon;
 import blusunrize.immersiveengineering.client.render.BlockRenderFeedthrough;
 import blusunrize.immersiveengineering.client.render.BlockRenderMetalDecoration;
 import blusunrize.immersiveengineering.client.render.BlockRenderWoodenDecoration;
+import blusunrize.immersiveengineering.client.render.BuzzsawRenderer;
+import blusunrize.immersiveengineering.client.render.ChemthrowerRenderer;
 import blusunrize.immersiveengineering.client.render.CoresampleRenderer;
+import blusunrize.immersiveengineering.client.render.DrillRenderer;
 import blusunrize.immersiveengineering.client.render.EntityRenderChemthrowerShot;
+import blusunrize.immersiveengineering.client.render.EntityRenderFluorescentTube;
 import blusunrize.immersiveengineering.client.render.EntityRenderGunpowderBarrel;
 import blusunrize.immersiveengineering.client.render.EntityRenderNone;
 import blusunrize.immersiveengineering.client.render.EntityRenderRailgunShot;
 import blusunrize.immersiveengineering.client.render.EntityRenderRevolvershot;
+import blusunrize.immersiveengineering.client.render.EntityRenderRobotWolf;
+import blusunrize.immersiveengineering.client.render.EntityRenderSawblade;
+import blusunrize.immersiveengineering.client.render.FluorescentTubeRenderer;
 import blusunrize.immersiveengineering.client.render.ItemRenderCanon;
-import blusunrize.immersiveengineering.client.render.ChemthrowerRenderer;
-import blusunrize.immersiveengineering.client.render.DrillRenderer;
+import blusunrize.immersiveengineering.client.render.PowerpackRenderer;
 import blusunrize.immersiveengineering.client.render.RailgunRenderer;
 import blusunrize.immersiveengineering.client.render.RevolverRenderer;
+import blusunrize.immersiveengineering.client.render.ShieldRenderer;
 import blusunrize.immersiveengineering.client.render.TileRenderArcFurnace;
 import blusunrize.immersiveengineering.client.render.TileRenderAutoWorkbench;
 import blusunrize.immersiveengineering.client.render.TileRenderBlastFurnacePreheater;
@@ -149,17 +154,23 @@ import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWatermill;
 import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWindmill;
 import blusunrize.immersiveengineering.common.entities.EntityChemthrowerShot;
 import blusunrize.immersiveengineering.common.entities.EntityFireworkShot;
+import blusunrize.immersiveengineering.common.entities.EntityFluorescentTube;
 import blusunrize.immersiveengineering.common.entities.EntityGunpowderBarrel;
 import blusunrize.immersiveengineering.common.entities.EntityMinecartCrate;
 import blusunrize.immersiveengineering.common.entities.EntityRailgunShot;
 import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
+import blusunrize.immersiveengineering.common.entities.EntityRobotWolf;
+import blusunrize.immersiveengineering.common.entities.EntitySawblade;
 import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
 import blusunrize.immersiveengineering.common.gui.ContainerMachine;
 import blusunrize.immersiveengineering.common.gui.ContainerToolbox;
+import blusunrize.immersiveengineering.common.items.ItemMaintenanceKit;
 import blusunrize.immersiveengineering.common.items.ItemToolbox;
 import blusunrize.immersiveengineering.common.util.IESound;
+import blusunrize.immersiveengineering.common.util.ItemCooldowns;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.Utils;
+import blusunrize.immersiveengineering.common.util.network.MessagePowerpackAntenna;
 import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
 import blusunrize.immersiveengineering.common.util.network.MessageWireSync;
 import blusunrize.lib.manual.IManualPage;
@@ -251,6 +262,12 @@ public class ClientProxy extends CommonProxy
 				return stack.getItemDamage()==2&&super.handleRenderType(stack, type);
 			}
 		});
+		//WORN AND HELD THINGS
+		MinecraftForgeClient.registerItemRenderer(IEContent.itemPowerpack, new PowerpackRenderer());
+		MinecraftForgeClient.registerItemRenderer(IEContent.itemShield, new ShieldRenderer());
+		MinecraftForgeClient.registerItemRenderer(IEContent.itemFluorescentTube, new FluorescentTubeRenderer());
+		RenderingRegistry.registerEntityRenderingHandler(EntityFluorescentTube.class, new EntityRenderFluorescentTube());
+		RenderingRegistry.registerEntityRenderingHandler(EntityRobotWolf.class, new EntityRenderRobotWolf());
 		//TOOLBOX
 		MinecraftForgeClient.registerItemRenderer(IEContent.itemToolbox, new ItemRenderCanon(IEContent.blockToolbox));
 		//RAILGUN
@@ -612,11 +629,29 @@ public class ClientProxy extends CommonProxy
 			return new GuiCrate(player.inventory, (EntityMinecartCrate)world.getEntityByID(x));
 		//		if(ID==Lib.GUIID_Workbench && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemDrill)
 		//			return new GuiDrill(player.inventory, world);
+		if(ID==Lib.GUIID_MaintenanceKit && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemMaintenanceKit)
+			return new GuiMaintenanceKit(player.inventory);
 		if(ID==Lib.GUIID_Toolbox && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemToolbox)
 			return new GuiToolbox(ContainerToolbox.ofHeld(player.inventory));
 		return null;
 	}
 
+	@Override
+	public void startItemCooldown(Item item, int ticks)
+	{
+		ClientUtils.mc().func_152344_a(() -> {
+			if(item!=null&&ClientUtils.mc().thePlayer!=null)
+			{
+				ItemCooldowns.add(ClientUtils.mc().thePlayer, item, ticks);
+				ClientUtils.mc().thePlayer.clearItemInUse();
+			}
+		});
+	}
+	@Override
+	public void receiveAntenna(MessagePowerpackAntenna message)
+	{
+		ClientUtils.mc().func_152344_a(() -> PowerpackRenderer.setAttached(message));
+	}
 	@Override
 	public void setPlayerHidden(int entity, boolean hidden)
 	{

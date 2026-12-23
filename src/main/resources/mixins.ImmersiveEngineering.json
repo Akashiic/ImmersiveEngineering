@@ -7,10 +7,14 @@
 	"compatibilityLevel": "JAVA_8",
 	"mixins": [
 		"EnchantmentMixin",
+		"EntityPlayerMixin",
 		"ForgeHooksMixin"
 	],
 	"client": [
 		"client.ModelBipedMixin",
-		"client.RenderItemMixin"
+		"client.RenderBipedMixin",
+		"client.RenderItemMixin",
+		"client.RenderPlayerMixin",
+		"client.SoundManagerMixin"
 	]
 }

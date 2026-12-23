@@ -1,12 +1,5 @@
 package blusunrize.immersiveengineering.common.crafting.canon;
 
-import blusunrize.immersiveengineering.common.items.bullets.IEBullets;
-import blusunrize.immersiveengineering.common.items.bullets.FlareBullet;
-import blusunrize.immersiveengineering.api.tool.BulletHandler;
-import blusunrize.immersiveengineering.common.crafting.RecipeRevolverCycle;
-import blusunrize.immersiveengineering.common.crafting.RecipeSpeedloader;
-import blusunrize.immersiveengineering.common.crafting.RecipePotionBullet;
-import blusunrize.immersiveengineering.common.crafting.RecipeColouring;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -15,7 +8,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -29,6 +21,7 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.FurnaceRecipes;
@@ -60,11 +53,23 @@ import blusunrize.immersiveengineering.api.energy.DieselHandler;
 import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
 import blusunrize.immersiveengineering.api.energy.WindmillBiome;
 import blusunrize.immersiveengineering.api.excavator.MineralMix;
+import blusunrize.immersiveengineering.api.tool.BulletHandler;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.IERecipes;
 import blusunrize.immersiveengineering.common.blocks.metal.conveyors.BlockConveyor;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockStripCurtain;
+import blusunrize.immersiveengineering.common.crafting.RecipeAttachment;
+import blusunrize.immersiveengineering.common.crafting.RecipeColouring;
+import blusunrize.immersiveengineering.common.crafting.RecipeJerrycan;
+import blusunrize.immersiveengineering.common.crafting.RecipePotionBullet;
+import blusunrize.immersiveengineering.common.crafting.RecipeRevolverCycle;
+import blusunrize.immersiveengineering.common.crafting.RecipeSpeedloader;
 import blusunrize.immersiveengineering.common.fluids.FluidPotion;
+import blusunrize.immersiveengineering.common.items.ItemEarmuffs;
+import blusunrize.immersiveengineering.common.items.bullets.FlareBullet;
+import blusunrize.immersiveengineering.common.items.bullets.IEBullets;
+import blusunrize.immersiveengineering.common.util.AttachedItems;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.Utils;
 
@@ -212,6 +217,17 @@ public class CanonRecipes
 			return addSpecial(new RecipeSpeedloader());
 		case "revolver_cycle":
 			return addSpecial(new RecipeRevolverCycle());
+		case "rgb":
+			return addColouring(json.getAsJsonObject("target").get("item").getAsString());
+		case "earmuffs":
+			return addSpecial(new RecipeAttachment(AttachedItems.EARMUFFS, IEContent.itemEarmuffs));
+		case "powerpack":
+			return addSpecial(new RecipeAttachment(AttachedItems.POWERPACK, IEContent.itemPowerpack));
+		case "crafting_special_jerrycan_refill":
+			return addSpecial(new RecipeJerrycan());
+		case "ie_item_repair":
+			//The game does the same for all items that wear off
+			return Outcome.LOADED;
 		case "windmill_biome":
 			return addWindmillBiome(json);
 		default:
@@ -221,6 +237,17 @@ public class CanonRecipes
 
 	/* CRAFTING */
 
+	private Outcome addColouring(String target)
+	{
+		ItemStack stack = CanonNames.instance().item(target);
+		if(stack==null)
+			return Outcome.UNAVAILABLE;
+		if(stack.getItem()==IEContent.itemEarmuffs)
+			return addSpecial(new RecipeColouring(new ItemStack(IEContent.itemEarmuffs), ItemEarmuffs.COLOUR, ItemEarmuffs.DEFAULT_COLOUR));
+		if(stack.getItem()==Item.getItemFromBlock(IEContent.blockStripCurtain))
+			return addSpecial(new RecipeColouring(stack.getItem(), BlockStripCurtain.COLOUR));
+		return Outcome.NOT_HANDLED;
+	}
 	private Outcome addSpecial(IRecipe recipe)
 	{
 		RecipeSorter.register("immersiveengineering:"+recipe.getClass().getSimpleName(), recipe.getClass(), RecipeSorter.Category.SHAPELESS, "after:forge:shapelessore");

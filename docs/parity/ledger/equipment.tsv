@@ -36,7 +36,7 @@ damage	wire_shock	PRESENT	-	S	electric source by wire level; the Faraday suit fo
 effect	concrete_feet	PRESENT	-	S	IEPotions.concreteFeet; needs a block of concrete to stand in
 effect	conductive	PARTIAL	IEPotions.conductive	S	same formula, but only for "flux" damage; canon also razor shock and all wire/tesla damage
 effect	flammable	PRESENT	IEPotions.flammable	S	colour 8f3f1f, fire damage x(1.5+amp^2/2) both
-effect	flashed	MISSING	-	S	speed -.15, white overlay; needs shield
+effect	flashed	PRESENT	-	S	IEPotions.flashed; from the shield
 effect	incognito	PRESENT	-	S	like canon
 effect	slippery	PRESENT	IEPotions.slippery	S	push .005 and 1/300 item drop both (canon random hand)
 effect	sticky	PRESENT	IEPotions.sticky	S	speed and jump -.2 per level
@@ -49,7 +49,7 @@ entity	cart_woodencrate	PRESENT	-	S	canonical size, contents and look; shader fo
 entity	chemthrower_shot	PRESENT	EntityChemthrowerShot	M	ChemthrowerEffects.java has all canonical effects
 entity	commando	ADAPT	-	M	24 HP, speed .35, revolver + shield, 4 rounds (8 buffed), 10% dragon breath, 2% firework; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
 entity	explosive	PRESENT	EntityGunpowderBarrel	S	GunpowderBarrelEntity: EntityTNTPrimed clone, fuse 80, size 8 (barrel), flaming and drop mode flags
-entity	fluorescentTube	MISSING	-	S	placed tube, length 1.5, rotates, lit 35 ticks
+entity	fluorescentTube	PRESENT	-	S	EntityFluorescentTube.java; the tilt is saved too, which canonical forgets
 entity	fusilier	ADAPT	-	M	24 HP, speed .35, railgun + powerpack, steel rod shot at speed 3; EntityMob subclass (no illagers or raids in 1.7.10); goals from common/entities/ai, humanoid model with arm poses; natural spawn through village siege or our own event
 entity	railgun_shot	PRESENT	EntityRailgunShot	M	RailgunProjectiles.java; trident and breeze rod do not exist in 1.7.10
 entity	revolver_shot	PRESENT	EntityRevolvershot	S	same flight, cartridge and shooter as canon
@@ -80,7 +80,7 @@ item	bannerpattern_wolf	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtF
 item	biodiesel_bucket	PRESENT	fluidContainers:7	S	1000 mB, stack 1, returns bucket
 item	blueprint	PARTIAL	blueprint	S	categories components, molds, bullet, specialBullet, warning_sign, bannerpatterns, automatons as canon; electrode stays until the bottling machine makes the electrodes
 item	bullet_armor_piercing	PRESENT	bullet:3	S	damage 10/10, ignores armour in both
-item	bullet_buckshot	PARTIAL	bullet:4	S	only the 15% chance to disable shields is missing; comes with the shield
+item	bullet_buckshot	PRESENT	bullet:4	S	IEBullets; disables shields through ShieldDisablingHandler
 item	bullet_casull	PRESENT	bullet:2	S	damage 10/10
 item	bullet_dragons_breath	PRESENT	bullet:6	S	30 pellets, 10 ticks, 3 s fire in both; pellet damage 1 equal
 item	bullet_firework	PRESENT	-	S	bullet item with the canonical behaviour
@@ -121,7 +121,7 @@ item	dust_steel	PRESENT	metal:39	S	texture, ore dictionary name and use in the c
 item	dust_sulfur	PRESENT	material:18	S	texture, ore dictionary name and use in the canonical recipes
 item	dust_uranium	PRESENT	metal:42	S	texture, ore dictionary name and use in the canonical recipes
 item	dust_wood	PRESENT	material:19	S	texture, ore dictionary name and use in the canonical recipes
-item	earmuffs	MISSING	-	M	dyeable 0x486c94, volume multiplier 0.1 default, per-category switches, GUI-less crafting onto helmets (EarmuffsItem); see mixin SoundEngineMixin
+item	earmuffs	PRESENT	-	M	ItemEarmuffs.java, EarmuffHandler.java; the slider sets the volume, not its opposite
 item	electron_tube	PRESENT	material:22	S	texture, ore dictionary name and use in the canonical recipes
 item	empty_casing	PRESENT	bullet:0	S	stack 64
 item	empty_shell	PRESENT	bullet:1	S	stack 64
@@ -132,9 +132,9 @@ item	faraday_suit_feet	NA	-	S	leftover models with no registered item; the real 
 item	faraday_suit_head	NA	-	S	leftover models with no registered item; the real items are armor_faraday_*
 item	faraday_suit_legs	NA	-	S	leftover models with no registered item; the real items are armor_faraday_*
 item	fertilizer	PRESENT	fertilizer:0	S	bone meal behaviour, also from dispensers; 1.7.10 has no water plants to grow
-item	fluorescent_tube	MISSING	-	M	RGB colour in NBT, dyeable, lights 35 ticks when hit or near tesla coil, placed as entity (FluorescentTubeItem/Entity)
+item	fluorescent_tube	PRESENT	-	M	ItemFluorescentTube.java
 item	fusilier_spawn_egg	MISSING	-	S	via EntityRegistry egg colours once the entity exists
-item	glider	MISSING	-	M	216 durability, chest slot, -1 per 20 ticks (-3 above 1.5 speed), hemp fabric repair; 1.7.10 has no elytra flight: own physics in player tick, pose via model hook
+item	glider	PRESENT	-	M	ItemGlider.java, GliderFlight.java with the physics of later versions; the hitbox stays as big as standing
 item	graphite_electrode	PRESENT	graphiteElectrode	S	stacks to 16, one wears at a time
 item	grindingdisk	PRESENT	-	S	ItemSawblade.java, works in sawmill, buzzsaw and railgun
 item	gunpart_barrel	PRESENT	material:7	M	ItemRevolverPart.java with random perks (RevolverPerk.java); 1.7.10 has no luck attribute, that perk is listed only
@@ -158,7 +158,7 @@ item	ingot_uranium	PRESENT	metal:41	S	texture, ore dictionary name and use in th
 item	jerrycan	PARTIAL	jerrycan	S	10000 mB both; canon crafting remainder drains 1000 mB generally, ours only through jerrycanDrain
 item	light_bulb	PRESENT	material:26	S	texture, ore dictionary name and use in the canonical recipes
 item	logic_circuit	PRESENT	-	S	like canon
-item	maintenance_kit	MISSING	-	M	50 uses, opens MaintenanceKit menu to change tool upgrades in the field, 1 wear per change
+item	maintenance_kit	PRESENT	-	M	ItemMaintenanceKit.java
 item	maneuver_gear	NA	-	S	model and lang only, no Java class or registration in canon; not obtainable
 item	manual	PRESENT	tool:3	S	opens the manual; contents belong to the presentation ledger
 item	minecart_metalbarrel	PRESENT	-	S	keeps its contents, dispenser
@@ -200,7 +200,7 @@ item	plate_silver	PRESENT	metal:34	S	texture, ore dictionary name and use in the
 item	plate_steel	PRESENT	metal:38	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	plate_uranium	PRESENT	metal:44	S	texture, ore dictionary name and use in the canonical recipes
 item	potion_bucket	PRESENT	-	S	ItemPotionBucket, any potion
-item	powerpack	MISSING	-	L	chest slot, 4 slots (capacitor block sets capacity, banner/shader, 2 upgrades), 256 FE/t to held and worn items (PowerpackItem); attachable to chestplates
+item	powerpack	PRESENT	-	L	ItemPowerpack.java; shaders as banner come with the shader cases
 item	railgun	PRESENT	railgun	M	ItemRailgun.java
 item	raw_aluminum	PRESENT	metal:45	S	texture, ore dictionary name and use in the canonical recipes
 item	raw_lead	PRESENT	metal:46	S	texture, ore dictionary name and use in the canonical recipes
@@ -209,7 +209,7 @@ item	raw_silver	PRESENT	metal:47	S	texture, ore dictionary name and use in the c
 item	raw_uranium	PRESENT	metal:49	S	texture, ore dictionary name and use in the canonical recipes
 item	redstone_acid_bucket	PRESENT	fluidContainers:10	S	places and picks up the fluid
 item	revolver	PRESENT	revolver:0	M	ItemRevolver.java with cooldown, reload, perks, noise, scope, canonical model and animations (RevolverRenderer.java)
-item	robot_wolf	MISSING	-	M	spawns tamed wolf, 50 HP, 6 damage, no feeding, +16 HP with hammer and repair item (RobotWolfItem, wolf_variant); 1.7.10: EntityWolf subclass with own texture
+item	robot_wolf	PRESENT	-	M	ItemRobotWolf.java, EntityRobotWolf.java
 item	rockcutter	PRESENT	-	S	ItemSawblade.java, works in sawmill, buzzsaw and railgun
 item	sawblade	PRESENT	-	S	ItemSawblade.java, works in sawmill, buzzsaw and railgun
 item	screwdriver	PRESENT	-	S	tool:4
@@ -277,7 +277,7 @@ item	shader_vanguard	PARTIAL	shader "Vanguard"	S	colours, overlay, texture, rari
 item	shader_vaulttec	PARTIAL	shader "Vault-Tec"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
 item	shader_waaagh	MISSING	-	S	one addShader line (overlay 5, rare, bg/primary/secondary/blade ff0f0f0f,ffdea712,ffc15b09,ff2f2f2f, texture 1_7)
 item	shader_warbird	PARTIAL	shader "Warbird"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
-item	shield	MISSING	-	M	1024 durability, 2 upgrade slots, 3200 FE with flash/shock; 1.7.10 has no shield: EnumAction.block + LivingAttackEvent cancel from the front 180 degrees
+item	shield	PRESENT	-	M	ItemShield.java blocks from the front half through LivingAttackEvent; iron ingots stand in for the vanilla shield of its recipe
 item	shovel_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
 item	skyhook	PRESENT	skyhook	M	ItemSkyhook.java with its three upgrades
 item	slag	PRESENT	material:13	S	plain ingredient, stack 64
@@ -298,18 +298,18 @@ item	toolupgrade_drill_damage	PRESENT	toolupgrade:2	S	ItemToolUpgrade.java
 item	toolupgrade_drill_fortune	PRESENT	-	S	ItemToolUpgrade.java
 item	toolupgrade_drill_lube	PRESENT	-	S	ItemToolUpgrade.java
 item	toolupgrade_drill_waterproof	PRESENT	toolupgrade:0	S	ItemToolUpgrade.java
-item	toolupgrade_powerpack_antenna	MISSING	-	S	32 FE/t from an overhead wire, excludes tesla
-item	toolupgrade_powerpack_induction	MISSING	-	S	charges the whole inventory every 4 ticks
-item	toolupgrade_powerpack_magnet	MISSING	-	S	6 block item magnet, 8 FE per item
-item	toolupgrade_powerpack_tesla	MISSING	-	S	1024 FE discharge, excludes antenna
+item	toolupgrade_powerpack_antenna	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_powerpack_induction	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_powerpack_magnet	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_powerpack_tesla	PRESENT	-	S	ItemToolUpgrade.java
 item	toolupgrade_railgun_capacitors	PRESENT	toolupgrade:9	S	ItemToolUpgrade.java
 item	toolupgrade_railgun_scope	PRESENT	toolupgrade:8	S	fits railgun and revolver
 item	toolupgrade_revolver_bayonet	PRESENT	toolupgrade:4	S	+6 melee both
 item	toolupgrade_revolver_electro	PRESENT	toolupgrade:6	S	drains 15% divided by the pellets
 item	toolupgrade_revolver_magazine	PRESENT	toolupgrade:5	S	+6 rounds both
-item	toolupgrade_shield_flash	MISSING	-	S	cone 9 blocks, flashed II 100 ticks, cooldown 40
-item	toolupgrade_shield_magnet	MISSING	-	S	key magnetEquip swaps the shield to hand
-item	toolupgrade_shield_shock	MISSING	-	S	destroys the projectile or 1 tesla damage below 2 blocks, cooldown 40
+item	toolupgrade_shield_flash	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_shield_magnet	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_shield_shock	PRESENT	-	S	ItemToolUpgrade.java
 item	toolupgrade_skyhook_insulation	PRESENT	-	S	ItemToolUpgrade.java
 item	toolupgrade_skyhook_mace	PRESENT	-	S	ItemToolUpgrade.java
 item	toolupgrade_skyhook_slope	PRESENT	-	S	ItemToolUpgrade.java
@@ -333,10 +333,10 @@ item	wirecoil_structure_steel	PRESENT	coil:4	S	length 32 both
 item	wirecutter	PRESENT	tool:1	S	own damageable item, durability 250, enchantments, digs wires
 item	wooden_grip	PRESENT	material:9	S	gunpartGrip; plain ingredient in both
 key	chemthrowerSwitch	PRESENT	-	S	IEKeybinds.java
-key	magnetEquip	MISSING	-	S	default S (with sneak); ClientRegistry.registerKeyBinding + packet
+key	magnetEquip	PRESENT	-	S	IEKeybinds.magnetEquip, double tap
 key	railgunZoom	PRESENT	ClientEventHandler.java	S	IEKeybinds.java, middle mouse
 menu	CartCrate	PRESENT	-	S	crate screen on the cart
-menu	MaintenanceKit	MISSING	-	S	tool slot + its upgrade slots; reuse the workbench container logic
+menu	MaintenanceKit	PRESENT	-	S	ContainerMaintenanceKit.java, GuiMaintenanceKit.java
 menu	Revolver	PRESENT	ContainerRevolver / GuiRevolver	S	ContainerRevolver / GuiRevolver through IBulletContainer; there is no second hand in 1.7.10
 menu	Toolbox	PRESENT	ContainerToolbox / GuiToolbox	S	23 slots, same layout
 mixin	AbstractArrowAccess	PRESENT	-	S	piercing in EntityIEProjectile
@@ -344,7 +344,7 @@ mixin	AbstractBlockStateMixin	PRESENT	-	M	done on the living update, no mixin
 mixin	AdvancementToastAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
 mixin	BETypeAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	BaseContainerBEAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
-mixin	BipedModelMixin	ADAPT	-	S	visual: arm poses for chemthrower, railgun, drill, glider. UniMixins on ModelBiped.setRotationAngles, or RenderPlayerEvent with aimedBow
+mixin	BipedModelMixin	PRESENT	-	S	ModelBipedMixin, BipedPoses.java
 mixin	BreezeDeflectionMixin	NA	-	S	no Breeze in 1.7.10
 mixin	ChatComponentAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
 mixin	CompiledSectionAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
@@ -371,12 +371,12 @@ mixin	PlayerControllerAccess	PRESENT	-	S	BlockOverlays.drawDrilledBlocks
 mixin	PotionBrewingAccess	PRESENT	-	S	PotionRecipes asks PotionHelper for every brewing step
 mixin	PotionMixAccess	NA	-	S	declared but unused in canon code
 mixin	RenderTypeAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
-mixin	ServerPlayNetHandlerAccess	ADAPT	-	S	skyhook/glider must not be kicked for flying: access transformer on NetHandlerPlayServer.floatingTickCount
+mixin	ServerPlayNetHandlerAccess	PRESENT	-	S	ConveyorUtils.resetFloating
 mixin	ServerWorldMixin	PRESENT	-	M	done on the block update listener, no mixin
 mixin	ShapedPatternAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	ShapedRecipeAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	SimpleModelAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
-mixin	SoundEngineMixin	ADAPT	-	S	gameplay: earmuffs. PlaySoundEvent17 for new sounds; ticking sounds and live changes need UniMixins on SoundManager volume
+mixin	SoundEngineMixin	PRESENT	-	S	SoundManagerMixin, EarmuffHandler.java
 mixin	TNTEntityAccess	ADAPT	-	S	sets the igniter; own entity class for the gunpowder barrel, no hook
 mixin	TemplateAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	TemplateMixin	NA	-	S	structure templates with wires; no template engine in 1.7.10

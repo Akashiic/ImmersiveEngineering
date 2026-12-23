@@ -15,52 +15,34 @@ public class RecipeJerrycan implements IRecipe
 	@Override
 	public boolean matches(InventoryCrafting inv, World world)
 	{
-		ItemStack jerrycan = null;
-		ItemStack container = null;
-		for(int i=0;i<inv.getSizeInventory();i++)
-		{
-			ItemStack stackInSlot = inv.getStackInSlot(i);
-			if(stackInSlot!=null)
-				if(jerrycan==null && IEContent.itemJerrycan.equals(stackInSlot.getItem()) && ItemNBTHelper.hasKey(stackInSlot, "fluid"))
-					jerrycan = stackInSlot;
-				else if(container==null && stackInSlot.getItem() instanceof IFluidContainerItem && ((IFluidContainerItem)stackInSlot.getItem()).getFluid(stackInSlot)==null)
-					container = stackInSlot;
-				else
-					return false;
-		}
-		return jerrycan!=null&&container!=null;
+		return getCraftingResult(inv)!=null;
 	}
-
 	@Override
 	public ItemStack getCraftingResult(InventoryCrafting inv)
 	{
 		ItemStack jerrycan = null;
 		ItemStack container = null;
-		FluidStack fs = null;
 		for(int i=0;i<inv.getSizeInventory();i++)
 		{
-			ItemStack stackInSlot = inv.getStackInSlot(i);
-			if(stackInSlot!=null)
-				if(jerrycan==null && IEContent.itemJerrycan.equals(stackInSlot.getItem()) && ItemNBTHelper.hasKey(stackInSlot, "fluid"))
-				{
-					jerrycan = stackInSlot;
-					fs = ((IFluidContainerItem)IEContent.itemJerrycan).getFluid(jerrycan);
-				}
-				else if(container==null && stackInSlot.getItem() instanceof IFluidContainerItem)
-					container = stackInSlot;
+			ItemStack stack = inv.getStackInSlot(i);
+			if(stack==null)
+				continue;
+			if(jerrycan==null && IEContent.itemJerrycan.equals(stack.getItem()) && ItemNBTHelper.hasKey(stack, "fluid"))
+				jerrycan = stack;
+			else if(container==null && stack.getItem() instanceof IFluidContainerItem)
+				container = stack;
+			else
+				return null;
 		}
-		if(fs!=null && container!=null)
-		{
-			ItemStack newContainer = Utils.copyStackWithAmount(container, 1);
-			int accepted = ((IFluidContainerItem)newContainer.getItem()).fill(newContainer, fs, false);
-			if(accepted>0)
-			{
-				((IFluidContainerItem)newContainer.getItem()).fill(newContainer, fs, true);
-				ItemNBTHelper.setInt(newContainer, "jerrycanFilling", accepted);
-			}
-			return newContainer;
-		}
-		return null;
+		if(jerrycan==null || container==null)
+			return null;
+		FluidStack fluid = ((IFluidContainerItem)IEContent.itemJerrycan).getFluid(jerrycan);
+		ItemStack result = Utils.copyStackWithAmount(container, 1);
+		int accepted = fluid==null?0: ((IFluidContainerItem)result.getItem()).fill(result, fluid, true);
+		if(accepted<=0)
+			return null;
+		ItemNBTHelper.setInt(result, "jerrycanFilling", accepted);
+		return result;
 	}
 
 	@Override

@@ -1,26 +1,27 @@
 package blusunrize.immersiveengineering.client;
 
-import blusunrize.immersiveengineering.common.items.ItemRailgun;
-import blusunrize.immersiveengineering.common.items.ItemChemthrower;
-import blusunrize.immersiveengineering.common.items.ItemDieselTool;
-import blusunrize.immersiveengineering.common.util.Lib;
-import blusunrize.immersiveengineering.common.Config;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.client.gui.FontRenderer;
-import org.lwjgl.opengl.GL12;
-import blusunrize.immersiveengineering.api.tool.IBulletContainer;
-import blusunrize.immersiveengineering.common.gui.ContainerRevolver;
-import blusunrize.immersiveengineering.common.util.ItemCooldowns;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.entity.RenderItem;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
+import net.minecraftforge.fluids.FluidStack;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
+import blusunrize.immersiveengineering.api.tool.IBulletContainer;
+import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.gui.ContainerRevolver;
+import blusunrize.immersiveengineering.common.items.ItemChemthrower;
+import blusunrize.immersiveengineering.common.items.ItemDieselTool;
+import blusunrize.immersiveengineering.common.items.ItemRailgun;
+import blusunrize.immersiveengineering.common.items.ItemShield;
+import blusunrize.immersiveengineering.common.util.ItemCooldowns;
 
 /** What held tools show on the HUD, and all items on their icon */
 public class ItemOverlays
@@ -150,6 +151,33 @@ public class ItemOverlays
 		GL11.glColor4f(1, 1, 1, 1);
 		GL11.glDisable(GL11.GL_BLEND);
 		GL11.glPopMatrix();
+	}
+
+	/** Draws the upgrades of the shield and how far they are recharged */
+	static void drawShield(ItemStack equipped, ScaledResolution resolution)
+	{
+		NBTTagCompound upgrades = ((ItemShield)equipped.getItem()).getUpgrades(equipped);
+		GL11.glPushMatrix();
+		GL11.glTranslatef(resolution.getScaledWidth()-16-64, resolution.getScaledHeight()-16, 0);
+		GL11.glEnable(GL11.GL_BLEND);
+		OpenGlHelper.glBlendFunc(770, 771, 1, 0);
+		GL11.glColor4f(1, 1, 1, 1);
+		drawSprite("shield_upgrades_base", 0, -22, 64, 22);
+		drawShieldUpgrade(equipped, upgrades, ItemShield.FLASH, 11, 16);
+		drawShieldUpgrade(equipped, upgrades, ItemShield.SHOCK, 40, 12);
+		GL11.glDisable(GL11.GL_BLEND);
+		GL11.glPopMatrix();
+	}
+	private static void drawShieldUpgrade(ItemStack shield, NBTTagCompound upgrades, String upgrade, int x, int width)
+	{
+		if(!upgrades.getBoolean(upgrade))
+			return;
+		drawSprite("shield_upgrade_"+upgrade, x, -38, width, 16);
+		float part = ItemShield.getCooldown(shield, upgrade)/(float)ItemShield.UPGRADE_COOLDOWN;
+		if(part <= 0)
+			return;
+		ClientUtils.bindTexture("immersiveengineering:textures/gui/hud/shield_"+upgrade+"_cooldown.png");
+		ClientUtils.drawTexturedRect(x, -22-part*16, width, part*16, 0., 1., 1-part, 1.);
 	}
 
 	/** Draws the cylinder with its cartridges */

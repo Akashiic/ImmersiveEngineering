@@ -1,19 +1,20 @@
 package blusunrize.immersiveengineering.common.items.bullets;
 
-import blusunrize.immersiveengineering.api.tool.BulletHandler;
-import blusunrize.immersiveengineering.api.tool.BulletHandler.DamagingBullet;
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
-import blusunrize.immersiveengineering.common.util.IEDamageSources;
+import java.util.function.DoubleSupplier;
+import java.util.function.Supplier;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
-
-import java.util.function.DoubleSupplier;
-import java.util.function.Supplier;
+import blusunrize.immersiveengineering.api.tool.BulletHandler;
+import blusunrize.immersiveengineering.api.tool.BulletHandler.DamagingBullet;
+import blusunrize.immersiveengineering.api.tool.ShieldDisablingHandler;
+import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
+import blusunrize.immersiveengineering.common.util.IEDamageSources;
 
 public class IEBullets
 {
@@ -52,6 +53,13 @@ public class IEBullets
 			public int getProjectileCount(EntityPlayer shooter)
 			{
 				return 10;
+			}
+			@Override
+			public void onHitTarget(World world, MovingObjectPosition target, Entity shooter, Entity projectile, boolean headshot, ItemStack cartridge)
+			{
+				super.onHitTarget(world, target, shooter, projectile, headshot, cartridge);
+				if(!world.isRemote&&target.entityHit instanceof EntityLivingBase&&world.rand.nextFloat() < .15f)
+					ShieldDisablingHandler.attemptDisabling((EntityLivingBase)target.entityHit);
 			}
 		});
 		BulletHandler.registerBullet(HIGH_EXPLOSIVE, new DamagingBullet(null, () -> 0, SHELL)

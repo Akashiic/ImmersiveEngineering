@@ -136,7 +136,10 @@ public class WireRenderer extends TileEntitySpecialRenderer
 	}
 	public static void addWire(Tessellator tes, Connection connection, double radius, int colour, int[] light)
 	{
-		CatenaryData catenary = connection.getCatenaryData();
+		addWire(tes, connection.getCatenaryData(), radius, colour, light);
+	}
+	static void addWire(Tessellator tes, CatenaryData catenary, double radius, int colour, int[] light)
+	{
 		Vec3 horizontal = catenary.isVertical?WireUtils.vec(1, 0, 0): WireUtils.vec(-catenary.delta.zCoord, 0, catenary.delta.xCoord).normalize();
 		for(int i=0; i<Connection.RENDER_POINTS_PER_WIRE; i++)
 		{

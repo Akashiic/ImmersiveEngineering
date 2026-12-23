@@ -1,18 +1,18 @@
 package blusunrize.immersiveengineering.client.render;
 
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL12;
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-
-import blusunrize.immersiveengineering.client.ClientUtils;
-import blusunrize.immersiveengineering.client.canon.CanonModels;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.EnumAction;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.IItemRenderer;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
+import blusunrize.immersiveengineering.client.ClientUtils;
+import blusunrize.immersiveengineering.client.canon.CanonModels;
 
 /** Shows an item with a canonical model of its own, moved and turned in each place like the model says */
 public class ToolRenderer implements IItemRenderer
@@ -73,7 +73,7 @@ public class ToolRenderer implements IItemRenderer
 		display = display==null?null: display.getAsJsonObject(place.name);
 
 		GL11.glPushMatrix();
-		undoGame(place, display);
+		undoGame(place, display, stack, holder);
 		if(display!=null)
 			apply(display);
 		pose(stack, place, holder);
@@ -98,7 +98,7 @@ public class ToolRenderer implements IItemRenderer
 	}
 
 	/** Goes from where this version of the game puts an item to where the canonical one starts with the display of its model */
-	private static void undoGame(Place place, JsonObject display)
+	private static void undoGame(Place place, JsonObject display, ItemStack stack, EntityLivingBase holder)
 	{
 		switch(place)
 		{
@@ -127,10 +127,24 @@ public class ToolRenderer implements IItemRenderer
 				break;
 			case FIRST_PERSON:
 				GL11.glTranslatef(.5f, .5f, .5f);
+				if(stack.getItemUseAction()==EnumAction.block&&holder instanceof EntityPlayer&&((EntityPlayer)holder).isUsingItem())
+				{
+					GL11.glRotatef(-60, 0, 1, 0);
+					GL11.glRotatef(80, 1, 0, 0);
+					GL11.glRotatef(-30, 0, 1, 0);
+					GL11.glTranslatef(.5f, -.2f, 0);
+				}
 				GL11.glScalef(2.5f, 2.5f, 2.5f);
 				GL11.glRotatef(-45, 0, 1, 0);
 				break;
 		}
+	}
+	/** Moves and turns the item like its model wants it in this place */
+	protected void applyDisplay(Place place)
+	{
+		JsonObject display = CanonModels.getToolDisplay(model);
+		if(display!=null&&display.has(place.name))
+			apply(display.getAsJsonObject(place.name));
 	}
 	private static void apply(JsonObject display)
 	{

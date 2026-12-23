@@ -46,6 +46,10 @@ public class BlockDevice extends BlockIEShaped
 	{
 		return new BlockDevice(name, canonId, Material.iron, soundTypeMetal, 3, 15, tile, placement);
 	}
+	public static BlockDevice metal(String name, String canonId, Class<? extends ItemBlockDevice> itemBlock, Supplier<? extends TileEntityDevice> tile, Placement placement)
+	{
+		return new BlockDevice(name, canonId, Material.iron, soundTypeMetal, 3, 15, itemBlock, tile, placement);
+	}
 	public static BlockDevice wood(String name, String canonId, Supplier<? extends TileEntityDevice> tile, Placement placement)
 	{
 		BlockDevice block = new BlockDevice(name, canonId, Material.wood, soundTypeWood, 2, 5, tile, placement);
