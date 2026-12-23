@@ -6,17 +6,13 @@ import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.MovingObjectPosition;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.client.model.obj.WavefrontObject;
-import net.minecraftforge.common.util.ForgeDirection;
-
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
-
 import blusunrize.immersiveengineering.client.ClientUtils;
-import cofh.api.energy.IEnergyReceiver;
+import blusunrize.immersiveengineering.client.VoltmeterOverlay;
+import blusunrize.immersiveengineering.common.items.VoltmeterReading;
 
 public class ItemRenderVoltmeter implements IItemRenderer
 {
@@ -79,19 +75,9 @@ public class ItemRenderVoltmeter implements IItemRenderer
 		float angle = 0;
 		if(type==ItemRenderType.EQUIPPED_FIRST_PERSON)
 		{
-			MovingObjectPosition mop = ClientUtils.mc().objectMouseOver;
-			if(mop!=null)
-			{
-				TileEntity tileEntity = ClientUtils.mc().thePlayer.worldObj.getTileEntity(mop.blockX, mop.blockY, mop.blockZ);
-				if(tileEntity instanceof IEnergyReceiver)
-				{
-					ForgeDirection fd = ForgeDirection.getOrientation(mop.sideHit);
-					int maxStorage = ((IEnergyReceiver) tileEntity).getMaxEnergyStored(fd);
-					int storage = ((IEnergyReceiver) tileEntity).getEnergyStored(fd);
-					if(maxStorage>0)
-						angle = storage/(float) maxStorage*60;
-				}
-			}
+			VoltmeterReading reading = VoltmeterOverlay.measure(ClientUtils.mc().thePlayer, ClientUtils.mc().objectMouseOver);
+			if(reading!=null && reading.energy!=null)
+				angle = reading.energy[0]/(float)reading.energy[1]*60;
 		}
 		GL11.glRotatef(-angle, 0.0F, 0.0F, 1.0F);
 		ClientUtils.renderWavefrontWithIconUVs(model, item.getIconIndex(), "pointer");

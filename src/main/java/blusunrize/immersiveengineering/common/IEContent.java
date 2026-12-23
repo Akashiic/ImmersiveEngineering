@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.common.items.IEMaterials;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -187,9 +188,12 @@ import blusunrize.immersiveengineering.common.items.ItemChemthrower;
 import blusunrize.immersiveengineering.common.items.ItemDrill;
 import blusunrize.immersiveengineering.common.items.ItemDrillhead;
 import blusunrize.immersiveengineering.common.items.ItemEngineersBlueprint;
+import blusunrize.immersiveengineering.common.items.ItemFaradaySuit;
 import blusunrize.immersiveengineering.common.items.ItemFertilizer;
 import blusunrize.immersiveengineering.common.items.ItemFluidContainers;
 import blusunrize.immersiveengineering.common.items.ItemGraphiteElectrode;
+import blusunrize.immersiveengineering.common.items.ItemHammer;
+import blusunrize.immersiveengineering.common.items.ItemIEArmor;
 import blusunrize.immersiveengineering.common.items.ItemIEBase;
 import blusunrize.immersiveengineering.common.items.ItemIEMinecart;
 import blusunrize.immersiveengineering.common.items.ItemIESeed;
@@ -203,9 +207,11 @@ import blusunrize.immersiveengineering.common.items.ItemSawblade;
 import blusunrize.immersiveengineering.common.items.ItemShader;
 import blusunrize.immersiveengineering.common.items.ItemShaderBag;
 import blusunrize.immersiveengineering.common.items.ItemSkyhook;
+import blusunrize.immersiveengineering.common.items.ItemSteelTools;
 import blusunrize.immersiveengineering.common.items.ItemToolUpgrade;
 import blusunrize.immersiveengineering.common.items.ItemToolbox;
 import blusunrize.immersiveengineering.common.items.ItemWireCoil;
+import blusunrize.immersiveengineering.common.items.ItemWirecutter;
 import blusunrize.immersiveengineering.common.util.IEAchievements;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.IEPotions;
@@ -375,6 +381,13 @@ public class IEContent
 	public static ItemIEBase itemSeeds;
 	public static ItemIEBase itemWireCoil;
 	public static ItemIEBase itemTool;
+	public static ItemHammer itemHammer;
+	public static ItemWirecutter itemWirecutter;
+	/** Sword, pickaxe, axe, shovel and hoe */
+	public static Item[] itemsSteelTools;
+	/** From helmet to boots */
+	public static Item[] itemsSteelArmor = new Item[4];
+	public static Item[] itemsFaradaySuit = new Item[4];
 	public static ItemIEBase itemToolbox;
 	public static ItemIEBase itemMinecart;
 	public static ItemIEBase itemLogicCircuit;
@@ -474,7 +487,21 @@ public class IEContent
 		itemSeeds = new ItemIESeed(blockCrop,"hemp");
 		MinecraftForge.addGrassSeed(new ItemStack(itemSeeds), 5);
 		itemWireCoil = new ItemWireCoil();
+		itemHammer = new ItemHammer();
+		itemWirecutter = new ItemWirecutter();
 		itemTool = new ItemIETool();
+		itemsSteelTools = new Item[]{
+				ItemSteelTools.register(new ItemSteelTools.Sword(), "sword_steel"),
+				ItemSteelTools.register(new ItemSteelTools.Pickaxe(), "pickaxe_steel"),
+				ItemSteelTools.register(new ItemSteelTools.Axe(), "axe_steel"),
+				ItemSteelTools.register(new ItemSteelTools.Shovel(), "shovel_steel"),
+				ItemSteelTools.register(new ItemSteelTools.Hoe(), "hoe_steel")
+		};
+		for(int i=0; i<4; i++)
+		{
+			itemsSteelArmor[i] = new ItemIEArmor(IEMaterials.STEEL_ARMOR, "steel", "ingotSteel", i);
+			itemsFaradaySuit[i] = new ItemFaradaySuit(i);
+		}
 		itemToolbox = new ItemToolbox();
 		itemMinecart = new ItemIEMinecart();
 		itemLogicCircuit = new ItemLogicCircuitBoard();

@@ -15,6 +15,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
 import net.minecraftforge.common.util.ForgeDirection;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.api.energy.IVoltmeterOverride;
 import blusunrize.immersiveengineering.api.wires.ConnectionPoint;
 import blusunrize.immersiveengineering.api.wires.WireType;
 import blusunrize.immersiveengineering.api.wires.redstone.IRedstoneConnector;
@@ -25,7 +26,7 @@ import blusunrize.immersiveengineering.common.util.RedstoneChannels;
 import blusunrize.immersiveengineering.common.util.Utils;
 
 /** Reads a redstone signal into one channel of its wires, or writes it from there */
-public class TileEntityConnectorRedstone extends TileEntityWired implements IRedstoneConnector, IBlockOverlayText
+public class TileEntityConnectorRedstone extends TileEntityWired implements IRedstoneConnector, IBlockOverlayText, IVoltmeterOverride
 {
 	public boolean isOutput = false;
 	public int channel = 0;

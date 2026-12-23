@@ -1,17 +1,5 @@
 package blusunrize.immersiveengineering;
 
-import blusunrize.immersiveengineering.common.util.network.MessageTileUpdate;
-import blusunrize.immersiveengineering.common.util.network.MessageIncognitoSync;
-import cpw.mods.fml.common.event.FMLServerStoppedEvent;
-import blusunrize.immersiveengineering.common.util.network.MessageObstructedConnection;
-import blusunrize.immersiveengineering.common.util.network.MessageWireSync;
-import blusunrize.immersiveengineering.common.wires.WireCollisions;
-import blusunrize.immersiveengineering.common.wires.WireSyncManager;
-import blusunrize.immersiveengineering.common.wires.WireNetworks;
-import blusunrize.immersiveengineering.common.wires.IEWireTypes;
-import blusunrize.immersiveengineering.api.wires.GlobalWireNetwork;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChunkLoader;
-import net.minecraftforge.common.ForgeChunkManager;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.util.Arrays;
@@ -29,6 +17,7 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -36,16 +25,17 @@ import cpw.mods.fml.relauncher.Side;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.World;
+import net.minecraftforge.common.ForgeChunkManager;
 import net.minecraftforge.common.MinecraftForge;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
+import blusunrize.immersiveengineering.api.wires.GlobalWireNetwork;
 import blusunrize.immersiveengineering.common.CommonProxy;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.EventHandler;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.IEVillagerTradeHandler;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChunkLoader;
 import blusunrize.immersiveengineering.common.crafting.ArcRecycling;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
 import blusunrize.immersiveengineering.common.util.IELogger;
@@ -54,11 +44,20 @@ import blusunrize.immersiveengineering.common.util.commands.CommandHandler;
 import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 import blusunrize.immersiveengineering.common.util.network.MessageDrill;
 import blusunrize.immersiveengineering.common.util.network.MessageGuiState;
+import blusunrize.immersiveengineering.common.util.network.MessageIncognitoSync;
 import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
+import blusunrize.immersiveengineering.common.util.network.MessageObstructedConnection;
 import blusunrize.immersiveengineering.common.util.network.MessageRequestBlockUpdate;
 import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
 import blusunrize.immersiveengineering.common.util.network.MessageSpeedloaderSync;
 import blusunrize.immersiveengineering.common.util.network.MessageTileSync;
+import blusunrize.immersiveengineering.common.util.network.MessageTileUpdate;
+import blusunrize.immersiveengineering.common.util.network.MessageVoltmeter;
+import blusunrize.immersiveengineering.common.util.network.MessageWireSync;
+import blusunrize.immersiveengineering.common.wires.IEWireTypes;
+import blusunrize.immersiveengineering.common.wires.WireCollisions;
+import blusunrize.immersiveengineering.common.wires.WireNetworks;
+import blusunrize.immersiveengineering.common.wires.WireSyncManager;
 import blusunrize.immersiveengineering.common.world.IEWorldGen;
 
 @Mod(modid=ImmersiveEngineering.MODID,name=ImmersiveEngineering.MODNAME,version = ImmersiveEngineering.VERSION, dependencies="after:Railcraft;before:TConstruct;after:ThermalFoundation;after:Avaritia")
@@ -134,6 +133,8 @@ public class ImmersiveEngineering
 		packetHandler.registerMessage(MessageWireSync.Handler.class, MessageWireSync.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageObstructedConnection.Handler.class, MessageObstructedConnection.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageIncognitoSync.Handler.class, MessageIncognitoSync.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessageVoltmeter.HandlerServer.class, MessageVoltmeter.class, messageId++, Side.SERVER);
+		packetHandler.registerMessage(MessageVoltmeter.HandlerClient.class, MessageVoltmeter.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageTileUpdate.Handler.class, MessageTileUpdate.class, messageId++, Side.CLIENT);
 	}
 	@Mod.EventHandler

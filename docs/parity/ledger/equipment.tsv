@@ -30,8 +30,8 @@ damage	revolver_wolfpack_turret	MISSING	-	S	own death message when the shooter i
 damage	sawblade	MISSING	-	S	projectile, bypasses armour
 damage	sawblade_turret	MISSING	-	S	own death message when the shooter is a turret
 damage	sawmill	PRESENT	-	S	with the sawmill
-damage	tesla	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
-damage	tesla_primary	MISSING	-	S	electric source with level, bypasses armour, negated by the Faraday suit (ElectricDamageSource)
+damage	tesla	PRESENT	-	S	ElectricDamageSource
+damage	tesla_primary	PRESENT	-	S	ElectricDamageSource
 damage	wire_shock	PRESENT	-	S	electric source by wire level; the Faraday suit follows in phase 8
 effect	concrete_feet	MISSING	-	S	speed -2, no jump, ends when no longer in concrete; given by concrete fluid and chemthrower
 effect	conductive	PARTIAL	IEPotions.conductive	S	same formula, but only for "flux" damage; canon also razor shock and all wire/tesla damage
@@ -59,15 +59,15 @@ entity	revolver_shot_wolfpack	PARTIAL	EntityWolfpackShot	S	see bullet WolfpackPa
 entity	sawblade	MISSING	-	S	railgun sawblade: 12 damage, pierces 3, 5% wear, can be picked up
 entity	skylineHook	PRESENT	EntitySkylineHook	M	catenary physics; motion y/z swap and doubled box offset of canon not copied
 item	acetaldehyde_bucket	PRESENT	fluidContainers:11	S	places and picks up the fluid
-item	armor_faraday_boots	MISSING	-	M	armour 1/3/2/1 and durability 11/16/15/13 (helm/chest/legs/boots), enchantability 0; full set cancels wire/tesla shock below 1.75, above that x1.2 damage and 2 wear; needs ElectricDamageSource
-item	armor_faraday_chestplate	MISSING	-	M	armour 1/3/2/1 and durability 11/16/15/13 (helm/chest/legs/boots), enchantability 0; full set cancels wire/tesla shock below 1.75, above that x1.2 damage and 2 wear; needs ElectricDamageSource
-item	armor_faraday_helmet	MISSING	-	M	armour 1/3/2/1 and durability 11/16/15/13 (helm/chest/legs/boots), enchantability 0; full set cancels wire/tesla shock below 1.75, above that x1.2 damage and 2 wear; needs ElectricDamageSource
-item	armor_faraday_leggings	MISSING	-	M	armour 1/3/2/1 and durability 11/16/15/13 (helm/chest/legs/boots), enchantability 0; full set cancels wire/tesla shock below 1.75, above that x1.2 damage and 2 wear; needs ElectricDamageSource
-item	armor_steel_boots	MISSING	-	S	armour 2/7/6/2 (helm/chest/legs/boots), durability 231/336/315/273, enchantability 10 (SteelArmorItem)
-item	armor_steel_chestplate	MISSING	-	S	armour 2/7/6/2 (helm/chest/legs/boots), durability 231/336/315/273, enchantability 10 (SteelArmorItem)
-item	armor_steel_helmet	MISSING	-	S	armour 2/7/6/2 (helm/chest/legs/boots), durability 231/336/315/273, enchantability 10 (SteelArmorItem)
-item	armor_steel_leggings	MISSING	-	S	armour 2/7/6/2 (helm/chest/legs/boots), durability 231/336/315/273, enchantability 10 (SteelArmorItem)
-item	axe_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
+item	armor_faraday_boots	PRESENT	-	M	ItemFaradaySuit; full suit stops wire and coil shocks, wears by them
+item	armor_faraday_chestplate	PRESENT	-	M	ItemFaradaySuit; full suit stops wire and coil shocks, wears by them
+item	armor_faraday_helmet	PRESENT	-	M	ItemFaradaySuit; full suit stops wire and coil shocks, wears by them
+item	armor_faraday_leggings	PRESENT	-	M	ItemFaradaySuit; full suit stops wire and coil shocks, wears by them
+item	armor_steel_boots	PRESENT	-	S	ItemIEArmor; same armour, durability and repair
+item	armor_steel_chestplate	PRESENT	-	S	ItemIEArmor; same armour, durability and repair
+item	armor_steel_helmet	PRESENT	-	S	ItemIEArmor; same armour, durability and repair
+item	armor_steel_leggings	PRESENT	-	S	ItemIEArmor; same armour, durability and repair
+item	axe_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
 item	bannerpattern_bevels	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
 item	bannerpattern_hammer	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
 item	bannerpattern_ornate	ADAPT	-	S	no banners in 1.7.10; only meaningful with EtFuturum banners, else our own banner block (see decoration ledger, kind banner)
@@ -135,17 +135,17 @@ item	fertilizer	PRESENT	fertilizer:0	S	bone meal behaviour, also from dispensers
 item	fluorescent_tube	MISSING	-	M	RGB colour in NBT, dyeable, lights 35 ticks when hit or near tesla coil, placed as entity (FluorescentTubeItem/Entity)
 item	fusilier_spawn_egg	MISSING	-	S	via EntityRegistry egg colours once the entity exists
 item	glider	MISSING	-	M	216 durability, chest slot, -1 per 20 ticks (-3 above 1.5 speed), hemp fabric repair; 1.7.10 has no elytra flight: own physics in player tick, pose via model hook
-item	graphite_electrode	PARTIAL	graphiteElectrode	S	96000 damage in both; ours stack 1 and NBT graphDmg, canon stacks to 16 (GraphiteElectrodeItem)
+item	graphite_electrode	PRESENT	graphiteElectrode	S	stacks to 16, one wears at a time
 item	grindingdisk	PARTIAL	-	S	item with its durability; works in the sawmill (sawblade); use in the buzzsaw and railgun follows in phase 8
 item	gunpart_barrel	PARTIAL	material:7	M	ours is a plain part; canon RevolverpartItem carries random revolver perks (cooldown, noise, luck) in data, sold by the gunsmith and merged into the crafted revolver
 item	gunpart_drum	PARTIAL	material:8	M	ours is a plain part; canon RevolverpartItem carries random revolver perks (cooldown, noise, luck) in data, sold by the gunsmith and merged into the crafted revolver
 item	gunpart_hammer	PARTIAL	material:10	M	ours is a plain part; canon RevolverpartItem carries random revolver perks (cooldown, noise, luck) in data, sold by the gunsmith and merged into the crafted revolver
-item	hammer	PARTIAL	tool:0	S	durability 100/100; canon also has multiblock allow+forbid lists, iron repair, Efficiency/Unbreaking enchants, repairs golem-like entities
+item	hammer	PRESENT	tool:0	S	own damageable item; lists of allowed and forbidden multiblocks, enchantments, rotates vanilla blocks
 item	hemp_fabric	PRESENT	material:4	S	plain ingredient, stack 64; ore fabricHemp
 item	hemp_fiber	PRESENT	material:3	S	plain ingredient, stack 64
 item	herbicide_bucket	PRESENT	fluidContainers:9	S	places and picks up the fluid
 item	high_power_biodiesel_bucket	PRESENT	fluidContainers:13	S	places and picks up the fluid
-item	hoe_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
+item	hoe_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
 item	ingot_aluminum	PRESENT	metal:1	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	ingot_constantan	PRESENT	metal:5	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	ingot_electrum	PRESENT	metal:6	S	plain ingredient, stack 64, ore dictionary name; meta fixed
@@ -184,7 +184,7 @@ item	nugget_silver	PRESENT	metal:25	S	plain ingredient, stack 64, ore dictionary
 item	nugget_steel	PRESENT	metal:29	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	nugget_uranium	PRESENT	metal:43	S	texture, ore dictionary name and use in the canonical recipes
 item	phenolic_resin_bucket	PRESENT	fluidContainers:12	S	places and picks up the fluid
-item	pickaxe_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
+item	pickaxe_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
 item	plantoil_bucket	PRESENT	fluidContainers:3	S	1000 mB, stack 1, returns bucket
 item	plate_aluminum	PRESENT	metal:32	S	plain ingredient, stack 64, ore dictionary name; meta fixed
 item	plate_constantan	PRESENT	metal:36	S	plain ingredient, stack 64, ore dictionary name; meta fixed
@@ -212,7 +212,7 @@ item	revolver	PARTIAL	revolver:0	M	8 chambers, +6 magazine both; missing 15-tick
 item	robot_wolf	MISSING	-	M	spawns tamed wolf, 50 HP, 6 damage, no feeding, +16 HP with hammer and repair item (RobotWolfItem, wolf_variant); 1.7.10: EntityWolf subclass with own texture
 item	rockcutter	PARTIAL	-	S	item with its durability; works in the sawmill (sawblade); use in the buzzsaw and railgun follows in phase 8
 item	sawblade	PARTIAL	-	S	item with its durability; works in the sawmill (sawblade); use in the buzzsaw and railgun follows in phase 8
-item	screwdriver	MISSING	-	S	durability like hammer class IEToolItem; second-mode configuration of blocks. Append tool:4 (tool:0-3 are fixed)
+item	screwdriver	PRESENT	-	S	tool:4
 item	seed	PRESENT	seed:0	S	hemp seed, stack 64; grass drop
 item	shader	PARTIAL	shader	M	cases revolver, chemthrower, drill, railgun, minecart, balloon; missing buzzsaw, shield, banner, item; no replication cost, no dynamic or block-scaled layers, no effect function; name is stored by display string
 item	shader_acepride	MISSING	-	S	one addShader line (overlay 8, epic, bg/primary/secondary/blade ff510053,ffffffff,ff6c6c6c,ff6c6c6c, texture 1_2)
@@ -278,7 +278,7 @@ item	shader_vaulttec	PARTIAL	shader "Vault-Tec"	S	colours, overlay, texture, rar
 item	shader_waaagh	MISSING	-	S	one addShader line (overlay 5, rare, bg/primary/secondary/blade ff0f0f0f,ffdea712,ffc15b09,ff2f2f2f, texture 1_7)
 item	shader_warbird	PARTIAL	shader "Warbird"	S	colours, overlay, texture, rarity, loot equal; only the buzzsaw, shield and banner cases are missing
 item	shield	MISSING	-	M	1024 durability, 2 upgrade slots, 3200 FE with flash/shock; 1.7.10 has no shield: EnumAction.block + LivingAttackEvent cancel from the front 180 degrees
-item	shovel_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
+item	shovel_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
 item	skyhook	PARTIAL	skyhook	M	ride, speed limit, cooldown and sound done; upgrades follow in phase 8
 item	slag	PRESENT	material:13	S	plain ingredient, stack 64
 item	speedloader	PARTIAL	revolver:1	S	8 rounds both; ours is a revolver meta. Keep the meta, canon keeps extra-magazine offset on reload
@@ -288,7 +288,7 @@ item	stick_netherite	PRESENT	material:32	S	no netherite in 1.7.10; register only
 item	stick_steel	PRESENT	material:15	S	plain ingredient, stack 64
 item	stick_treated	PRESENT	material:0	S	plain ingredient, stack 64
 item	survey_tools	MISSING	-	M	300 uses, 50 tick use on surveyToolTargets, 3 samples at least 4 blocks apart give type, direction, distance (SurveyToolsItem); depends on vein worldgen
-item	sword_steel	MISSING	-	S	EnumHelper.addToolMaterial("IE_STEEL", 3, 641, 7, 3, 10) from Lib.MATERIAL_Steel, repaired with ingotSteel; attack bonus sword 3, axe 6, pick 1, shovel 1.5
+item	sword_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
 item	toolbox	PARTIAL	toolbox	M	placed by sneaking; putting items in from the cursor follows with the mixins of phase 8
 item	toolupgrade_buzzsaw_spareblades	MISSING	-	S	2 quiver slots, auto swap; append from toolupgrade:10
 item	toolupgrade_chemthrower_focus	PARTIAL	toolupgrade:7	S	ours subtracts .025, canon sets scatter to .025
@@ -313,7 +313,7 @@ item	toolupgrade_shield_shock	MISSING	-	S	destroys the projectile or 1 tesla dam
 item	toolupgrade_skyhook_insulation	MISSING	-	S	no shock from the ridden wire
 item	toolupgrade_skyhook_mace	MISSING	-	S	fall damage bonus 4 per block to 3, +2 per block to 8, then +1
 item	toolupgrade_skyhook_slope	MISSING	-	S	slope modifier 0.5 (faster climbing)
-item	voltmeter	PARTIAL	tool:2	S	energy read and wire link present; canon also shows redstone level on sneak and a HUD readout
+item	voltmeter	PRESENT	tool:2	S	tool:2; reads energy and redstone, readout on screen
 item	waterwheel_segment	PRESENT	material:1	S	plain ingredient, stack 64
 item	windmill_blade	PRESENT	material:2	S	plain ingredient, stack 64
 item	windmill_sail	PRESENT	material:5	M	added to the one windmill, up to 8
@@ -330,7 +330,7 @@ item	wirecoil_redstone	PRESENT	-	M	length, loss, rate, shock and burning like ca
 item	wirecoil_steel	PRESENT	coil:2	S	length, loss, rate, shock and burning like canon
 item	wirecoil_structure_rope	PRESENT	coil:3	S	length 32 both
 item	wirecoil_structure_steel	PRESENT	coil:4	S	length 32 both
-item	wirecutter	PARTIAL	tool:1	S	ours never wears; canon durability 250, enchantable, dig ability for wires
+item	wirecutter	PRESENT	tool:1	S	own damageable item, durability 250, enchantments, digs wires
 item	wooden_grip	PRESENT	material:9	S	gunpartGrip; plain ingredient in both
 key	chemthrowerSwitch	MISSING	-	S	unbound by default; switches multitank
 key	magnetEquip	MISSING	-	S	default S (with sneak); ClientRegistry.registerKeyBinding + packet

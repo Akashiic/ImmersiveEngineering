@@ -18,7 +18,7 @@ public class ItemGraphiteElectrode extends ItemIEBase
 	static int electrodeMaxDamage;
 	public ItemGraphiteElectrode()
 	{
-		super("graphiteElectrode", 1);
+		super("graphiteElectrode", 16);
 		electrodeMaxDamage = Config.getInt("arcfurnace_electrodeDamage");
 	}
 	@Override
@@ -30,7 +30,7 @@ public class ItemGraphiteElectrode extends ItemIEBase
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv)
 	{
 		float integrity = 100-(float)getDurabilityForDisplay(stack)*100f;
-		list.add( String.format("%s %.2f %%", StatCollector.translateToLocal(Lib.DESC_INFO+"electrodeIntegrity"),integrity) );
+		list.add(StatCollector.translateToLocalFormatted(Lib.CANON_DESC+"info.electrodeIntegrity", String.format("%.2f", integrity)));
 		if(super.getDamage(stack)!=0)
 			list.add("This item is deprecated. Hold it in your inventory to update it.");
 	}
@@ -79,6 +79,11 @@ public class ItemGraphiteElectrode extends ItemIEBase
 	public boolean damage(ItemStack stack, int damage)
 	{
 		int total = ItemNBTHelper.getInt(stack, "graphDmg")+damage;
+		if(total>=electrodeMaxDamage && stack.stackSize>1)
+		{
+			stack.stackSize--;
+			total = 0;
+		}
 		ItemNBTHelper.setInt(stack, "graphDmg", total);
 		return total>=electrodeMaxDamage;
 	}

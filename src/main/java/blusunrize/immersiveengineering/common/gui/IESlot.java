@@ -416,6 +416,11 @@ public abstract class IESlot extends Slot
 		{
 			return itemStack!=null && IEContent.itemGraphiteElectrode.equals(itemStack.getItem());
 		}
+		@Override
+		public int getSlotStackLimit()
+		{
+			return 1;
+		}
 	}
 
 	public static class ContainerCallback extends IESlot

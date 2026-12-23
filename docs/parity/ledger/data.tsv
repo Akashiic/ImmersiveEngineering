@@ -316,15 +316,15 @@ recipe	crafting/alu_wallmount	PRESENT	canon/recipes	S	loaded from the canonical 
 recipe	crafting/alu_window	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/aluminum_hanging_sign	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/aluminum_sign	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/armor_faraday_boots	MISSING	-	S	needs armor_faraday_boots; canon x x/x x x=#plates/aluminum -> armor_faraday_boots
-recipe	crafting/armor_faraday_chestplate	MISSING	-	S	needs armor_faraday_chestplate; canon x x/xxx/xxx x=#plates/aluminum -> armor_faraday_chestplate
-recipe	crafting/armor_faraday_helmet	MISSING	-	S	needs armor_faraday_helmet; canon xxx/x x x=#plates/aluminum -> armor_faraday_helmet
-recipe	crafting/armor_faraday_leggings	MISSING	-	S	needs armor_faraday_leggings; canon xxx/x x/x x x=#plates/aluminum -> armor_faraday_leggings
-recipe	crafting/armor_steel_boots	MISSING	-	S	needs armor_steel_boots; canon x x/x x x=#plates/steel -> armor_steel_boots
-recipe	crafting/armor_steel_chestplate	MISSING	-	S	needs armor_steel_chestplate; canon x x/xxx/xxx x=#plates/steel -> armor_steel_chestplate
-recipe	crafting/armor_steel_helmet	MISSING	-	S	needs armor_steel_helmet; canon xxx/x x x=#plates/steel -> armor_steel_helmet
-recipe	crafting/armor_steel_leggings	MISSING	-	S	needs armor_steel_leggings; canon xxx/x x/x x x=#plates/steel -> armor_steel_leggings
-recipe	crafting/axe_steel	MISSING	-	S	needs axe_steel; canon ii/is/ s i=#ingots/steel s=#rods/treated_wood -> axe_steel
+recipe	crafting/armor_faraday_boots	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_faraday_chestplate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_faraday_helmet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_faraday_leggings	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_steel_boots	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_steel_chestplate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_steel_helmet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_steel_leggings	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/axe_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/balloon	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/basic_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/blastbrick	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -505,7 +505,7 @@ recipe	crafting/hempcrete_brick_to_slab	PRESENT	canon/recipes	S	loaded from the 
 recipe	crafting/hempcrete_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hempcrete_pillar	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/hempcrete_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/hoe_steel	MISSING	-	S	needs hoe_steel; canon ii/ s/ s i=#ingots/steel s=#rods/treated_wood -> hoe_steel
+recipe	crafting/hoe_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/ingot_aluminum_to_nugget_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/ingot_aluminum_to_storage_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/ingot_constantan_to_nugget_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -553,7 +553,7 @@ recipe	crafting/nugget_silver_to_ingot_silver	PRESENT	canon/recipes	S	loaded fro
 recipe	crafting/nugget_steel_to_ingot_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/nugget_uranium_to_ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/paper_from_sawdust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/pickaxe_steel	MISSING	-	S	needs pickaxe_steel; canon iii/ s / s  i=#ingots/steel s=#rods/treated_wood -> pickaxe_steel
+recipe	crafting/pickaxe_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/pipe_valve	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/plate_aluminum_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/plate_constantan_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -692,7 +692,7 @@ recipe	crafting/sheetmetal_uranium	PRESENT	canon/recipes	S	loaded from the canon
 recipe	crafting/sheetmetal_uranium_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/sheetmetal_uranium_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/shield	MISSING	-	S	needs shield; canon sws/scs/sws c=shield s=#plates/steel w=#treated_wood -> shield
-recipe	crafting/shovel_steel	MISSING	-	S	needs shovel_steel; canon i/s/s i=#ingots/steel s=#rods/treated_wood -> shovel_steel
+recipe	crafting/shovel_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/siren	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/skyhook	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/slag_brick	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -773,7 +773,7 @@ recipe	crafting/strip_curtain	PRESENT	canon/recipes	S	loaded from the canonical 
 recipe	crafting/strip_lv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/strip_mv	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/survey_tools	MISSING	-	S	needs survey_tools; canon baseRecipe={type=crafting_shaped,category=misc,key={b=glass_bottle,c=writable_book,f=#fabric_hemp,h=hammer},pattern=[cbh|fff],result=survey_tools}
-recipe	crafting/sword_steel	MISSING	-	S	needs sword_steel; canon i/i/s i=#ingots/steel s=#rods/treated_wood -> sword_steel
+recipe	crafting/sword_steel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/tesla_coil	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/thermoelectric_generator	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/tinted_glass_lead_wire	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -792,7 +792,7 @@ recipe	crafting/toolupgrade_powerpack_magnet	MISSING	-	S	needs toolupgrade_power
 recipe	crafting/toolupgrade_powerpack_tesla	MISSING	-	S	needs toolupgrade_powerpack_tesla; canon iii/wfw/wew e=component_electronic_adv f=treated_fence i=#plates/aluminum w=wirecoil_electrum -> toolupgrade_powerpack_tesla
 recipe	crafting/toolupgrade_railgun_capacitors	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_railgun_scope	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	crafting/toolupgrade_revolver_bayonet	PARTIAL	common/IERecipes.java	S	ours iron sword, steel ingots, treated plank; canon ws/iw i=#ingots/steel s=sword_steel w=#wires/copper -> toolupgrade_revolver_bayonet
+recipe	crafting/toolupgrade_revolver_bayonet	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_revolver_electro	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_revolver_magazine	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	crafting/toolupgrade_shield_flash	MISSING	-	S	needs toolupgrade_shield_flash; canon  p /pep e=light_bulb p=#plates/silver -> toolupgrade_shield_flash
@@ -1249,29 +1249,29 @@ recipe	smelting/ingot_uranium_from_dust_from_blasting	ADAPT	common/IERecipes.jav
 recipe	smelting/iron_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/iron_ingot_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (iron_ingot_from_dust); no faster tier
 recipe	smelting/lead_red	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_aluminum_recycle_faraday_boots	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_aluminum_recycle_faraday_boots	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_aluminum_recycle_faraday_boots_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_aluminum_recycle_faraday_boots); no faster tier
-recipe	smelting/nugget_aluminum_recycle_faraday_chestplate	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_aluminum_recycle_faraday_chestplate	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_aluminum_recycle_faraday_chestplate_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_aluminum_recycle_faraday_chestplate); no faster tier
-recipe	smelting/nugget_aluminum_recycle_faraday_helmet	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_aluminum_recycle_faraday_helmet	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_aluminum_recycle_faraday_helmet_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_aluminum_recycle_faraday_helmet); no faster tier
-recipe	smelting/nugget_aluminum_recycle_faraday_leggings	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_aluminum_recycle_faraday_leggings	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_aluminum_recycle_faraday_leggings_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_aluminum_recycle_faraday_leggings); no faster tier
-recipe	smelting/nugget_steel_recycle_axe	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_steel_recycle_axe	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_steel_recycle_axe_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_axe); no faster tier
-recipe	smelting/nugget_steel_recycle_pick	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_steel_recycle_pick	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_steel_recycle_pick_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_pick); no faster tier
-recipe	smelting/nugget_steel_recycle_shovel	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_steel_recycle_shovel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_steel_recycle_shovel_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_shovel); no faster tier
-recipe	smelting/nugget_steel_recycle_steel_boots	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_steel_recycle_steel_boots	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_steel_recycle_steel_boots_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_steel_boots); no faster tier
-recipe	smelting/nugget_steel_recycle_steel_chestplate	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_steel_recycle_steel_chestplate	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_steel_recycle_steel_chestplate_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_steel_chestplate); no faster tier
-recipe	smelting/nugget_steel_recycle_steel_helmet	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_steel_recycle_steel_helmet	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_steel_recycle_steel_helmet_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_steel_helmet); no faster tier
-recipe	smelting/nugget_steel_recycle_steel_leggings	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_steel_recycle_steel_leggings	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_steel_recycle_steel_leggings_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_steel_leggings); no faster tier
-recipe	smelting/nugget_steel_recycle_sword	MISSING	-	S	needs steel tools/armour or faraday suit; any damage -> 1 nugget, xp 0.1
+recipe	smelting/nugget_steel_recycle_sword	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_steel_recycle_sword_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_sword); no faster tier
 recipe	smelting/slag_glass	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smoking/clinker_brick	ADAPT	-	S	no smoker in 1.7.10 and brick->clinker conflicts with nothing in the furnace: use a furnace recipe bricks -> clinker_brick, xp 0.1; needs clinker_brick

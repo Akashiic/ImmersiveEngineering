@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "blusunrize.immersiveengineering.mixins",
+	"refmap": "mixins.ImmersiveEngineering.refmap.json",
+	"target": "@env(DEFAULT)",
+	"compatibilityLevel": "JAVA_8",
+	"mixins": [
+		"EnchantmentMixin"
+	],
+	"client": []
+}

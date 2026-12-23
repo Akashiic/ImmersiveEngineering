@@ -96,6 +96,11 @@ public class MultiblockTemplate implements IMultiblock
 	{
 		this.block = block;
 	}
+	@Override
+	public String getDisplayName()
+	{
+		return block==null?uniqueName: block.getLocalizedName();
+	}
 	public BlockMachine getBlock()
 	{
 		return block;

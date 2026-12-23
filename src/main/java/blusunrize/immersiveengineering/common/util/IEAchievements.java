@@ -66,7 +66,7 @@ public class IEAchievements
 	public static void init()
 	{
 		openManual = new AchievementIE("openManual", 0, 0, new ItemStack(IEContent.itemTool,1,3), null);
-		craftHammer = new AchievementIE("craftHammer", 3, 1, IEContent.itemTool, openManual).setNormalCrafting();
+		craftHammer = new AchievementIE("craftHammer", 3, 1, IEContent.itemHammer, openManual).setNormalCrafting();
 		connectWire = new AchievementIE("connectWire", 0, -2, IEContent.itemWireCoil, openManual);
 		blastfurnace = new AchievementIE("blastfurnace", 2, 0, new ItemStack(IEMultiblocks.BLAST_FURNACE.getBlock()), craftHammer);
 		makeSteel = new AchievementIE("makeSteel", 2, -2, new ItemStack(IEContent.itemMetal,1,7), blastfurnace);

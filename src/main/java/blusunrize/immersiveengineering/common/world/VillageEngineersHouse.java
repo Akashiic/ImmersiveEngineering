@@ -178,7 +178,7 @@ public class VillageEngineersHouse extends StructureVillagePieces.Village
 			this.placeCrate(world,box,rand, 8,0,2, crateContents.getItems(rand), 2+rand.nextInt(4));
 			this.placeCrate(world,box,rand, 5,1,7, crateContents.getItems(rand), 2+rand.nextInt(4));
 			int side = coordBaseMode==0?2: coordBaseMode==1?3: coordBaseMode==2?0: 1;
-			this.placeItemframe(rand, world, 4,3,3, side, new ItemStack(IEContent.itemTool,1,0));
+			this.placeItemframe(rand, world, 4,3,3, side, new ItemStack(IEContent.itemHammer));
 		}catch(Exception e)
 		{
 			e.printStackTrace();

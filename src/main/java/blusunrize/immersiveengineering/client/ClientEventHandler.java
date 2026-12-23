@@ -1,20 +1,9 @@
 package blusunrize.immersiveengineering.client;
 
-import blusunrize.immersiveengineering.common.blocks.wooden.ItemBlockCrate;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.renderer.entity.RendererLivingEntity;
-import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraftforge.client.event.RenderPlayerEvent;
-import blusunrize.immersiveengineering.client.render.WireRenderer;
-import blusunrize.immersiveengineering.common.wires.WireLink;
-import blusunrize.immersiveengineering.api.wires.WireType;
+import net.minecraft.util.MovingObjectPosition.MovingObjectType;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
 import java.util.Map;
-import java.util.Set;
 
-import cofh.api.energy.IEnergyReceiver;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -22,19 +11,19 @@ import cpw.mods.fml.common.network.FMLNetworkEvent;
 import cpw.mods.fml.relauncher.Side;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelVillager;
 import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.RenderGlobal;
 import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.entity.RenderItem;
+import net.minecraft.client.renderer.entity.RendererLivingEntity;
+import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.EnumChatFormatting;
@@ -49,13 +38,13 @@ import net.minecraftforge.client.event.FOVUpdateEvent;
 import net.minecraftforge.client.event.MouseEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.RenderLivingEvent;
+import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.client.model.obj.Face;
 import net.minecraftforge.client.model.obj.GroupObject;
 import net.minecraftforge.client.model.obj.TextureCoordinate;
 import net.minecraftforge.client.model.obj.WavefrontObject;
-import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.fluids.Fluid;
@@ -63,7 +52,6 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidContainerItem;
 import net.minecraftforge.oredict.OreDictionary;
 import org.lwjgl.opengl.GL11;
-import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.AdvancedAABB;
 import blusunrize.immersiveengineering.api.crafting.BlastFurnaceRecipe;
 import blusunrize.immersiveengineering.api.shader.ShaderCase;
@@ -71,29 +59,28 @@ import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import blusunrize.immersiveengineering.api.tool.IDrillHead;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
+import blusunrize.immersiveengineering.api.wires.IWireCoil;
+import blusunrize.immersiveengineering.api.wires.WireType;
 import blusunrize.immersiveengineering.client.canon.CanonModels;
 import blusunrize.immersiveengineering.client.fx.ParticleRenderer;
 import blusunrize.immersiveengineering.client.gui.GuiArcFurnace;
 import blusunrize.immersiveengineering.client.gui.GuiBlastFurnace;
 import blusunrize.immersiveengineering.client.models.ModelIEObj;
 import blusunrize.immersiveengineering.client.render.TileRenderArcFurnace;
+import blusunrize.immersiveengineering.client.render.WireRenderer;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces;
-import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.IBlockOverlayText;
+import blusunrize.immersiveengineering.common.blocks.wooden.ItemBlockCrate;
 import blusunrize.immersiveengineering.common.crafting.ArcRecycling;
 import blusunrize.immersiveengineering.common.gui.ContainerRevolver;
 import blusunrize.immersiveengineering.common.items.ItemChemthrower;
 import blusunrize.immersiveengineering.common.items.ItemDrill;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
-import blusunrize.immersiveengineering.common.items.ItemSkyhook;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import blusunrize.immersiveengineering.common.util.Lib;
-import blusunrize.immersiveengineering.common.util.SkylineHelper;
-import blusunrize.immersiveengineering.common.util.Utils;
-import blusunrize.immersiveengineering.common.util.compat.GregTechHelper;
-import blusunrize.immersiveengineering.common.util.network.MessageRequestBlockUpdate;
+import blusunrize.immersiveengineering.common.wires.WireLink;
 
 public class ClientEventHandler
 {
@@ -363,8 +350,23 @@ public class ClientEventHandler
 					WireLink link = WireLink.get(equipped);
 					if(link!=null)
 					{
-						String s = StatCollector.translateToLocalFormatted(Lib.DESC_INFO+"attachedTo", link.point.getX(), link.point.getY(), link.point.getZ());
-						ClientUtils.font().drawString(s, event.resolution.getScaledWidth()/2 - ClientUtils.font().getStringWidth(s)/2, event.resolution.getScaledHeight()-GuiIngameForge.left_height-10, WireType.ELECTRUM.getColour(null), true);
+						String s = StatCollector.translateToLocalFormatted(Lib.CANON_DESC+"info.attachedTo", link.point.getX(), link.point.getY(), link.point.getZ());
+						int colour = WireType.ELECTRUM.getColour(null);
+						if(equipped.getItem() instanceof IWireCoil)
+						{
+							MovingObjectPosition target = ClientUtils.mc().objectMouseOver;
+							double dx = player.posX-link.point.getX(), dy = player.posY-link.point.getY(), dz = player.posZ-link.point.getZ();
+							if(target!=null && target.typeOfHit==MovingObjectType.BLOCK)
+							{
+								dx = target.blockX-link.point.getX();
+								dy = target.blockY-link.point.getY();
+								dz = target.blockZ-link.point.getZ();
+							}
+							int max = ((IWireCoil)equipped.getItem()).getWireType(equipped).getMaxLength();
+							if(dx*dx+dy*dy+dz*dz>max*max)
+								colour = 0xdd3333;
+						}
+						ClientUtils.font().drawString(s, event.resolution.getScaledWidth()/2 - ClientUtils.font().getStringWidth(s)/2, event.resolution.getScaledHeight()-GuiIngameForge.left_height-10, colour, true);
 					}
 				}
 				else if(equipped.getItem() instanceof ItemRevolver && equipped.getItemDamage()!=2)
@@ -498,51 +500,8 @@ public class ClientEventHandler
 				//					GL11.glPopMatrix();
 				//				}
 
-				MovingObjectPosition mop = ClientUtils.mc().objectMouseOver;
-				if(mop!=null)
-				{
-					TileEntity tileEntity = player.worldObj.getTileEntity(mop.blockX, mop.blockY, mop.blockZ);
-					if(OreDictionary.itemMatches(new ItemStack(IEContent.itemTool,1,2), equipped, true))
-					{
-						int col = Config.getBoolean("nixietubeFont")?Lib.colour_nixieTubeText:0xffffff;
-						String[] text = null;
-						if(tileEntity instanceof IEnergyReceiver)
-						{
-							ForgeDirection fd = ForgeDirection.getOrientation(mop.sideHit);
-							int maxStorage = ((IEnergyReceiver)tileEntity).getMaxEnergyStored(fd);
-							int storage = ((IEnergyReceiver)tileEntity).getEnergyStored(fd);
-							if(maxStorage>0)
-								text = StatCollector.translateToLocalFormatted(Lib.DESC_INFO+"energyStored","<br>"+Utils.toScientificNotation(storage,"0##",100000)+" / "+Utils.toScientificNotation(maxStorage,"0##",100000)).split("<br>");
-						}
-						else if(Lib.GREG && GregTechHelper.gregtech_isValidEnergyOutput(tileEntity))
-						{
-							String gregStored = GregTechHelper.gregtech_getEnergyStored(tileEntity);
-							if(gregStored!=null)
-								text = StatCollector.translateToLocalFormatted(Lib.DESC_INFO+"energyStored","<br>"+gregStored).split("<br>");
-						}
-						else if(mop.entityHit instanceof IEnergyReceiver)
-						{
-							int maxStorage = ((IEnergyReceiver)mop.entityHit).getMaxEnergyStored(ForgeDirection.UNKNOWN);
-							int storage = ((IEnergyReceiver)mop.entityHit).getEnergyStored(ForgeDirection.UNKNOWN);
-							if(maxStorage>0)
-								text = StatCollector.translateToLocalFormatted(Lib.DESC_INFO+"energyStored","<br>"+Utils.toScientificNotation(storage,"0##",100000)+" / "+Utils.toScientificNotation(maxStorage,"0##",100000)).split("<br>");
-						}
-						if(text!=null)
-						{
-							if (player.worldObj.getTotalWorldTime()%20==0)
-							{
-								ImmersiveEngineering.packetHandler.sendToServer(new MessageRequestBlockUpdate(mop.blockX, mop.blockY, mop.blockZ, player.dimension));
-							}
-							int i = 0;
-							for(String s : text)
-								if(s!=null)
-								{
-									int w = ClientProxy.nixieFontOptional.getStringWidth(s);
-									ClientProxy.nixieFontOptional.drawString(s, event.resolution.getScaledWidth()/2-w/2, event.resolution.getScaledHeight()/2-4-text.length*(ClientProxy.nixieFontOptional.FONT_HEIGHT+2)+(i++)*(ClientProxy.nixieFontOptional.FONT_HEIGHT+2), col, true);
-								}
-						}
-					}
-				}
+				if(equipped.getItem()==IEContent.itemTool && equipped.getItemDamage()==2)
+					VoltmeterOverlay.draw(player, ClientUtils.mc().objectMouseOver, event.resolution);
 			}
 			if(ClientUtils.mc().objectMouseOver!=null)
 				BlockOverlays.drawText(player, ClientUtils.mc().objectMouseOver, event.resolution);

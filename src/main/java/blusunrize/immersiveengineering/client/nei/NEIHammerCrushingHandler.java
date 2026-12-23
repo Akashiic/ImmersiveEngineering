@@ -25,7 +25,7 @@ public class NEIHammerCrushingHandler extends TemplateRecipeHandler
 		{
 			inputs = new PositionedStack[2];
 			for(int j=0;j<inputs.length;j++)
-				inputs[j]= new PositionedStack(j==0?new ItemStack(IEContent.itemTool):OreDictionary.getOres(inputType+oreName) ,25+(j%3)*18, 6+(j/3)*18, j!=0);
+				inputs[j]= new PositionedStack(j==0?new ItemStack(IEContent.itemHammer, 1, OreDictionary.WILDCARD_VALUE):OreDictionary.getOres(inputType+oreName) ,25+(j%3)*18, 6+(j/3)*18, j!=0);
 			ItemStack dust = Utils.copyStackWithAmount(IEApi.getPreferredOreStack("dust"+oreName), 1);
 			output = new PositionedStack(dust, 119,24);
 		}

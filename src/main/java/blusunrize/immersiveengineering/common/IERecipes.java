@@ -62,8 +62,8 @@ public class IERecipes
 		String[] metals = {"Iron","Copper","Aluminum","Lead","Silver","Nickel","Constantan","Electrum","Steel"};
 
 
-		addOredictRecipe(new ItemStack(IEContent.itemTool,1,0), " IF"," SI","S  ", 'I',"ingotIron", 'S',"stickWood", 'F',new ItemStack(Items.string));
-		addOredictRecipe(new ItemStack(IEContent.itemTool,1,1), "SI"," S", 'I',"ingotIron", 'S',"treatedStick").setMirrored(true);
+		addOredictRecipe(new ItemStack(IEContent.itemHammer), " IF"," SI","S  ", 'I',"ingotIron", 'S',"stickWood", 'F',new ItemStack(Items.string));
+		addOredictRecipe(new ItemStack(IEContent.itemWirecutter), "SI"," S", 'I',"ingotIron", 'S',"treatedStick").setMirrored(true);
 		addOredictRecipe(new ItemStack(IEContent.itemTool,1,2), " P ","SCS", 'C',"ingotCopper", 'P',Items.compass, 'S',"treatedStick");
 		addShapelessOredictRecipe(new ItemStack(IEContent.itemTool,1,3), Items.book,Blocks.lever);
 		addOredictRecipe(new ItemStack(IEContent.itemRevolver,1,0), " I ","HDB","GIG", 'I',"ingotIron",'B',new ItemStack(IEContent.itemMaterial,1,7),'D',new ItemStack(IEContent.itemMaterial,1,8),'G',new ItemStack(IEContent.itemMaterial,1,9),'H',new ItemStack(IEContent.itemMaterial,1,10)).setMirrored(true);
@@ -211,7 +211,7 @@ public class IERecipes
 
 		for(int i=0; i<=8; i++)
 			if(!IEContent.itemMetal.hiddenMeta[30+i])
-				addShapelessOredictRecipe(new ItemStack(IEContent.itemMetal,1,30+i), "ingot"+metals[i],new ItemStack(IEContent.itemTool,1,0));
+				addShapelessOredictRecipe(new ItemStack(IEContent.itemMetal,1,30+i), "ingot"+metals[i],new ItemStack(IEContent.itemHammer, 1, OreDictionary.WILDCARD_VALUE));
 
 		addOredictRecipe(new ItemStack(IEContent.blockCoils,1,0), "WWW","WIW","WWW", 'W',new ItemStack(IEContent.itemWireCoil,1,0),'I',"ingotIron");
 		addOredictRecipe(new ItemStack(IEContent.blockCoils,1,1), "WWW","WIW","WWW", 'W',new ItemStack(IEContent.itemWireCoil,1,1),'I',"ingotIron");
@@ -349,7 +349,7 @@ public class IERecipes
 						addOreProcessingRecipe(out, ore, 6000, true, s, f);
 						if(allowHammerCrushing&&ApiUtils.isExistingOreName("ingot"+ore)&&!hammerCrushingList.contains(ore))
 						{
-							addShapelessOredictRecipe(Utils.copyStackWithAmount(out, 1), name,new ItemStack(IEContent.itemTool));
+							addShapelessOredictRecipe(Utils.copyStackWithAmount(out, 1), name,new ItemStack(IEContent.itemHammer, 1, OreDictionary.WILDCARD_VALUE));
 							hammerCrushingList.add(ore);
 						}
 					}

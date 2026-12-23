@@ -278,7 +278,7 @@ public class CanonRecipes
 			return Outcome.UNAVAILABLE;
 		if(Config.getBoolean("disableHammerCrushing"))
 			return Outcome.NOT_HANDLED;
-		ShapelessOreRecipe recipe = new ShapelessOreRecipe(result, new ItemStack(IEContent.itemTool));
+		ShapelessOreRecipe recipe = new ShapelessOreRecipe(result, new ItemStack(IEContent.itemHammer, 1, OreDictionary.WILDCARD_VALUE));
 		recipe.getInput().add(input);
 		crafting.add(recipe);
 		String ore = names.oreName(json.getAsJsonObject("input").get("tag").getAsString());
@@ -780,6 +780,8 @@ public class CanonRecipes
 				names.item(object.get(object.has("id")?"id": "item").getAsString());
 		if(stack==null)
 			return null;
+		if(stack.getItemDamage()==OreDictionary.WILDCARD_VALUE)
+			stack.setItemDamage(0);
 		stack.stackSize = object.has("count")?object.get("count").getAsInt(): 1;
 		if(object.has("components")&&!applyComponents(stack, object.getAsJsonObject("components"), names))
 			return null;

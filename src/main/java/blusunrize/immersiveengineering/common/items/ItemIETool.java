@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.items;
 
+import cpw.mods.fml.relauncher.SideOnly;
+import cpw.mods.fml.relauncher.Side;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import blusunrize.immersiveengineering.api.wires.ConnectionPoint;
 import blusunrize.immersiveengineering.api.wires.Connection;
 import blusunrize.immersiveengineering.api.wires.LocalWireNetwork;
@@ -46,188 +49,40 @@ import com.google.common.collect.ImmutableSet;
 import cpw.mods.fml.common.Optional;
 
 @Optional.Interface(iface = "cofh.api.item.IToolHammer", modid = "CoFHAPI|item")
-public class ItemIETool extends ItemIEBase implements cofh.api.item.IToolHammer, ITool
+public class ItemIETool extends ItemIEBase implements ITool
 {
-	private static final String CUTTER_DAMAGE = "cutterDmg";
-	static int hammerMaxDamage;
-	static int cutterMaxDamage;
 	public ItemIETool()
 	{
 		super("tool", 1, "hammer","wirecutter","voltmeter","manual","screwdriver");
-		hammerMaxDamage = Config.getInt("hammerDurabiliy");
-		cutterMaxDamage = Config.getInt("cutterDurabiliy");
+		// the first two are items of their own now
+		setMetaHidden(0, 1);
 	}
 
 	@Override
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv)
 	{
-		if(adv && stack.getItemDamage()==0)
-		{
-			int nbtDamage = ItemNBTHelper.getInt(stack, "hammerDmg");
-			list.add("Durability: " + (hammerMaxDamage-nbtDamage)+" / "+hammerMaxDamage);
-		}
-		if(adv && stack.getItemDamage()==1)
-			list.add("Durability: " + (cutterMaxDamage-getCutterDamage(stack))+" / "+cutterMaxDamage);
 		WireLink.addInformation(stack, list);
-	}
-
-	@Override
-	public boolean hasContainerItem(ItemStack stack)
-	{
-		return stack.getItemDamage()<2;
-	}
-	@Override
-	public ItemStack getContainerItem(ItemStack stack)
-	{
-		if(stack.getItemDamage()==0)
-		{
-			int nbtDamage = ItemNBTHelper.getInt(stack, "hammerDmg")+1;
-			if(nbtDamage<hammerMaxDamage)
-			{
-				ItemStack container = stack.copy();
-				ItemNBTHelper.setInt(container, "hammerDmg", nbtDamage);
-				return container;
-			}
-		}
-		else if(stack.getItemDamage()==1 && getCutterDamage(stack)+1<cutterMaxDamage)
-		{
-			ItemStack container = stack.copy();
-			ItemNBTHelper.setInt(container, CUTTER_DAMAGE, getCutterDamage(stack)+1);
-			return container;
-		}
-		return null;
-	}
-	@Override
-	public boolean doesContainerItemLeaveCraftingGrid(ItemStack stack)
-	{
-		return stack.getItemDamage()>1;
 	}
 
 	@Override
 	public boolean onItemUseFirst(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ)
 	{
-		if(!world.isRemote)
-		{
-			TileEntity tileEntity = world.getTileEntity(x, y, z);
-			//			int chunkX = (x>>4);
-			//			int chunkZ = (z>>4);
-			//			MineralWorldInfo info = ExcavatorHandler.getMineralWorldInfo(world, chunkX, chunkZ);
-			//			player.addChatMessage(new ChatComponentText("info for chunk; mineral: "+(info.mineral!=null?EnumChatFormatting.GREEN+info.mineral.name+EnumChatFormatting.RESET:"none")+"  override: "+(info.mineralOverride!=null?EnumChatFormatting.GREEN+info.mineralOverride.name+EnumChatFormatting.RESET:"none")+"  depletion: "+info.depletion));
-			if(stack.getItemDamage()==0)
-			{
-				String[] interdictedMultiblocks = null;
-				if(ItemNBTHelper.hasKey(stack, "multiblockInterdiction"))
-				{
-					NBTTagList list = stack.getTagCompound().getTagList("multiblockInterdiction", 8);
-					interdictedMultiblocks = new String[list.tagCount()];
-					for(int i=0; i<interdictedMultiblocks.length; i++)
-						interdictedMultiblocks[i] = list.getStringTagAt(i);
-				}
-				for(IMultiblock mb : MultiblockHandler.getMultiblocks())
-					if(mb.isBlockTrigger(world.getBlock(x, y, z), world.getBlockMetadata(x, y, z)))
-					{
-						boolean allowed = true;
-						if(interdictedMultiblocks!=null)
-							for(String s : interdictedMultiblocks)
-								if(mb.getUniqueName().equalsIgnoreCase(s))
-								{
-									allowed = false;
-									break;
-								}
-						if(allowed&&mb.createStructure(world, x, y, z, side, player))
-							return true;
-					}
-				if (world.getBlock(x, y, z)==Blocks.piston)
-				{
-					int meta = world.getBlockMetadata(x, y, z);
-					if (!BlockPistonBase.isExtended(meta))
-					{
-						int dir = BlockPistonBase.getPistonOrientation(meta);
-						dir = (dir+1)%6;
-						world.setBlockMetadataWithNotify(x, y, z, meta-(meta&7)+dir, 3);
-					}
-
-				}
-				return false;
-			}
-			else if(stack.getItemDamage()==1)
-				return cutWires(stack, player, world, tileEntity, new TargetingInfo(side, hitX, hitY, hitZ));
-			else if(stack.getItemDamage()==2)
-				return measure(stack, player, world, tileEntity, x, y, z, side, new TargetingInfo(side, hitX, hitY, hitZ));
-		}
-		return false;
-	}
-
-	private static int getCutterDamage(ItemStack stack)
-	{
-		return ItemNBTHelper.getInt(stack, CUTTER_DAMAGE);
-	}
-	private static void damageCutter(ItemStack stack, EntityPlayer player)
-	{
-		if(player.capabilities.isCreativeMode)
-			return;
-		int damage = getCutterDamage(stack)+1;
-		if(damage<cutterMaxDamage)
-			ItemNBTHelper.setInt(stack, CUTTER_DAMAGE, damage);
-		else
-		{
-			player.renderBrokenItemStack(stack);
-			stack.stackSize = 0;
-			player.destroyCurrentEquippedItem();
-		}
-	}
-	/** All wires of a connector, or else the one that is looked at */
-	private static boolean cutWires(ItemStack stack, EntityPlayer player, World world, TileEntity tile, TargetingInfo target)
-	{
-		if(!(tile instanceof IImmersiveConnectable))
-			return cutWire(stack, player, world);
-		ChunkCoordinates master = ((IImmersiveConnectable)tile).getConnectionMaster(null, target);
-		tile = world.getTileEntity(master.posX, master.posY, master.posZ);
-		if(!(tile instanceof IImmersiveConnectable))
-			return false;
-		boolean[] cut = {false};
-		GlobalWireNetwork.getNetwork(world).removeAllConnectionsAt((IImmersiveConnectable)tile, wire -> {
-			dropCoil(world, player, wire);
-			cut[0] = true;
-		});
-		if(cut[0])
-			damageCutter(stack, player);
-		return true;
-	}
-	private static boolean cutWire(ItemStack stack, EntityPlayer player, World world)
-	{
-		double reach = player instanceof EntityPlayerMP?((EntityPlayerMP)player).theItemInWorldManager.getBlockReachDistance(): 5;
-		Connection wire = WireUtils.getTargetConnection(world, player, null, reach);
-		if(wire==null)
-			return false;
-		GlobalWireNetwork.getNetwork(world).removeConnection(wire);
-		dropCoil(world, player, wire);
-		damageCutter(stack, player);
-		return true;
-	}
-	private static void dropCoil(World world, EntityPlayer player, Connection wire)
-	{
-		ItemStack coil = wire.type.getWireCoil(wire);
-		if(coil!=null && world.getGameRules().getGameRuleBooleanValue("doTileDrops"))
-			world.spawnEntityInWorld(new EntityItem(world, player.posX, player.posY, player.posZ, coil));
+		return !world.isRemote && stack.getItemDamage()==2
+				&& measure(stack, player, world, world.getTileEntity(x, y, z), x, y, z, side, new TargetingInfo(side, hitX, hitY, hitZ));
 	}
 
 	private static boolean measure(ItemStack stack, EntityPlayer player, World world, TileEntity tile, int x, int y, int z, int side, TargetingInfo target)
 	{
 		if(!player.isSneaking())
 		{
-			ForgeDirection dir = ForgeDirection.getOrientation(side);
-			if(!(tile instanceof IEnergyReceiver) && !(tile instanceof IEnergyProvider))
+			int[] energy = VoltmeterReading.readEnergy(tile, side);
+			if(energy==null)
 				return false;
-			boolean receiver = tile instanceof IEnergyReceiver;
-			int max = receiver?((IEnergyReceiver)tile).getMaxEnergyStored(dir): ((IEnergyProvider)tile).getMaxEnergyStored(dir);
-			int stored = receiver?((IEnergyReceiver)tile).getEnergyStored(dir): ((IEnergyProvider)tile).getEnergyStored(dir);
-			if(max>0)
-				player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_INFO+"energyStorage", stored, max));
+			player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_INFO+"energyStorage", energy[0], energy[1]));
 			return true;
 		}
 		if(!measureLoss(stack, player, world, tile, x, y, z, target))
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"redstone_level", world.getStrongestIndirectPower(x, y, z)));
+			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"redstone_level", VoltmeterReading.readRedstone(world, x, y, z)));
 		return true;
 	}
 	/** Between two points of the same network: the first use remembers one, the second tells */
@@ -258,7 +113,7 @@ public class ItemIETool extends ItemIEBase implements cofh.api.item.IToolHammer,
 	public boolean doesSneakBypassUse(World world, int x, int y, int z, EntityPlayer player)
 	{
 		if(player.getCurrentEquippedItem()!=null && this.equals(player.getCurrentEquippedItem().getItem()))
-			return player.getCurrentEquippedItem().getItemDamage()==0||player.getCurrentEquippedItem().getItemDamage()==4;
+			return player.getCurrentEquippedItem().getItemDamage()==4;
 		return false;
 	}
 
@@ -271,9 +126,15 @@ public class ItemIETool extends ItemIEBase implements cofh.api.item.IToolHammer,
 			if(world.isRemote)
 				player.openGui(ImmersiveEngineering.instance, Lib.GUIID_Manual, world, (int)player.posX,(int)player.posY,(int)player.posZ);
 		}
-		else if(stack.getItemDamage()==1 && !world.isRemote)
-			cutWire(stack, player, world);
 		return stack;
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public void registerIcons(IIconRegister ir)
+	{
+		for(int i=2; i<icons.length; i++)
+			icons[i] = ir.registerIcon("immersiveengineering:"+itemName+"_"+getSubNames()[i]);
 	}
 
 	@Override
@@ -286,54 +147,10 @@ public class ItemIETool extends ItemIEBase implements cofh.api.item.IToolHammer,
 	}
 
 	@Override
-	public boolean showDurabilityBar(ItemStack stack)
-	{
-		return stack.getItemDamage()==0&&ItemNBTHelper.getInt(stack, "hammerDmg")>0 || stack.getItemDamage()==1&&getCutterDamage(stack)>0;
-	}
-	@Override
-	public double getDurabilityForDisplay(ItemStack stack)
-	{
-		if(stack.getItemDamage()==1)
-			return getCutterDamage(stack)/(double)cutterMaxDamage;
-		return ItemNBTHelper.getInt(stack, "hammerDmg") / (double)hammerMaxDamage;
-	}
-	@Override
-	public int getMaxDamage(ItemStack stack)
-	{
-		return hammerMaxDamage;
-	}
-	@Override
-	public boolean isDamaged(ItemStack stack)
-	{
-		return false;
-	}
-
-	@Override
 	public Set<String> getToolClasses(ItemStack stack)
 	{
 		int meta = stack.getItemDamage();
-		return meta==0?ImmutableSet.of(Lib.TOOL_HAMMER): meta==1?ImmutableSet.of(Lib.TOOL_WIRECUTTER): meta==4?ImmutableSet.of(Lib.TOOL_SCREWDRIVER): new HashSet<String>();
-	}
-
-	@Override
-	public float getDigSpeed(ItemStack stack, Block block, int meta)
-	{
-		if(ForgeHooks.isToolEffective(stack, block, meta))
-			return 6;
-		return super.getDigSpeed(stack, block, meta);
-	}
-
-	@Override
-	@Optional.Method(modid = "CoFHAPI|item")
-	public boolean isUsable(ItemStack stack, EntityLivingBase living, int x, int y, int z)
-	{
-		return stack!=null&&stack.getItemDamage()==0;
-	}
-
-	@Override
-	@Optional.Method(modid = "CoFHAPI|item")
-	public void toolUsed(ItemStack stack, EntityLivingBase living, int x, int y, int z)
-	{
+		return meta==4?ImmutableSet.of(Lib.TOOL_SCREWDRIVER): new HashSet<String>();
 	}
 
 	@Override

@@ -41,8 +41,8 @@ public class IEVillagerTradeHandler implements IVillageTradeHandler
 		addDeal(.3f, Items.emerald,1,2, new ItemStack(IEContent.itemMetal,1,7),2,4);
 		addDeal(.3f, new ItemStack(IEContent.itemMetal,1,7),2,4, Items.emerald,1,2);
 
-		addDeal(.2f, Items.gold_ingot,2,4, new ItemStack(IEContent.itemTool,1,0));
-		addDeal(.2f, Items.gold_ingot,2,4, new ItemStack(IEContent.itemTool,1,1));
+		addDeal(.2f, Items.gold_ingot,2,4, new ItemStack(IEContent.itemHammer));
+		addDeal(.2f, Items.gold_ingot,2,4, new ItemStack(IEContent.itemWirecutter));
 		addDeal(.2f, Items.gold_ingot,2,4, new ItemStack(IEContent.itemTool,1,2));
 
 		addDeal(.4f, Items.emerald, new ItemStack(IEContent.itemWireCoil,1,0),12,20);

@@ -34,6 +34,12 @@ public class MultiblockHandler
 		 * returns name of the Multiblock. This is used for the interdiction NBT system on the hammer, so this name /must/ be unique.
 		 */
 		public String getUniqueName();
+
+		/** What players call it */
+		default String getDisplayName()
+		{
+			return getUniqueName();
+		}
 		
 		/**
 		 * Check whether the given block can be used to trigger the structure creation of the multiblock.<br>
