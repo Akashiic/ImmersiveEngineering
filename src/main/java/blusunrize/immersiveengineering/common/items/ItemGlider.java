@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import blusunrize.immersiveengineering.common.util.GliderFlight;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.Utils;
@@ -73,7 +74,7 @@ public class ItemGlider extends ItemIEBase
 			return;
 		boolean fast = speed > 1.5;
 		if(fast)
-			player.addChatComponentMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"glider.too_fast"));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"glider.too_fast"));
 		if(fast&&(ticks+40)%60==0)
 			player.worldObj.playSoundAtEntity(player, "immersiveengineering:glider", 1, 1);
 		if(ticks%20==0)

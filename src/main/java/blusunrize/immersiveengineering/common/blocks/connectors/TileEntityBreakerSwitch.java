@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.connectors;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -83,7 +84,7 @@ public class TileEntityBreakerSwitch extends TileEntityWired
 		{
 			boolean passed = allowEnergyToPass();
 			inverted = !inverted;
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsSignal."+(inverted?"invertedOn": "invertedOff")));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsSignal."+(inverted?"invertedOn": "invertedOff")));
 			notifyNeighbours();
 			if(passed!=allowEnergyToPass())
 				updateConductivity();

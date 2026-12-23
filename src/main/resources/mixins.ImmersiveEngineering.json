@@ -8,13 +8,17 @@
 	"mixins": [
 		"EnchantmentMixin",
 		"EntityPlayerMixin",
-		"ForgeHooksMixin"
+		"EntityVillagerMixin",
+		"ForgeHooksMixin",
+		"MerchantRecipeListMixin"
 	],
 	"client": [
+		"client.MapItemRendererMixin",
 		"client.ModelBipedMixin",
 		"client.RenderBipedMixin",
 		"client.RenderItemMixin",
 		"client.RenderPlayerMixin",
+		"client.RenderVillagerMixin",
 		"client.SoundManagerMixin"
 	]
 }

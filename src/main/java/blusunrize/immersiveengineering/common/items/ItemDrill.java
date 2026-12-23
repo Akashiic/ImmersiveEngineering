@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import net.minecraft.util.ResourceLocation;
 import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseDrill;
 import java.util.List;
@@ -133,7 +134,7 @@ public class ItemDrill extends ItemDieselTool
 		{
 			boolean single = !isSingleBlockMode(stack);
 			ItemNBTHelper.setBoolean(stack, SINGLE_BLOCK, single);
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"drill_mode."+(single?"single": "multi")));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"drill_mode."+(single?"single": "multi")));
 		}
 		return stack;
 	}

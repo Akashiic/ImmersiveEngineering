@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
@@ -22,6 +23,6 @@ public class BlockCrate extends BlockDevice
 	{
 		TileEntity tile = world.getTileEntity(x, y, z);
 		if(!world.isRemote && tile instanceof TileEntityWoodenCrate && !((TileEntityWoodenCrate)tile).isSealed())
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_WARNING+"crate_unsealed"));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_WARNING+"crate_unsealed"));
 	}
 }

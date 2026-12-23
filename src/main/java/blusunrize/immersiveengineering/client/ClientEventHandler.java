@@ -1,5 +1,10 @@
 package blusunrize.immersiveengineering.client;
 
+import net.minecraft.client.resources.I18n;
+import blusunrize.immersiveengineering.common.villagers.VillagerCareer;
+import cpw.mods.fml.relauncher.ReflectionHelper;
+import net.minecraft.client.gui.GuiMerchant;
+import net.minecraftforge.client.event.GuiOpenEvent;
 import blusunrize.immersiveengineering.common.items.BannerPattern;
 import blusunrize.immersiveengineering.common.items.ItemShader;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry.ShaderRegistryEntry;
@@ -95,6 +100,19 @@ import blusunrize.immersiveengineering.common.wires.WireLink;
 
 public class ClientEventHandler
 {
+	/** Names the profession and the level of an engineer in the trading window */
+	@SubscribeEvent
+	public void onGuiOpen(GuiOpenEvent event)
+	{
+		if(!(event.gui instanceof GuiMerchant))
+			return;
+		String title = ReflectionHelper.getPrivateValue(GuiMerchant.class, (GuiMerchant)event.gui, "field_147040_A");
+		if(title==null||!title.startsWith(VillagerCareer.TITLE))
+			return;
+		String[] parts = title.substring(VillagerCareer.TITLE.length()).split("/");
+		ReflectionHelper.setPrivateValue(GuiMerchant.class, (GuiMerchant)event.gui, I18n.format("entity.minecraft.villager.immersiveengineering."+parts[0])
+				+" - "+I18n.format(Lib.GUI+"merchantLevel."+parts[1]), "field_147040_A");
+	}
 	@SubscribeEvent()
 	public void textureStich(TextureStitchEvent.Pre event)
 	{
@@ -295,6 +313,7 @@ public class ClientEventHandler
 	{
 		if(ClientUtils.mc().thePlayer!=null && event.type == RenderGameOverlayEvent.ElementType.TEXT)
 		{
+			MapOverlay.draw(ClientUtils.mc().objectMouseOver, event.resolution);
 			EntityPlayer player = ClientUtils.mc().thePlayer;
 			if(player.getCurrentEquippedItem()!=null)
 			{

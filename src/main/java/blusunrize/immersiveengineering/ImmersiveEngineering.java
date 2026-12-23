@@ -1,6 +1,5 @@
 package blusunrize.immersiveengineering;
 
-import blusunrize.immersiveengineering.common.util.network.MessageFractal;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.util.Arrays;
@@ -35,7 +34,6 @@ import blusunrize.immersiveengineering.common.CommonProxy;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.EventHandler;
 import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.IEVillagerTradeHandler;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChunkLoader;
 import blusunrize.immersiveengineering.common.crafting.ArcRecycling;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
@@ -45,6 +43,7 @@ import blusunrize.immersiveengineering.common.util.TreeFeller;
 import blusunrize.immersiveengineering.common.util.commands.CommandHandler;
 import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 import blusunrize.immersiveengineering.common.util.network.MessageBirthdayParty;
+import blusunrize.immersiveengineering.common.util.network.MessageFractal;
 import blusunrize.immersiveengineering.common.util.network.MessageGlide;
 import blusunrize.immersiveengineering.common.util.network.MessageGuiState;
 import blusunrize.immersiveengineering.common.util.network.MessageIncognitoSync;
@@ -60,6 +59,7 @@ import blusunrize.immersiveengineering.common.util.network.MessageRevolverRotate
 import blusunrize.immersiveengineering.common.util.network.MessageScrollwheelItem;
 import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
 import blusunrize.immersiveengineering.common.util.network.MessageSpeedloaderSync;
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import blusunrize.immersiveengineering.common.util.network.MessageTileSync;
 import blusunrize.immersiveengineering.common.util.network.MessageTileUpdate;
 import blusunrize.immersiveengineering.common.util.network.MessageVoltmeter;
@@ -94,8 +94,6 @@ public class ImmersiveEngineering
 		GlobalWireNetwork.provider = WireNetworks::create;
 		IEContent.preInit();
 
-		for(int b : Config.getIntArray("oreDimBlacklist"))
-			IEWorldGen.oreDimBlacklist.add(b);
 		IEApi.modPreference = Arrays.asList(Config.getStringArray("preferredOres"));
 		IEApi.prefixToIngotMap.put("ingot", new Integer[]{1,1});
 		IEApi.prefixToIngotMap.put("nugget", new Integer[]{1,9});
@@ -113,11 +111,12 @@ public class ImmersiveEngineering
 	{
 		IEContent.init();
 
-		GameRegistry.registerWorldGenerator(new IEWorldGen(), 0);
+		IEWorldGen worldGen = new IEWorldGen();
+		GameRegistry.registerWorldGenerator(worldGen, 0);
 		ForgeChunkManager.setForcedChunkLoadingCallback(instance, TileEntityChunkLoader::onTicketsLoaded);
 		MinecraftForge.EVENT_BUS.register(new EventHandler());
 		FMLCommonHandler.instance().bus().register(new EventHandler());
-		for(Object handler : new Object[]{new WireNetworks(), new WireSyncManager.Events(), new WireCollisions()})
+		for(Object handler : new Object[]{worldGen, new WireNetworks(), new WireSyncManager.Events(), new WireCollisions()})
 		{
 			MinecraftForge.EVENT_BUS.register(handler);
 			FMLCommonHandler.instance().bus().register(handler);
@@ -155,6 +154,7 @@ public class ImmersiveEngineering
 		packetHandler.registerMessage(MessageItemCooldown.Handler.class, MessageItemCooldown.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessagePowerpackAntenna.Handler.class, MessagePowerpackAntenna.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageFractal.Handler.class, MessageFractal.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessageStatus.Handler.class, MessageStatus.class, messageId++, Side.CLIENT);
 	}
 	@Mod.EventHandler
 	public void postInit(FMLPostInitializationEvent event)
@@ -176,7 +176,6 @@ public class ImmersiveEngineering
 	{
 		proxy.serverStarting();
 		event.registerServerCommand(new CommandHandler());
-		IEVillagerTradeHandler.instance.addShaderTrades();
 	}
 	@Mod.EventHandler
 	public void serverStarted(FMLServerStartedEvent event)
@@ -190,6 +189,7 @@ public class ImmersiveEngineering
 	{
 		WireSyncManager.onServerStopped();
 		TreeFeller.clear();
+		IEWorldGen.clear();
 	}
 
 	public static CreativeTabs creativeTab = new CreativeTabs(MODID)

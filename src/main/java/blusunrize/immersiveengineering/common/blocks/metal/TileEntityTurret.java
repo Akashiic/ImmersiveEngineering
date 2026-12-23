@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -257,7 +258,7 @@ public abstract class TileEntityTurret extends TileEntityInventoryDevice impleme
 		if(turret.isOwner(player))
 			return openGui(player);
 		if(!worldObj.isRemote)
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"notOwner", turret.owner));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"notOwner", turret.owner));
 		return true;
 	}
 	@Override
@@ -274,7 +275,7 @@ public abstract class TileEntityTurret extends TileEntityInventoryDevice impleme
 		if(player.isSneaking() && !worldObj.isRemote)
 		{
 			turret.redstoneInverted = !turret.redstoneInverted;
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsControl."+(turret.redstoneInverted?"invertedOn": "invertedOff")));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsControl."+(turret.redstoneInverted?"invertedOn": "invertedOff")));
 			turret.markDirty();
 			turret.sendUpdate();
 		}

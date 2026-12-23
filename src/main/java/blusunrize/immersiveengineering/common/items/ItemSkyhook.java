@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import blusunrize.immersiveengineering.common.util.IEDamageSources.ElectricDamageSource;
 import blusunrize.immersiveengineering.api.tool.IElectricEquipment;
 import net.minecraft.entity.EntityLivingBase;
@@ -96,7 +97,7 @@ public class ItemSkyhook extends ItemUpgradeableTool implements ITool, IElectric
 				return stack;
 			boolean limit = !isSpeedLimited(stack);
 			ItemNBTHelper.setBoolean(stack, "limitSpeed", limit);
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+(limit?"skyhookLimited": "skyhookUnlimited")));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+(limit?"skyhookLimited": "skyhookUnlimited")));
 		}
 		else if(player.ridingEntity instanceof EntitySkylineHook)
 		{

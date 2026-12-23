@@ -3232,3 +3232,8 @@ tag.biome.minecraft.is_river=rivers
 tag.biome.minecraft.is_taiga=taigas
 tile.harvesterTrolley.ieCrop.name=Industrial Hemp Harvester Trolley
 # End of the canonical texts
+gui.ImmersiveEngineering.merchantLevel.1=Novice
+gui.ImmersiveEngineering.merchantLevel.2=Apprentice
+gui.ImmersiveEngineering.merchantLevel.3=Journeyman
+gui.ImmersiveEngineering.merchantLevel.4=Expert
+gui.ImmersiveEngineering.merchantLevel.5=Master

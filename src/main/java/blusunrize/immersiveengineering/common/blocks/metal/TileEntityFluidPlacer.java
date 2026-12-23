@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Queue;
@@ -162,7 +163,7 @@ public class TileEntityFluidPlacer extends TileEntityDevice implements IFluidHan
 		if(!worldObj.isRemote)
 		{
 			redstoneInverted = !redstoneInverted;
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsControl."+(redstoneInverted?"invertedOn": "invertedOff")));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsControl."+(redstoneInverted?"invertedOn": "invertedOff")));
 			markDirty();
 			sendUpdate();
 		}

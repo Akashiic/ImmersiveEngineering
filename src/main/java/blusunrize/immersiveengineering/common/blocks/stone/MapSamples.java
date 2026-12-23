@@ -15,7 +15,8 @@ public final class MapSamples
 {
 	private static final String TAG = "coresampleMap";
 	/** The red marker that points down */
-	private static final byte ICON = 5;
+	private static final byte SAMPLE = 5;
+	private static final byte TREASURE = 4;
 
 	private MapSamples()
 	{
@@ -52,6 +53,31 @@ public final class MapSamples
 		map.setTagInfo(TAG, marks);
 		return null;
 	}
+	/** Marks a vein that is not known from a sample. What it is has to be told in another way */
+	public static void addTreasure(ItemStack map, int x, int z, World world)
+	{
+		NBTTagCompound marks = map.hasTagCompound()?map.getTagCompound().getCompoundTag(TAG): new NBTTagCompound();
+		NBTTagCompound mark = new NBTTagCompound();
+		mark.setInteger("x", x);
+		mark.setInteger("z", z);
+		marks.setTag("ie:coresample_treasure", mark);
+		map.setTagInfo(TAG, marks);
+		refresh(map, world);
+	}
+	/** @return the marks that the item remembers, or null */
+	public static NBTTagCompound getMarks(ItemStack map)
+	{
+		return map.hasTagCompound() && map.getTagCompound().hasKey(TAG)?map.getTagCompound().getCompoundTag(TAG): null;
+	}
+	public static boolean isMark(MapData.MapCoord mark)
+	{
+		return mark.iconSize==SAMPLE || mark.iconSize==TREASURE;
+	}
+	/** @return the place on the map in half pixels from its middle */
+	public static byte toMap(int position, int centre, int scale)
+	{
+		return (byte)((position+.5-centre)/(1<<scale)*2+.5);
+	}
 	/** Gives the map the marks of its item */
 	@SuppressWarnings("unchecked")
 	public static void refresh(ItemStack map, World world)
@@ -72,7 +98,8 @@ public final class MapSamples
 		double x = (mark.getInteger("x")+.5-data.xCenter)/scale, z = (mark.getInteger("z")+.5-data.zCenter)/scale;
 		if(Math.abs(x)>63 || Math.abs(z)>63)
 			return false;
-		data.playersVisibleOnMap.put(key, data.new MapCoord(ICON, (byte)(x*2+.5), (byte)(z*2+.5), (byte)8));
+		byte icon = mark.hasKey("minerals")?SAMPLE: TREASURE;
+		data.playersVisibleOnMap.put(key, data.new MapCoord(icon, toMap(mark.getInteger("x"), data.xCenter, data.scale), toMap(mark.getInteger("z"), data.zCenter, data.scale), (byte)8));
 		return true;
 	}
 }

@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -59,7 +60,7 @@ public class TileEntityWoodenCrate extends TileEntityInventoryDevice implements 
 			return true;
 		nextHit = worldObj.getTotalWorldTime()+TICKS_BETWEEN_HITS;
 		if(++sealingProgress>=HITS_TO_SEAL)
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"crate_sealed"));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"crate_sealed"));
 		worldObj.playSoundAtEntity(player, "mob.zombie.wood", 1, 1);
 		markDirty();
 		return true;

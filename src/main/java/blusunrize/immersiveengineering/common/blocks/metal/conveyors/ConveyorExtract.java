@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.metal.conveyors;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import java.util.List;
 
 import net.minecraft.block.Block;
@@ -119,7 +120,7 @@ public class ConveyorExtract extends ConveyorBase
 			if(!remote)
 			{
 				amountIndex = (amountIndex+1)%AMOUNTS.length;
-				player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"conveyor.stacksize", AMOUNTS[amountIndex]));
+				MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"conveyor.stacksize", AMOUNTS[amountIndex]));
 			}
 			return true;
 		}

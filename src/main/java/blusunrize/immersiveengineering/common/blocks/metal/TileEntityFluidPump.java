@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -288,7 +289,7 @@ public class TileEntityFluidPump extends TileEntityDevice implements IFluidHandl
 		{
 			pump.placeCobble = !pump.placeCobble;
 			pump.markDirty();
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"pump.placeCobble."+pump.placeCobble));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"pump.placeCobble."+pump.placeCobble));
 		}
 		return true;
 	}
@@ -301,7 +302,7 @@ public class TileEntityFluidPump extends TileEntityDevice implements IFluidHandl
 		if(!worldObj.isRemote)
 		{
 			pump.redstoneInverted = !pump.redstoneInverted;
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsControl."+(pump.redstoneInverted?"invertedOn": "invertedOff")));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsControl."+(pump.redstoneInverted?"invertedOn": "invertedOff")));
 			pump.markDirty();
 			pump.sendUpdate();
 		}

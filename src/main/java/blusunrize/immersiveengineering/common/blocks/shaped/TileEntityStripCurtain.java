@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.shaped;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import blusunrize.immersiveengineering.common.blocks.TileEntityIEBase;
 import blusunrize.immersiveengineering.common.util.Lib;
 import net.minecraft.block.Block;
@@ -73,7 +74,7 @@ public class TileEntityStripCurtain extends TileEntityIEBase
 	void toggleStrongSignal(EntityPlayer player)
 	{
 		strongSignal = !strongSignal;
-		player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_INFO+"rsControl.strongSignal."+strongSignal));
+		MessageStatus.show(player, new ChatComponentTranslation(Lib.CHAT_INFO+"rsControl.strongSignal."+strongSignal));
 		notifyNeighbors();
 	}
 

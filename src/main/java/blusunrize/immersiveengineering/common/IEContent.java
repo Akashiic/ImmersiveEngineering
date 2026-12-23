@@ -1,11 +1,5 @@
 package blusunrize.immersiveengineering.common;
 
-import blusunrize.immersiveengineering.common.util.IEShaders;
-import blusunrize.immersiveengineering.common.blocks.cloth.TileEntityShaderBanner;
-import blusunrize.immersiveengineering.common.blocks.cloth.BlockShaderBanner;
-import blusunrize.immersiveengineering.common.items.ItemBannerPattern;
-import blusunrize.immersiveengineering.common.items.BannerPattern;
-import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -38,13 +32,13 @@ import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.oredict.OreDictionary;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.text.WordUtils;
-import static blusunrize.immersiveengineering.common.world.VillageEngineersHouse.crate;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.crafting.ClocheRecipe;
 import blusunrize.immersiveengineering.api.energy.DieselHandler;
 import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
 import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Potion;
 import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler;
@@ -66,7 +60,9 @@ import blusunrize.immersiveengineering.common.blocks.BlockStorage;
 import blusunrize.immersiveengineering.common.blocks.ItemBlockIEBase;
 import blusunrize.immersiveengineering.common.blocks.TileEntityIESlab;
 import blusunrize.immersiveengineering.common.blocks.cloth.BlockBalloon;
+import blusunrize.immersiveengineering.common.blocks.cloth.BlockShaderBanner;
 import blusunrize.immersiveengineering.common.blocks.cloth.TileEntityBalloon;
+import blusunrize.immersiveengineering.common.blocks.cloth.TileEntityShaderBanner;
 import blusunrize.immersiveengineering.common.blocks.connectors.BlockConnector;
 import blusunrize.immersiveengineering.common.blocks.connectors.BlockFeedthrough;
 import blusunrize.immersiveengineering.common.blocks.connectors.TileEntityBreakerSwitch;
@@ -192,8 +188,10 @@ import blusunrize.immersiveengineering.common.entities.EntityWolfpackShot;
 import blusunrize.immersiveengineering.common.fluids.BlockIEFluidConcreteLegacy;
 import blusunrize.immersiveengineering.common.fluids.BlockIEFluidLegacy;
 import blusunrize.immersiveengineering.common.fluids.FluidPotion;
+import blusunrize.immersiveengineering.common.items.BannerPattern;
 import blusunrize.immersiveengineering.common.items.ChemthrowerEffects;
 import blusunrize.immersiveengineering.common.items.IEMaterials;
+import blusunrize.immersiveengineering.common.items.ItemBannerPattern;
 import blusunrize.immersiveengineering.common.items.ItemBlockCapacitor;
 import blusunrize.immersiveengineering.common.items.ItemBullet;
 import blusunrize.immersiveengineering.common.items.ItemBuzzsaw;
@@ -230,6 +228,7 @@ import blusunrize.immersiveengineering.common.items.ItemShield;
 import blusunrize.immersiveengineering.common.items.ItemSkyhook;
 import blusunrize.immersiveengineering.common.items.ItemSpeedloader;
 import blusunrize.immersiveengineering.common.items.ItemSteelTools;
+import blusunrize.immersiveengineering.common.items.ItemSurveyTools;
 import blusunrize.immersiveengineering.common.items.ItemToolUpgrade;
 import blusunrize.immersiveengineering.common.items.ItemToolbox;
 import blusunrize.immersiveengineering.common.items.ItemWireCoil;
@@ -238,11 +237,13 @@ import blusunrize.immersiveengineering.common.items.RailgunProjectiles;
 import blusunrize.immersiveengineering.common.util.IEAchievements;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.IEPotions;
+import blusunrize.immersiveengineering.common.util.IEShaders;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.compat.EtFuturumHelper;
 import blusunrize.immersiveengineering.common.util.inventory.ToolboxTypes;
-import blusunrize.immersiveengineering.common.world.IEWorldGen;
-import blusunrize.immersiveengineering.common.world.VillageEngineersHouse;
+import blusunrize.immersiveengineering.common.villagers.EngineerCrateLoot;
+import blusunrize.immersiveengineering.common.villagers.IEProfession;
+import blusunrize.immersiveengineering.common.world.VillageHousePiece;
 
 public class IEContent
 {
@@ -448,6 +449,7 @@ public class IEContent
 	public static ItemMaintenanceKit itemMaintenanceKit;
 	public static ItemFluorescentTube itemFluorescentTube;
 	public static ItemRobotWolf itemRobotWolf;
+	public static ItemSurveyTools itemSurveyTools;
 	public static ItemIEBase itemFertilizer;
 	public static ItemIEBase itemMold;
 	public static Fluid fluidCreosote;
@@ -584,6 +586,7 @@ public class IEContent
 		itemMaintenanceKit = new ItemMaintenanceKit();
 		itemFluorescentTube = new ItemFluorescentTube();
 		itemRobotWolf = new ItemRobotWolf();
+		itemSurveyTools = new ItemSurveyTools();
 		itemFertilizer = new ItemFertilizer();
 		itemMold = new ItemIEBase("mold", 1, "plate","gear","rod","packing4","packing9","unpacking","wire","bulletCasing");
 
@@ -668,11 +671,6 @@ public class IEContent
 			for(int i=0; i<5; i++)
 				EtFuturumHelper.addDeepslateOre(blockOres, i+1, blockDeepslateOres, i);
 
-		addConfiguredWorldgen(blockOres,0, "ore_copper");
-		addConfiguredWorldgen(blockOres,1, "ore_bauxite");
-		addConfiguredWorldgen(blockOres,2, "ore_lead");
-		addConfiguredWorldgen(blockOres,3, "ore_silver");
-		addConfiguredWorldgen(blockOres,4, "ore_nickel");
 	}
 	private static void addDevices()
 	{
@@ -1016,16 +1014,12 @@ public class IEContent
 		EntityRegistry.registerModEntity(EntityMinecartCrate.Reinforced.class, "cartReinforcedCrate", 31, ImmersiveEngineering.instance, 80, 3, true);
 		EntityRegistry.registerModEntity(EntityMinecartBarrel.class, "cartWoodenBarrel", 32, ImmersiveEngineering.instance, 80, 3, true);
 		EntityRegistry.registerModEntity(EntityMinecartBarrel.Metal.class, "cartMetalBarrel", 33, ImmersiveEngineering.instance, 80, 3, true);
-		int villagerId = Config.getInt("villager_engineer");
-		VillagerRegistry.instance().registerVillagerId(villagerId);
+		for(IEProfession profession : IEProfession.values())
+			VillagerRegistry.instance().registerVillagerId(profession.getId());
 		if (Config.getBoolean("buildVillage"))
 		{
-			VillagerRegistry.instance().registerVillageCreationHandler(new VillageEngineersHouse.VillageManager());
-			try{
-				MapGenStructureIO.func_143031_a(VillageEngineersHouse.class, "IEVillageEngineersHouse");
-			}catch (Exception e){
-				IELogger.error("Engineer's House not added to Villages");
-			}
+			VillagerRegistry.instance().registerVillageCreationHandler(new VillageHousePiece.CreationHandler());
+			MapGenStructureIO.func_143031_a(VillageHousePiece.class, "IEVillageHouse");
 		}
 
 		/**CRAFTING*/
@@ -1105,22 +1099,6 @@ public class IEContent
 			if(rcCube!=null)
 				OreDictionary.registerOre("blockFuelCoke", new ItemStack(rcCube,1,0));
 		}
-		/*VILLAGE LOOT*/
-
-		ChestGenHooks.getInfo(crate).setMax(9);
-		ChestGenHooks.getInfo(crate).setMin(3);
-		ChestGenHooks.getInfo(crate).addItem(new WeightedRandomChestContent(IEContent.itemMaterial,0, 2,7, 20));
-		ChestGenHooks.getInfo(crate).addItem(new WeightedRandomChestContent(IEContent.itemMaterial,11, 1,2, 8));
-		ChestGenHooks.getInfo(crate).addItem(new WeightedRandomChestContent(IEContent.itemMaterial,12, 1,1, 5));
-		ChestGenHooks.getInfo(crate).addItem(new WeightedRandomChestContent(IEContent.itemMetal,0, 2,5, 16));
-		ChestGenHooks.getInfo(crate).addItem(new WeightedRandomChestContent(IEContent.itemMetal,1, 1,4, 10));
-		ChestGenHooks.getInfo(crate).addItem(new WeightedRandomChestContent(IEContent.itemMetal,2, 1,4, 10));
-		ChestGenHooks.getInfo(crate).addItem(new WeightedRandomChestContent(IEContent.itemMetal,7, 1,4, 8));
-		ChestGenHooks.getInfo(crate).addItem(new WeightedRandomChestContent(IEContent.itemBlueprint,BlueprintCraftingRecipe.blueprintCategories.indexOf("bullet"), 1,1, 5));
-		ChestGenHooks.getInfo(crate).addItem(new WeightedRandomChestContent(IEContent.itemBlueprint,BlueprintCraftingRecipe.blueprintCategories.indexOf("specialBullet"), 1,1, 2));
-		ChestGenHooks.getInfo(crate).addItem(new WeightedRandomChestContent(IEContent.itemBlueprint,BlueprintCraftingRecipe.blueprintCategories.indexOf("electrode"), 1,1, 1));
-		ChestGenHooks.getInfo(crate).addItem(new WeightedRandomChestContent(IEContent.itemShader,0, 1,1, 5));
-		VillageEngineersHouse.crateContents = ChestGenHooks.getInfo(crate);
 	}
 
 	public static void postInit()
@@ -1132,11 +1110,7 @@ public class IEContent
 		PotionRecipes.register();
 		MetalPressPackingRecipes.init();
 		IERecipes.postInitCrusherAndArcRecipes();
-		//Villager Trades
-		//These are done so late to account for Blueprints added by addons
-		int villagerId = Config.getInt("villager_engineer");
-		IEVillagerTradeHandler.instance = new IEVillagerTradeHandler();
-		VillagerRegistry.instance().registerVillageTradeHandler(villagerId, IEVillagerTradeHandler.instance);
+		EngineerCrateLoot.register();
 	}
 
 	private static Fluid registerFluid(String name, int density, int viscosity, String texture)
@@ -1195,10 +1169,4 @@ public class IEContent
 		GameRegistry.registerTileEntity(tile, ImmersiveEngineering.MODID+":"+ s);
 	}
 
-	public static void addConfiguredWorldgen(Block block, int meta, String config)
-	{	
-		int[] values = Config.getIntArray(config);
-		if(values!=null && values.length>=5 && values[0]>0)
-			IEWorldGen.addOreGen(block, meta, values[0],values[1],values[2], values[3],values[4]);
-	}
 }

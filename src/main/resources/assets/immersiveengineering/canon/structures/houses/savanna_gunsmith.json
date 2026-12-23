@@ -1,0 +1,233 @@
+{
+	"size": [
+		8,
+		6,
+		9
+	],
+	"entrance": [
+		0,
+		1,
+		2
+	],
+	"front": "west",
+	"palette": [
+		{
+			"blocks": [
+				"minecraft:grass"
+			]
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:stoneDecoration:4"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:dirt"
+			]
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:treatedWood:0"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:log2:0"
+			],
+			"kind": "log",
+			"axis": "y"
+		},
+		{
+			"blocks": [
+				"minecraft:brick_block"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:stained_hardened_clay:14"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:planks:4"
+			]
+		},
+		{
+			"blocks": [
+				"etfuturum:door_acacia",
+				"minecraft:wooden_door"
+			],
+			"kind": "door",
+			"facing": "east",
+			"half": "lower"
+		},
+		{
+			"blocks": [
+				"etfuturum:door_acacia",
+				"minecraft:wooden_door"
+			],
+			"kind": "door",
+			"facing": "east",
+			"half": "upper"
+		},
+		{
+			"blocks": [
+				"minecraft:glass_pane"
+			]
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:lantern:0"
+			],
+			"kind": "lantern",
+			"facing": "west"
+		},
+		{
+			"blocks": [
+				"minecraft:acacia_stairs"
+			],
+			"kind": "stairs",
+			"facing": "east",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"minecraft:acacia_stairs"
+			],
+			"kind": "stairs",
+			"facing": "south",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"minecraft:acacia_stairs"
+			],
+			"kind": "stairs",
+			"facing": "north",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:lantern:0"
+			],
+			"kind": "lantern",
+			"facing": "north"
+		},
+		{
+			"blocks": [
+				"minecraft:acacia_stairs"
+			],
+			"kind": "stairs",
+			"facing": "west",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:crate:0"
+			],
+			"kind": "crate"
+		},
+		{
+			"blocks": [
+				"etfuturum:orange_bed",
+				"minecraft:bed"
+			],
+			"kind": "bed",
+			"facing": "east",
+			"part": "foot"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:workbench:0"
+			],
+			"kind": "device",
+			"facing": "east"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:workbench:0"
+			],
+			"kind": "device",
+			"facing": "east",
+			"multiblockslave": true
+		},
+		{
+			"blocks": [
+				"etfuturum:orange_bed",
+				"minecraft:bed"
+			],
+			"kind": "bed",
+			"facing": "east",
+			"part": "head"
+		}
+	],
+	"layers": [
+		[
+			"aaaaaaaa",
+			"bbbbbbba",
+			"cdddddba",
+			"adddddba",
+			"bbddddba",
+			"acbdddba",
+			"aabdddba",
+			"aabbbbba",
+			"aaaaaaaa"
+		],
+		[
+			"        ",
+			"efgfgff ",
+			" i   rf ",
+			" f   tf ",
+			"eg   ug ",
+			" rg   f ",
+			"  g svg ",
+			"  fggff ",
+			"        "
+		],
+		[
+			"        ",
+			"egkgkgf ",
+			" j    g ",
+			" f    k ",
+			"eg    g ",
+			"  g   g ",
+			"  f   g ",
+			"  fgkgf ",
+			"        "
+		],
+		[
+			"        ",
+			"efggggf ",
+			" g    g ",
+			"lg    g ",
+			"eg    f ",
+			"  f   g ",
+			"  g   g ",
+			"  ffggf ",
+			"        "
+		],
+		[
+			" nnnnnn ",
+			"mggggggq",
+			"mg    gq",
+			"mg    gq",
+			"mg    gq",
+			" og   gq",
+			" mg p gq",
+			" mgggfgq",
+			"  ooooo "
+		],
+		[
+			"        ",
+			" mnnnnq ",
+			" mhhhhq ",
+			" mhhhhq ",
+			" mhhhhq ",
+			"  mhhhq ",
+			"  mhhhq ",
+			"  moooq ",
+			"        "
+		]
+	]
+}

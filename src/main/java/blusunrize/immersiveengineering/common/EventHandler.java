@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -18,8 +19,8 @@ import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent.ItemPickupEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent.ItemCraftedEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent.ItemPickupEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent;
@@ -33,6 +34,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -155,6 +157,8 @@ public class EventHandler
 	@SubscribeEvent
 	public void onEntityJoiningWorld(EntityJoinWorldEvent event)
 	{
+		if(!event.entity.worldObj.isRemote && event.entity instanceof EntityItemFrame)
+			MapSamples.refresh(((EntityItemFrame)event.entity).getDisplayedItem(), event.entity.worldObj);
 		if(event.entity.worldObj.isRemote && event.entity instanceof EntityMinecart && event.entity.getExtendedProperties(EntityPropertiesShaderCart.PROPERTY_NAME)!=null)
 			ImmersiveEngineering.packetHandler.sendToServer(new MessageMinecartShaderSync(event.entity));
 	}
@@ -176,7 +180,7 @@ public class EventHandler
 		finder.setCurrentItemOrArmor(0, hidden.getCurrentArmor(2));
 		hidden.setCurrentItemOrArmor(3, null);
 		for(EntityPlayer player : new EntityPlayer[]{finder, hidden})
-			player.addChatMessage(new ChatComponentText("!").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED).setBold(true)));
+			MessageStatus.show(player, new ChatComponentText("!").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED).setBold(true)));
 		finder.worldObj.playSoundAtEntity(finder, "immersiveengineering:alert", 1, 1);
 	}
 	@SubscribeEvent

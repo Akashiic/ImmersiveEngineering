@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.multiblocks.machine;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
@@ -49,7 +50,7 @@ public class RedstoneControl
 		if(!player.worldObj.isRemote)
 		{
 			needsSignal = !needsSignal;
-			player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_INFO+"rsControl."+(needsSignal?"invertedOn": "invertedOff")));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CHAT_INFO+"rsControl."+(needsSignal?"invertedOn": "invertedOff")));
 			machine.markDirty();
 		}
 		return true;

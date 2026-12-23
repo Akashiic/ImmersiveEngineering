@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
 import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
@@ -158,7 +159,7 @@ public class TileEntityBottlingMachine extends TileEntityMachine implements Proc
 		{
 			allowPartialFill = !allowPartialFill;
 			markDirty();
-			player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_INFO+"bottling_machine."+(allowPartialFill?"partialFill": "completeFill")));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CHAT_INFO+"bottling_machine."+(allowPartialFill?"partialFill": "completeFill")));
 		}
 		return true;
 	}

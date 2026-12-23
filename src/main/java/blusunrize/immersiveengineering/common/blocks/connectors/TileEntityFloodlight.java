@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.connectors;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -365,7 +366,7 @@ public class TileEntityFloodlight extends TileEntityWired implements EnergyConne
 		if(!worldObj.isRemote)
 		{
 			redstoneControlInverted = !redstoneControlInverted;
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")));
 			markDirty();
 		}
 		return true;

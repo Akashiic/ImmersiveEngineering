@@ -1200,3 +1200,8 @@ subtitle.immersiveengineering.sprayFire=Spray de fluido flamejante
 subtitle.immersiveengineering.tesla=Bobina de Tesla zapping
 tile.harvesterTrolley.ieCrop.name=Carrinho para Colheitadeira de Cânhamo
 # End of the canonical texts
+gui.ImmersiveEngineering.merchantLevel.1=Novato
+gui.ImmersiveEngineering.merchantLevel.2=Aprendiz
+gui.ImmersiveEngineering.merchantLevel.3=Profissional
+gui.ImmersiveEngineering.merchantLevel.4=Especialista
+gui.ImmersiveEngineering.merchantLevel.5=Mestre

@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -125,7 +126,7 @@ public class TileEntityWoodenBarrel extends TileEntityDevice implements IFluidHa
 		FluidStack fluid = Utils.getFluidFromItemStack(held);
 		String refusal = fluid==null || fluid.getFluid()==null?null: getRefusal(fluid);
 		if(refusal!=null)
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+refusal));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+refusal));
 		else
 		{
 			MachineFluids.interact(player, tank);

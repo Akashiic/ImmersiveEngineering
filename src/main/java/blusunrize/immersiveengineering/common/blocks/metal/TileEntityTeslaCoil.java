@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -196,7 +197,7 @@ public class TileEntityTeslaCoil extends TileEntityDevice implements IEnergyRece
 		if(!player.isSneaking())
 		{
 			redstoneInverted = !redstoneInverted;
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsControl."+(redstoneInverted?"invertedOn": "invertedOff")));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"rsControl."+(redstoneInverted?"invertedOn": "invertedOff")));
 		}
 		else if(canRun())
 		{
@@ -206,7 +207,7 @@ public class TileEntityTeslaCoil extends TileEntityDevice implements IEnergyRece
 		else
 		{
 			lowPower = !lowPower;
-			player.addChatMessage(new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"tesla."+(lowPower?"lowPower": "highPower")));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"tesla."+(lowPower?"lowPower": "highPower")));
 		}
 		markDirty();
 		sendUpdate();

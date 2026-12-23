@@ -15,7 +15,7 @@ import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameData;
-import cpw.mods.fml.common.registry.VillagerRegistry;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCauldron;
 import net.minecraft.client.Minecraft;
@@ -36,6 +36,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Vec3;
@@ -282,9 +283,6 @@ public class ClientProxy extends CommonProxy
 		/** TODO when there is an actual model for it =P
 		MinecraftForgeClient.registerItemRenderer(IEContent.itemSkyhook, new ItemRenderSkyhook());
 		 */
-
-		int villagerId = Config.getInt("villager_engineer");
-		VillagerRegistry.instance().registerVillagerSkin(villagerId, new ResourceLocation("immersiveengineering:textures/models/villager_engineer.png"));
 
 		ClientEventHandler handler = new ClientEventHandler();
 		MinecraftForge.EVENT_BUS.register(handler);
@@ -774,6 +772,11 @@ public class ClientProxy extends CommonProxy
 	public void spawnVibrationFX(World world, double x, double y, double z, double targetX, double targetY, double targetZ, int time)
 	{
 		ClientUtils.mc().effectRenderer.addEffect(new EntityFXVibration(world, x, y, z, targetX, targetY, targetZ, time));
+	}
+	@Override
+	public void showStatus(IChatComponent text)
+	{
+		ClientUtils.mc().ingameGUI.func_110326_a(text.getFormattedText(), false);
 	}
 	@Override
 	public void spawnFractalFX(double x, double y, double z, Vec3 dir, double scale, int colourOut, int colourIn)

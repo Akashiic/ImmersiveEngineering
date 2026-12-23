@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -110,7 +111,7 @@ public class ItemWireCoil extends ItemIEBase implements IWireCoil
 		ConnectionPoint point = here.getTargetedPoint(target, offset);
 		if(point==null || !here.canConnectCable(type, point, offset) || !coil.canConnectCable(stack, tile))
 		{
-			player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_WARN+"wrongCable"));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CHAT_WARN+"wrongCable"));
 			return true;
 		}
 		WireLink link = WireLink.take(stack);
@@ -121,7 +122,7 @@ public class ItemWireCoil extends ItemIEBase implements IWireCoil
 		}
 		String problem = connect(coil, stack, player, world, type, tile, point, link);
 		if(problem!=null)
-			player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_WARN+problem));
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CHAT_WARN+problem));
 		return true;
 	}
 	/** @return the name of what is wrong, or null */

@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import java.util.List;
 
 import cpw.mods.fml.relauncher.Side;
@@ -44,7 +45,7 @@ public class ItemBannerPattern extends ItemIEBase
 		{
 			stack.setItemDamage(getPattern(stack).getNextDesign().ordinal());
 			if(!world.isRemote)
-				player.addChatMessage(new ChatComponentText(getDescription(stack)));
+				MessageStatus.show(player, new ChatComponentText(getDescription(stack)));
 		}
 		return stack;
 	}

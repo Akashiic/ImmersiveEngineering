@@ -1,6 +1,5 @@
 package blusunrize.immersiveengineering.common;
 
-import net.minecraft.util.Vec3;
 import java.util.Collection;
 import java.util.UUID;
 
@@ -13,6 +12,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.util.IChatComponent;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.FluidStack;
 import blusunrize.immersiveengineering.api.tool.IBulletContainer;
@@ -125,6 +126,9 @@ public class CommonProxy implements IGuiHandler
 	{
 	}
 	/** @param dir that it lies along */
+	public void showStatus(IChatComponent text)
+	{
+	}
 	public void spawnFractalFX(double x, double y, double z, Vec3 dir, double scale, int colourOut, int colourIn)
 	{
 	}
