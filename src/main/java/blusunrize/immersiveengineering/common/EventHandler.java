@@ -405,7 +405,7 @@ public class EventHandler
 					{
 						if(((TileEntity)interdictor).isInvalid() || ((TileEntity)interdictor).getWorldObj()==null)
 							it.remove();
-						else if( ((TileEntity)interdictor).getWorldObj().provider.dimensionId==event.entity.worldObj.provider.dimensionId && ((TileEntity)interdictor).getDistanceFrom(event.entity.posX, event.entity.posY, event.entity.posZ)<=interdictor.getInterdictionRangeSquared())
+						else if( ((TileEntity)interdictor).getWorldObj().provider.dimensionId==event.entity.worldObj.provider.dimensionId && Utils.getDistanceSq((TileEntity)interdictor, event.entity)<=interdictor.getInterdictionRangeSquared())
 							event.setCanceled(true);
 					}
 					else if(interdictor instanceof Entity)
@@ -435,7 +435,7 @@ public class EventHandler
 					{
 						if(((TileEntity)interdictor).isInvalid() || ((TileEntity)interdictor).getWorldObj()==null)
 							it.remove();
-						else if( ((TileEntity)interdictor).getWorldObj().provider.dimensionId==event.entity.worldObj.provider.dimensionId && ((TileEntity)interdictor).getDistanceFrom(event.entity.posX, event.entity.posY, event.entity.posZ)<=interdictor.getInterdictionRangeSquared())
+						else if( ((TileEntity)interdictor).getWorldObj().provider.dimensionId==event.entity.worldObj.provider.dimensionId && Utils.getDistanceSq((TileEntity)interdictor, event.entity)<=interdictor.getInterdictionRangeSquared())
 							event.setResult(Event.Result.DENY);
 					}
 					else if(interdictor instanceof Entity)

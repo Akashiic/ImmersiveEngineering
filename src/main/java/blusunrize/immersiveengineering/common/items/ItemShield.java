@@ -13,6 +13,7 @@ import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.network.MessageItemCooldown;
 import blusunrize.immersiveengineering.common.util.ModernSound;
+import blusunrize.immersiveengineering.mixins.EntityPlayerAccessor;
 import cofh.api.energy.IEnergyContainerItem;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -122,13 +123,17 @@ public class ItemShield extends ItemUpgradeableTool implements IShaderEquipableI
 			player.setItemInUse(stack, getMaxItemUseDuration(stack));
 		return stack;
 	}
+	private static ItemStack getUsed(EntityPlayer player)
+	{
+		return ((EntityPlayerAccessor)player).getUsedItem();
+	}
 	/** Changes to the item give the client a new one, which has to stay raised */
 	public static void keepRaised(EntityPlayer player)
 	{
-		ItemStack used = player.getItemInUse(), held = player.getCurrentEquippedItem();
+		ItemStack used = getUsed(player), held = player.getCurrentEquippedItem();
 		if(used==null||used==held||held==null||!(used.getItem() instanceof ItemShield)||held.getItem()!=used.getItem())
 			return;
-		int left = player.getItemInUseCount();
+		int left = ((EntityPlayerAccessor)player).getUseTicksLeft();
 		player.clearItemInUse();
 		player.setItemInUse(held, left);
 	}
@@ -168,8 +173,8 @@ public class ItemShield extends ItemUpgradeableTool implements IShaderEquipableI
 		if(event.entity.worldObj.isRemote||!(event.entity instanceof EntityPlayer)||event.ammount <= 0)
 			return;
 		EntityPlayer player = (EntityPlayer)event.entity;
-		ItemStack stack = player.getItemInUse();
-		if(stack==null||!(stack.getItem() instanceof ItemShield)||player.getItemInUseDuration() < RAISING_TIME||player.capabilities.disableDamage||!isInFront(player, event.source))
+		ItemStack stack = getUsed(player);
+		if(stack==null||!(stack.getItem() instanceof ItemShield)||stack.getMaxItemUseDuration()-((EntityPlayerAccessor)player).getUseTicksLeft() < RAISING_TIME||player.capabilities.disableDamage||!isInFront(player, event.source))
 			return;
 		event.setCanceled(true);
 		player.worldObj.playSoundAtEntity(player, ModernSound.SHIELD_BLOCK.getName(), 1, .8f+player.getRNG().nextFloat()*.4f);
@@ -204,7 +209,7 @@ public class ItemShield extends ItemUpgradeableTool implements IShaderEquipableI
 	/** Takes down the shield of a player for some seconds */
 	public static void disable(EntityPlayer player)
 	{
-		ItemStack stack = player.getItemInUse();
+		ItemStack stack = getUsed(player);
 		if(stack==null||!(stack.getItem() instanceof ItemShield))
 			return;
 		ItemCooldowns.add(player, stack.getItem(), DISABLED_TIME);

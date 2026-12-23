@@ -18,6 +18,7 @@ import blusunrize.lib.manual.Tree.AbstractNode;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.Ints;
 import com.google.gson.JsonObject;
+import cpw.mods.fml.common.registry.GameData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.resources.I18n;
@@ -27,6 +28,7 @@ import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
@@ -96,7 +98,13 @@ public class IEManualInstance extends ManualInstance
 	public ItemStack getItem(String name)
 	{
 		ItemStack stack = CanonNames.instance().item(name);
-		if(stack!=null&&stack.getItemDamage()==OreDictionary.WILDCARD_VALUE)
+		//Other mods have their items under the names that they use themselves
+		if(stack==null)
+		{
+			Item item = GameData.getItemRegistry().getObject(name);
+			return item==null?null: new ItemStack(item);
+		}
+		if(stack.getItemDamage()==OreDictionary.WILDCARD_VALUE)
 			stack.setItemDamage(0);
 		return stack;
 	}
@@ -114,11 +122,20 @@ public class IEManualInstance extends ManualInstance
 	@SuppressWarnings("unchecked")
 	public List<IRecipe> getCraftingRecipes(ManualRecipeRef recipe)
 	{
+		ItemStack result;
 		if(recipe.isRecipeName())
-			return CanonRecipes.getRecipes(recipe.getRecipeName(), IRecipe.class);
+		{
+			List<IRecipe> named = CanonRecipes.getRecipes(recipe.getRecipeName(), IRecipe.class);
+			//Recipes of other mods have no names here, so the item of the same name has to do
+			result = named.isEmpty()?getItem(recipe.getRecipeName().toString()): null;
+			if(result==null)
+				return named;
+		}
+		else
+			result = recipe.getResult();
 		List<IRecipe> found = new ArrayList<IRecipe>();
 		for(IRecipe candidate : (List<IRecipe>)CraftingManager.getInstance().getRecipeList())
-			if(candidate.getRecipeOutput()!=null&&OreDictionary.itemMatches(recipe.getResult(), candidate.getRecipeOutput(), true))
+			if(candidate.getRecipeOutput()!=null&&OreDictionary.itemMatches(result, candidate.getRecipeOutput(), true))
 				found.add(candidate);
 		return found;
 	}

@@ -5,7 +5,10 @@ import java.util.List;
 import java.util.Set;
 
 import com.google.common.collect.ImmutableSet;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -36,6 +39,14 @@ public class ItemBuzzsaw extends ItemDieselTool implements IScrollwheel
 	public ItemBuzzsaw()
 	{
 		super("buzzsaw", "BUZZSAW");
+	}
+
+	/** The item is drawn as a model; the icon only serves the particles of a broken tool */
+	@Override
+	@SideOnly(Side.CLIENT)
+	public void registerIcons(IIconRegister ir)
+	{
+		this.icons[0] = ir.registerIcon("immersiveengineering:sawblade");
 	}
 
 	/* Workbench */

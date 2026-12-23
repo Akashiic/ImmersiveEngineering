@@ -363,8 +363,23 @@ public class Utils
 		if(angleY!=0)
 			vec1.rotateAroundY((float)angleY);
 		if(angleZ!=0)
-			vec1.rotateAroundZ((float)angleZ);
+		{
+			//Vec3 only has this one on the client
+			double sin = MathHelper.sin((float)angleZ), cos = MathHelper.cos((float)angleZ), x = vec1.xCoord;
+			vec1.xCoord = x*cos+vec1.yCoord*sin;
+			vec1.yCoord = vec1.yCoord*cos-x*sin;
+		}
 		return vec1;
+	}
+	/** Vec3.subtract, which is missing on a dedicated server */
+	public static Vec3 getWay(Vec3 from, Vec3 to)
+	{
+		return Vec3.createVectorHelper(to.xCoord-from.xCoord, to.yCoord-from.yCoord, to.zCoord-from.zCoord);
+	}
+	/** TileEntity.getDistanceFrom, which is missing on a dedicated server */
+	public static double getDistanceSq(TileEntity tile, Entity entity)
+	{
+		return entity.getDistanceSq(tile.xCoord+.5, tile.yCoord+.5, tile.zCoord+.5);
 	}
 
 	/** @return whether they are the same, on allied teams, or the target belongs to the entity or to an ally of it */
@@ -944,7 +959,7 @@ public class Utils
 		double min = start.xCoord;
 		double dif =end.xCoord-min;
 		double lengthAdd = Math.ceil(min)-start.xCoord;
-		Vec3 mov = start.subtract(end);
+		Vec3 mov = getWay(start, end);
 		if (mov.xCoord!=0)
 		{
 			mov = scalarProd(mov, 1 / mov.xCoord);
@@ -962,7 +977,7 @@ public class Utils
 			min = start.yCoord;
 			dif = end.yCoord-min;
 			lengthAdd = Math.ceil(min)-start.yCoord;
-			mov = start.subtract(end);
+			mov = getWay(start, end);
 			mov = scalarProd(mov, 1/mov.yCoord);
 
 			ray(dif, mov, start, lengthAdd, ret, world, checked, Blocks.iron_ore);
@@ -980,7 +995,7 @@ public class Utils
 			min = start.zCoord;
 			dif = end.zCoord - min;
 			lengthAdd = Math.ceil(min)-start.zCoord;
-			mov = start.subtract(end);
+			mov = getWay(start, end);
 			mov = scalarProd(mov, 1 / mov.zCoord);
 
 			ray(dif, mov, start, lengthAdd, ret, world, checked, Blocks.gold_ore);

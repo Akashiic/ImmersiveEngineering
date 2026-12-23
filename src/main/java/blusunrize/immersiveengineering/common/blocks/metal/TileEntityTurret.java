@@ -177,7 +177,7 @@ public abstract class TileEntityTurret extends TileEntityInventoryDevice impleme
 	/** @return the way from the gun to a target */
 	protected Vec3 getWay(EntityLivingBase entity)
 	{
-		return getGunPosition().subtract(getAimedPoint(entity));
+		return Utils.getWay(getGunPosition(), getAimedPoint(entity));
 	}
 	/** @return whether a shot would hit neither a block nor someone else */
 	@SuppressWarnings("unchecked")
