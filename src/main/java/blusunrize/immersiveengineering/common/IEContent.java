@@ -9,9 +9,12 @@ import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.common.registry.VillagerRegistry;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.block.Block.SoundType;
 import net.minecraft.block.material.Material;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -571,8 +574,15 @@ public class IEContent
 		ShaderRegistry.itemShaderBag = itemShaderBag;
 		if(BannerPattern.isAvailable())
 			itemBannerPattern = new ItemBannerPattern();
-		itemFakeIcons =  new ItemIEBase("fakeIcon", 1, "birthday","lucky")
+		itemFakeIcons =  new ItemIEBase("fakeIcon", 1, IEAchievements.getIconNames())
 		{
+			@Override
+			@SideOnly(Side.CLIENT)
+			public void registerIcons(IIconRegister register)
+			{
+				for(int i = 0; i < icons.length; i++)
+					icons[i] = register.registerIcon("immersiveengineering:fake_icon_"+subNames[i]);
+			}
 			@Override
 			public void getSubItems(Item item, CreativeTabs tab, List list)
 			{
@@ -583,6 +593,8 @@ public class IEContent
 		itemRailgun= new ItemRailgun();
 		itemPowerpack = new ItemPowerpack();
 		itemShield = new ItemShield();
+		for(Item example : new Item[]{itemRevolver, itemDrill, itemChemthrower, itemRailgun, itemShield})
+			ShaderRegistry.itemExamples.add(new ItemStack(example));
 		itemSpawnEgg = new ItemSpawnEgg();
 		itemGlider = new ItemGlider();
 		itemEarmuffs = new ItemEarmuffs();

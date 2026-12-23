@@ -38,9 +38,9 @@ public class MachineGuis
 		if(machine instanceof TileEntityAssembler)
 			return new GuiAssembler(player, (TileEntityAssembler)machine);
 		if(machine instanceof TileEntitySqueezer)
-			return new GuiExtractor(player, (TileEntitySqueezer)machine, "squeezer");
+			return new GuiExtractor.Squeezer(player, (TileEntitySqueezer)machine);
 		if(machine instanceof TileEntityFermenter)
-			return new GuiExtractor(player, (TileEntityFermenter)machine, "fermenter");
+			return new GuiExtractor.Fermenter(player, (TileEntityFermenter)machine);
 		if(machine instanceof TileEntityRefinery)
 			return new GuiRefinery(player, (TileEntityRefinery)machine);
 		if(machine instanceof TileEntityArcFurnace)

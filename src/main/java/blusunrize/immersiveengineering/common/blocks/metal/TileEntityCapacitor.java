@@ -46,6 +46,16 @@ public class TileEntityCapacitor extends TileEntityDevice implements IEnergyRece
 	{
 		return Config.getInt(NAMES[kind]+"_"+name);
 	}
+	/** @return 0 to 2 from low to high voltage, 3 for the creative one */
+	public int getKind()
+	{
+		return kind;
+	}
+	/** @return null for the creative one */
+	public EnergyStorage getEnergyStorage()
+	{
+		return energyStorage;
+	}
 	public boolean isCreative()
 	{
 		return kind==CREATIVE;

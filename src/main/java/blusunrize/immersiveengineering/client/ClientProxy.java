@@ -1,6 +1,5 @@
 package blusunrize.immersiveengineering.client;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -14,7 +13,6 @@ import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
-import cpw.mods.fml.common.registry.GameData;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCauldron;
 import net.minecraft.client.Minecraft;
@@ -29,7 +27,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
-import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -37,25 +34,16 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.oredict.OreDictionary;
-import blusunrize.immersiveengineering.ImmersiveEngineering;
-import blusunrize.immersiveengineering.api.ApiUtils;
-import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.ManualHelper;
-import blusunrize.immersiveengineering.api.ManualPageMultiblock;
-import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
-import blusunrize.immersiveengineering.api.energy.DieselHandler;
-import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import blusunrize.immersiveengineering.api.tool.IBulletContainer;
-import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
 import blusunrize.immersiveengineering.api.wires.Connection;
 import blusunrize.immersiveengineering.client.fx.EntityFXBubble;
 import blusunrize.immersiveengineering.client.fx.EntityFXChimneySmoke;
@@ -67,6 +55,7 @@ import blusunrize.immersiveengineering.client.gui.DeviceGuis;
 import blusunrize.immersiveengineering.client.gui.GuiCrate;
 import blusunrize.immersiveengineering.client.gui.GuiMaintenanceKit;
 import blusunrize.immersiveengineering.client.gui.GuiRevolver;
+import blusunrize.immersiveengineering.client.gui.GuiStonecutter;
 import blusunrize.immersiveengineering.client.gui.GuiToolbox;
 import blusunrize.immersiveengineering.client.gui.MachineGuis;
 import blusunrize.immersiveengineering.client.gui.TileScreens;
@@ -122,12 +111,10 @@ import blusunrize.immersiveengineering.client.render.WireRenderer;
 import blusunrize.immersiveengineering.common.CommonProxy;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.IERecipes;
 import blusunrize.immersiveengineering.common.blocks.ICanonBlock;
 import blusunrize.immersiveengineering.common.blocks.TileEntityImmersiveConnectable;
 import blusunrize.immersiveengineering.common.blocks.cloth.TileEntityShaderBanner;
 import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
-import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDecoration;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityArcFurnace;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBlastFurnacePreheater;
@@ -147,9 +134,6 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySqueezer;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTeslaCoil;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurretChem;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityTurretGun;
-import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorBasic;
-import blusunrize.immersiveengineering.common.blocks.metal.conveyors.ConveyorDropper;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
 import blusunrize.immersiveengineering.common.blocks.shaped.TileEntityIESign;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityCoresample;
@@ -171,19 +155,16 @@ import blusunrize.immersiveengineering.common.entities.illager.EntityBulwark;
 import blusunrize.immersiveengineering.common.entities.illager.EntityCommando;
 import blusunrize.immersiveengineering.common.entities.illager.EntityFusilier;
 import blusunrize.immersiveengineering.common.gui.ContainerMachine;
+import blusunrize.immersiveengineering.common.gui.ContainerStonecutter;
 import blusunrize.immersiveengineering.common.gui.ContainerToolbox;
 import blusunrize.immersiveengineering.common.items.ItemMaintenanceKit;
 import blusunrize.immersiveengineering.common.items.ItemToolbox;
 import blusunrize.immersiveengineering.common.util.IESound;
 import blusunrize.immersiveengineering.common.util.ItemCooldowns;
 import blusunrize.immersiveengineering.common.util.Lib;
-import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.network.MessagePowerpackAntenna;
 import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
 import blusunrize.immersiveengineering.common.util.network.MessageWireSync;
-import blusunrize.lib.manual.IManualPage;
-import blusunrize.lib.manual.ManualPages;
-import blusunrize.lib.manual.ManualPages.PositionedItemStack;
 
 public class ClientProxy extends CommonProxy
 {
@@ -333,303 +314,19 @@ public class ClientProxy extends CommonProxy
 		TileScreens.open(tile);
 	}
 
-	private static void addShaderPages()
+	@Override
+	public void receiveShaders(Collection<ResourceLocation> shaders)
 	{
-		ShaderRegistry.compileWeight();
-		List<ItemStack> bags = new ArrayList<ItemStack>();
-		List<PositionedItemStack[]> recipes = new ArrayList<PositionedItemStack[]>();
-		for(EnumRarity rarity : ShaderRegistry.sortedRarityMap)
-		{
-			ItemStack bag = ShaderRegistry.makeShaderBag(rarity);
-			bags.add(bag);
-			EnumRarity lower = ShaderRegistry.getLowerRarity(rarity);
-			if(lower!=null)
-			{
-				ItemStack result = ShaderRegistry.makeShaderBag(lower);
-				result.stackSize = 2;
-				recipes.add(new PositionedItemStack[]{new PositionedItemStack(bag, 33, 0), new PositionedItemStack(result, 69, 0)});
-			}
-		}
-		ManualHelper.addEntry("shader", ManualHelper.CAT_GENERAL,
-				new ManualPages.Text(ManualHelper.getManual(), "shader0"),
-				new ManualPages.ItemDisplay(ManualHelper.getManual(), "shader1", bags.toArray(new ItemStack[0])),
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "shader2", (Object[])recipes.toArray(new PositionedItemStack[0][])));
+		ClientUtils.mc().func_152344_a(() -> {
+			if(ClientUtils.mc().thePlayer!=null)
+				ShaderRegistry.receivedShaders.replaceValues(ClientUtils.mc().thePlayer.getUniqueID(), shaders);
+		});
 	}
+
 	@Override
 	public void postInit()
 	{
-		ManualHelper.ieManualInstance = new IEManualInstance();
-		int maxSubVersion = 0;
-		while(!(ManualHelper.ieManualInstance.formatEntryName("updateNews_"+maxSubVersion).equals("ie.manual.entry.updateNews_"+maxSubVersion+".name")))
-			maxSubVersion++;
-		for(int subVersion=(maxSubVersion-1); subVersion>=0; subVersion--)
-		{
-			ArrayList<IManualPage> pages = new ArrayList<IManualPage>();
-			int i=0;
-			String key;
-			while(!ManualHelper.ieManualInstance.formatText(key = "updateNews_"+subVersion+""+i).equals(key) && i<5)
-			{
-				pages.add(new ManualPages.Text(ManualHelper.getManual(), key));
-				i++;
-			}
-			ManualHelper.addEntry("updateNews_"+subVersion, ManualHelper.CAT_UPDATE, pages.toArray(new IManualPage[pages.size()]));
-		}
-
-		ManualHelper.addEntry("introduction", ManualHelper.CAT_GENERAL,
-				new ManualPages.Text(ManualHelper.getManual(), "introduction0"),
-				new ManualPages.Text(ManualHelper.getManual(), "introduction1"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "introductionHammer", new ItemStack(IEContent.itemHammer)));
-		ManualHelper.addEntry("ores", ManualHelper.CAT_GENERAL,
-				new ManualPages.ItemDisplay(ManualHelper.getManual(), "oresCopper", new ItemStack(IEContent.blockOres,1,0),new ItemStack(IEContent.itemMetal,1,0)),
-				new ManualPages.ItemDisplay(ManualHelper.getManual(), "oresBauxite", new ItemStack(IEContent.blockOres,1,1),new ItemStack(IEContent.itemMetal,1,1)),
-				new ManualPages.ItemDisplay(ManualHelper.getManual(), "oresLead", new ItemStack(IEContent.blockOres,1,2),new ItemStack(IEContent.itemMetal,1,2)),
-				new ManualPages.ItemDisplay(ManualHelper.getManual(), "oresSilver", new ItemStack(IEContent.blockOres,1,3),new ItemStack(IEContent.itemMetal,1,3)),
-				new ManualPages.ItemDisplay(ManualHelper.getManual(), "oresNickel", new ItemStack(IEContent.blockOres,1,4),new ItemStack(IEContent.itemMetal,1,4)));
-		ArrayList<PositionedItemStack[]> recipes = new ArrayList();
-		if(!IERecipes.hammerCrushingList.isEmpty())
-		{
-			for(String ore : IERecipes.hammerCrushingList)
-				recipes.add(new PositionedItemStack[]{ new PositionedItemStack(OreDictionary.getOres("ore"+ore), 24, 0), new PositionedItemStack(new ItemStack(IEContent.itemHammer), 42, 0), new PositionedItemStack(IEApi.getPreferredOreStack("dust"+ore), 78, 0)});
-			if(!recipes.isEmpty())
-				ManualHelper.addEntry("oreProcessing", ManualHelper.CAT_GENERAL, new ManualPages.CraftingMulti(ManualHelper.getManual(), "oreProcessing0", (Object[])recipes.toArray(new PositionedItemStack[recipes.size()][3])));
-		}
-		ManualHelper.addEntry("alloys", ManualHelper.CAT_GENERAL, new ManualPages.CraftingMulti(ManualHelper.getManual(), "alloys0", (Object[])new PositionedItemStack[][]{
-			new PositionedItemStack[]{new PositionedItemStack(OreDictionary.getOres("dustCopper"),24,0), new PositionedItemStack(OreDictionary.getOres("dustNickel"),42,0), new PositionedItemStack(new ItemStack(IEContent.itemMetal,2,15),78,0)},
-			new PositionedItemStack[]{new PositionedItemStack(OreDictionary.getOres("dustGold"),24,0), new PositionedItemStack(OreDictionary.getOres("dustSilver"),42,0), new PositionedItemStack(new ItemStack(IEContent.itemMetal,2,16),78,0)}}));
-		ManualHelper.addEntry("plates", ManualHelper.CAT_GENERAL, new ManualPages.CraftingMulti(ManualHelper.getManual(), "plates0",(Object[])new PositionedItemStack[][]{
-			new PositionedItemStack[]{new PositionedItemStack(OreDictionary.getOres("ingotIron"),24,0), new PositionedItemStack(new ItemStack(IEContent.itemHammer), 42, 0), new PositionedItemStack(new ItemStack(IEContent.itemMetal,1,30),78,0)},
-			new PositionedItemStack[]{new PositionedItemStack(OreDictionary.getOres("ingotAluminum"),24,0), new PositionedItemStack(new ItemStack(IEContent.itemHammer), 42, 0), new PositionedItemStack(new ItemStack(IEContent.itemMetal,1,32),78,0)},
-			new PositionedItemStack[]{new PositionedItemStack(OreDictionary.getOres("ingotLead"),24,0), new PositionedItemStack(new ItemStack(IEContent.itemHammer), 42, 0), new PositionedItemStack(new ItemStack(IEContent.itemMetal,1,33),78,0)},
-			new PositionedItemStack[]{new PositionedItemStack(OreDictionary.getOres("ingotConstantan"),24,0), new PositionedItemStack(new ItemStack(IEContent.itemHammer), 42, 0), new PositionedItemStack(new ItemStack(IEContent.itemMetal,1,36),78,0)},
-			new PositionedItemStack[]{new PositionedItemStack(OreDictionary.getOres("ingotSteel"),24,0), new PositionedItemStack(new ItemStack(IEContent.itemHammer), 42, 0), new PositionedItemStack(new ItemStack(IEContent.itemMetal,1,38),78,0)}})); 
-		ManualHelper.addEntry("hemp", ManualHelper.CAT_GENERAL,
-				new ManualPages.ItemDisplay(ManualHelper.getManual(), "hemp0", new ItemStack(IEContent.blockCrop,1,5),new ItemStack(IEContent.itemSeeds)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "hemp1", new ItemStack(IEContent.itemMaterial,1,4)));
-		ManualHelper.addEntry("cokeoven", ManualHelper.CAT_GENERAL,
-				new ManualPages.Text(ManualHelper.getManual(), "cokeoven0"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "cokeovenBlock", new ItemStack(IEContent.blockStoneDecoration,1,1)),
-				new ManualPageMultiblock(ManualHelper.getManual(), "", IEMultiblocks.COKE_OVEN));
-		ManualHelper.addEntry("blastfurnace", ManualHelper.CAT_GENERAL,
-				new ManualPages.Text(ManualHelper.getManual(), "blastfurnace0"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "blastfurnaceBlock", new ItemStack(IEContent.blockStoneDecoration,1,2)),
-				new ManualPageMultiblock(ManualHelper.getManual(), "blastfurnace1", IEMultiblocks.BLAST_FURNACE));
-		ManualHelper.addEntry("alloyKiln", ManualHelper.CAT_GENERAL,
-				new ManualPages.Text(ManualHelper.getManual(), "alloyKiln0"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "alloyKiln1", new ItemStack(IEContent.blockStoneDecoration2,1,0)),
-				new ManualPageMultiblock(ManualHelper.getManual(), "alloyKiln2", IEMultiblocks.ALLOY_SMELTER));
-		MineralManual.addPages();
-		addShaderPages();
-		ManualHelper.addEntry("graphite", ManualHelper.CAT_GENERAL, new ManualPages.Text(ManualHelper.getManual(), "graphite0"));
-
-		ManualHelper.addEntry("treatedwood", ManualHelper.CAT_CONSTRUCTION,
-				new ManualPages.Text(ManualHelper.getManual(), "treatedwood0"), 
-				new ManualPages.Crafting(ManualHelper.getManual(), "", new ItemStack(IEContent.blockTreatedWood,1,0),new ItemStack(IEContent.blockTreatedWoodSlabs,1,0),new ItemStack(IEContent.blockWoodenStair)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "", new ItemStack(IEContent.itemMaterial,1,0),new ItemStack(IEContent.blockWoodenDecoration,1,1),new ItemStack(IEContent.blockTreatedWallmount)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "treatedwoodPost0", new ItemStack(IEContent.blockTreatedPost)),
-				new ManualPages.Text(ManualHelper.getManual(), "treatedwoodPost1"));
-		ItemStack[] storageBlocks = new ItemStack[8];
-		ItemStack[] storageSlabs = new ItemStack[8];
-		for(int i=0; i<8; i++)
-		{
-			storageBlocks[i] = new ItemStack(IEContent.blockStorage,1,i);
-			storageSlabs[i] = new ItemStack(IEContent.blockStorageSlabs,1,i);
-		}
-		ManualHelper.addEntry("crate", ManualHelper.CAT_CONSTRUCTION, new ManualPages.Crafting(ManualHelper.getManual(), "crate0", new ItemStack(IEContent.blockCrate)));
-		ManualHelper.addEntry("barrel", ManualHelper.CAT_CONSTRUCTION, new ManualPages.Crafting(ManualHelper.getManual(), "barrel0", new ItemStack(IEContent.blockWoodenBarrel)));
-		ManualHelper.addEntry("metalconstruction", ManualHelper.CAT_CONSTRUCTION,
-				new ManualPages.Text(ManualHelper.getManual(), "metalconstruction0"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "", storageBlocks,storageSlabs,new ItemStack(IEContent.blockMetalDecoration,1,BlockMetalDecoration.META_sheetMetal)),
-				new ManualPages.Text(ManualHelper.getManual(), "metalconstruction1"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "", new ItemStack(IEContent.blockMetalDecoration,1,BlockMetalDecoration.META_fence),new ItemStack(IEContent.blockMetalDecoration,1,BlockMetalDecoration.META_scaffolding),new ItemStack(IEContent.blockMetalDecoration,1,BlockMetalDecoration.META_structuralArm)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "", new ItemStack(IEContent.blockSteelWallmount)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "metalconstruction2", new ItemStack(IEContent.blockConnectorStructural)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "", new ItemStack(IEContent.itemWireCoil,1,3),new ItemStack(IEContent.itemWireCoil,1,4)));
-		ManualHelper.addEntry("concrete", ManualHelper.CAT_CONSTRUCTION, new ManualPages.Crafting(ManualHelper.getManual(), "concrete0", new ItemStack(IEContent.blockStoneDecoration,1,4)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "", new ItemStack(IEContent.blockStoneDecoration,1,5),new ItemStack(IEContent.blockConcreteStair,1,0),new ItemStack(IEContent.blockConcreteTileStair,1,0)));
-		ManualHelper.addEntry("multiblocks", ManualHelper.CAT_CONSTRUCTION,
-				new ManualPages.Text(ManualHelper.getManual(), "multiblocks0"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "", new ItemStack(IEContent.blockMetalDecoration,1,BlockMetalDecoration.META_lightEngineering),new ItemStack(IEContent.blockMetalDecoration,1,BlockMetalDecoration.META_heavyEngineering)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "", new ItemStack(IEContent.blockMetalDecoration,1,BlockMetalDecoration.META_generator),new ItemStack(IEContent.blockMetalDecoration,1,BlockMetalDecoration.META_radiator)));
-		ManualHelper.addEntry("metalbarrel", ManualHelper.CAT_CONSTRUCTION, new ManualPages.Crafting(ManualHelper.getManual(), "metalbarrel0", new ItemStack(IEContent.blockMetalBarrel)));
-		ManualHelper.addEntry("workbench", ManualHelper.CAT_CONSTRUCTION, new ManualPages.Crafting(ManualHelper.getManual(), "workbench0", new ItemStack(IEContent.blockWorkbench)));
-		ManualHelper.addEntry("blueprints", ManualHelper.CAT_CONSTRUCTION, new ManualPages.Text(ManualHelper.getManual(), "blueprints0"),new ManualPages.Text(ManualHelper.getManual(), "blueprints1"));
-		ManualHelper.addEntry("lighting", ManualHelper.CAT_CONSTRUCTION,
-				new ManualPages.Crafting(ManualHelper.getManual(), "lighting0", new ItemStack(IEContent.blockLantern)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "lighting1", new ItemStack(IEContent.blockElectricLantern)),
-				new ManualPages.Text(ManualHelper.getManual(), "lighting2"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "lighting3", new ItemStack(IEContent.blockFloodlight)));
-		ManualHelper.addEntry("balloon", ManualHelper.CAT_CONSTRUCTION, new ManualPages.Crafting(ManualHelper.getManual(), "balloon0", new ItemStack(IEContent.blockBalloon)),
-				new ManualPages.Text(ManualHelper.getManual(), "balloon1"));
-		ManualHelper.addEntry("tanksilo", ManualHelper.CAT_CONSTRUCTION,
-				new ManualPageMultiblock(ManualHelper.getManual(), "tanksilo0", IEMultiblocks.SHEETMETAL_TANK),
-				new ManualPageMultiblock(ManualHelper.getManual(), "tanksilo1", IEMultiblocks.SILO),
-				new ManualPages.Text(ManualHelper.getManual(), "tanksilo2"),
-				new ManualPages.Text(ManualHelper.getManual(), "tanksilo3"));
-
-
-		ManualHelper.addEntry("wiring", ManualHelper.CAT_ENERGY,
-				new ManualPages.Text(ManualHelper.getManual(), "wiring0"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "wiring1", new ItemStack(IEContent.itemWireCoil,1,OreDictionary.WILDCARD_VALUE)),
-				new ManualPages.Image(ManualHelper.getManual(), "wiring2", "immersiveengineering:textures/misc/wiring.png;0;0;110;40", "immersiveengineering:textures/misc/wiring.png;0;40;110;30"),
-				new ManualPages.Image(ManualHelper.getManual(), "wiring3", "immersiveengineering:textures/misc/wiring.png;0;70;110;60", "immersiveengineering:textures/misc/wiring.png;0;130;110;60"),
-				new ManualPages.Text(ManualHelper.getManual(), "wiring4"),
-				new ManualPages.Text(ManualHelper.getManual(), "wiring5"),
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "wiringConnector", new ItemStack(IEContent.blockConnectorLV),new ItemStack(IEContent.blockConnectorMV),new ItemStack(IEContent.blockConnectorHVRelay),new ItemStack(IEContent.blockConnectorHV)),
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "wiringCapacitor", new ItemStack(IEContent.blockCapacitorLV),new ItemStack(IEContent.blockCapacitorMV),new ItemStack(IEContent.blockCapacitorHV)),
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "wiringTransformer0", new ItemStack(IEContent.blockTransformer),new ItemStack(IEContent.blockTransformerHV)),
-				new ManualPages.Text(ManualHelper.getManual(), "wiringTransformer1"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "wiringCutters", new ItemStack(IEContent.itemWirecutter)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "wiringVoltmeter", new ItemStack(IEContent.itemTool,1,2)));
-		ManualHelper.getManual().addEntry("generator", ManualHelper.CAT_ENERGY,
-				new ManualPages.Crafting(ManualHelper.getManual(), "generator0", new ItemStack(IEContent.blockDynamo)),
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "generatorWindmill", new ItemStack(IEContent.blockWindmill),new ItemStack(IEContent.itemMaterial,1,2)),
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "generatorWatermill", new ItemStack(IEContent.blockWatermill),new ItemStack(IEContent.itemMaterial,1,1)));
-		ManualHelper.getManual().addEntry("breaker", ManualHelper.CAT_ENERGY, new ManualPages.Crafting(ManualHelper.getManual(), "breaker0", new ItemStack(IEContent.blockBreakerSwitch)),new ManualPages.Text(ManualHelper.getManual(), "breaker1"), new ManualPages.Crafting(ManualHelper.getManual(), "breaker2", new ItemStack(IEContent.blockRedstoneBreaker)));
-		ManualHelper.getManual().addEntry("eMeter", ManualHelper.CAT_ENERGY, new ManualPages.Crafting(ManualHelper.getManual(), "eMeter0", new ItemStack(IEContent.blockCurrentTransformer)));
-		Map<String,Integer> sortedMap = ThermoelectricHandler.getThermalValuesSorted(true);
-		String[][] table = formatToTable_ItemIntHashmap(sortedMap,"K");	
-		ManualHelper.getManual().addEntry("thermoElectric", ManualHelper.CAT_ENERGY,
-				new ManualPages.Crafting(ManualHelper.getManual(), "thermoElectric0", new ItemStack(IEContent.blockThermoelectricGen)),
-				new ManualPages.Table(ManualHelper.getManual(), "thermoElectric1", table, false));
-		ManualHelper.addEntry("highvoltage", ManualHelper.CAT_ENERGY,
-				new ManualPages.Text(ManualHelper.getManual(), "highvoltage0"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "", new ItemStack(IEContent.blockTransformerHV),new ItemStack(IEContent.blockTransformer)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "", new ItemStack(IEContent.blockConnectorHVRelay),new ItemStack(IEContent.blockCapacitorHV)));
-		sortedMap = DieselHandler.getFuelValuesSorted(true);
-		Map.Entry<String,Integer>[] dieselFuels = sortedMap.entrySet().toArray(new Map.Entry[0]);
-		table = new String[dieselFuels.length][2];
-		for(int i=0; i<table.length; i++)
-		{
-			Fluid f = FluidRegistry.getFluid(dieselFuels[i].getKey());
-			String sf = f!=null?new FluidStack(f,1000).getUnlocalizedName():"";
-			int bt = dieselFuels[i].getValue();
-			String am = Utils.formatDouble(bt/20f, "0.###")+" ("+bt+")";
-			table[i] = new String[]{sf,am};
-		}
-		ManualHelper.addEntry("dieselgen", ManualHelper.CAT_ENERGY,
-				new ManualPages.Text(ManualHelper.getManual(), "dieselgen0"),
-				new ManualPageMultiblock(ManualHelper.getManual(), "dieselgen1", IEMultiblocks.DIESEL_GENERATOR),
-				new ManualPages.Text(ManualHelper.getManual(), "dieselgen2"),
-				new ManualPages.Table(ManualHelper.getManual(), "dieselgen3", table, false)
-				);
-		ManualHelper.addEntry("lightningrod", ManualHelper.CAT_ENERGY,
-				new ManualPageMultiblock(ManualHelper.getManual(), "lightningrod0", IEMultiblocks.LIGHTNING_ROD),
-				new ManualPages.Text(ManualHelper.getManual(), "lightningrod2"));
-
-		ManualHelper.addEntry("conveyor", ManualHelper.CAT_MACHINES,
-				new ManualPages.Crafting(ManualHelper.getManual(), "conveyor0", new ItemStack(ConveyorHandler.getBlock(ConveyorBasic.TYPE))),
-				new ManualPages.Text(ManualHelper.getManual(), "conveyor1"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "conveyor2", new ItemStack(ConveyorHandler.getBlock(ConveyorDropper.TYPE))));
-		ManualHelper.addEntry("furnaceHeater", ManualHelper.CAT_MACHINES,
-				new ManualPages.Crafting(ManualHelper.getManual(), "furnaceHeater0", new ItemStack(IEContent.blockFurnaceHeater)),
-				new ManualPages.Text(ManualHelper.getManual(), "furnaceHeater1"),
-				new ManualPages.Text(ManualHelper.getManual(), "furnaceHeater2"));
-		ManualHelper.addEntry("sorter", ManualHelper.CAT_MACHINES,
-				new ManualPages.Crafting(ManualHelper.getManual(), "sorter0", new ItemStack(IEContent.blockSorter)),
-				new ManualPages.Text(ManualHelper.getManual(), "sorter1"));
-		ManualHelper.addEntry("chargingStation", ManualHelper.CAT_MACHINES, new ManualPages.Crafting(ManualHelper.getManual(), "chargingStation0", new ItemStack(IEContent.blockChargingStation)),new ManualPages.Text(ManualHelper.getManual(), "chargingStation1"));
-		ManualHelper.addEntry("jerrycan", ManualHelper.CAT_MACHINES, new ManualPages.Crafting(ManualHelper.getManual(), "jerrycan0", new ItemStack(IEContent.itemJerrycan)));
-		ManualHelper.addEntry("toolbox", ManualHelper.CAT_MACHINES, new ManualPages.Crafting(ManualHelper.getManual(), "toolbox0", new ItemStack(IEContent.itemToolbox)));
-		ManualHelper.addEntry("drill", ManualHelper.CAT_MACHINES,
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "drill0", new ItemStack(IEContent.itemDrill,1,0), new ItemStack(IEContent.itemMaterial,1,9)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "drill1", new ItemStack(IEContent.itemDrillhead,1,0)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "drill2", new ItemStack(IEContent.itemToolUpgrades,1,0)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "drill3", new ItemStack(IEContent.itemToolUpgrades,1,1)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "drill4", new ItemStack(IEContent.itemToolUpgrades,1,2)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "drill5", new ItemStack(IEContent.itemToolUpgrades,1,3)));
-		int blueprint_bullet = BlueprintCraftingRecipe.blueprintCategories.indexOf("bullet");
-		ManualHelper.addEntry("revolver", ManualHelper.CAT_MACHINES,
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "revolver0", new ItemStack(IEContent.itemRevolver,1,0), new ItemStack(IEContent.itemRevolverPart,1,0),new ItemStack(IEContent.itemRevolverPart,1,1),new ItemStack(IEContent.itemMaterial,1,9),new ItemStack(IEContent.itemRevolverPart,1,2)),
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "revolver1", new ItemStack(IEContent.itemRevolver,1,1)),
-				//				new ManualPages.CraftingMulti(ManualHelper.getManual(), "revolver2", new ItemStack(IEContent.itemBlueprint,1,blueprint_bullet)),
-				//				new ManualPages.Text(ManualHelper.getManual(), "revolver3"),
-				//				new ManualPages.Text(ManualHelper.getManual(), "revolver4"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "revolver2", new ItemStack(IEContent.itemToolUpgrades,1,4)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "revolver3", new ItemStack(IEContent.itemToolUpgrades,1,5)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "revolver4", new ItemStack(IEContent.itemToolUpgrades,1,6)));
-		ArrayList<IManualPage> pages = new ArrayList<IManualPage>();
-		pages.add(new ManualPages.CraftingMulti(ManualHelper.getManual(), "bullets0", new ItemStack(IEContent.itemBlueprint,1,blueprint_bullet), new ItemStack(IEContent.itemBullet,1,0),new ItemStack(IEContent.itemBullet,1,1)));
-		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bullets1", new ItemStack(IEContent.itemBullet,1,2)));
-		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bullets2", new ItemStack(IEContent.itemBullet,1,3)));
-		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bullets3", new ItemStack(IEContent.itemBullet,1,4)));
-		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bullets4", new ItemStack(IEContent.itemBullet,1,5)));
-		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bullets5", new ItemStack(IEContent.itemBullet,1,9)));
-		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bullets6", new ItemStack(IEContent.itemBullet,1,6)));
-		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bullets7", new ItemStack(IEContent.itemBullet,1,10)));
-		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bulletsBotania0", new ItemStack(IEContent.itemBullet,1,7)));
-		pages.add(new ManualPages.ItemDisplay(ManualHelper.getManual(), "bulletsBotania1", new ItemStack(IEContent.itemBullet,1,8)));
-		ManualHelper.addEntry("bullets", ManualHelper.CAT_MACHINES, pages.toArray(new IManualPage[pages.size()]));
-
-		pages = new ArrayList<IManualPage>();
-
-		pages.add(new ManualPages.Crafting(ManualHelper.getManual(), "fluidPipes0", new ItemStack(IEContent.blockFluidPipe)));
-		pages.add(new ManualPages.Text(ManualHelper.getManual(), "fluidPipes1"));
-		pages.add(new ManualPages.Crafting(ManualHelper.getManual(), "fluidPipes2", new ItemStack(IEContent.blockFluidPump)));
-		pages.add(new ManualPages.Text(ManualHelper.getManual(), "fluidPipes3"));
-		if(Config.getBoolean("pump_infiniteWater")||Config.getBoolean("pump_placeCobble"))
-			pages.add(new ManualPages.Text(ManualHelper.getManual(), "fluidPipes4"));
-		ManualHelper.addEntry("fluidPipes", ManualHelper.CAT_MACHINES,pages.toArray(new IManualPage[pages.size()]));
-		ManualHelper.addEntry("skyhook", ManualHelper.CAT_MACHINES,
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "skyhook0", new ItemStack(IEContent.itemSkyhook), new ItemStack(IEContent.itemMaterial,1,9)),
-				new ManualPages.Text(ManualHelper.getManual(), "skyhook1"));
-		ManualHelper.addEntry("chemthrower", ManualHelper.CAT_MACHINES,
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "chemthrower0", new ItemStack(IEContent.itemChemthrower,1,0), new ItemStack(IEContent.itemMaterial,1,9), new ItemStack(IEContent.itemToolUpgrades,1,0)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "chemthrower1", new ItemStack(IEContent.itemToolUpgrades,1,3)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "chemthrower2", new ItemStack(IEContent.itemToolUpgrades,1,7)));
-		ManualHelper.addEntry("railgun", ManualHelper.CAT_MACHINES,
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "railgun0", new ItemStack(IEContent.itemRailgun,1,0), new ItemStack(IEContent.itemMaterial,1,9)),
-				new ManualPages.Text(ManualHelper.getManual(), "railgun1"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "railgun2", new ItemStack(IEContent.itemToolUpgrades,1,9)),
-				new ManualPages.Crafting(ManualHelper.getManual(), "railgun3", new ItemStack(IEContent.itemToolUpgrades,1,8)));
-
-		ManualHelper.addEntry("improvedBlastfurnace", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPages.Crafting(ManualHelper.getManual(), "improvedBlastfurnace0", new ItemStack(IEContent.blockStoneDecoration,1,6)),
-				new ManualPageMultiblock(ManualHelper.getManual(), "improvedBlastfurnace1", IEMultiblocks.ADVANCED_BLAST_FURNACE),
-				new ManualPages.Text(ManualHelper.getManual(), "improvedBlastfurnace2"),
-				new ManualPages.Crafting(ManualHelper.getManual(), "improvedBlastfurnace3", new ItemStack(IEContent.blockBlastFurnacePreheater)));
-		ManualHelper.addEntry("crusher", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "crusher0", IEMultiblocks.CRUSHER),
-				new ManualPages.Text(ManualHelper.getManual(), "crusher1"));
-		ArrayList<ItemStack> stacks = new ArrayList<ItemStack>();
-		IEContent.itemMold.getSubItems(IEContent.itemMold,ImmersiveEngineering.creativeTab, stacks);
-		ManualHelper.addEntry("metalPress", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "metalPress0", IEMultiblocks.METAL_PRESS),
-				new ManualPages.Text(ManualHelper.getManual(), "metalPress1"),
-				new ManualPages.CraftingMulti(ManualHelper.getManual(), "metalPress2", (Object[])stacks.toArray(new ItemStack[stacks.size()])));
-		ManualHelper.addEntry("assembler", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "assembler0", IEMultiblocks.ASSEMBLER),
-				new ManualPages.Text(ManualHelper.getManual(), "assembler1"),
-				new ManualPages.Text(ManualHelper.getManual(), "assembler2"));
-		ManualHelper.addEntry("bottlingMachine", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "bottlingMachine0", IEMultiblocks.BOTTLING_MACHINE),
-				new ManualPages.Text(ManualHelper.getManual(), "bottlingMachine1"));
-		ManualHelper.addEntry("autoworkbench", ManualHelper.CAT_MACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "autoworkbench0", IEMultiblocks.AUTO_WORKBENCH),
-				new ManualPages.Text(ManualHelper.getManual(), "autoworkbench1"));
-		sortedMap = DieselHandler.getPlantoilValuesSorted(true);
-		table = formatToTable_ItemIntHashmap(sortedMap,"mB");	
-		sortedMap = DieselHandler.getEthanolValuesSorted(true);
-		String[][] table2 = formatToTable_ItemIntHashmap(sortedMap,"mB");
-		ManualHelper.addEntry("biodiesel", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPages.Text(ManualHelper.getManual(), "biodiesel0"),
-				new ManualPageMultiblock(ManualHelper.getManual(), "biodiesel1", IEMultiblocks.SQUEEZER),
-				new ManualPages.Table(ManualHelper.getManual(), "biodiesel1T", table, false),
-				new ManualPageMultiblock(ManualHelper.getManual(), "biodiesel2", IEMultiblocks.FERMENTER),
-				new ManualPages.Table(ManualHelper.getManual(), "biodiesel2T", table2, false),
-				new ManualPageMultiblock(ManualHelper.getManual(), "biodiesel3", IEMultiblocks.REFINERY),
-				new ManualPages.Text(ManualHelper.getManual(), "biodiesel4"));
-		ManualHelper.addEntry("arcfurnace", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "arcfurnace0", IEMultiblocks.ARC_FURNACE),
-				new ManualPages.Text(ManualHelper.getManual(), "arcfurnace1"),
-				new ManualPages.Text(ManualHelper.getManual(), "arcfurnace2"),
-				new ManualPages.Text(ManualHelper.getManual(), "arcfurnace3"),
-				new ManualPages.Text(ManualHelper.getManual(), "arcfurnace4"),
-				new ManualPages.Text(ManualHelper.getManual(), "arcfurnace5"));
-		ManualHelper.addEntry("excavator", ManualHelper.CAT_HEAVYMACHINES,
-				new ManualPageMultiblock(ManualHelper.getManual(), "excavator0", IEMultiblocks.EXCAVATOR),
-				new ManualPageMultiblock(ManualHelper.getManual(), "", IEMultiblocks.BUCKET_WHEEL),
-				new ManualPageMultiblock(ManualHelper.getManual(), "", IEMultiblocks.EXCAVATOR_DEMO),
-				new ManualPages.Text(ManualHelper.getManual(), "excavator1"));
+		IEManual.init();
 	}
 	@Override
 	public void serverStarting()
@@ -658,6 +355,8 @@ public class ClientProxy extends CommonProxy
 		//			return new GuiDrill(player.inventory, world);
 		if(ID==Lib.GUIID_MaintenanceKit && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemMaintenanceKit)
 			return new GuiMaintenanceKit(player.inventory);
+		if(ID==Lib.GUIID_Stonecutter)
+			return new GuiStonecutter(new ContainerStonecutter(player.inventory, world, x, y, z));
 		if(ID==Lib.GUIID_Toolbox && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemToolbox)
 			return new GuiToolbox(ContainerToolbox.ofHeld(player.inventory));
 		return null;
@@ -841,45 +540,6 @@ public class ClientProxy extends CommonProxy
 		Tessellator.instance.addTranslation(.5f, .5f, .5f);
 		Tessellator.instance.draw();
 	}
-
-	static String[][] formatToTable_ItemIntHashmap(Map<String, Integer> map, String valueType)
-	{
-		Map.Entry<String,Integer>[] sortedMapArray = map.entrySet().toArray(new Map.Entry[0]);
-		ArrayList<String[]> list = new ArrayList();
-		try{
-			for(int i=0; i<sortedMapArray.length; i++)
-			{
-				String item = null;
-				if(ApiUtils.isExistingOreName(sortedMapArray[i].getKey()))
-				{
-					ItemStack is = OreDictionary.getOres(sortedMapArray[i].getKey()).get(0);
-					if(is!=null)
-						item = is.getDisplayName();
-				}
-				else if(sortedMapArray[i].getKey().contains("::"))
-				{
-					String[] split = sortedMapArray[i].getKey().split("::");
-					Item it = GameData.getItemRegistry().getObject(split[0]);
-					int meta = 0;
-					try{meta = Integer.parseInt(split[1]);}catch(Exception e){}
-					if(it!=null)
-						item = new ItemStack(it, 1, meta).getDisplayName();
-				}
-				else
-					item = sortedMapArray[i].getKey();
-
-				if(item!=null)
-				{
-					int bt = sortedMapArray[i].getValue();
-					String am = bt+" "+valueType;
-					list.add(new String[]{item,am});
-				}
-			}
-		}catch(Exception e)	{}
-		String[][] table = list.toArray(new String[0][]);
-		return table;
-	}
-
 
 	@Override
 	public String[] splitStringOnWidth(String s, int w)

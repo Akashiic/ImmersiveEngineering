@@ -119,3 +119,16 @@ Feita: minérios, vilas, engenheiros e illagers do canônico.
 - [x] As receitas de bancada antigas saíram: tudo vem dos arquivos canônicos. O projeto de eletrodos também saiu, porque o canônico os faz na Bottling Machine.
 - A 1.7.10 só gera vilas em planícies, desertos e savanas. As casas de neve e taiga aparecem se outro mod gerar vilas nesses biomas.
 - Presentes de herói da vila não existem na 1.7.10. Um cerco em andamento não continua depois de recarregar o mundo.
+
+## Fase 10, em detalhe
+
+Feita: manual, conquistas, configuração e integrações do canônico.
+
+- [x] Manual: a biblioteca do canônico foi portada para `blusunrize/lib/manual`, e as entradas vêm dos arquivos dele por `tools/parity/gen_manual.py`. Outros mods acrescentam entradas com `assets/<mod>/manual/autoload.json`.
+- [x] As 57 conquistas em três páginas, com recompensas em sacolas de shader e avisos de página desbloqueada (`IEAchievements`).
+- [x] Opções de energia e tempo por máquina, texto na tela, nomes do OreDictionary nas dicas avançadas e tamanho da interface do manual.
+- [x] ComputerCraft e OpenComputers com os aparelhos e métodos canônicos (`compat/computers`), Waila com ícone, tanques e inventário, e NEI com todas as categorias, áreas clicáveis e filtros por arrastar.
+- [x] Dicas com a imagem do tambor ou do conteúdo, guardar item na caixa de ferramentas com o clique direito, muros que ligam em janelas, água que não escorre pelo lado da roda e balão que estoura com qualquer projétil.
+- [x] O cortador de pedra do Et Futurum ganhou uso, porque o concreto cinzelado e as chapas de concreto só saem dele. Sem o Et Futurum, essas peças têm receita de bancada.
+- A moldura "goal" das conquistas aparece como a normal: a 1.7.10 só tem duas.
+- Erros do canônico que não copiamos: energia e tempo trocados em algumas opções, `setPowerMode` da bobina de Tesla invertido e números de slot que não existem no Misturador e na Refinaria.

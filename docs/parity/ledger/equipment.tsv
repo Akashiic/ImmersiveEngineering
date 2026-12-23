@@ -289,7 +289,7 @@ item	stick_steel	PRESENT	material:15	S	plain ingredient, stack 64
 item	stick_treated	PRESENT	material:0	S	plain ingredient, stack 64
 item	survey_tools	PRESENT	ItemSurveyTools	M	as canon
 item	sword_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
-item	toolbox	PARTIAL	toolbox	M	placed by sneaking; putting items in from the cursor follows with the mixins of phase 8
+item	toolbox	PRESENT	toolbox	M	clique direito com um item guarda na parte certa; a dica mostra o conteúdo
 item	toolupgrade_buzzsaw_spareblades	PRESENT	-	S	ItemToolUpgrade.java
 item	toolupgrade_chemthrower_focus	PRESENT	toolupgrade:7	S	ItemToolUpgrade.java
 item	toolupgrade_chemthrower_multitank	PRESENT	-	S	ItemToolUpgrade.java
@@ -351,16 +351,16 @@ mixin	CompiledSectionAccess	NA	-	S	client accessor to modern rendering or UI; 1.
 mixin	ConcretePowderBlockAccess	PRESENT	-	S	ChemthrowerHandler hardens concrete powder of other mods
 mixin	ContainerAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	CraftingContainerAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
-mixin	CropBlockAccess	ADAPT	-	S	cloche crop rendering only (ClocheRenderFunctions.java); no hook needed
+mixin	CropBlockAccess	PRESENT	-	S	a estufa lê a planta sem mixin
 mixin	DamageSourcesAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	DataStorageAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	ExplosionAccess	NA	-	S	declared but unused in canon code
 mixin	FlowingFluidAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	FontResourceManagerAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
-mixin	FurnaceTEAccess	ADAPT	-	S	external heater writes TileEntityFurnace burn/cook times, public in 1.7.10
+mixin	FurnaceTEAccess	PRESENT	-	S	campos públicos de TileEntityFurnace
 mixin	GuiSubtitleOverlayAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
 mixin	HeroGiftsTaskAccess	NA	-	S	no Hero of the Village in 1.7.10
-mixin	ItemEntityAccess	ADAPT	-	S	item age for vertical conveyors and chutes: EntityItem.age is public in 1.7.10
+mixin	ItemEntityAccess	PRESENT	-	S	EntityItem.age é público
 mixin	ItemModelGeneratorsAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	MinecartRendererAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
 mixin	MinecartRendererMixin	PRESENT	-	S	ModelShaderMinecart.java, without a mixin
@@ -377,13 +377,13 @@ mixin	ShapedPatternAccess	NA	-	S	accessor to modern-engine internals or datagen;
 mixin	ShapedRecipeAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	SimpleModelAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
 mixin	SoundEngineMixin	PRESENT	-	S	SoundManagerMixin, EarmuffHandler.java
-mixin	TNTEntityAccess	ADAPT	-	S	sets the igniter; own entity class for the gunpowder barrel, no hook
+mixin	TNTEntityAccess	PRESENT	-	S	entidade própria do barril de pólvora
 mixin	TemplateAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
 mixin	TemplateMixin	NA	-	S	structure templates with wires; no template engine in 1.7.10
-mixin	TemplatePoolAccess	ADAPT	VillageEngineersHouse.java	L	engineer houses in villages: IVillageCreationHandler; canon has 5 professions x 5 biomes, ours one house and one villager (id 512). Trades: Villages.java
+mixin	TemplatePoolAccess	PRESENT	VillageEngineersHouse.java	L	VillageHousePiece: 5 profissões x biomas de vila
 mixin	TrimModelDataAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
-mixin	WallMixin	ADAPT	-	S	visual: walls connect to IE windows. UniMixins on BlockWall.canConnectWallTo; only after windows exist
-mixin	WaterwheelBoundsMixin	ADAPT	-	S	gameplay, minor: water cannot flow under the wheel. Needs UniMixins on BlockDynamicLiquid, or skip
+mixin	WallMixin	PRESENT	-	S	BlockWallMixin
+mixin	WaterwheelBoundsMixin	PRESENT	-	S	BlockDynamicLiquidMixin, BlockFluidClassicMixin
 mixin	WorldRendererAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
 shadercase	ShaderCase	PRESENT	-	M	api/shader/impl
 shadercase	ShaderCaseBalloon	PRESENT	-	S	api/shader/impl

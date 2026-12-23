@@ -218,7 +218,7 @@ public abstract class GuiMachine<T extends TileEntityIEBase & IGuiState> extends
 			GL11.glColor4f(1, 1, 1, 1);
 		}
 	}
-	protected boolean isMouseIn(int mouseX, int mouseY, int x, int y, int width, int height)
+	public boolean isMouseIn(int mouseX, int mouseY, int x, int y, int width, int height)
 	{
 		return mouseX>=guiLeft+x&&mouseX<guiLeft+x+width&&mouseY>=guiTop+y&&mouseY<guiTop+y+height;
 	}

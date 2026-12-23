@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.block.material.Material;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import blusunrize.immersiveengineering.common.blocks.devices.BlockDevice;
 import blusunrize.immersiveengineering.common.blocks.devices.Placement;
@@ -28,6 +30,23 @@ public class BlockWatermill extends BlockDevice
 		super("watermill", "watermill", Material.wood, soundTypeWood, 2, 5, TileEntityWatermill::new, Placement.WALL_OR_TO_PLAYER);
 		setFlammable(true);
 		setParts(PARTS.size());
+	}
+	/**
+	 * Whether water at a position is on top of a wheel, and would run off its side
+	 * @param alongX whether it would go east or west
+	 */
+	public static boolean keepsWater(IBlockAccess world, int x, int y, int z, boolean alongX)
+	{
+		if(!(world.getBlock(x, y-1, z) instanceof BlockWatermill))
+			return false;
+		TileEntity tile = world.getTileEntity(x, y-1, z);
+		return tile instanceof TileEntityWatermill && ((TileEntityWatermill)tile).getFacing()>=4==alongX;
+	}
+	/** @param directions whether it flows west, east, north and south */
+	public static void keepWater(IBlockAccess world, int x, int y, int z, boolean[] directions)
+	{
+		for(int i=0; i<4; i++)
+			directions[i] &= !keepsWater(world, x, y, z, i<2);
 	}
 	@Override
 	public int[] getPartOffset(int facing, int part)

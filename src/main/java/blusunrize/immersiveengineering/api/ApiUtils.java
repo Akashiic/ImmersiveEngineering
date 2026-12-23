@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.api;
 
+import org.apache.commons.lang3.math.Fraction;
+import java.util.Locale;
+import com.google.common.collect.ImmutableMap;
 import blusunrize.immersiveengineering.api.wires.IImmersiveConnectable;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -273,5 +276,30 @@ public class ApiUtils
 					return 1;
 			}
 		}
+	}
+
+	/** Set by the config. If it is false, decimals take the place of fractions */
+	public static boolean enableFractionDisplay = true;
+	private static final Map<Fraction, String> FRACTIONS = ImmutableMap.<Fraction, String>builder()
+			.put(Fraction.ONE_HALF, "\u00BD").put(Fraction.ONE_QUARTER, "\u00BC").put(Fraction.THREE_QUARTERS, "\u00BE")
+			.put(Fraction.ONE_THIRD, "\u2153").put(Fraction.TWO_THIRDS, "\u2154")
+			.put(Fraction.ONE_FIFTH, "\u2155").put(Fraction.TWO_FIFTHS, "\u2156").put(Fraction.THREE_FIFTHS, "\u2157").put(Fraction.FOUR_FIFTHS, "\u2158")
+			.put(Fraction.getFraction(1, 8), "\u215B").put(Fraction.getFraction(3, 8), "\u215C")
+			.put(Fraction.getFraction(1, 9), "\u2151").put(Fraction.getFraction(1, 10), "\u2152")
+			.build();
+
+	/** @param amount in millibuckets
+	 *  @return how many buckets that is, like 1 ½ */
+	public static String getBucketFraction(int amount)
+	{
+		String full = amount>=1000?Integer.toString(amount/1000): "";
+		int rest = amount%1000;
+		if(rest<=0)
+			return full;
+		String symbol = FRACTIONS.get(Fraction.getReducedFraction(rest, 1000));
+		if(enableFractionDisplay&&symbol!=null)
+			return full.isEmpty()?symbol: full+" "+symbol;
+		String decimal = String.format(Locale.ENGLISH, "%.2f", rest/1000d);
+		return full.isEmpty()?decimal: full+decimal.substring(1);
 	}
 }

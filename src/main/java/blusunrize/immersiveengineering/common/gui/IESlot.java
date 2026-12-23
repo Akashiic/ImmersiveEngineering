@@ -28,7 +28,6 @@ import blusunrize.immersiveengineering.api.tool.IUpgradeableTool;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.items.ItemBuzzsaw;
 import blusunrize.immersiveengineering.common.items.ItemEngineersBlueprint;
-import blusunrize.immersiveengineering.common.util.IEAchievements;
 
 public abstract class IESlot extends Slot
 {
@@ -68,13 +67,6 @@ public abstract class IESlot extends Slot
 		public boolean isItemValid(ItemStack itemStack)
 		{
 			return false;
-		}
-		@Override
-		public void onPickupFromSlot(EntityPlayer player, ItemStack stack)
-		{
-			super.onPickupFromSlot(player, stack);
-			if(player!=null && (this.container instanceof ContainerBlastFurnace || this.container instanceof ContainerArcFurnace) && OreDictionary.itemMatches(new ItemStack(IEContent.itemMetal,1,7), stack, true))
-				player.triggerAchievement(IEAchievements.makeSteel);
 		}
 	}
 	/** Takes only some items */
@@ -438,20 +430,6 @@ public abstract class IESlot extends Slot
 		public void onPickupFromSlot(EntityPlayer player, ItemStack stack)
 		{
 			((BlueprintInventory)inventory).reduceInputs(inputs, recipe);
-			for(IEAchievements.AchievementIE achievement : IEAchievements.blueprintCraftingAchievements)
-			{
-				if(achievement.triggerItems!=null && achievement.triggerItems.length>0)
-				{
-					for(ItemStack trigger : achievement.triggerItems)
-						if(OreDictionary.itemMatches(trigger, stack, true))
-						{
-							player.triggerAchievement(achievement);
-							break;
-						}
-				}
-				else if(OreDictionary.itemMatches(achievement.theItemStack, stack, true))
-					player.triggerAchievement(achievement);
-			}
 			super.onPickupFromSlot(player, stack);
 		}
 	}

@@ -4,6 +4,7 @@ import java.awt.Point;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -38,6 +39,8 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Multibl
 /** Shows the recipes of a machine the way the canonical JEI categories do */
 public abstract class NEIMachineHandler<R> extends TemplateRecipeHandler
 {
+	/** Shows all recipes of the handlers in the results */
+	public static final String ALL_RECIPES = "ieRecipes";
 	private static final int WIDTH = 166;
 
 	private final String title;
@@ -331,7 +334,7 @@ public abstract class NEIMachineHandler<R> extends TemplateRecipeHandler
 	@Override
 	public void loadCraftingRecipes(String outputId, Object... results)
 	{
-		if(outputId.equals(identifier))
+		if(outputId.equals(identifier)||outputId.equals(ALL_RECIPES)&&Arrays.asList(results).contains(identifier))
 			load(true, null, null);
 		else if(outputId.equals("liquid")&&results.length>0&&results[0] instanceof FluidStack)
 			load(true, null, (FluidStack)results[0]);

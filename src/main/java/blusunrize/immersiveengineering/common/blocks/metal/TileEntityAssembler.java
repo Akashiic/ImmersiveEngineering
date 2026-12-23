@@ -299,20 +299,6 @@ public class TileEntityAssembler extends TileEntityMachine
 			else if(id==NUM_PATTERNS)
 				recursiveIngredients = !recursiveIngredients;
 		}
-		else if(message.hasKey("patternSync"))
-		{
-			int id = message.getInteger("recipe");
-			if(id<0||id>=NUM_PATTERNS)
-				return;
-			NBTTagList list = message.getTagList("patternSync", 10);
-			for(int i=0; i<Math.min(9, list.tagCount()); i++)
-			{
-				NBTTagCompound tag = list.getCompoundTagAt(i);
-				int slot = tag.getInteger("slot");
-				if(slot>=0&&slot<9)
-					patterns[id].setInventorySlotContents(slot, ItemStack.loadItemStackFromNBT(tag));
-			}
-		}
 		markDirty();
 	}
 	@Override

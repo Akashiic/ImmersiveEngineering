@@ -113,9 +113,5 @@ public class ItemBlockDevice extends ItemBlockIEBase
 		FluidStack fluid = ItemNBTHelper.hasKey(stack, "tank")?FluidStack.loadFluidStackFromNBT(ItemNBTHelper.getTagCompound(stack, "tank")): null;
 		if(fluid!=null)
 			list.add(StatCollector.translateToLocalFormatted(Lib.CANON_DESC+"info.fluidStored", fluid.getLocalizedName(), fluid.amount));
-		if(ItemNBTHelper.hasKey(stack, "inventory"))
-			for(ItemStack content : Utils.readInventory(stack.getTagCompound().getTagList("inventory", 10), CrateVariant.SLOTS))
-				if(content!=null)
-					list.add(EnumChatFormatting.GRAY.toString()+content.stackSize+"x "+content.getDisplayName());
 	}
 }

@@ -1,5 +1,33 @@
 package blusunrize.immersiveengineering.common.items;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import cofh.api.energy.IEnergyContainerItem;
+import net.minecraft.block.BlockRailBase;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.effect.EntityLightningBolt;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.Slot;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.StatCollector;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.shader.IShaderItem;
 import blusunrize.immersiveengineering.api.wires.CatenaryData;
@@ -14,39 +42,11 @@ import blusunrize.immersiveengineering.api.wires.utils.WireUtils;
 import blusunrize.immersiveengineering.common.crafting.canon.CanonNames;
 import blusunrize.immersiveengineering.common.gui.IESlot;
 import blusunrize.immersiveengineering.common.util.AttachedItems;
+import blusunrize.immersiveengineering.common.util.IEAchievements;
 import blusunrize.immersiveengineering.common.util.IEDamageSources;
 import blusunrize.immersiveengineering.common.util.IEPotions;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.network.MessagePowerpackAntenna;
-import cofh.api.energy.IEnergyContainerItem;
-import net.minecraft.block.BlockRailBase;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.effect.EntityLightningBolt;
-import net.minecraft.entity.item.EntityItem;
-import net.minecraft.entity.item.EntityMinecart;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.Container;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.Slot;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.AxisAlignedBB;
-import net.minecraft.util.ChunkCoordinates;
-import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.util.MathHelper;
-import net.minecraft.util.StatCollector;
-import net.minecraft.util.Vec3;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldServer;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 /** Carries a capacitor on the back that charges what its owner wears and holds */
 public class ItemPowerpack extends ItemUpgradeableTool implements IEnergyContainerItem
@@ -303,6 +303,7 @@ public class ItemPowerpack extends ItemUpgradeableTool implements IEnergyContain
 				((WorldServer)world).func_147487_a("flame", cart.posX+direction.xCoord*way+direction.zCoord*aside, cart.posY+direction.yCoord*way,
 						cart.posZ+direction.zCoord*way-direction.xCoord*aside, 1, 0, 0, 0, 0);
 			}
+		IEAchievements.unlock(player, "tools/secret_bttf");
 	}
 
 	private void tickMagnet(ItemStack stack, World world, EntityPlayer player)
@@ -376,5 +377,13 @@ public class ItemPowerpack extends ItemUpgradeableTool implements IEnergyContain
 	{
 		ItemStack capacitor = getContainedItems(container)[CAPACITOR_SLOT];
 		return isCapacitor(capacitor)?((ItemBlockCapacitor)capacitor.getItem()).getMaxEnergyStored(capacitor): 0;
+	}
+
+	@Override
+	public void removeFromWorkbench(EntityPlayer player, ItemStack stack)
+	{
+		ItemStack[] contents = getContainedItems(stack);
+		if(contents[0]!=null&&contents[2]!=null&&contents[3]!=null)
+			IEAchievements.unlock(player, "tools/upgrade_powerpack");
 	}
 }

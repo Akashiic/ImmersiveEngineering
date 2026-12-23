@@ -88,12 +88,12 @@ public class DieselHandler
 			this.inputs = ingredients(this.input);
 		}
 		@Override
-		public int getTotalProcessTime()
+		public int getBaseTime()
 		{
 			return PROCESS_TIME;
 		}
 		@Override
-		public int getTotalProcessEnergy()
+		public int getBaseEnergy()
 		{
 			return time*80;
 		}
@@ -241,12 +241,12 @@ public class DieselHandler
 			this.energy = energy;
 		}
 		@Override
-		public int getTotalProcessTime()
+		public int getBaseTime()
 		{
 			return 1;
 		}
 		@Override
-		public int getTotalProcessEnergy()
+		public int getBaseEnergy()
 		{
 			return energy;
 		}

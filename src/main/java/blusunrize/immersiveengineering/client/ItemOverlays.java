@@ -190,7 +190,7 @@ public class ItemOverlays
 		drawBullets(bullets);
 		GL11.glPopMatrix();
 	}
-	private static void drawBullets(ItemStack[] bullets)
+	static void drawBullets(ItemStack[] bullets)
 	{
 		int amount = bullets.length;
 		GL11.glEnable(GL11.GL_BLEND);

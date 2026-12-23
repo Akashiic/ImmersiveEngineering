@@ -101,7 +101,7 @@ public class MTHelper extends IECompatModule
 		public void handle(ReloadEvent event)
 		{
 			if (ManualHelper.ieManualInstance!=null)
-				ManualHelper.ieManualInstance.recalculateAllRecipes();
+				ManualHelper.ieManualInstance.reset();
 		}
 	}
 

@@ -35,6 +35,7 @@ import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
@@ -42,6 +43,7 @@ import net.minecraft.item.EnumRarity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityFlowerPot;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
@@ -54,6 +56,7 @@ import net.minecraftforge.event.entity.EntityEvent.EntityConstructing;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
@@ -61,11 +64,12 @@ import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
+import net.minecraftforge.event.entity.player.AchievementEvent;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.world.NoteBlockEvent;
 import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.world.NoteBlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.oredict.OreDictionary;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
@@ -95,21 +99,20 @@ import blusunrize.immersiveengineering.common.util.IEPotions;
 import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.MineableBlocks;
+import blusunrize.immersiveengineering.common.util.ResonanzMelody;
 import blusunrize.immersiveengineering.common.util.TreeFeller;
 import blusunrize.immersiveengineering.common.util.Utils;
-import blusunrize.immersiveengineering.common.util.compat.computercraft.TileEntityRequest;
 import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
 import blusunrize.immersiveengineering.common.util.network.MessageNoisyToolAttack;
 import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import blusunrize.immersiveengineering.common.util.network.ServerNetworkTaskQueue;
+import blusunrize.immersiveengineering.common.villagers.IEProfession;
 
 public class EventHandler
 {
 	/** Things to do in the next tick, for tiles that can not look around yet when they are loaded */
 	public static final Queue<Runnable> SERVER_TASKS = new ConcurrentLinkedQueue<Runnable>();
 	public static ArrayList<ISpawnInterdiction> interdictionTiles = new ArrayList<ISpawnInterdiction>();
-	public static Set<TileEntityRequest> ccRequestedTEs = Collections.newSetFromMap(new ConcurrentHashMap<TileEntityRequest, Boolean>());
-	public static Set<TileEntityRequest> cachedRequestResults = Collections.newSetFromMap(new ConcurrentHashMap<TileEntityRequest, Boolean>());
 	@SubscribeEvent
 	public void onLoad(WorldEvent.Load event)
 	{
@@ -182,7 +185,10 @@ public class EventHandler
 		finder.setCurrentItemOrArmor(0, hidden.getCurrentArmor(2));
 		hidden.setCurrentItemOrArmor(3, null);
 		for(EntityPlayer player : new EntityPlayer[]{finder, hidden})
+		{
+			IEAchievements.unlock(player, "main/secret_snake");
 			MessageStatus.show(player, new ChatComponentText("!").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED).setBold(true)));
+		}
 		finder.worldObj.playSoundAtEntity(finder, "immersiveengineering:alert", 1, 1);
 	}
 	@SubscribeEvent
@@ -194,6 +200,8 @@ public class EventHandler
 			event.setCanceled(true);
 			return;
 		}
+		if(event.target instanceof EntityVillager && IEProfession.get((EntityVillager)event.target)!=null)
+			IEAchievements.unlock(event.entityPlayer, "main/villager");
 		if(event.target instanceof EntityLivingBase && OreDictionary.itemMatches(new ItemStack(IEContent.itemRevolver,1,OreDictionary.WILDCARD_VALUE), event.entityPlayer.getCurrentEquippedItem(), false))
 			event.setCanceled(true);
 		if(!event.entityPlayer.worldObj.isRemote && event.target instanceof EntityMinecart && event.entityPlayer.getCurrentEquippedItem()!=null && event.entityPlayer.getCurrentEquippedItem().getItem() instanceof IShaderItem)
@@ -233,34 +241,6 @@ public class EventHandler
 		if(event.phase==TickEvent.Phase.END && FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER)
 		{
 			EngineerRaid.tick(event.world);
-			// CC tile entity requests
-			Iterator<TileEntityRequest> it;
-			it = cachedRequestResults.iterator();
-			while (it.hasNext())
-			{
-				TileEntityRequest req = it.next();
-				if (!ccRequestedTEs.contains(req))
-				{
-					it.remove();
-					continue;
-				}
-				req.te = req.w.getTileEntity(req.x, req.y, req.z);
-			}
-			it = ccRequestedTEs.iterator();
-			int timeout = 100;
-			while (it.hasNext() && timeout > 0)
-			{
-				TileEntityRequest req = it.next();
-				synchronized (req)
-				{
-					req.te = req.w.getTileEntity(req.x, req.y, req.z);
-					req.checked = true;
-					req.notifyAll();
-				}
-				it.remove();
-				timeout--;
-				cachedRequestResults.add(req);
-			}
 			TreeFeller.tick(event.world);
 		}
 	}
@@ -289,6 +269,8 @@ public class EventHandler
 			IEContent.itemPowerpack.tickAttached(event.player);
 			GliderFlight.onTickEnd(event.player);
 		}
+		if(event.phase==TickEvent.Phase.END && !event.player.worldObj.isRemote)
+			IEAchievements.checkPlayer(event.player);
 		if(event.phase==TickEvent.Phase.END && !event.player.worldObj.isRemote && event.player.ticksExisted%20==0)
 			for(ItemStack stack : event.player.inventory.mainInventory)
 				MapSamples.refresh(stack, event.player.worldObj);
@@ -473,22 +455,6 @@ public class EventHandler
 	{
 		if(event.crafting!=null)
 			RecipeAttachment.leaveAttached(event.crafting, event.craftMatrix);
-		if(event.player!=null)
-			for(IEAchievements.AchievementIE achievement : IEAchievements.normalCraftingAchievements)
-			{
-				if(achievement.triggerItems!=null && achievement.triggerItems.length>0)
-				{
-					for(ItemStack trigger : achievement.triggerItems)
-						if(OreDictionary.itemMatches(trigger, event.crafting, true))
-						{
-							event.player.triggerAchievement(achievement);
-							break;
-						}
-				}
-				else if(OreDictionary.itemMatches(achievement.theItemStack, event.crafting, true))
-					event.player.triggerAchievement(achievement);
-			}
-
 		if(event.crafting!=null && ItemNBTHelper.hasKey(event.crafting, "jerrycanFilling"))
 		{
 			int drain = ItemNBTHelper.getInt(event.crafting, "jerrycanFilling");
@@ -510,20 +476,29 @@ public class EventHandler
 	public void onBlockPlaced(BlockEvent.PlaceEvent event)
 	{
 		if(event.player!=null && !event.isCanceled())
-			for(IEAchievements.AchievementIE achievement : IEAchievements.placementAchievements)
-			{
-				if(achievement.triggerItems!=null && achievement.triggerItems.length>0)
-				{
-					for(ItemStack trigger : achievement.triggerItems)
-						if(OreDictionary.itemMatches(trigger, event.itemInHand, true))
-						{
-							event.player.triggerAchievement(achievement);
-							break;
-						}
-				}
-				else if(OreDictionary.itemMatches(achievement.theItemStack, event.itemInHand, true))
-					event.player.triggerAchievement(achievement);
-			}
+			IEAchievements.onPlaced(event.player, event.placedBlock);
+	}
+
+	@SubscribeEvent
+	public void onAchievement(AchievementEvent event)
+	{
+		if(event.achievement instanceof IEAchievements.AchievementIE)
+			IEAchievements.giveReward(event.entityPlayer, (IEAchievements.AchievementIE)event.achievement);
+	}
+	@SubscribeEvent(priority=EventPriority.LOWEST)
+	public void onLivingDeath(LivingDeathEvent event)
+	{
+		if(event.entity.worldObj.isRemote)
+			return;
+		if(event.source.getEntity() instanceof EntityPlayer)
+			IEAchievements.onKilled((EntityPlayer)event.source.getEntity(), event.entityLiving, event.source);
+		if(event.source instanceof IElectricDamageSource && event.entity instanceof EntityPlayerMP)
+		{
+			EntityPlayer player = (EntityPlayer)event.entity;
+			player.addStat(IEAchievements.statWireDeaths, 1);
+			if(player.capabilities.isFlying || GliderFlight.isGliding(player))
+				IEAchievements.unlock(player, "main/secret_friedbird");
+		}
 	}
 
 	@SubscribeEvent(priority=EventPriority.HIGHEST)
@@ -579,44 +554,6 @@ public class EventHandler
 			}
 		}
 	}
-	public static TileEntity requestTE(World w, int x, int y, int z)
-	{
-		TileEntityRequest req = new TileEntityRequest(w, x, y, z);
-		TileEntity te = null;
-		Iterator<TileEntityRequest> it = cachedRequestResults.iterator();
-		while (it.hasNext())
-		{
-			TileEntityRequest curr = it.next();
-			if (req.equals(curr))
-				te = curr.te;
-		}
-		if (te!=null)
-			return te;
-		synchronized (req)
-		{
-			ccRequestedTEs.add(req);
-			int timeout = 100;
-			while (!req.checked&&timeout>0)
-			{
-				// i don't really know why this is necessary, but the requests sometimes time out without this
-				if (!ccRequestedTEs.contains(req))
-					ccRequestedTEs.add(req);
-				try
-				{
-					req.wait(50);
-				}
-				catch (InterruptedException e)
-				{}
-				timeout--;
-			}
-			if (!req.checked)
-			{
-				IELogger.info("Timeout while requesting a TileEntity");
-				return w.getTileEntity(x, y, z);
-			}
-		}
-		return req.te;
-	}
 
 	/** A resonant note block has its own sound, which carries further */
 	@SubscribeEvent
@@ -628,5 +565,7 @@ public class EventHandler
 		int note = event.getVanillaNoteId();
 		((WorldServer)event.world).func_147487_a("note", event.x+.5, event.y+1.2, event.z+.5, 0, note/24d, 0, 0, 1);
 		event.world.playSoundEffect(event.x+.5, event.y+.5, event.z+.5, "immersiveengineering:note_block_resonanz", 3, (float)Math.pow(2, (note-12)/12d));
+		for(Object o : event.world.getEntitiesWithinAABB(EntityPlayerMP.class, AxisAlignedBB.getBoundingBox(event.x-48, event.y-48, event.z-48, event.x+49, event.y+49, event.z+49)))
+			ResonanzMelody.hear((EntityPlayer)o, note);
 	}
 }

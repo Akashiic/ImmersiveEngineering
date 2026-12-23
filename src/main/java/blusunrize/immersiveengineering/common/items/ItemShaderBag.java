@@ -68,7 +68,7 @@ public class ItemShaderBag extends ItemIEBase
 		IESaveData.setDirty(0);
 		List<EnumRarity> rarities = ShaderRegistry.sortedRarityMap;
 		if(rarities.indexOf(ShaderRegistry.shaderRegistry.get(shader).getRarity()) <= rarities.indexOf(EnumRarity.epic)&&rarities.indexOf(rarity) >= rarities.indexOf(EnumRarity.common))
-			player.triggerAchievement(IEAchievements.secret_luckOfTheDraw);
+			IEAchievements.unlock(player, "main/secret_luckofthedraw");
 		ItemStack shaderItem = ShaderRegistry.makeShaderStack(shader);
 		if(--stack.stackSize <= 0)
 			return shaderItem;

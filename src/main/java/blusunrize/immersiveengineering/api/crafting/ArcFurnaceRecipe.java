@@ -52,12 +52,12 @@ public class ArcFurnaceRecipe extends MultiblockRecipe
 	}
 
 	@Override
-	public int getTotalProcessTime()
+	public int getBaseTime()
 	{
 		return time;
 	}
 	@Override
-	public int getTotalProcessEnergy()
+	public int getBaseEnergy()
 	{
 		return time*energyPerTick;
 	}

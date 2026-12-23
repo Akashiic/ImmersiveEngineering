@@ -53,7 +53,6 @@ import blusunrize.immersiveengineering.common.blocks.stone.TileEntityAlloySmelte
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnace;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityBlastFurnaceAdvanced;
 import blusunrize.immersiveengineering.common.blocks.stone.TileEntityCokeOven;
-import blusunrize.immersiveengineering.common.util.IEAchievements;
 
 /** All multiblocks with their blocks */
 public class IEMultiblocks
@@ -61,14 +60,14 @@ public class IEMultiblocks
 	private static final List<MultiblockTemplate> ALL = new ArrayList<MultiblockTemplate>();
 
 	public static final MultiblockTemplate CRUSHER = add(new MultiblockTemplate("IE:Crusher", "crusher", new Cell(2, 1, 1), new Cell(2, 1, 2), new Cell(5, 3, 3), 12, TileEntityCrusher::new)
-			.shapes(new CrusherShapes()).achievement(() -> IEAchievements.mbCrusher));
+			.shapes(new CrusherShapes()));
 
 	public static final MultiblockTemplate COKE_OVEN = add(new MultiblockTemplate("IE:CokeOven", "coke_oven", new Cell(1, 1, 1), new Cell(1, 1, 2), new Cell(3, 3, 3), 16, TileEntityCokeOven::new)
 			.notMirrored());
 	public static final MultiblockTemplate BLAST_FURNACE = add(new MultiblockTemplate("IE:BlastFurnace", "blast_furnace", new Cell(1, 1, 1), new Cell(1, 1, 2), new Cell(3, 3, 3), 16, TileEntityBlastFurnace::new)
-			.notMirrored().achievement(() -> IEAchievements.blastfurnace));
+			.notMirrored());
 	public static final MultiblockTemplate ADVANCED_BLAST_FURNACE = add(new MultiblockTemplate("IE:BlastFurnaceAdvanced", "improved_blast_furnace", new Cell(1, 1, 1), new Cell(1, 1, 2), new Cell(3, 4, 3), 14, TileEntityBlastFurnaceAdvanced::new)
-			.notMirrored().turnedAround().shapes(new AdvBlastFurnaceShapes()).achievement(() -> IEAchievements.mbImprovedBlastFurnace));
+			.notMirrored().turnedAround().shapes(new AdvBlastFurnaceShapes()));
 	public static final MultiblockTemplate ALLOY_SMELTER = add(new MultiblockTemplate("IE:AlloySmelter", "alloy_smelter", new Cell(0, 0, 1), new Cell(1, 1, 1), new Cell(2, 2, 2), 20, TileEntityAlloySmelter::new)
 			.notMirrored());
 
@@ -89,7 +88,7 @@ public class IEMultiblocks
 	public static final MultiblockTemplate REFINERY = add(new MultiblockTemplate("IE:Refinery", "refinery", new Cell(2, 1, 2), new Cell(2, 1, 2), new Cell(5, 3, 3), 13, TileEntityRefinery::new)
 			.shapes(new RefineryShapes()));
 	public static final MultiblockTemplate DIESEL_GENERATOR = add(new MultiblockTemplate("IE:DieselGenerator", "diesel_generator", new Cell(1, 1, 2), new Cell(1, 1, 4), new Cell(3, 3, 5), 12, TileEntityDieselGenerator::new)
-			.shapes(new DieselGeneratorShapes()).achievement(() -> IEAchievements.mbDieselGen));
+			.shapes(new DieselGeneratorShapes()));
 
 	public static final MultiblockTemplate MIXER = add(new MultiblockTemplate("IE:Mixer", "mixer", new Cell(1, 1, 1), new Cell(1, 1, 1), new Cell(3, 3, 3), 12, TileEntityMixer::new)
 			.shapes(new MixerShapes()));
@@ -102,11 +101,11 @@ public class IEMultiblocks
 	public static final MultiblockTemplate RADIO_TOWER = add(new MultiblockTemplate("IE:RadioTower", "radio_tower", new Cell(2, 8, 2), new Cell(2, 1, 5), new Cell(5, 19, 6), 5, TileEntityRadioTower::new)
 			.shapes(new RadioTowerShapes()));
 	public static final MultiblockTemplate ARC_FURNACE = add(new MultiblockTemplate("IE:ArcFurnace", "arcfurnace", new Cell(2, 1, 2), new Cell(2, 0, 4), new Cell(5, 5, 5), 12, TileEntityArcFurnace::new)
-			.shapes(new ArcFurnaceShapes()).achievement(() -> IEAchievements.mbArcFurnace));
+			.shapes(new ArcFurnaceShapes()));
 	public static final MultiblockTemplate BUCKET_WHEEL = add(new MultiblockTemplate("IE:BucketWheel", "bucket_wheel", new Cell(3, 3, 0), new Cell(3, 3, 0), new Cell(7, 7, 1), 12, TileEntityBucketWheel::new)
 			.notMirrored().shapes(new BucketWheelShapes()));
 	public static final MultiblockTemplate EXCAVATOR = add(new ExcavatorMultiblock()
-			.shapes(new ExcavatorShapes()).achievement(() -> IEAchievements.mbExcavator));
+			.shapes(new ExcavatorShapes()));
 	/** Both of them, only for the manual */
 	public static final MultiblockTemplate EXCAVATOR_DEMO = new ExcavatorMultiblock.WithWheel();
 
@@ -114,7 +113,7 @@ public class IEMultiblocks
 	public static final MultiblockTemplate SHEETMETAL_TANK = add(new MultiblockTemplate("IE:SheetmetalTank", "sheetmetal_tank", new Cell(1, 0, 1), new Cell(1, 1, 2), new Cell(3, 5, 3), 12, TileEntitySheetmetalTank::new)
 			.notMirrored().allowAnyOf(SHEETMETAL).shapes(new SiloTankShapes(4, false)));
 	public static final MultiblockTemplate SILO = add(new MultiblockTemplate("IE:Silo", "silo", new Cell(1, 0, 1), new Cell(1, 1, 2), new Cell(3, 7, 3), 10, TileEntitySilo::new)
-			.notMirrored().allowAnyOf(SHEETMETAL).shapes(new SiloTankShapes(6, true)).achievement(() -> IEAchievements.mbSilo));
+			.notMirrored().allowAnyOf(SHEETMETAL).shapes(new SiloTankShapes(6, true)));
 	public static final MultiblockTemplate LIGHTNING_ROD = add(new MultiblockTemplate("IE:LightningRod", "lightning_rod", new Cell(1, 1, 1), new Cell(1, 1, 2), new Cell(3, 3, 3), 12, TileEntityLightningRod::new)
 			.notMirrored().shapes(new LightningRodShapes()));
 
@@ -180,6 +179,7 @@ public class IEMultiblocks
 	{
 		for(MultiblockTemplate template : ALL)
 			MultiblockHandler.registerMultiblock(template);
+		MultiblockHandler.registerMultiblock(EXCAVATOR_DEMO);
 		MultiblockHandler.registerMultiblock(new FeedthroughMultiblock());
 	}
 }

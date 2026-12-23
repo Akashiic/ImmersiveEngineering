@@ -219,8 +219,9 @@ public class ClientEventHandler
 		ItemStack earmuffs = AttachedItems.EARMUFFS.get(event.itemStack);
 		if(earmuffs!=null)
 			event.toolTip.add(EnumChatFormatting.GRAY+earmuffs.getDisplayName());
-		//		for(int oid : OreDictionary.getOreIDs(event.itemStack))
-		//			event.toolTip.add(OreDictionary.getOreName(oid));
+		if(event.showAdvancedItemTooltips && Config.getBoolean("tagTooltips"))
+			for(int id : OreDictionary.getOreIDs(event.itemStack))
+				event.toolTip.add(EnumChatFormatting.GRAY+OreDictionary.getOreName(id));
 	}
 
 	@SubscribeEvent()

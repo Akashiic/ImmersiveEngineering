@@ -62,15 +62,23 @@ public class GuiFluidSorter extends GuiMachine<TileEntityFluidSorter>
 	protected void mouseClicked(int mouseX, int mouseY, int button)
 	{
 		super.mouseClicked(mouseX, mouseY, button);
+		setFilter(mouseX, mouseY, Utils.getFluidFromItemStack(mc.thePlayer.inventory.getItemStack()));
+	}
+	/**
+	 * @param fluid null for none
+	 * @return whether there is a filter
+	 */
+	public boolean setFilter(int mouseX, int mouseY, FluidStack fluid)
+	{
 		int slot = getSlot(mouseX, mouseY);
 		if(slot<0)
-			return;
+			return false;
 		NBTTagCompound message = new NBTTagCompound();
 		message.setInteger("slot", slot);
-		FluidStack fluid = Utils.getFluidFromItemStack(mc.thePlayer.inventory.getItemStack());
 		if(fluid!=null)
 			message.setTag("filter", fluid.writeToNBT(new NBTTagCompound()));
 		sendToServer(message);
+		return true;
 	}
 	@Override
 	protected void drawBackground()

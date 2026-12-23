@@ -159,7 +159,7 @@ public class ItemWireCoil extends ItemIEBase implements IWireCoil
 		net.addConnection(wire);
 		here.connectCable(type, point, there, link.point);
 		there.connectCable(type, link.point, here, point);
-		player.triggerAchievement(IEAchievements.connectWire);
+		IEAchievements.unlock(player, "main/connect_wire");
 		if(!player.capabilities.isCreativeMode)
 			coil.consumeWire(stack, (int)Math.sqrt(distanceSq));
 		for(TileEntity tile : new TileEntity[]{tileHere, tileThere})

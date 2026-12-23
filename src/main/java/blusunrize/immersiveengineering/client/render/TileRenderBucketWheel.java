@@ -19,10 +19,15 @@ public class TileRenderBucketWheel extends MachineRenderer<TileEntityBucketWheel
 	protected void render(TileEntityBucketWheel wheel, float partialTicks)
 	{
 		float turned = wheel.rotation+(wheel.active?(float)Config.getDouble("excavator_speed")*partialTicks: 0);
+		renderWheel(turned, wheel.reverseRotation, wheel.digStacks);
+	}
+	/** @param contents what is in the buckets */
+	static void renderWheel(float turned, boolean reversed, ItemStack... contents)
+	{
 		GL11.glTranslatef(.5f, .5f, .5f);
 		GL11.glRotatef(90, 0, 1, 0);
 		GL11.glRotatef(-turned, 1, 0, 0);
-		if(wheel.reverseRotation)
+		if(reversed)
 		{
 			GL11.glScalef(1, 1, -1);
 			GL11.glCullFace(GL11.GL_FRONT);
@@ -31,7 +36,7 @@ public class TileRenderBucketWheel extends MachineRenderer<TileEntityBucketWheel
 			GL11.glRotatef(180, 0, 1, 0);
 		GL11.glTranslatef(-.5f, -.5f, -.5f);
 		draw(MODEL, "bucketWheel");
-		drawContents(wheel.digStacks);
+		drawContents(contents);
 		GL11.glCullFace(GL11.GL_BACK);
 	}
 	private static void drawContents(ItemStack[] stacks)

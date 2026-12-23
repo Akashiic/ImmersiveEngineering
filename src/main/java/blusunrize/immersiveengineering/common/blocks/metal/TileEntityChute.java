@@ -95,7 +95,7 @@ public class TileEntityChute extends TileEntityDevice implements ISidedInventory
 					int count = since>200?1: data.getInteger(NBT_COUNT)+1;
 					data.setInteger(NBT_COUNT, count);
 					if(count>=6)
-						((EntityPlayer)entity).triggerAchievement(IEAchievements.secret_chuteBonk);
+						IEAchievements.unlock((EntityPlayer)entity, "main/chute_bonk");
 				}
 			}
 		}

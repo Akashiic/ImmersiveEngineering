@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.api;
 
+import net.minecraft.util.ChunkCoordinates;
 import java.util.ArrayList;
 
 import net.minecraft.block.Block;
@@ -63,11 +64,26 @@ public class MultiblockHandler
 		 */
 		public ItemStack[] getTotalMaterials();
 		
-		/**
-		 * Use this to overwrite the rendering of a Multiblock's Component
-		 */
-		@SideOnly(Side.CLIENT)
-		public boolean overwriteBlockRender(ItemStack stack, int iterator);
+		/** The name that entries of the manual use for it */
+		default String getManualName()
+		{
+			return getUniqueName();
+		}
+		/** Puts the unformed structure into a world that holds nothing else, with its first corner at 0, 0, 0. The front is in the north */
+		default void placeForManual(World world)
+		{
+			ItemStack[][][] structure = getStructureManual();
+			for(int y = 0; y<structure.length; y++)
+				for(int z = 0; z<structure[y].length; z++)
+					for(int x = 0; x<structure[y][z].length; x++)
+						if(structure[y][z][x]!=null)
+							world.setBlock(x, y, z, Block.getBlockFromItem(structure[y][z][x].getItem()), structure[y][z][x].getItemDamage(), 0);
+		}
+		/** @return the block to hit with the hammer in the structure for the manual, or null */
+		default ChunkCoordinates getTriggerForManual()
+		{
+			return null;
+		}
 
 		/**
 		 * returns the scale modifier to be applied when rendering the structure in the IE manual

@@ -5,22 +5,23 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Set;
 
 import com.google.common.base.Charsets;
+import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
@@ -49,6 +50,7 @@ import blusunrize.immersiveengineering.api.crafting.MetalPressRecipe;
 import blusunrize.immersiveengineering.api.crafting.MixerRecipe;
 import blusunrize.immersiveengineering.api.crafting.SawmillRecipe;
 import blusunrize.immersiveengineering.api.crafting.StackWithChance;
+import blusunrize.immersiveengineering.api.crafting.StonecuttingRecipe;
 import blusunrize.immersiveengineering.api.energy.DieselHandler;
 import blusunrize.immersiveengineering.api.energy.ThermoelectricHandler;
 import blusunrize.immersiveengineering.api.energy.WindmillBiome;
@@ -59,6 +61,8 @@ import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.IERecipes;
 import blusunrize.immersiveengineering.common.blocks.metal.conveyors.BlockConveyor;
 import blusunrize.immersiveengineering.common.blocks.shaped.BlockStripCurtain;
+import blusunrize.immersiveengineering.common.blocks.stone.CoreSample;
+import blusunrize.immersiveengineering.common.blocks.stone.CoreSample.Vein;
 import blusunrize.immersiveengineering.common.crafting.RecipeAttachment;
 import blusunrize.immersiveengineering.common.crafting.RecipeColouring;
 import blusunrize.immersiveengineering.common.crafting.RecipeJerrycan;
@@ -71,7 +75,9 @@ import blusunrize.immersiveengineering.common.items.bullets.FlareBullet;
 import blusunrize.immersiveengineering.common.items.bullets.IEBullets;
 import blusunrize.immersiveengineering.common.util.AttachedItems;
 import blusunrize.immersiveengineering.common.util.IELogger;
+import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import blusunrize.immersiveengineering.common.util.Utils;
+import blusunrize.immersiveengineering.common.util.compat.EtFuturumWorkstations;
 
 /**
  * Registers the recipes of modern Immersive Engineering from its own recipe files, which are bundled by tools/parity/import_recipes.py.
@@ -81,11 +87,20 @@ public class CanonRecipes
 {
 	private static final String ROOT = "/assets/immersiveengineering/canon/";
 	private static final String[] FOLDERS = {"crafting", "misc", "mineral", "smelting", "alloysmelter", "arcfurnace", "blastfurnace", "blueprint",
-			"bottling", "cokeoven", "crusher", "fermenter", "generator_fuel", "metalpress", "mixer", "sawmill", "refinery", "squeezer", "thermoelectric", "windmill", "cloche", "fertilizer"};
+			"bottling", "cokeoven", "crusher", "fermenter", "generator_fuel", "metalpress", "mixer", "sawmill", "refinery", "squeezer", "thermoelectric", "windmill", "cloche", "fertilizer", "stonecutting", "smoking"};
 	/** RF the squeezer and the fermenter are expected to use every tick; the canonical files only give the total */
 	private static final int PRESS_ENERGY_PER_TICK = 80;
+	/** How to craft what is only made in a stonecutter, if there is none */
+	private static final Map<String, String[]> WITHOUT_STONECUTTER = ImmutableMap.of(
+			"immersiveengineering:concrete_chiseled<immersiveengineering:concrete", new String[]{"X"},
+			"immersiveengineering:hempcrete_chiseled<immersiveengineering:hempcrete", new String[]{"X"},
+			"immersiveengineering:concrete_three_quarter<immersiveengineering:concrete", new String[]{"X", "X"},
+			"immersiveengineering:concrete_quarter<immersiveengineering:concrete", new String[]{"XX"},
+			"immersiveengineering:concrete_sheet<immersiveengineering:concrete", new String[]{"X ", " X"}
+	);
 	/** The damage of its bottle */
 	private static final int STRENGTH = 8201;
+	private static final Map<String, Integer> POTIONS = ImmutableMap.of("minecraft:awkward", 16, "minecraft:strength", STRENGTH, "minecraft:swiftness", 8194);
 
 	private enum Outcome
 	{
@@ -105,6 +120,10 @@ public class CanonRecipes
 	private final List<String> unavailable = new ArrayList<String>();
 	private final List<String> notHandled = new ArrayList<String>();
 
+	/** By the name of the file they are from, for the manual */
+	private static final Map<String, List<Object>> RECIPES_BY_NAME = new HashMap<String, List<Object>>();
+	private final List<Object> added = new ArrayList<Object>();
+
 	private CanonRecipes(CanonNames names)
 	{
 		this.names = names;
@@ -116,7 +135,12 @@ public class CanonRecipes
 		int loaded = 0;
 		for(String folder : FOLDERS)
 			for(Entry<String, JsonElement> e : read("recipes/"+folder).entrySet())
-				switch(recipes.add(e.getKey(), e.getValue().getAsJsonObject()))
+			{
+				Outcome outcome = recipes.add(e.getKey(), e.getValue().getAsJsonObject());
+				if(!recipes.added.isEmpty())
+					RECIPES_BY_NAME.put("immersiveengineering:"+e.getKey(), new ArrayList<Object>(recipes.added));
+				recipes.added.clear();
+				switch(outcome)
 				{
 				case LOADED:
 					loaded++;
@@ -129,10 +153,43 @@ public class CanonRecipes
 				default:
 					recipes.notHandled.add(e.getKey());
 				}
+			}
 		recipes.registerCrafting();
 		IELogger.info("Loaded "+loaded+" canonical recipes, "+recipes.unavailable.size()+" need content that is not in this game");
 		IELogger.log(Level.DEBUG, "Canonical recipes without their content: "+recipes.unavailable);
 		IELogger.log(Level.DEBUG, "Canonical recipes that are not read from the files: "+recipes.notHandled);
+	}
+
+	/** @return the crafting, blueprint or bottling recipes that a canonical file has become and that still exist */
+	public static <T> List<T> getRecipes(String name, Class<T> type)
+	{
+		List<T> found = new ArrayList<T>();
+		List<Object> recipes = RECIPES_BY_NAME.get(name);
+		if(recipes!=null)
+			for(Object recipe : recipes)
+				if(type.isInstance(recipe)&&isRegistered(recipe))
+					found.add(type.cast(recipe));
+		return found;
+	}
+	private static boolean isRegistered(Object recipe)
+	{
+		if(recipe instanceof BlueprintCraftingRecipe)
+			return BlueprintCraftingRecipe.recipeList.containsValue(recipe);
+		if(recipe instanceof BottlingMachineRecipe)
+			return BottlingMachineRecipe.recipeList.contains(recipe);
+		return CraftingManager.getInstance().getRecipeList().contains(recipe);
+	}
+	/** @param json with id and perhaps count and components
+	 *  @return null if this game does not have the item */
+	public static ItemStack readStack(JsonObject json)
+	{
+		return new CanonRecipes(CanonNames.instance()).result(json);
+	}
+	/** @param json with an item or a tag */
+	public static List<ItemStack> readIngredient(JsonObject json)
+	{
+		List<ItemStack> stacks = new CanonRecipes(CanonNames.instance()).ingredientStacks(json);
+		return stacks==null?new ArrayList<ItemStack>(): stacks;
 	}
 
 	static JsonObject read(String file)
@@ -170,6 +227,12 @@ public class CanonRecipes
 			return addHammerCrushing(json);
 		case "smelting":
 			return addSmelting(json);
+		case "blasting":
+			return addFastSmelting(json, "BlastFurnace");
+		case "smoking":
+			return addFastSmelting(json, "Smoker");
+		case "stonecutting":
+			return addStonecutting(json);
 		case "alloy":
 			return addAlloy(json);
 		case "arc_furnace":
@@ -250,10 +313,12 @@ public class CanonRecipes
 	{
 		RecipeSorter.register("immersiveengineering:"+recipe.getClass().getSimpleName(), recipe.getClass(), RecipeSorter.Category.SHAPELESS, "after:forge:shapelessore");
 		crafting.add(recipe);
+		added.add(recipe);
 		return Outcome.LOADED;
 	}
 	private Outcome addCrafting(List<IRecipe> recipes)
 	{
+		added.addAll(recipes);
 		crafting.addAll(recipes);
 		return recipes.isEmpty()?Outcome.UNAVAILABLE: Outcome.LOADED;
 	}
@@ -370,6 +435,41 @@ public class CanonRecipes
 		return Outcome.LOADED;
 	}
 
+	private Outcome addFastSmelting(JsonObject json, String furnace)
+	{
+		Object input = ingredient(json.get("ingredient"));
+		ItemStack result = result(json.get("result"));
+		if(input==null||result==null)
+			return Outcome.UNAVAILABLE;
+		if(!Loader.isModLoaded("etfuturum"))
+			return Outcome.NOT_HANDLED;
+		for(ItemStack stack : IngredientStack.from(input).getSizedStackList())
+			EtFuturumWorkstations.addFurnaceRecipe(furnace, stack, result, json.get("experience").getAsFloat());
+		return Outcome.LOADED;
+	}
+	private Outcome addStonecutting(JsonObject json)
+	{
+		Object input = ingredient(json.get("ingredient"));
+		ItemStack result = result(json.get("result"));
+		if(input==null||result==null)
+			return Outcome.UNAVAILABLE;
+		StonecuttingRecipe.addRecipe(result, input);
+		if(EtFuturumWorkstations.getStonecutter()==null)
+		{
+			//Some of them can't be made in another way
+			String[] pattern = WITHOUT_STONECUTTER.get(json.getAsJsonObject("result").get("id").getAsString()+"<"+json.getAsJsonObject("ingredient").get("item").getAsString());
+			if(pattern==null)
+				return Outcome.NOT_HANDLED;
+			int inputs = String.join("", pattern).replace(" ", "").length();
+			Object[] recipe = new Object[pattern.length+2];
+			System.arraycopy(pattern, 0, recipe, 0, pattern.length);
+			recipe[pattern.length] = 'X';
+			recipe[pattern.length+1] = input;
+			IERecipes.addOredictRecipe(Utils.copyStackWithAmount(result, result.stackSize*inputs), recipe);
+		}
+		return Outcome.LOADED;
+	}
+
 	/* MACHINES */
 
 	private Outcome addThermoelectricSource(JsonObject json)
@@ -417,18 +517,20 @@ public class CanonRecipes
 		List<StackWithChance> ores = withChances(json.getAsJsonArray("ores"));
 		if(ores.isEmpty())
 			return Outcome.UNAVAILABLE;
-		List<Set<String>> predicates = new ArrayList<Set<String>>();
+		List<List<String>> predicates = new ArrayList<List<String>>();
 		for(JsonElement predicate : json.getAsJsonArray("biome_predicates"))
 		{
-			Set<String> tags = new HashSet<String>();
+			List<String> tags = new ArrayList<String>();
 			for(JsonElement tag : predicate.getAsJsonArray())
 				tags.add(tag.getAsString());
 			predicates.add(tags);
 		}
 		ItemStack background = json.has("sample_background")?names.item(json.get("sample_background").getAsString()): null;
-		MineralMix.register(new MineralMix("immersiveengineering:"+id, ores, withChances(json.getAsJsonArray("spoils")), json.get("weight").getAsInt(),
+		MineralMix mineral = new MineralMix("immersiveengineering:"+id, ores, withChances(json.getAsJsonArray("spoils")), json.get("weight").getAsInt(),
 				json.get("fail_chance").getAsFloat(), biome -> predicates.stream().allMatch(tags -> tags.stream().anyMatch(tag -> CanonBiomes.isIn(biome, tag))),
-				background==null?new ItemStack(Blocks.stone): background));
+				background==null?new ItemStack(Blocks.stone): background);
+		mineral.biomeTags = predicates;
+		MineralMix.register(mineral);
 		return Outcome.LOADED;
 	}
 	/** Without what is not in this game */
@@ -606,7 +708,10 @@ public class CanonRecipes
 		for(int i=0; i<ingredients.length; i++)
 			if((ingredients[i] = ingredient(inputs.get(i)))==null)
 				return Outcome.UNAVAILABLE;
-		BlueprintCraftingRecipe.addRecipe(json.get("category").getAsString(), result, ingredients);
+		String category = json.get("category").getAsString();
+		BlueprintCraftingRecipe.addRecipe(category, result, ingredients);
+		List<BlueprintCraftingRecipe> all = BlueprintCraftingRecipe.recipeList.get(category);
+		added.add(all.get(all.size()-1));
 		return Outcome.LOADED;
 	}
 
@@ -627,6 +732,7 @@ public class CanonRecipes
 		if(inputs.contains(null)||results.contains(null))
 			return Outcome.UNAVAILABLE;
 		BottlingMachineRecipe.addRecipe(results, inputs, fluid);
+		added.add(BottlingMachineRecipe.recipeList.get(BottlingMachineRecipe.recipeList.size()-1));
 		return Outcome.LOADED;
 	}
 
@@ -849,12 +955,36 @@ public class CanonRecipes
 		}
 		if(components.has("immersiveengineering:flare")&&BulletHandler.getBullet(stack) instanceof FlareBullet)
 		{
-			JsonObject colour = components.getAsJsonObject("immersiveengineering:flare");
-			int rgb = 0;
-			for(String channel : new String[]{"r", "g", "b"})
-				rgb = rgb<<8|Math.round(colour.get(channel).getAsFloat()*255);
-			FlareBullet.setFlareColour(stack, rgb);
+			FlareBullet.setFlareColour(stack, readColour(components.getAsJsonObject("immersiveengineering:flare")));
 			return true;
+		}
+		if(components.has("immersiveengineering:color")&&stack.getItem()==IEContent.itemEarmuffs)
+		{
+			ItemNBTHelper.setInt(stack, ItemEarmuffs.COLOUR, readColour(components.getAsJsonObject("immersiveengineering:color")));
+			return true;
+		}
+		if(components.has("immersiveengineering:contained_earmuff"))
+		{
+			AttachedItems.EARMUFFS.set(stack, new ItemStack(IEContent.itemEarmuffs));
+			return true;
+		}
+		if(components.has("immersiveengineering:coresample_data"))
+		{
+			List<Vein> veins = new ArrayList<Vein>();
+			for(JsonElement e : components.getAsJsonObject("immersiveengineering:coresample_data").getAsJsonArray("veins"))
+			{
+				JsonObject vein = e.getAsJsonObject();
+				veins.add(new Vein(vein.get("mineral").getAsString(), vein.get("depletion").getAsInt(), vein.get("saturation").getAsDouble(), vein.get("percentage").getAsDouble()));
+			}
+			stack.setTagCompound(new CoreSample(0, 0, 0, 0, veins).toStack().getTagCompound());
+			return true;
+		}
+		if(components.has("minecraft:potion_contents")&&stack.getItem()==Items.potionitem)
+		{
+			Integer potion = POTIONS.get(components.getAsJsonObject("minecraft:potion_contents").get("potion").getAsString());
+			if(potion!=null)
+				stack.setItemDamage(potion);
+			return potion!=null;
 		}
 		if(components.has("immersiveengineering:default_cover"))
 		{
@@ -863,6 +993,14 @@ public class CanonRecipes
 			return cover!=null;
 		}
 		return false;
+	}
+
+	private static int readColour(JsonObject json)
+	{
+		int rgb = 0;
+		for(String channel : new String[]{"r", "g", "b"})
+			rgb = rgb<<8|Math.round(json.get(channel).getAsFloat()*255);
+		return rgb;
 	}
 
 	private static FluidStack fluid(JsonElement json)

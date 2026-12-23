@@ -3,13 +3,15 @@ package blusunrize.immersiveengineering.common.entities;
 import java.util.HashSet;
 import java.util.Set;
 
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.util.IEDamageSources;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.util.IEAchievements;
+import blusunrize.immersiveengineering.common.util.IEDamageSources;
 
 /** A blade from a railgun. It goes through some entities and can be picked up again. */
 public class EntitySawblade extends EntityRailgunShot
@@ -54,6 +56,8 @@ public class EntitySawblade extends EntityRailgunShot
 			setDead();
 		else
 			pierced.add(entity.getEntityId());
+		if(pierced.size() >= 3&&getShooter() instanceof EntityPlayer)
+			IEAchievements.unlock((EntityPlayer)getShooter(), "tools/secret_ravenholm");
 	}
 	@Override
 	public void onImpact(MovingObjectPosition mop)

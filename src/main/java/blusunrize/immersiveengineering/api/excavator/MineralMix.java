@@ -30,6 +30,8 @@ public class MineralMix
 	public float failChance;
 	/** Whether it can be found in a biome */
 	public final Predicate<BiomeGenBase> biomes;
+	/** What the manual says about them: one tag out of each list has to fit */
+	public List<List<String>> biomeTags = new ArrayList<List<String>>();
 	/** Whether it can be found in a dimension */
 	public IntPredicate dimensions = dimension -> true;
 	/** The stone in a core sample */

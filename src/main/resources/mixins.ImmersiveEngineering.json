@@ -6,13 +6,25 @@
 	"target": "@env(DEFAULT)",
 	"compatibilityLevel": "JAVA_8",
 	"mixins": [
+		"BlockDynamicLiquidMixin",
+		"BlockFluidClassicMixin",
+		"BlockMixin",
+		"BlockWallMixin",
+		"ContainerMixin",
 		"EnchantmentMixin",
+		"EntityFireballMixin",
 		"EntityPlayerMixin",
+		"EntityThrowableMixin",
 		"EntityVillagerMixin",
 		"ForgeHooksMixin",
-		"MerchantRecipeListMixin"
+		"MerchantRecipeListMixin",
+		"StatFileWriterMixin",
+		"StatisticsFileMixin"
 	],
 	"client": [
+		"client.GuiAchievementMixin",
+		"client.GuiAchievementsMixin",
+		"client.GuiScreenMixin",
 		"client.MapItemRendererMixin",
 		"client.ModelBipedMixin",
 		"client.RenderBipedMixin",

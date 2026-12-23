@@ -1402,7 +1402,6 @@ material.treatedwood.name=防腐木
 modifier.thermalinversion.desc=§o冰與火！§r\n在熱的環境中攻擊會凍傷敵人；在冷的環境中攻擊會灼傷敵人。
 modifier.thermalinversion.name=熱力反轉
 recipe.immersiveengineering.hammerCrushing=粉碎
-stat.skyhookOneCm=使用天鉤滑行的距離
 subtitle.immersiveengineering.birthdayParty=Yaaay, party!
 subtitle.immersiveengineering.chargeFast=電容器充電
 subtitle.immersiveengineering.chargeSlow=電容器充電

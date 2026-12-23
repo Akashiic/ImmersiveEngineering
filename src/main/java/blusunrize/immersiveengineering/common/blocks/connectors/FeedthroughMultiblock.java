@@ -124,10 +124,16 @@ public class FeedthroughMultiblock implements IMultiblock
 		return new ItemStack[]{new ItemStack(IEContent.blockConnectorLV, 2), new ItemStack(Blocks.bookshelf)};
 	}
 	@Override
-	@SideOnly(Side.CLIENT)
-	public boolean overwriteBlockRender(ItemStack stack, int iterator)
+	public String getManualName()
 	{
-		return false;
+		return "immersiveengineering:feedthrough";
+	}
+	@Override
+	public void placeForManual(World world)
+	{
+		world.setBlock(0, 0, 0, IEContent.blockConnectorLV, 5, 0);
+		world.setBlock(1, 0, 0, Blocks.bookshelf, 0, 0);
+		world.setBlock(2, 0, 0, IEContent.blockConnectorLV, 4, 0);
 	}
 	@Override
 	public float getManualScale()

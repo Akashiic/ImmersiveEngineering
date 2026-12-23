@@ -1,31 +1,21 @@
 package blusunrize.immersiveengineering.common.util.compat.opencomputers;
 
-import li.cil.oc.api.API;
-import blusunrize.immersiveengineering.common.util.compat.GeneralComputerHelper;
 import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
+import li.cil.oc.api.API;
 
 public class OCHelper extends IECompatModule
 {
-
 	@Override
 	public void preInit()
 	{
 	}
-
 	@Override
 	public void init()
 	{
-		API.driver.add(new CrusherDriver());
-		API.driver.add(new SampleDrillDriver());
-		API.driver.add(new FloodlightDriver());
-		API.driver.add(new EnergyMeterDriver());
-		
+		API.driver.add(new IEDriver());
 	}
-
 	@Override
 	public void postInit()
 	{
-		GeneralComputerHelper.addComputerManualContent();
 	}
-
 }

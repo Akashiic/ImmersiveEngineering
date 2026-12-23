@@ -46,12 +46,12 @@ public class BottlingMachineRecipe extends MultiblockRecipe
 	}
 
 	@Override
-	public int getTotalProcessTime()
+	public int getBaseTime()
 	{
 		return 60;
 	}
 	@Override
-	public int getTotalProcessEnergy()
+	public int getBaseEnergy()
 	{
 		return 480;
 	}

@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.multiblocks.machine;
 
+import blusunrize.immersiveengineering.common.util.IEAchievements;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -12,7 +13,6 @@ import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
-import net.minecraft.stats.Achievement;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
@@ -39,7 +39,6 @@ public class MultiblockTemplate implements IMultiblock
 	private boolean turnedAround;
 	private boolean memorizing;
 	private String freeTag;
-	private Supplier<Achievement> achievement;
 	private Shape.Getter shapes = Shape.FULL;
 	private final Shape[] shapeCache;
 
@@ -84,11 +83,6 @@ public class MultiblockTemplate implements IMultiblock
 	public MultiblockTemplate shapes(Shape.Getter shapes)
 	{
 		this.shapes = shapes;
-		return this;
-	}
-	public MultiblockTemplate achievement(Supplier<Achievement> achievement)
-	{
-		this.achievement = achievement;
 		return this;
 	}
 
@@ -187,8 +181,8 @@ public class MultiblockTemplate implements IMultiblock
 					origin = masterPlace.minus(orientation.toWorld(master));
 				}
 				form(world, origin, orientation);
-				if(achievement!=null&&player!=null)
-					player.triggerAchievement(achievement.get());
+				if(player!=null)
+					IEAchievements.onFormed(player, this);
 			}
 			return true;
 		}
@@ -301,10 +295,24 @@ public class MultiblockTemplate implements IMultiblock
 		return materials;
 	}
 	@Override
-	@SideOnly(Side.CLIENT)
-	public boolean overwriteBlockRender(ItemStack stack, int iterator)
+	public String getManualName()
 	{
-		return false;
+		return "immersiveengineering:multiblocks/"+structureName;
+	}
+	@Override
+	public void placeForManual(World world)
+	{
+		for(int i=0; i<getBlockCount(); i++)
+			if(getExpected(i)!=null)
+			{
+				Cell cell = cellAt(i);
+				getExpected(i).place(world, cell.x, cell.y, cell.z, Orientation.of(2, false), null);
+			}
+	}
+	@Override
+	public ChunkCoordinates getTriggerForManual()
+	{
+		return new ChunkCoordinates(trigger.x, trigger.y, trigger.z);
 	}
 	@Override
 	public float getManualScale()

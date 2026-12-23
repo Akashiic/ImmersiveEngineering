@@ -1,9 +1,19 @@
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
+import blusunrize.immersiveengineering.api.crafting.SawmillRecipe;
+import blusunrize.immersiveengineering.api.crafting.MixerRecipe;
+import blusunrize.immersiveengineering.api.crafting.BottlingMachineRecipe;
+import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
+import blusunrize.immersiveengineering.api.crafting.CrusherRecipe;
+import blusunrize.immersiveengineering.api.crafting.MetalPressRecipe;
+import blusunrize.immersiveengineering.api.crafting.MultiblockRecipe;
+import blusunrize.immersiveengineering.api.energy.DieselHandler;
+import java.util.Locale;
+import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.common.villagers.IEProfession;
 import blusunrize.immersiveengineering.common.world.IEWorldGen;
 import blusunrize.immersiveengineering.api.wires.WireLogger;
-import java.util.Calendar;
 import java.util.HashMap;
 
 import com.google.common.collect.Sets;
@@ -116,12 +126,15 @@ public class Config
 		setBoolean("showTextOverlay", config.get("general", "Show Text Overlay", true, "Show the text overlay for various blocks, such as the configuration of capacitors or pumps").getBoolean());
 		setBoolean("nixietubeFont", config.get("general", "NixietubeFont", true, "Set this to false to disable the super awesome looking nixie tube front for the voltmeter and other things").getBoolean());
 		setBoolean("fancyItemHolding", config.get("general", "Fancy Item Holding", true, "Allows revolvers and other IE items to look properly held in 3rd person. This uses a coremod. Can be disabled in case of conflicts with other animation mods.").getBoolean());
-		setBoolean("adjustManualScale", config.get("general", "AutoscaleManual", true, "Set this to false to disable tge manual's forced change of GUI scale").getBoolean());
+		setInt("manualGuiScale", config.get("general", "Manual GUI Scale", 4, "Set the GUI scale of the Engineer's Manual. This uses the same numbers as Vanilla's GUI Scale and is therefor limited to the highest value available ingame.", 0, 32).getInt());
+		setBoolean("badEyesight", config.get("general", "Bad Eyesight", false, "Set this to true if you suffer from bad eyesight. The Engineer's manual will be switched to a bold and darker text to improve readability.").getBoolean());
+		ApiUtils.enableFractionDisplay = config.get("general", "Fluid Fractions", true, "Show fractions of fluids as fractions instead of decimals").getBoolean();
+		setBoolean("tagTooltips", config.get("general", "Tag Tooltips", false, "Controls if item tooltips should contain the ore dictionary names of items. These tooltips are only visible in advanced tooltip mode (F3+H)").getBoolean());
 		setDouble("increasedTileRenderdistance", config.get("general", "Increased Tile Renderdistance", 1.5, "Increase the distance at which certain TileEntities (specifically windmills) are still visible. This is a modifier, so set it to 1 for default render distance, to 2 for doubled distance and so on.").getDouble());
 		setBoolean("disableHammerCrushing", config.get("general", "Disable Hammer Crushing", false, "Set this to true to completely disable the ore-crushing recipes with the Engineers Hammer").getBoolean());
 		setInt("hammerDurabiliy", config.get("general", "Hammer Durability", 100, "The maximum durability of the Engineer's Hammer. Used up when hammering ingots into plates.").getInt());
 		setInt("cutterDurabiliy", config.get("general", "Wire Cutter Durability", 250, "The maximum durability of the Engineer's Wire Cutters. Used up when cutting plates into wire.").getInt());
-		setStringArray("preferredOres", config.get("general", "Preferred Ores", new String[]{"ImmersiveEngineering","ThermalFoundation"}, "A list of preferred Mod IDs that results of IE processes should stem from, aka which mod you want the copper to come from. This affects the ores dug by the excavator, as well as those crushing recipes that don't have associated IE items. This list is in order of priority.").getStringList());
+		setStringArray("preferredOres", config.get("general", "Preferred Ores", new String[]{"ImmersiveEngineering", "minecraft"}, "A list of preferred Mod IDs that results of IE processes should stem from, aka which mod you want the copper to come from. This affects the ores dug by the excavator, as well as those crushing recipes that don't have associated IE items. This list is in order of priority.").getStringList());
 		setBoolean("showUpdateNews", config.get("general", "Show Update News", true, "Set this to false to hide the update news in the manual").getBoolean());
 		setStringArray("blacklistBosses", config.get("general", "Shaderbag Blacklist", new String[]{"entitynpc", "entitycustomnpc", "entitywither", "entityirongolem"}, "A list entity class names that can not drop shader bags. This is necessary because some developers use the IBossDisplayData interface on entities that aren't actually bosses.").getStringList());
 		setStringArray("earDefenders_SoundBlacklist", config.get("general", "Earmuffs Blacklist", new String[0], "A list of sounds that should not be muffled by the Ear Defenders. Adding to this list requires knowledge of the correct sound resource names.").getStringList());
@@ -129,8 +142,6 @@ public class Config
 
         //adding option to disable autoreplacement for Graphit Electrodes
 
-		Calendar calendar = Calendar.getInstance();
-		setBoolean("christmas", calendar.get(2)+1==12);
 
 		setBoolean("ic2compat", config.get("general", "IC2 Compatability", true, "Set this to false to prevent wires from accepting and outputting EU").getBoolean());
 		setBoolean("gregtechcompat", config.get("general", "GregTech Compatability", true, "Set this to false to prevent wires from outputting GregTech EU").getBoolean());
@@ -175,7 +186,6 @@ public class Config
 		setInt("excavator_yield", config.get("machines", "Excavator: Vein Yield", 38400, "The maximum amount of yield one can get out of a vein with the excavator. Set zero or less to make it infinite").getInt());
 		setDouble("excavator_chance", config.get("machines", "Excavator: Vein Threshold", .9, "What the noise has to exceed for a mineral vein to be generated, from 0 to 1. Higher means less likely.").getDouble());
 		setDouble("excavator_initial_depletion", config.get("machines", "Excavator: Initial Depletion", .2, "The maximum depletion a vein can start with, from 0 to 1. A random part up to this value is depleted from a new vein.").getDouble());
-		setInt("excavator_depletion_days", getInt("excavator_yield")*45/24000);
 
 		setInt("coredrill_time", config.get("machines", "Core Sample Drill: Evaluation Time", 200, "The length in ticks it takes for the Core Sample Drill to figure out which mineral is found in a chunk").getInt());
 		setInt("coredrill_consumption", config.get("machines", "Core Sample Drill: Consumption", 40, "The RF per tick consumed by the Core Sample Drill").getInt());
@@ -209,9 +219,19 @@ public class Config
 		setInt("turret_gun_consumption", config.get("machines", "Gun Turret: Consumption", 32, "The RF per tick the gun turret consumes to shoot").getInt());
 		
 
+		setModifiers(MetalPressRecipe.class, "Metal Press", true);
+		setModifiers(CrusherRecipe.class, "Crusher", true);
+		setModifiers(DieselHandler.SqueezerRecipe.class, "Squeezer", true);
+		setModifiers(DieselHandler.FermenterRecipe.class, "Fermenter", true);
+		setModifiers(BlueprintCraftingRecipe.class, "Auto Workbench", true);
+		setModifiers(BottlingMachineRecipe.class, "Bottling Machine", true);
+		setModifiers(MixerRecipe.class, "Mixer", true);
+		setModifiers(SawmillRecipe.class, "Sawmill", true);
+		setModifiers(ArcFurnaceRecipe.class, "Arc Furnace", true);
+		setModifiers(DieselHandler.RefineryRecipe.class, "Refinery", false);
+
 		IEWorldGen.readConfig(config);
 
-		setBoolean("hardmodeBulletRecipes", config.get("tools", "Bullets: Hardmode Recipes", false, "Enable this to use the old, harder bullet recipes(require one ingot per bullet)").getBoolean());
 		setDouble("BulletDamage-Casull", config.get("tools", "BulletDamage-Casull", 10d, "The amount of base damage a Casull Cartridge inflicts").getDouble());
 		setDouble("BulletDamage-AP", config.get("tools", "BulletDamage-AP", 10d, "The amount of base damage an ArmorPiercing Cartridge inflicts").getDouble());
 		setDouble("BulletDamage-Buck", config.get("tools", "BulletDamage-Buck", 2d, "The amount of base damage a single part of Buckshot inflicts").getDouble());
@@ -234,6 +254,13 @@ public class Config
 			setBoolean("compat_"+key, config.get("compatability", "Enable Compatmodule: "+key, true, "Set this to false to disable IE's built in compatability with "+key).getBoolean());
 
 		config.save();
+	}
+
+	private static void setModifiers(Class<? extends MultiblockRecipe> recipes, String machine, boolean hasTime)
+	{
+		double energy = config.get("machines", machine+": Energy Modifier", 1d, "A modifier to apply to the energy costs of every "+machine.toLowerCase(Locale.ENGLISH)+" recipe", 1e-3, 1e3).getDouble();
+		double time = !hasTime?1: config.get("machines", machine+": Time Modifier", 1d, "A modifier to apply to the time of every "+machine.toLowerCase(Locale.ENGLISH)+" recipe", 1e-3, 1e3).getDouble();
+		MultiblockRecipe.setModifiers(recipes, time, energy);
 	}
 
 	public static void setBoolean(String key, boolean b)

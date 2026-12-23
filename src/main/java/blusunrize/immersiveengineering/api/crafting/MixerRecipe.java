@@ -18,8 +18,6 @@ import net.minecraftforge.fluids.FluidStack;
  */
 public class MixerRecipe extends MultiblockRecipe
 {
-	public static float energyModifier = 1;
-	public static float timeModifier = 1;
 	private static long recipeRevision;
 
 	public final IngredientStack[] itemInputs;
@@ -44,8 +42,8 @@ public class MixerRecipe extends MultiblockRecipe
 		this.fluidInput = input.copy();
 		this.fluidAmount = output.amount;
 		this.itemInputs = copyInputs(items);
-		this.totalProcessEnergy = Math.max(1, (int)Math.floor(energy*energyModifier));
-		this.totalProcessTime = Math.max(1, (int)Math.floor(output.amount*timeModifier));
+		this.totalProcessEnergy = energy;
+		this.totalProcessTime = output.amount;
 	}
 
 	private static IngredientStack[] copyInputs(IngredientStack[] inputs)
@@ -203,12 +201,12 @@ public class MixerRecipe extends MultiblockRecipe
 	}
 
 	@Override
-	public int getTotalProcessTime()
+	public int getBaseTime()
 	{
 		return totalProcessTime;
 	}
 	@Override
-	public int getTotalProcessEnergy()
+	public int getBaseEnergy()
 	{
 		return totalProcessEnergy;
 	}

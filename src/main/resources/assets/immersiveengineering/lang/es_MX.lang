@@ -1208,7 +1208,6 @@ material.treatedwood.name=Madera tratada
 modifier.thermalinversion.desc=§o¡Frío y calor!!§r\nGolpear a un enemigo en un ambiente cálido o frío hará que se congele o queme respectivamente.
 modifier.thermalinversion.name=Inversión térmica
 recipe.immersiveengineering.hammerCrushing=Aplastando
-stat.skyhookOneCm=Distancia en gancho
 subtitle.immersiveengineering.birthdayParty=¡Sííí, fiesta!
 subtitle.immersiveengineering.chargeFast=Carga rápida
 subtitle.immersiveengineering.chargeSlow=Carga lenta

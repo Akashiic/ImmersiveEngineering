@@ -65,6 +65,15 @@ public enum OreVein
 		retrogen = config.get(category, "retrogen_enable", false, "Set this to true to allow retro-generation of "+name+" Ore.").getBoolean();
 	}
 
+	public int getMinY()
+	{
+		return minY;
+	}
+	public int getMaxY()
+	{
+		return maxY;
+	}
+
 	void generate(World world, Random random, int chunkX, int chunkZ)
 	{
 		if(size<=0 || (this==COPPER && GameRegistry.findBlock("etfuturum", "copper_ore")!=null))

@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.mixins;
 
+import blusunrize.immersiveengineering.common.util.IEAchievements;
 import blusunrize.immersiveengineering.common.villagers.IEProfession;
 import blusunrize.immersiveengineering.common.villagers.VillagerCareer;
 import net.minecraft.entity.passive.EntityVillager;
@@ -73,7 +74,11 @@ public abstract class EntityVillagerMixin implements VillagerCareer.Holder
 		if(recipe.getItemToBuy().getItem()==Items.emerald)
 			wealth += recipe.getItemToBuy().stackSize;
 		if(!villager.worldObj.isRemote)
+		{
 			ie$getCareer().onTrade(recipe, buyingList, buyingPlayer);
+			if(buyingPlayer!=null)
+				IEAchievements.onTraded(buyingPlayer, recipe.getItemToSell());
+		}
 		info.cancel();
 	}
 	@Inject(method = "updateAITick", at = @At("HEAD"))

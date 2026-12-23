@@ -13,7 +13,6 @@ import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Damage;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect_Potion;
-import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.IERecipes;
 import blusunrize.immersiveengineering.common.util.IEDamageSources;
@@ -33,9 +32,6 @@ public class GregTechHelper extends IECompatModule
 	{
 		IERecipes.addOredictRecipe(new ItemStack(ConveyorHandler.getBlock(ConveyorBasic.TYPE), 8), "LLL","IRI", 'I',"ingotIron",'R',"dustRedstone",'L',"sheetRubber");
 		IERecipes.addOredictRecipe(new ItemStack(IEContent.blockThermoelectricGen), "III","CBC","CCC", 'I',"ingotSteel",'C',"ingotCupronickel",'B',new ItemStack(IEContent.blockCoils,1,0));
-		if(Config.getBoolean("hardmodeBulletRecipes"))
-			BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,3), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"ingotSteel","ingotCupronickel");
-		else
 			BlueprintCraftingRecipe.addRecipe("bullet", new ItemStack(IEContent.itemBullet,1,3), new ItemStack(IEContent.itemBullet,1,0),Items.gunpowder,"nuggetSteel","nuggetSteel","nuggetCupronickel","nuggetCupronickel");
 
 		IERecipes.oreOutputSecondaries.put("Beryllium", new Object[]{Items.emerald,.1f});

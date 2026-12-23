@@ -89,7 +89,7 @@ block	ethanol_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sou
 fluid	biodiesel	PRESENT	IEContent.fluidBiodiesel	S	density/viscosity 880/1000 equal; bucket present. IEFluids.java
 block	biodiesel_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
 fluid	concrete	PRESENT	IEContent.fluidConcrete	S	density/viscosity 2400/4000 equal, bucket
-block	concrete_fluid_block	PARTIAL	BlockIEFluidConcreteLegacy	S	tick 20, hardens at age 31, slab at level>=5, slowness 20/3 equal; CONCRETE_FEET on trapped entities missing. ConcreteFluid.java
+block	concrete_fluid_block	PRESENT	BlockIEFluidConcreteLegacy	S	tick 20, endurece na idade 31, laje nos níveis 5 a 7, prende os pés de quem está dentro
 fluid	herbicide	PRESENT	-	S	density and viscosity equal, bucket
 block	herbicide_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
 fluid	redstone_acid	PRESENT	-	S	density and viscosity equal, bucket

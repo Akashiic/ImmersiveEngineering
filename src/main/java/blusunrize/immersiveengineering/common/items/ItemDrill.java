@@ -64,7 +64,7 @@ public class ItemDrill extends ItemDieselTool
 	{
 		ItemStack[] contents = getContainedItems(stack);
 		if(contents[0]!=null&&contents[1]!=null&&contents[2]!=null&&contents[3]!=null)
-			player.triggerAchievement(IEAchievements.upgradeDrill);
+			IEAchievements.unlock(player, "tools/upgrade_drill");
 	}
 	@Override
 	public void finishUpgradeRecalculation(ItemStack stack)

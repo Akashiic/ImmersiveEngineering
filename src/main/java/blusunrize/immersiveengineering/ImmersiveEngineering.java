@@ -47,6 +47,7 @@ import blusunrize.immersiveengineering.common.util.commands.CommandHandler;
 import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 import blusunrize.immersiveengineering.common.util.network.MessageBirthdayParty;
 import blusunrize.immersiveengineering.common.util.network.MessageFractal;
+import blusunrize.immersiveengineering.common.util.network.MessageGhostSlots;
 import blusunrize.immersiveengineering.common.util.network.MessageGlide;
 import blusunrize.immersiveengineering.common.util.network.MessageGuiState;
 import blusunrize.immersiveengineering.common.util.network.MessageIncognitoSync;
@@ -60,6 +61,7 @@ import blusunrize.immersiveengineering.common.util.network.MessagePowerpackAnten
 import blusunrize.immersiveengineering.common.util.network.MessageRequestBlockUpdate;
 import blusunrize.immersiveengineering.common.util.network.MessageRevolverRotate;
 import blusunrize.immersiveengineering.common.util.network.MessageScrollwheelItem;
+import blusunrize.immersiveengineering.common.util.network.MessageShaderManual;
 import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
 import blusunrize.immersiveengineering.common.util.network.MessageSpeedloaderSync;
 import blusunrize.immersiveengineering.common.util.network.MessageStatus;
@@ -162,6 +164,9 @@ public class ImmersiveEngineering
 		packetHandler.registerMessage(MessageItemCooldown.Handler.class, MessageItemCooldown.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessagePowerpackAntenna.Handler.class, MessagePowerpackAntenna.class, messageId++, Side.CLIENT);
 		packetHandler.registerMessage(MessageFractal.Handler.class, MessageFractal.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessageShaderManual.ServerHandler.class, MessageShaderManual.class, messageId++, Side.SERVER);
+		packetHandler.registerMessage(MessageShaderManual.ClientHandler.class, MessageShaderManual.class, messageId++, Side.CLIENT);
+		packetHandler.registerMessage(MessageGhostSlots.Handler.class, MessageGhostSlots.class, messageId++, Side.SERVER);
 		packetHandler.registerMessage(MessageStatus.Handler.class, MessageStatus.class, messageId++, Side.CLIENT);
 	}
 	@Mod.EventHandler

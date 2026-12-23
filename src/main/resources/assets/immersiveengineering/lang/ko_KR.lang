@@ -1215,7 +1215,6 @@ material.treatedwood.name=방부목
 modifier.thermalinversion.desc=§o뜨겁거나, 차갑거나!§r\n뜨겁거나 차가운 환경에서 적을 공격하면 불타거나 얼어붙습니다.
 modifier.thermalinversion.name=열 반전
 recipe.immersiveengineering.hammerCrushing=분쇄
-stat.skyhookOneCm=스카이훅으로 이동한 거리
 subtitle.immersiveengineering.birthdayParty=예에에~ 파티!
 subtitle.immersiveengineering.chargeFast=레일건 충전
 subtitle.immersiveengineering.chargeSlow=레일건 충전

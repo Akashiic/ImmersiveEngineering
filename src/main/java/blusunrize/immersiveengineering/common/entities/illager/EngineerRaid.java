@@ -3,8 +3,6 @@ package blusunrize.immersiveengineering.common.entities.illager;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.util.IEAchievements;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.stats.StatisticsFile;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.village.Village;
@@ -112,11 +110,7 @@ public class EngineerRaid
 	}
 	private static boolean knowsWeapons(EntityPlayer player)
 	{
-		if(!(player instanceof EntityPlayerMP))
-			return false;
-		StatisticsFile stats = ((EntityPlayerMP)player).func_147099_x();
-		return stats.hasAchievementUnlocked(IEAchievements.craftRevolver)||stats.hasAchievementUnlocked(IEAchievements.craftRailgun)
-				||stats.hasAchievementUnlocked(IEAchievements.craftChemthrower);
+		return IEAchievements.has(player, "tools/craft_revolver")||IEAchievements.has(player, "tools/craft_railgun")||IEAchievements.has(player, "tools/craft_chemthrower");
 	}
 
 	public ChunkCoordinates getCenter()

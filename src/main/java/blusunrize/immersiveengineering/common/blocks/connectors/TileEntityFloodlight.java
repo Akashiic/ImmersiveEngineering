@@ -53,9 +53,9 @@ public class TileEntityFloodlight extends TileEntityWired implements EnergyConne
 	private int switchCooldown = 0;
 	private int turnCooldown = 0;
 	private boolean shouldUpdate = true;
-	/** Whether a computer decides if this is on */
-	public boolean computerControlled;
-	public boolean computerOn;
+	/** How many computers decide if this is on, and what they want */
+	private int computers;
+	public boolean computerOn = true;
 
 	public int getMaxStorage()
 	{
@@ -66,11 +66,8 @@ public class TileEntityFloodlight extends TileEntityWired implements EnergyConne
 	{
 		if(worldObj.isRemote)
 			return;
-		if(turnCooldown>0 && --turnCooldown==0)
-			synchronized(this)
-			{
-				this.notifyAll();
-			}
+		if(turnCooldown>0)
+			turnCooldown--;
 		boolean wasActive = isActive();
 		if(shouldUpdate)
 		{
@@ -80,7 +77,7 @@ public class TileEntityFloodlight extends TileEntityWired implements EnergyConne
 			sendUpdate();
 			shouldUpdate = false;
 		}
-		boolean enabled = computerControlled?computerOn: getMaxRedstoneInput()>0^redstoneControlInverted;
+		boolean enabled = computers>0?computerOn: getMaxRedstoneInput()>0^redstoneControlInverted;
 		int draw = Config.getInt("floodlight_consumption");
 		if(energyStorage>=(wasActive?draw: draw*10) && enabled && switchCooldown<=0)
 		{
@@ -370,6 +367,16 @@ public class TileEntityFloodlight extends TileEntityWired implements EnergyConne
 			markDirty();
 		}
 		return true;
+	}
+	public void setComputerAttached(boolean attached)
+	{
+		computers = Math.max(0, computers+(attached?1: -1));
+		if(computers==0)
+			computerOn = true;
+	}
+	public int getTurnCooldown()
+	{
+		return turnCooldown;
 	}
 	public boolean canTurn()
 	{

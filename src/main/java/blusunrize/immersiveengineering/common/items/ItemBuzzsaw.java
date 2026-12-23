@@ -1,17 +1,9 @@
 package blusunrize.immersiveengineering.common.items;
 
-import net.minecraft.util.ResourceLocation;
-import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseBuzzsaw;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import blusunrize.immersiveengineering.api.tool.IScrollwheel;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.gui.IESlot;
-import blusunrize.immersiveengineering.common.util.TreeFeller;
-import blusunrize.immersiveengineering.common.util.compat.EtFuturumHelper;
-import blusunrize.immersiveengineering.common.util.ModernSound;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.block.Block;
 import net.minecraft.enchantment.Enchantment;
@@ -24,7 +16,16 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseBuzzsaw;
+import blusunrize.immersiveengineering.api.tool.IScrollwheel;
+import blusunrize.immersiveengineering.common.IEContent;
+import blusunrize.immersiveengineering.common.gui.IESlot;
+import blusunrize.immersiveengineering.common.util.IEAchievements;
+import blusunrize.immersiveengineering.common.util.ModernSound;
+import blusunrize.immersiveengineering.common.util.TreeFeller;
+import blusunrize.immersiveengineering.common.util.compat.EtFuturumHelper;
 
 public class ItemBuzzsaw extends ItemDieselTool implements IScrollwheel
 {
@@ -322,5 +323,13 @@ public class ItemBuzzsaw extends ItemDieselTool implements IScrollwheel
 	public boolean noisySameStack(ItemStack mainStack, ItemStack otherStack)
 	{
 		return otherStack!=null&&otherStack.getItem()==this&&getBlade(mainStack)==getBlade(otherStack);
+	}
+
+	@Override
+	public void removeFromWorkbench(EntityPlayer player, ItemStack stack)
+	{
+		ItemStack[] contents = getContainedItems(stack);
+		if(contents[0]!=null&&contents[1]!=null&&contents[2]!=null)
+			IEAchievements.unlock(player, "tools/upgrade_buzzsaw");
 	}
 }

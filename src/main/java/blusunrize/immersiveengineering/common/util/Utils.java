@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.api.crafting.IngredientStack;
 import java.lang.reflect.Method;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -516,6 +517,33 @@ public class Utils
 			if(data.fluid.containsFluid(fluidStack))
 				containers.add(data.filledContainer);
 		return containers;
+	}
+
+	/** @return a full bucket of the fluid, or null if there is none */
+	public static ItemStack getBucketOf(FluidStack fluid)
+	{
+		FluidStack full = fluid.copy();
+		full.amount = FluidContainerRegistry.BUCKET_VOLUME;
+		ItemStack empty = new ItemStack(Items.bucket);
+		ItemStack potion = FluidPotion.fillBucket(full, empty);
+		return potion!=null?potion: FluidContainerRegistry.fillFluidContainer(full, empty);
+	}
+
+	public static boolean hasPlayerIngredient(EntityPlayer player, IngredientStack ingredient)
+	{
+		int amount = ingredient.getInputSize();
+		for(ItemStack stack : player.inventory.mainInventory)
+			if(ingredient.matchesItemStackIgnoringSize(stack))
+				amount -= stack.stackSize;
+		return amount<=0;
+	}
+	public static void consumePlayerIngredient(EntityPlayer player, IngredientStack ingredient)
+	{
+		int amount = ingredient.getInputSize();
+		for(int i = 0; i<player.inventory.mainInventory.length&&amount>0; i++)
+			if(ingredient.matchesItemStackIgnoringSize(player.inventory.mainInventory[i]))
+				amount -= player.inventory.decrStackSize(i, amount).stackSize;
+		player.inventory.markDirty();
 	}
 
 	public static String nameFromStack(ItemStack stack)
@@ -1082,46 +1110,6 @@ public class Utils
 				invList.appendTag(itemTag);
 			}
 		return invList;
-	}
-
-	public static Map<String, Object> saveStack(ItemStack stack)
-	{
-		HashMap<String, Object> ret = new HashMap<>();
-		if (stack!=null&&stack.getItem()!=null)
-		{
-			ret.put("size", stack.stackSize);
-			ret.put("name", Item.itemRegistry.getNameForObject(stack.getItem()));
-			ret.put("nameUnlocalized", stack.getUnlocalizedName());
-			ret.put("label", stack.getDisplayName());
-			ret.put("damage", stack.getItemDamage());
-			ret.put("maxDamage", stack.getMaxDamage());
-			ret.put("maxSize", stack.getMaxStackSize());
-			ret.put("hasTag", stack.hasTagCompound());
-		}
-		return ret;
-	}
-	public static Map<String, Object> saveFluidTank(FluidTank tank)
-	{
-		HashMap<String, Object> ret = new HashMap<>();
-		if (tank!=null&&tank.getFluid()!=null)
-		{
-			ret.put("name", tank.getFluid().getFluid().getUnlocalizedName());
-			ret.put("amount", tank.getFluidAmount());
-			ret.put("capacity", tank.getCapacity());
-			ret.put("hasTag", tank.getFluid().tag!=null);
-		}
-		return ret;
-	}
-	public static Map<String, Object> saveFluidStack(FluidStack tank)
-	{
-		HashMap<String, Object> ret = new HashMap<>();
-		if (tank!=null&&tank.getFluid()!=null)
-		{
-			ret.put("name", tank.getFluid().getUnlocalizedName());
-			ret.put("amount", tank.amount);
-			ret.put("hasTag", tank.tag!=null);
-		}
-		return ret;
 	}
 
 	/** @return a point before the right hand of someone */

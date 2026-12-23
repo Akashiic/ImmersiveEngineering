@@ -34,6 +34,8 @@ import net.minecraftforge.oredict.OreDictionary;
 /** What the engineer villagers trade at each of their five levels */
 public final class VillagerTrades
 {
+	private static final String VEIN_MAP = "immersiveengineeringVeinMap";
+
 	private static final String IE = "immersiveengineering:";
 	private static final float NORMAL = .05f, HIGH = .2f;
 
@@ -288,11 +290,17 @@ public final class VillagerTrades
 		world.setItemData(name, data);
 		MapSamples.addTreasure(map, vein.x, vein.z, world);
 		map.setStackDisplayName(EnumChatFormatting.RESET+StatCollector.translateToLocal("item.immersiveengineering.map_orevein"));
+		map.getTagCompound().setBoolean(VEIN_MAP, true);
 		NBTTagCompound display = map.getTagCompound().getCompoundTag("display");
 		NBTTagList lore = new NBTTagList();
 		lore.appendTag(new NBTTagString(MineralMix.getLocalizedName(vein.mineral)));
 		display.setTag("Lore", lore);
 		return new VillagerOffer(emeralds(8+random.nextInt(8)), new ItemStack(Items.compass), map, 1, 30, .5f);
+	}
+	/** Whether it shows the way to a mineral vein */
+	public static boolean isVeinMap(ItemStack stack)
+	{
+		return stack.getItem()==Items.filled_map&&stack.hasTagCompound()&&stack.getTagCompound().getBoolean(VEIN_MAP);
 	}
 	private static VillagerOffer createRevolverPiece(Random random)
 	{

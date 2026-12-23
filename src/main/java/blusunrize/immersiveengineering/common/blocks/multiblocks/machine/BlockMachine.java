@@ -1,9 +1,10 @@
 package blusunrize.immersiveengineering.common.blocks.multiblocks.machine;
 
-import net.minecraftforge.client.ForgeHooksClient;
 import java.util.ArrayList;
 import java.util.List;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
@@ -14,12 +15,12 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.client.ForgeHooksClient;
 import blusunrize.immersiveengineering.common.blocks.ItemBlockIEBase;
 import blusunrize.immersiveengineering.common.blocks.shaped.BlockIEShaped;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 
 /** Every block of a formed multiblock. The metadata is front-2 | mirrored&lt;&lt;2 | active&lt;&lt;3. */
 public class BlockMachine extends BlockIEShaped
@@ -44,13 +45,27 @@ public class BlockMachine extends BlockIEShaped
 
 	private BlockMachine(String canonId, MultiblockTemplate template, Material material, SoundType sound, float hardness, float resistance, boolean solid, boolean showsActivity)
 	{
-		super(canonId, canonId, material, sound, hardness, resistance, ItemBlockIEBase.class, canonId);
+		super(canonId, canonId, material, sound, hardness, resistance, ItemBlockMachine.class, canonId);
 		this.template = template;
 		this.showsActivity = showsActivity;
 		template.setBlock(this);
 		this.setHarvestLevel("pickaxe", 0);
 		this.setLightOpacity(solid?255: 0);
 		this.lightOpacities[0] = solid?255: 0;
+	}
+
+	/** Only seen by those who look at a machine with another mod */
+	public static class ItemBlockMachine extends ItemBlockIEBase
+	{
+		public ItemBlockMachine(Block block)
+		{
+			super(block);
+		}
+		@Override
+		public String getItemStackDisplayName(ItemStack stack)
+		{
+			return StatCollector.translateToLocal("block.immersiveengineering."+((BlockMachine)field_150939_a).subNames[0]);
+		}
 	}
 
 	/** Only shows some parts of the model in a picture */

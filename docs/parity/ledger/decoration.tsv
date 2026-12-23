@@ -299,8 +299,8 @@ worldgen	configured_feature/nickel	PRESENT	OreVein	S	same size, count and shape;
 worldgen	configured_feature/silver	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
 worldgen	configured_feature/uranium	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
 worldgen	placed_feature/bauxite	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
-worldgen	placed_feature/deep_nickel	ADAPT	-	S	y-120..-8 trapezoid, 11/chunk, half the attempts fall below the world; remap y=(y+64)/2: -28..28, keep the failed attempts
+worldgen	placed_feature/deep_nickel	PRESENT	-	S	altura remapeada para 0-256, mesmas tentativas por chunk
 worldgen	placed_feature/lead	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
 worldgen	placed_feature/nickel	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
 worldgen	placed_feature/silver	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
-worldgen	placed_feature/uranium	ADAPT	-	S	y-64..-16 trapezoid, 9/chunk, wholly below 0; remap y=(y+64)/2: 0-24
+worldgen	placed_feature/uranium	PRESENT	-	S	altura remapeada para 0-256, mesmas tentativas por chunk

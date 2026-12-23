@@ -368,7 +368,7 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 	{
 		ItemStack[] contents = this.getContainedItems(stack);
 		if(contents[18]!=null&&contents[19]!=null)
-			player.triggerAchievement(IEAchievements.upgradeRevolver);
+			IEAchievements.unlock(player, "tools/upgrade_revolver");
 	}
 
 	public static final ArrayListMultimap<String, SpecialRevolver> specialRevolvers = ArrayListMultimap.create();

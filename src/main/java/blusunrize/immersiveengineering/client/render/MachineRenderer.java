@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.client.render;
 
+import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -111,6 +112,9 @@ public abstract class MachineRenderer<T extends TileEntityMachine> extends TileE
 		GL11.glRotatef(angle, 0, 1, 0);
 		GL11.glTranslatef(-.5f, 0, -.5f);
 		drawLook(template.getBlock().getWholeLook());
+		//Always turns, so it is not in the look of the block
+		if(template==IEMultiblocks.BUCKET_WHEEL)
+			TileRenderBucketWheel.renderWheel(0, false);
 		GL11.glPopMatrix();
 	}
 }

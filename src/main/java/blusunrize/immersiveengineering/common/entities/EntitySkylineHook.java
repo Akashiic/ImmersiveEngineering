@@ -178,7 +178,7 @@ public class EntitySkylineHook extends Entity
 		if(distance>0)
 			player.addStat(IEAchievements.statDistanceSkyhook, distance);
 		if(player instanceof EntityPlayerMP && ((EntityPlayerMP)player).func_147099_x().writeStat(IEAchievements.statDistanceSkyhook)>100000)
-			player.triggerAchievement(IEAchievements.skyhookPro);
+			IEAchievements.unlock(player, "tools/skyhook_distance");
 		if(reached!=null)
 			switchConnection(reached, player, step);
 	}

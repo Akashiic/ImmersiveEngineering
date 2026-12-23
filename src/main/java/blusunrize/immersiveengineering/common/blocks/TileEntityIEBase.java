@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.blocks;
 
+import blusunrize.immersiveengineering.common.Config;
+import cpw.mods.fml.relauncher.SideOnly;
+import cpw.mods.fml.relauncher.Side;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
@@ -49,5 +52,14 @@ public abstract class TileEntityIEBase extends TileEntity
 
 	public void receiveMessageFromClient(NBTTagCompound message)
 	{
+	}
+
+	/** From how far a moving part is seen */
+	@Override
+	@SideOnly(Side.CLIENT)
+	public double getMaxRenderDistanceSquared()
+	{
+		double increase = Config.getDouble("increasedTileRenderdistance");
+		return super.getMaxRenderDistanceSquared()*increase*increase;
 	}
 }

@@ -46,7 +46,12 @@ public class TileEntityTeslaCoil extends TileEntityDevice implements IEnergyRece
 	{
 		return Config.getInt(key)/(lowPower?2: 1);
 	}
-	private boolean canRun()
+	/** @return the part that holds everything, or null if it is gone */
+	public TileEntityTeslaCoil getMain()
+	{
+		return getPart(0);
+	}
+	public boolean canRun()
 	{
 		return isPowered()!=redstoneInverted && energyStorage.getEnergyStored()>=getConsumption("teslacoil_consumption");
 	}

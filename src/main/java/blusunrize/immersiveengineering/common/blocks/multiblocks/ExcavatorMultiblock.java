@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.blocks.multiblocks;
 
+import net.minecraft.block.Block;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.entity.player.EntityPlayer;
@@ -37,6 +38,16 @@ public class ExcavatorMultiblock extends MultiblockTemplate
 		WithWheel()
 		{
 			super("IE:ExcavatorDemo", "excavator_full", new Cell(1, 3, 7), new Cell(1, 3, 7), new Cell(3, 7, 8), 12, () -> null);
+		}
+		@Override
+		public String getManualName()
+		{
+			return "immersiveengineering:excavator_demo";
+		}
+		@Override
+		public boolean isBlockTrigger(Block block, int meta)
+		{
+			return false;
 		}
 		@Override
 		@SideOnly(Side.CLIENT)

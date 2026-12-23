@@ -314,7 +314,7 @@ public class EntityRevolvershot extends Entity implements IEntityAdditionalSpawn
 				type.onHitTarget(worldObj, mop, shootingEntity, this, headshot, cartridge);
 			if(headshot && shootingEntity instanceof EntityPlayer && ((EntityLivingBase)hit).isChild() && ((EntityLivingBase)hit).getHealth()<=0)
 			{
-				((EntityPlayer)shootingEntity).triggerAchievement(IEAchievements.secret_birthdayParty);
+				IEAchievements.unlock((EntityPlayer)shootingEntity, "tools/secret_birthdayparty");
 				worldObj.playSoundEffect(posX,posY,posZ, "immersiveengineering:birthday_party", 1, 1.2f/(rand.nextFloat()*.2f+.9f));
 				ImmersiveEngineering.packetHandler.sendToAllAround(new MessageBirthdayParty(hit), new TargetPoint(worldObj.provider.dimensionId, posX,posY,posZ, 64));
 			}

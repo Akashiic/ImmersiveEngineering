@@ -1,34 +1,34 @@
-config	IEClientConfig.badEyesight	MISSING	-	S	bold/dark manual text, default false
-config	IEClientConfig.disableFancyTESR	MISSING	-	S	default false; only affects turrets and cloche
+config	IEClientConfig.badEyesight	PRESENT	-	S	manual em negrito e escuro, padrão false
+config	IEClientConfig.disableFancyTESR	ADAPT	-	S	a 1.7.10 ilumina torreta e estufa com o lightmap do jogo, não há versão cara para desligar
 config	IEClientConfig.earDefenders_SoundBlacklist	PRESENT	-	S	config "Earmuffs Blacklist"
-config	IEClientConfig.enableVBO	MISSING	-	S	default true; ours uses display lists/tessellator
+config	IEClientConfig.enableVBO	ADAPT	-	S	modelos em display lists; sem VBO para desligar
 config	IEClientConfig.fancyItemHolding	PRESENT	Config fancyItemHolding	S	arm poses through UniMixins
-config	IEClientConfig.fluidFractions	MISSING	-	S	default true; manual fluid display
+config	IEClientConfig.fluidFractions	PRESENT	-	S	ApiUtils.enableFractionDisplay, padrão true
 config	IEClientConfig.increasedTileRenderdistance	PRESENT	common/Config.java	S	1.5
-config	IEClientConfig.manualGuiScale	PARTIAL	common/Config.java	S	ours boolean AutoscaleManual; canon int scale, default 4
-config	IEClientConfig.showTextOverlay	PARTIAL	common/Config.java	S	ours ColourblindSupport, default false; canon default true
+config	IEClientConfig.manualGuiScale	PRESENT	common/Config.java	S	inteiro, padrão 4
+config	IEClientConfig.showTextOverlay	PRESENT	common/Config.java	S	padrão true
 config	IEClientConfig.showUpdateNews	PRESENT	common/Config.java	S	true
-config	IEClientConfig.stencilBufferEnabled	MISSING	-	S	default true
-config	IEClientConfig.tagTooltips	ADAPT	-	S	tags -> show ore dictionary names in F3+H tooltips, default false
-config	IECommonConfig.?.enableWireLogger	MISSING	-	S	debug only, default false
-config	IECommonConfig.?.validateNets	MISSING	-	S	debug only, default false; ours validateConnections is the sanitizeConnections analogue
+config	IEClientConfig.stencilBufferEnabled	ADAPT	-	S	o canônico só pede o stencil no framebuffer; nada nosso o usa
+config	IEClientConfig.tagTooltips	PRESENT	-	S	nomes do OreDictionary, só com F3+H, padrão false
+config	IECommonConfig.?.enableWireLogger	PRESENT	-	S	WireLogger, padrão false
+config	IECommonConfig.?.validateNets	ADAPT	-	S	no canônico nada lê a opção; validateConnections faz a limpeza
 config	IECommonConfig.importantInfo	NA	-	S	notice text about the split config files
-config	IECommonConfig.preferredOres	PARTIAL	common/Config.java	S	ours [ImmersiveEngineering, ThermalFoundation]; canon [immersiveengineering, minecraft]
+config	IECommonConfig.preferredOres	PRESENT	common/Config.java	S	[ImmersiveEngineering, minecraft]
 config	IEServerConfig.?.air_exposure	PRESENT	OreVein	S	per ore as canon, category ores
 config	IEServerConfig.?.attempts_per_chunk	PRESENT	OreVein	S	per ore as canon, category ores
 config	IEServerConfig.?.distribution	PRESENT	OreVein	S	per ore as canon, category ores
-config	IEServerConfig.?.energyModifier	PARTIAL	common/Config.java	M	only auto workbench has it; canon also metal press, crusher, squeezer, fermenter, bottling, mixer, sawmill, arc furnace. Ours uses per-machine RF/t instead
+config	IEServerConfig.?.energyModifier	PRESENT	common/Config.java	M	as mesmas máquinas; o canônico troca energia e tempo em algumas, aqui não
 config	IEServerConfig.?.input	PRESENT	common/Config.java	S	256/1024/4096
-config	IEServerConfig.?.maxLength	PARTIAL	common/Config.java	S	16/16/32/32/32 match; needs redstone 32, insulated copper/electrum 16
-config	IEServerConfig.?.max_y	ADAPT	common/Config.java	S	ours bauxite 85, lead 36, silver 40, nickel 24; canon 112/80/32/24: rescale to a 0-256 world
-config	IEServerConfig.?.min_y	ADAPT	common/Config.java	S	ours bauxite 40, lead 8, silver 8, nickel 8; canon 32/-32/-48/-64: rescale to a 0-256 world
+config	IEServerConfig.?.maxLength	PRESENT	common/Config.java	S	os oito tipos de fio
+config	IEServerConfig.?.max_y	PRESENT	common/Config.java	S	alturas remapeadas para 0-256
+config	IEServerConfig.?.min_y	PRESENT	common/Config.java	S	alturas remapeadas para 0-256
 config	IEServerConfig.?.output	PRESENT	common/Config.java	S	256/1024/4096
 config	IEServerConfig.?.retrogen_enable	PRESENT	OreVein	S	per ore as canon, category ores
 config	IEServerConfig.?.storage	PRESENT	common/Config.java	S	100000/1000000/4000000
-config	IEServerConfig.?.timeModifier	PARTIAL	common/Config.java	M	same machines as energyModifier; ours only auto workbench
+config	IEServerConfig.?.timeModifier	PRESENT	common/Config.java	M	as mesmas máquinas do energyModifier
 config	IEServerConfig.?.vein_size	PRESENT	OreVein	S	per ore as canon, category ores
 config	IEServerConfig.distanceLoss	PRESENT	common/Config.java	M	.0125/.003/.0008 over the full wire length, compounding along the path
-config	IEServerConfig.excavator.chance	PARTIAL	common/Config.java	S	same key name, different meaning: ours .05 extra dig fail chance; canon .9 noise threshold for a vein. Must not be read as the new option from an old config
+config	IEServerConfig.excavator.chance	PRESENT	common/Config.java	S	limiar .9 do ruído, com nome novo na configuração
 config	IEServerConfig.excavator.initial_depletion	PRESENT	Config excavator_initial_depletion	S	.2
 config	IEServerConfig.excavator.particles	PRESENT	common/Config.java	S	true
 config	IEServerConfig.excavator.speed	PRESENT	common/Config.java	S	1
@@ -43,7 +43,7 @@ config	IEServerConfig.machines.lantern.spawnPrevent	PRESENT	common/Config.java	S
 config	IEServerConfig.machines.lightning_output	PRESENT	common/Config.java	S	16000000
 config	IEServerConfig.machines.pump.placeCobble	PRESENT	common/Config.java	S	true
 config	IEServerConfig.machines.recycle	PRESENT	common/Config.java	S	arcfurnace_recycle; canon key is only a notice, recycling is switched off by datapack
-config	IEServerConfig.machines.refinery.energyModifier	ADAPT	common/Config.java	S	ours absolute refinery_consumption 80/t (same default cost); replace by a modifier once recipes carry energy
+config	IEServerConfig.machines.refinery.energyModifier	PRESENT	common/Config.java	S	modificador sobre a energia da receita
 config	IEServerConfig.machines.teslacoil.damage	PRESENT	Config teslacoil_damage	S	6
 config	IEServerConfig.machines.thermoelectric_output	PRESENT	common/Config.java	S	1; same sqrt(dT)/2 formula
 config	IEServerConfig.ores.retrogen_excavator_veins	PRESENT	IEWorldGen	S	as canon
@@ -56,9 +56,9 @@ config	IEServerConfig.wireConnectorInput	PRESENT	common/Config.java	S	256/1024/4
 config	IEServerConfig.wires.blocksBreakWires	PRESENT	Config blocksBreakWires	M	true
 config	IEServerConfig.wires.enableWireDamage	PRESENT	Config enableWireDamage	M	true
 config	IEServerConfig.wires.sanitizeConnections	PRESENT	common/Config.java	S	validateConnections, false
-loot	advancements/shader_epic	ADAPT	-	S	1.7.10 achievements have no loot: give 1 epic shader bag on AchievementEvent
-loot	advancements/shader_masterwork	ADAPT	-	S	as shader_epic, masterwork bag
-loot	advancements/shader_rare	ADAPT	-	S	as shader_epic, rare bag
+loot	advancements/shader_epic	PRESENT	-	S	recompensa da conquista, IEAchievements.giveReward
+loot	advancements/shader_masterwork	PRESENT	-	S	recompensa da conquista, IEAchievements.giveReward
+loot	advancements/shader_rare	PRESENT	-	S	recompensa da conquista, IEAchievements.giveReward
 loot	chests/engineers_house	PRESENT	EngineerCrateLoot	S	canonical pool
 loot	entities/bulwark	PRESENT	EntityBulwark	S	as canon
 loot	entities/commando	PRESENT	EntityCommando	S	as canon
@@ -1196,85 +1196,85 @@ recipe	sawmill/warped_wood	ADAPT	-	S	wood type not in 1.7.10; register for the s
 recipe	shaderbag_downgrading	PRESENT	-	S	RecipeShaderBags.java
 recipe	smelting/concrete_brick_cracked	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/copper_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/copper_ingot_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (copper_ingot_from_dust); no faster tier
+recipe	smelting/copper_ingot_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/gold_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/gold_ingot_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (gold_ingot_from_dust); no faster tier
+recipe	smelting/gold_ingot_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/hempcrete_brick_cracked	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_aluminum2	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_aluminum3	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_aluminum_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_aluminum); no faster tier
-recipe	smelting/ingot_aluminum_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_aluminum); no faster tier
-recipe	smelting/ingot_aluminum_from_blasting3	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_aluminum); no faster tier
+recipe	smelting/ingot_aluminum_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_aluminum_from_blasting2	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_aluminum_from_blasting3	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_aluminum_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_aluminum_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_aluminum_from_dust); no faster tier
+recipe	smelting/ingot_aluminum_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_constantan_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_constantan_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_constantan_from_dust); no faster tier
+recipe	smelting/ingot_constantan_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_electrum_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_electrum_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_electrum_from_dust); no faster tier
+recipe	smelting/ingot_electrum_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_lead	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_lead2	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_lead3	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_lead_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_lead); no faster tier
-recipe	smelting/ingot_lead_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_lead); no faster tier
-recipe	smelting/ingot_lead_from_blasting3	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_lead); no faster tier
+recipe	smelting/ingot_lead_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_lead_from_blasting2	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_lead_from_blasting3	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_lead_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_lead_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_lead_from_dust); no faster tier
+recipe	smelting/ingot_lead_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_nickel2	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_nickel3	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_nickel_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_nickel); no faster tier
-recipe	smelting/ingot_nickel_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_nickel); no faster tier
-recipe	smelting/ingot_nickel_from_blasting3	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_nickel); no faster tier
+recipe	smelting/ingot_nickel_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_nickel_from_blasting2	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_nickel_from_blasting3	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_nickel_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_nickel_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_nickel_from_dust); no faster tier
+recipe	smelting/ingot_nickel_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_silver	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_silver2	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_silver3	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_silver_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_silver); no faster tier
-recipe	smelting/ingot_silver_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_silver); no faster tier
-recipe	smelting/ingot_silver_from_blasting3	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_silver); no faster tier
+recipe	smelting/ingot_silver_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_silver_from_blasting2	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_silver_from_blasting3	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_silver_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_silver_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_silver_from_dust); no faster tier
+recipe	smelting/ingot_silver_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_steel_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_steel_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_steel_from_dust); no faster tier
+recipe	smelting/ingot_steel_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_uranium2	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/ingot_uranium3	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_uranium_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_uranium); no faster tier
-recipe	smelting/ingot_uranium_from_blasting2	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_uranium); no faster tier
-recipe	smelting/ingot_uranium_from_blasting3	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_uranium); no faster tier
+recipe	smelting/ingot_uranium_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_uranium_from_blasting2	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_uranium_from_blasting3	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/ingot_uranium_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/ingot_uranium_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (ingot_uranium_from_dust); no faster tier
+recipe	smelting/ingot_uranium_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/iron_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/iron_ingot_from_dust_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (iron_ingot_from_dust); no faster tier
+recipe	smelting/iron_ingot_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/lead_red	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	smelting/nugget_aluminum_recycle_faraday_boots	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_aluminum_recycle_faraday_boots_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_aluminum_recycle_faraday_boots); no faster tier
+recipe	smelting/nugget_aluminum_recycle_faraday_boots_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/nugget_aluminum_recycle_faraday_chestplate	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_aluminum_recycle_faraday_chestplate_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_aluminum_recycle_faraday_chestplate); no faster tier
+recipe	smelting/nugget_aluminum_recycle_faraday_chestplate_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/nugget_aluminum_recycle_faraday_helmet	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_aluminum_recycle_faraday_helmet_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_aluminum_recycle_faraday_helmet); no faster tier
+recipe	smelting/nugget_aluminum_recycle_faraday_helmet_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/nugget_aluminum_recycle_faraday_leggings	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_aluminum_recycle_faraday_leggings_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_aluminum_recycle_faraday_leggings); no faster tier
+recipe	smelting/nugget_aluminum_recycle_faraday_leggings_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/nugget_steel_recycle_axe	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_steel_recycle_axe_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_axe); no faster tier
+recipe	smelting/nugget_steel_recycle_axe_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/nugget_steel_recycle_pick	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_steel_recycle_pick_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_pick); no faster tier
+recipe	smelting/nugget_steel_recycle_pick_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/nugget_steel_recycle_shovel	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_steel_recycle_shovel_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_shovel); no faster tier
+recipe	smelting/nugget_steel_recycle_shovel_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/nugget_steel_recycle_steel_boots	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_steel_recycle_steel_boots_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_steel_boots); no faster tier
+recipe	smelting/nugget_steel_recycle_steel_boots_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/nugget_steel_recycle_steel_chestplate	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_steel_recycle_steel_chestplate_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_steel_chestplate); no faster tier
+recipe	smelting/nugget_steel_recycle_steel_chestplate_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/nugget_steel_recycle_steel_helmet	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_steel_recycle_steel_helmet_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_steel_helmet); no faster tier
+recipe	smelting/nugget_steel_recycle_steel_helmet_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/nugget_steel_recycle_steel_leggings	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_steel_recycle_steel_leggings_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_steel_leggings); no faster tier
+recipe	smelting/nugget_steel_recycle_steel_leggings_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/nugget_steel_recycle_sword	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smelting/nugget_steel_recycle_sword_from_blasting	ADAPT	common/IERecipes.java	S	no blast furnace block in 1.7.10: covered by the regular 200t furnace recipe (nugget_steel_recycle_sword); no faster tier
+recipe	smelting/nugget_steel_recycle_sword_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	smelting/slag_glass	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	smoking/clinker_brick	ADAPT	-	S	no smoker in 1.7.10 and brick->clinker conflicts with nothing in the furnace: use a furnace recipe bricks -> clinker_brick, xp 0.1; needs clinker_brick
+recipe	smoking/clinker_brick	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
 recipe	speedloader_load	PRESENT	RecipeSpeedloader	S	as canon
 recipe	squeezer/beetroot_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	squeezer/graphite_dust	PRESENT	canon/recipes	S	loaded from the canonical file
@@ -1282,52 +1282,52 @@ recipe	squeezer/hemp_seeds	PRESENT	canon/recipes	S	loaded from the canonical fil
 recipe	squeezer/melon_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	squeezer/pumpkin_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	squeezer/wheat_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
-recipe	stonecutting/concrete_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete -> 1 concrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_brick
-recipe	stonecutting/concrete_brick2	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_tile -> 1 concrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_brick
-recipe	stonecutting/concrete_chiseled	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete -> 1 concrete_chiseled as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_chiseled
-recipe	stonecutting/concrete_chiseled2	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_tile -> 1 concrete_chiseled as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_chiseled
-recipe	stonecutting/concrete_pillar	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete -> 1 concrete_pillar as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_pillar
-recipe	stonecutting/concrete_pillar2	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_tile -> 1 concrete_pillar as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_pillar
-recipe	stonecutting/concrete_quarter	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete -> 4 concrete_quarter as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_quarter
-recipe	stonecutting/concrete_sheet	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete -> 16 concrete_sheet as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_sheet
-recipe	stonecutting/concrete_three_quarter	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete -> 1 concrete_three_quarter as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_three_quarter
-recipe	stonecutting/concrete_tile	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_brick -> 1 concrete_tile as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_brick
-recipe	stonecutting/concrete_tile2	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_chiseled -> 1 concrete_tile as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_chiseled
-recipe	stonecutting/concrete_tile3	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_pillar -> 1 concrete_tile as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs concrete_pillar
-recipe	stonecutting/concrete_tile4	ADAPT	common/IERecipes.java	S	no stonecutter in 1.7.10: 1 concrete -> 1 concrete_tile as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; 2x2 crafting and shapeless tile -> concrete already exist
-recipe	stonecutting/hempcrete	ADAPT	-	S	no stonecutter in 1.7.10: 1 hempcrete_pillar -> 1 hempcrete as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs hempcrete_pillar
-recipe	stonecutting/hempcrete2	ADAPT	-	S	no stonecutter in 1.7.10: 1 hempcrete_chiseled -> 1 hempcrete as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs hempcrete_chiseled
-recipe	stonecutting/hempcrete3	ADAPT	-	S	no stonecutter in 1.7.10: 1 hempcrete_brick -> 1 hempcrete as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs hempcrete_brick
-recipe	stonecutting/hempcrete_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 hempcrete -> 1 hempcrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs hempcrete_brick
-recipe	stonecutting/hempcrete_chiseled	ADAPT	-	S	no stonecutter in 1.7.10: 1 hempcrete -> 1 hempcrete_chiseled as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs hempcrete_chiseled
-recipe	stonecutting/hempcrete_pillar	ADAPT	-	S	no stonecutter in 1.7.10: 1 hempcrete -> 1 hempcrete_pillar as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs hempcrete_pillar
-recipe	stonecutting/slab_clinker_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 clinker_brick -> 2 slab_clinker_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs slab_clinker_brick, clinker_brick
-recipe	stonecutting/slab_concrete	ADAPT	common/IERecipes.java	S	no stonecutter in 1.7.10: 1 concrete -> 2 slab_concrete as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; shaped slab/stair crafting already exists (3->6, 6->4)
-recipe	stonecutting/slab_concrete_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_brick -> 2 slab_concrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs slab_concrete_brick, concrete_brick
-recipe	stonecutting/slab_concrete_brick2	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete -> 2 slab_concrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs slab_concrete_brick
-recipe	stonecutting/slab_concrete_leaded	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_leaded -> 2 slab_concrete_leaded as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs slab_concrete_leaded, concrete_leaded
-recipe	stonecutting/slab_concrete_reinforced	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_reinforced -> 2 slab_concrete_reinforced as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs slab_concrete_reinforced, concrete_reinforced
-recipe	stonecutting/slab_concrete_reinforced_tile	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_reinforced_tile -> 2 slab_concrete_reinforced_tile as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs slab_concrete_reinforced_tile, concrete_reinforced_tile
-recipe	stonecutting/slab_concrete_tile	ADAPT	common/IERecipes.java	S	no stonecutter in 1.7.10: 1 concrete_tile -> 2 slab_concrete_tile as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; shaped slab/stair crafting already exists (3->6, 6->4)
-recipe	stonecutting/slab_concrete_tile2	ADAPT	common/IERecipes.java	S	no stonecutter in 1.7.10: 1 concrete -> 2 slab_concrete_tile as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; shaped slab/stair crafting already exists (3->6, 6->4)
-recipe	stonecutting/slab_hempcrete	ADAPT	common/IERecipes.java	S	no stonecutter in 1.7.10: 1 hempcrete -> 2 slab_hempcrete as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; shaped slab/stair crafting already exists (3->6, 6->4)
-recipe	stonecutting/slab_hempcrete_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 hempcrete_brick -> 2 slab_hempcrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs slab_hempcrete_brick, hempcrete_brick
-recipe	stonecutting/slab_hempcrete_brick2	ADAPT	-	S	no stonecutter in 1.7.10: 1 hempcrete -> 2 slab_hempcrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs slab_hempcrete_brick
-recipe	stonecutting/slab_slag_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 slag_brick -> 2 slab_slag_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs slab_slag_brick, slag_brick
-recipe	stonecutting/slag_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 slag -> 1 slag_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs slag_brick, slag
-recipe	stonecutting/stairs_clinker_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 clinker_brick -> 1 stairs_clinker_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs stairs_clinker_brick, clinker_brick
-recipe	stonecutting/stairs_concrete	ADAPT	common/IERecipes.java	S	no stonecutter in 1.7.10: 1 concrete -> 1 stairs_concrete as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; shaped slab/stair crafting already exists (3->6, 6->4)
-recipe	stonecutting/stairs_concrete_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_brick -> 1 stairs_concrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs stairs_concrete_brick, concrete_brick
-recipe	stonecutting/stairs_concrete_brick2	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete -> 1 stairs_concrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs stairs_concrete_brick
-recipe	stonecutting/stairs_concrete_leaded	ADAPT	-	S	no stonecutter in 1.7.10: 1 concrete_leaded -> 1 stairs_concrete_leaded as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs stairs_concrete_leaded, concrete_leaded
-recipe	stonecutting/stairs_concrete_tile	ADAPT	common/IERecipes.java	S	no stonecutter in 1.7.10: 1 concrete_tile -> 1 stairs_concrete_tile as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; shaped slab/stair crafting already exists (3->6, 6->4)
-recipe	stonecutting/stairs_concrete_tile2	ADAPT	common/IERecipes.java	S	no stonecutter in 1.7.10: 1 concrete -> 1 stairs_concrete_tile as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; shaped slab/stair crafting already exists (3->6, 6->4)
-recipe	stonecutting/stairs_hempcrete	ADAPT	-	S	no stonecutter in 1.7.10: 1 hempcrete -> 1 stairs_hempcrete as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs stairs_hempcrete
-recipe	stonecutting/stairs_hempcrete_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 hempcrete_brick -> 1 stairs_hempcrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs stairs_hempcrete_brick, hempcrete_brick
-recipe	stonecutting/stairs_hempcrete_brick2	ADAPT	-	S	no stonecutter in 1.7.10: 1 hempcrete -> 1 stairs_hempcrete_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs stairs_hempcrete_brick
-recipe	stonecutting/stairs_slag_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 slag_brick -> 1 stairs_slag_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs stairs_slag_brick, slag_brick
-recipe	stonecutting/wall_clinker_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 clinker_brick -> 1 wall_clinker_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs wall_clinker_brick, clinker_brick
-recipe	stonecutting/wall_slag_brick	ADAPT	-	S	no stonecutter in 1.7.10: 1 slag_brick -> 1 wall_slag_brick as shapeless crafting (chain variants to avoid 1-input clashes), or Et Futurum stonecutter if present; needs wall_slag_brick, slag_brick
+recipe	stonecutting/concrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_brick2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_chiseled	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_chiseled2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_pillar	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_pillar2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_quarter	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_sheet	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_three_quarter	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_tile	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_tile2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_tile3	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_tile4	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete3	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete_chiseled	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete_pillar	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_clinker_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_brick2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_leaded	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_reinforced	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_reinforced_tile	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_tile	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_tile2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_hempcrete	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_hempcrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_hempcrete_brick2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_slag_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slag_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_clinker_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete_brick2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete_leaded	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete_tile	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete_tile2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_hempcrete	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_hempcrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_hempcrete_brick2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_slag_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/wall_clinker_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/wall_slag_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
 recipe	thermoelectric/blue_ice	PRESENT	canon/recipes	S	loaded from the canonical file
 recipe	thermoelectric/ice	PRESENT	common/IEContent.java	S	blockIce 260K
 recipe	thermoelectric/magma	PRESENT	canon/recipes	S	loaded from the canonical file

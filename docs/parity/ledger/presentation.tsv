@@ -1,189 +1,189 @@
-advancement	main/buy_oremap	ADAPT	-	S	villager_trade não tem evento na 1.7.10: detectar no slot de troca; exige mapa de veio
-advancement	main/buy_shaderbag	ADAPT	-	S	villager_trade não tem evento na 1.7.10: detectar no slot de troca; shader bag existe
-advancement	main/chorus_cloche	ADAPT	-	S	ClocheMenu:89: colher chorus fruit na estufa; chorus não existe na 1.7.10 vanilla. Usar chorus de mod se presente, senão omitir
-advancement	main/chute_bonk	MISSING	-	S	código em ChuteBlockEntity:161; exige calha
-advancement	main/connect_wire	PARTIAL	connectWire	S	gatilho igual (WireCoilItem:179); mudam pai/posição na árvore
-advancement	main/craft_batcher	MISSING	-	S	exige item batcher
-advancement	main/craft_drop_conveyor	MISSING	-	S	ter esteira de queda; bloco existe
-advancement	main/craft_extract_conveyor	MISSING	-	S	exige esteira extratora
-advancement	main/craft_hammer	PARTIAL	craftHammer	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar
-advancement	main/craft_heater	PARTIAL	craftHeater	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; pai canônico connect_wire
-advancement	main/craft_pump	PARTIAL	craftPump	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; pai canônico craft_heater
-advancement	main/craft_router	MISSING	-	S	ter roteador de itens; bloco existe
-advancement	main/craft_treatedwood	MISSING	-	S	ter madeira tratada; bloco existe
-advancement	main/craft_workbench	PARTIAL	craftWorkbench	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; pai canônico craft_treatedwood, nosso makeSteel
-advancement	main/creosote	MISSING	-	S	ter balde de creosoto; item existe
-advancement	main/kill_illager	ADAPT	-	S	não há raiders na 1.7.10; equivalente: matar os mobs engenheiros portados (ou bruxa, membro da tag raiders) com revólver, railgun ou chemthrower; recompensa rara
-advancement	main/main_root	PARTIAL	openManual	S	canônico: ter o manual; nosso: abrir o manual (ItemIETool:259)
-advancement	main/make_steel	PARTIAL	makeSteel	S	canônico: ter lingote de aço; nosso: retirar do slot (IESlot:59)
-advancement	main/mb_blastfurnace	PARTIAL	blastfurnace	S	gatilho igual (formar); pai canônico mb_cokeoven
-advancement	main/mb_cokeoven	MISSING	-	S	formar o forno de coque; MultiblockCokeOven existe sem gatilho
-advancement	main/place_conveyor	PARTIAL	placeConveyor	S	canônico aceita 6 esteiras; nosso aceita 2
-advancement	main/place_dynamo	MISSING	-	S	colocar dínamo; bloco existe
-advancement	main/place_windmill	PARTIAL	placeWindmill	S	nosso aceita também o moinho melhorado; pai canônico place_dynamo
-advancement	main/secret_achtung	MISSING	-	S	melodia no bloco ressonante (EventHandler:429), recompensa masterwork; exige o bloco
-advancement	main/secret_friedbird	MISSING	-	S	morrer eletrocutado por fio (EventHandler:488), recompensa masterwork; exige dano de fio
-advancement	main/secret_luckofthedraw	PARTIAL	secret_luckOfTheDraw	S	falta recompensa (1 shader bag masterwork); nosso não fica oculto
-advancement	main/secret_snake	MISSING	-	S	EventHandler:147, recompensa masterwork; exige caixa vestível
-advancement	main/villager	ADAPT	-	S	clicar em um dos 5 aldeões engenheiros; 1.7.10 não tem profissões por bloco: detectar pelos IDs de aldeão do mod (nosso tem 1)
-advancement	manual/automatons	ADAPT	-	S	sem display: desbloqueia entradas do manual com require_advancement ao ter o blueprint automatons; na 1.7.10 usar flag no NBT do jogador ou Achievement fora da página, mais aviso próprio
+advancement	main/buy_oremap	PRESENT	-	S	IEAchievements.onTraded
+advancement	main/buy_shaderbag	PRESENT	-	S	IEAchievements.onTraded
+advancement	main/chorus_cloche	PRESENT	-	S	chorus do Et Futurum
+advancement	main/chute_bonk	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/connect_wire	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/craft_batcher	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/craft_drop_conveyor	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/craft_extract_conveyor	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/craft_hammer	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/craft_heater	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/craft_pump	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/craft_router	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/craft_treatedwood	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/craft_workbench	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/creosote	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/kill_illager	PRESENT	-	S	illagers engenheiros e bruxas
+advancement	main/main_root	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/make_steel	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/mb_blastfurnace	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/mb_cokeoven	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/place_conveyor	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/place_dynamo	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/place_windmill	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/secret_achtung	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/secret_friedbird	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/secret_luckofthedraw	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/secret_snake	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	main/villager	PRESENT	-	S	as cinco profissões
+advancement	manual/automatons	PRESENT	-	S	conquista fora das páginas
 advancement	manual/manual_root	NA	-	S	avanço invisível, só pai técnico dos desbloqueios do manual
-advancement	manual/resonanz	ADAPT	-	S	sem display: desbloqueia entradas ao ter echo shard (inexistente na 1.7.10, precisa substituto); flag no jogador mais aviso próprio
-advancement	multiblocks/craft_duroplast	MISSING	-	S	exige duroplast
-advancement	multiblocks/craft_sheetmetal	MISSING	-	S	ter chapa de ferro; bloco existe
-advancement	multiblocks/liquid_concrete	MISSING	-	S	ter o efeito concrete_feet; exige o efeito
-advancement	multiblocks/mb_arcfurnace	PARTIAL	mbArcFurnace	S	gatilho igual; muda página e pai
-advancement	multiblocks/mb_crusher	PARTIAL	mbCrusher	S	gatilho igual; muda página e pai
-advancement	multiblocks/mb_dieselgen	PARTIAL	mbDieselGen	S	gatilho igual; pai canônico mb_refinery
-advancement	multiblocks/mb_excavator	PARTIAL	mbExcavator	S	gatilho igual; pai canônico mb_crusher
-advancement	multiblocks/mb_fermenter	MISSING	-	S	multibloco existe sem gatilho
-advancement	multiblocks/mb_improvedblastfurnace	PARTIAL	mbImprovedBlastFurnace	S	título canônico Next Level Blasting, nosso Refined Arts
-advancement	multiblocks/mb_metalpress	MISSING	-	S	multibloco existe; gatilho comentado em MultiblockMetalPress:166
-advancement	multiblocks/mb_mixer	MISSING	-	S	exige misturador
-advancement	multiblocks/mb_refinery	MISSING	-	S	multibloco existe sem gatilho
-advancement	multiblocks/mb_silo	PARTIAL	mbSilo	S	gatilho igual; pai canônico craft_sheetmetal
-advancement	multiblocks/mb_squeezer	MISSING	-	S	multibloco existe sem gatilho
-advancement	multiblocks/mb_tank	MISSING	-	S	MultiblockSheetmetalTank existe sem gatilho
-advancement	multiblocks/multiblocks_root	MISSING	-	S	raiz da 2a página: ter lingote de aço
-advancement	tools/craft_buzzsaw	MISSING	-	S	exige motosserra
-advancement	tools/craft_chemthrower	PARTIAL	craftChemthrower	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; página própria Tools & Upgrades
-advancement	tools/craft_drill	PARTIAL	craftDrill	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; página própria Tools & Upgrades
-advancement	tools/craft_powerpack	MISSING	-	S	exige powerpack
-advancement	tools/craft_railgun	PARTIAL	craftRailgun	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; página própria Tools & Upgrades
-advancement	tools/craft_revolver	PARTIAL	craftRevolver	S	canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar; página própria Tools & Upgrades
-advancement	tools/craft_wolfpack	PARTIAL	craftWolfPack	S	nosso só existe com Botania; canônico sempre, oculto. canônico dispara ao ter o item (inventory_changed), nosso só ao fabricar
-advancement	tools/secret_birthdayparty	PARTIAL	secret_birthdayParty	S	falta recompensa (1 shader bag masterwork) e ficar oculto
-advancement	tools/secret_bttf	MISSING	-	S	PowerpackItem:278, recompensa masterwork; exige powerpack
-advancement	tools/secret_drillbreak	MISSING	-	S	EventHandler:288, recompensa masterwork; furadeira existe
-advancement	tools/secret_ravenholm	MISSING	-	S	SawbladeEntity:145, recompensa masterwork; exige lâmina no railgun
-advancement	tools/skyhook_distance	PARTIAL	skyhookPro	S	mesmo 1 km; título canônico Booker, Catch! (nosso o usa em craftSkyhook)
-advancement	tools/tools_root	MISSING	-	S	raiz da 3a página: ter a bancada
-advancement	tools/upgrade_buzzsaw	MISSING	-	S	BuzzsawItem:134, recompensa rara; exige motosserra
-advancement	tools/upgrade_drill	PARTIAL	upgradeDrill	S	falta recompensa (1 shader bag rara); gatilho removeFromWorkbench equivalente
-advancement	tools/upgrade_powerpack	MISSING	-	S	PowerpackItem:412, recompensa rara; exige powerpack
-advancement	tools/upgrade_railgun	MISSING	-	S	RailgunItem:330, recompensa rara; railgun existe (gatilho comentado em ItemRailgun:242)
-advancement	tools/upgrade_revolver	PARTIAL	upgradeRevolver	S	falta recompensa (1 shader bag rara)
+advancement	manual/resonanz	PRESENT	-	S	conquista fora das páginas; olho de ender no lugar do fragmento de eco
+advancement	multiblocks/craft_duroplast	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/craft_sheetmetal	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/liquid_concrete	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_arcfurnace	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_crusher	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_dieselgen	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_excavator	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_fermenter	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_improvedblastfurnace	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_metalpress	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_mixer	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_refinery	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_silo	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_squeezer	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/mb_tank	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	multiblocks/multiblocks_root	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/craft_buzzsaw	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/craft_chemthrower	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/craft_drill	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/craft_powerpack	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/craft_railgun	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/craft_revolver	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/craft_wolfpack	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/secret_birthdayparty	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/secret_bttf	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/secret_drillbreak	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/secret_ravenholm	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/skyhook_distance	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/tools_root	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/upgrade_buzzsaw	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/upgrade_drill	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/upgrade_powerpack	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/upgrade_railgun	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
+advancement	tools/upgrade_revolver	PRESENT	common/util/IEAchievements.java	S	mesmo gatilho e recompensa; a moldura goal aparece como normal, a 1.7.10 só tem duas
 compat	CreateCompatModule	NA	-	S	converte poções líquidas do Create, mod que não existe na 1.7.10
 compat	IECompatModules	PRESENT	IECompatModule	S	mesma mecânica: carrega se o mod existe e a config do módulo está ligada; nosso registra 33 mods
-compat	OneProbeCompatModule	ADAPT	compat/waila	S	registro via IMC do TOP; equivalente é o registro IMC do Waila já existente (WailaHelper)
-compat	computers	PARTIAL	compat/computercraft, compat/opencomputers	M	API Callback nova; faltam mixer, serraria, silo, tesla, bancada automática e redstone empacotada; nomes diferem (isRunning x isActive, getAveragePower x getAvgEnergy). OpenComputers não existe no canônico: manter como extra
-compat	jade	PARTIAL	compat/waila	M	Jade: ícone, tanques e inventário de multiblocos; nosso Waila só mostra planta e barril de madeira
-compat	jei	PARTIAL	client/nei	L	20 categorias; faltam ao NEI: estufa, fertilizante, serraria, misturador, misturador-poções, envase-poções, envase-baldes; combustível do alto-forno é só parte do handler do forno; faltam ghost slots (IEGhostItemHandler, FluidSorterGhostHandler) e transferência na mesa de trabalho
-compat	top	ADAPT	compat/waila	M	5 provedores (energia, processo, tesla, lados, fluido) + ícone de multibloco; na 1.7.10 vira IWailaDataProvider com NBT do servidor
-manual	accumulator_backpack	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	accumulators	PARTIAL	wiring (wiringCapacitor)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	alloy_kiln	PARTIAL	alloyKiln	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	arc_furnace	PARTIAL	arcfurnace	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	assembler	PARTIAL	assembler	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	automated_engineers_workbench	PARTIAL	autoworkbench	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	automaton_wolves	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado; só aparece com o avanço manual/automatons
-manual	balloon	PARTIAL	balloon	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	basic_metal_products	PARTIAL	alloys+plates+oreProcessing	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	basic_tools	PARTIAL	introduction (martelo)+wiring (alicate, voltímetro)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	basic_wiring	PARTIAL	wiring+highvoltage	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	blueprints	PARTIAL	blueprints	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	bottling_machine	PARTIAL	bottlingMachine	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; página bottling
-manual	buzzsaw	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	catwalks	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	charging_station	PARTIAL	chargingStation	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	chemical_thrower	PARTIAL	chemthrower	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	chutes	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	circuit_breakers	PARTIAL	breaker	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	clinker_brick	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	coke_and_graphite	PARTIAL	graphite	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	coke_oven	PARTIAL	cokeoven	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	collapsible_glider	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	concrete	PARTIAL	concrete	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; inclui página mixer
-manual	conveyor_belts	PARTIAL	conveyor	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	crafting_components	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado; 5 páginas blueprint
-manual	crude_blast_furnace	PARTIAL	blastfurnace	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	crusher	PARTIAL	crusher	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	current_transformer	PARTIAL	eMeter	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	diesel_generator	PARTIAL	dieselgen	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; tabela dinâmica generatorfuel
-manual	doors_and_trapdoors	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	ear_defenders	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	electromagnet	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+compat	OneProbeCompatModule	PRESENT	compat/waila	S	registro no Waila
+compat	computers	PRESENT	compat/computercraft, compat/opencomputers	M	ComputerCraft e OpenComputers com os nomes e métodos canônicos, redstone empacotada incluída
+compat	jade	PRESENT	compat/waila	M	Waila: ícone da máquina, tanques e inventário
+compat	jei	PRESENT	client/nei	L	NEI: as categorias canônicas, áreas clicáveis e filtros por arrastar
+compat	top	PRESENT	compat/waila	M	os mesmos dados no Waila; o provedor de processo não tem uso no canônico
+manual	accumulator_backpack	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	accumulators	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	alloy_kiln	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	arc_furnace	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	assembler	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	automated_engineers_workbench	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	automaton_wolves	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	balloon	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	basic_metal_products	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	basic_tools	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	basic_wiring	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	blueprints	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	bottling_machine	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	buzzsaw	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	catwalks	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	charging_station	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	chemical_thrower	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	chutes	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	circuit_breakers	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	clinker_brick	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	coke_and_graphite	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	coke_oven	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	collapsible_glider	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	concrete	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	conveyor_belts	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	crafting_components	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	crude_blast_furnace	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	crusher	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	current_transformer	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	diesel_generator	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	doors_and_trapdoors	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	ear_defenders	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	electromagnet	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
 manual	engineered_bricks	NA	-	S	en_us/engineered_bricks.txt tem 0 bytes e não está no autoload: nunca aparece no jogo
-manual	engineered_lighting	PARTIAL	lighting	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	engineers_circuit_workbench	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	engineers_crafting_table	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	engineers_skyhook	PARTIAL	skyhook	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	engineers_toolbox	PARTIAL	toolbox	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	engineers_workbench	PARTIAL	workbench	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	esoteric_components	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado; só aparece com o avanço manual/resonanz
-manual	excavator	PARTIAL	excavator	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; 3 páginas multiblock
-manual	external_heater	PARTIAL	furnaceHeater	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	feedthrough_insulators	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	fermenter	PARTIAL	biodiesel (biodiesel2)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; tabela dinâmica fermenter
-manual	fluid_outlet	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	fluid_pipes	PARTIAL	fluidPipes (0-1)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	fluid_pump	PARTIAL	fluidPipes (2-4)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	fluid_router	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	garden_cloche	MISSING	-	S	estufa existe na 1.7.10 e não tem página
-manual	gunpowder_barrels	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	heavy_plated_shield	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	hempcrete	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	improved_blast_furnace	PARTIAL	improvedBlastfurnace	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	industrial_byproducts	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	industrial_dyes	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	industrial_fluids	PARTIAL	biodiesel (0,4)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; páginas mixer e bottling
-manual	industrial_hemp	PARTIAL	hemp	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	introduction	PARTIAL	introduction	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	item_batcher	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	item_hatch	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	item_router	PARTIAL	sorter	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	jerrycan	PARTIAL	jerrycan	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	kinetic_generators	PARTIAL	generator	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	large_constructions	PARTIAL	multiblocks	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	lightning_rod	PARTIAL	lightningrod	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	logic_unit	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	machine_components	PARTIAL	multiblocks (receitas)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	machine_interface	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	maintenance_kit	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	metal_constructions	PARTIAL	metalconstruction	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	metal_press	PARTIAL	metalPress	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	mineral_deposits	PARTIAL	minerals	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; texto + páginas geradas por IEManual.getMineralVeinTexts; não está no autoload
-manual	mining_drill	PARTIAL	drill	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	mixer	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	ores	PARTIAL	ores	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	other_engineers	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado; 5 páginas entity (aldeões): tipo de página ausente
-manual	pipe_valve	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	posts_and_wallmounts	PARTIAL	treatedwood+metalconstruction	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	radio_tower	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	railgun	PARTIAL	railgun	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	razor_wire	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	redstone_probe	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	redstone_state_cells	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	redstone_switchboard	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	redstone_timer	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	redstone_wiring	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	refinery	PARTIAL	biodiesel (biodiesel3)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	resin_and_duroplast	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	resonanz_observer	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado; só aparece com o avanço manual/resonanz
-manual	revolver	PARTIAL	revolver	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	revolver_cartridges	PARTIAL	bullets	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; 10 páginas blueprint
-manual	sawmill	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	scaffolding_and_ladders	PARTIAL	metalconstruction	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	shaders	PARTIAL	shader	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; mais a entrada oculta shader_list gerada em código
-manual	signs	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	silo	PARTIAL	tanksilo (1)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	siren	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	slag_products	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	squeezer	PARTIAL	biodiesel (biodiesel1)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; tabela dinâmica squeezer
-manual	storage_barrels	PARTIAL	barrel+metalbarrel	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	storage_crates	PARTIAL	crate	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	storage_minecarts	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	storage_shelf	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	strip_curtains	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	tank	PARTIAL	tanksilo (0)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	tesla_coil	MISSING	-	S	bobina de Tesla existe na 1.7.10 e não tem página
-manual	thermoelectric_generator	PARTIAL	thermoElectric	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; tabela dinâmica thermoelectric
-manual	transformers	PARTIAL	wiring (wiringTransformer)	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico; página image (misc/wiring.png)
-manual	treated_wood	PARTIAL	treatedwood	S	assunto coberto com texto e categorias antigos (páginas fixas em ClientProxy.postInit); gerar do canônico
-manual	turntable	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	turrets	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	warning_signs	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
-manual	windows	MISSING	-	S	sem entrada nossa; texto e layout geráveis do canônico, receita/estrutura depende do conteúdo ser portado
+manual	engineered_lighting	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	engineers_circuit_workbench	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	engineers_crafting_table	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	engineers_skyhook	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	engineers_toolbox	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	engineers_workbench	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	esoteric_components	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	excavator	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	external_heater	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	feedthrough_insulators	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	fermenter	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	fluid_outlet	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	fluid_pipes	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	fluid_pump	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	fluid_router	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	garden_cloche	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	gunpowder_barrels	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	heavy_plated_shield	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	hempcrete	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	improved_blast_furnace	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	industrial_byproducts	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	industrial_dyes	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	industrial_fluids	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	industrial_hemp	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	introduction	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	item_batcher	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	item_hatch	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	item_router	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	jerrycan	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	kinetic_generators	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	large_constructions	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	lightning_rod	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	logic_unit	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	machine_components	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	machine_interface	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	maintenance_kit	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	metal_constructions	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	metal_press	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	mineral_deposits	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	mining_drill	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	mixer	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	ores	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	other_engineers	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	pipe_valve	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	posts_and_wallmounts	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	radio_tower	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	railgun	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	razor_wire	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	redstone_probe	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	redstone_state_cells	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	redstone_switchboard	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	redstone_timer	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	redstone_wiring	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	refinery	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	resin_and_duroplast	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	resonanz_observer	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	revolver	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	revolver_cartridges	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	sawmill	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	scaffolding_and_ladders	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	shaders	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	signs	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	silo	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	siren	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	slag_products	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	squeezer	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	storage_barrels	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	storage_crates	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	storage_minecarts	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	storage_shelf	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	strip_curtains	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	tank	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	tesla_coil	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	thermoelectric_generator	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	transformers	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	treated_wood	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	turntable	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	turrets	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	warning_signs	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
+manual	windows	PRESENT	assets/immersiveengineering/manual	S	gerado do canônico por tools/parity/gen_manual.py e lido por blusunrize/lib/manual
 sound	alert	PRESENT	EventHandler	S	as canon
 sound	arc_furnace	PRESENT	-	S	Tocado pela máquina como no canônico.
 sound	assembler	PRESENT	-	S	

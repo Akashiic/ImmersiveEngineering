@@ -13,6 +13,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.IChatComponent;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.FluidStack;
@@ -25,6 +26,7 @@ import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
 import blusunrize.immersiveengineering.common.gui.ContainerCrate;
 import blusunrize.immersiveengineering.common.gui.ContainerMaintenanceKit;
 import blusunrize.immersiveengineering.common.gui.ContainerRevolver;
+import blusunrize.immersiveengineering.common.gui.ContainerStonecutter;
 import blusunrize.immersiveengineering.common.gui.ContainerToolbox;
 import blusunrize.immersiveengineering.common.items.ItemMaintenanceKit;
 import blusunrize.immersiveengineering.common.items.ItemToolbox;
@@ -57,6 +59,8 @@ public class CommonProxy implements IGuiHandler
 		//			return new ContainerDrill(player.inventory, world);
 		if(ID==Lib.GUIID_MaintenanceKit && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemMaintenanceKit)
 			return new ContainerMaintenanceKit(player.inventory);
+		if(ID==Lib.GUIID_Stonecutter)
+			return new ContainerStonecutter(player.inventory, world, x, y, z);
 		if(ID==Lib.GUIID_Toolbox && player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemToolbox)
 			return ContainerToolbox.ofHeld(player.inventory);
 		return null;
@@ -111,6 +115,9 @@ public class CommonProxy implements IGuiHandler
 	{
 	}
 	public void startSkyhookSound(EntitySkylineHook hook)
+	{
+	}
+	public void receiveShaders(Collection<ResourceLocation> shaders)
 	{
 	}
 	/** Opens the settings of a block that has no items */

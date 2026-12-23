@@ -25,7 +25,6 @@ public class BlueprintCraftingRecipe extends MultiblockRecipe
 {
 	public static ArrayList<String> blueprintCategories = new ArrayList<String>();
 	public static ArrayListMultimap<String, BlueprintCraftingRecipe> recipeList = ArrayListMultimap.create();
-	public static HashMap<String, ItemStack> villagerPrices = new HashMap<String, ItemStack>();
 
 	public ItemStack output;
 	public Object[] inputs;
@@ -40,12 +39,12 @@ public class BlueprintCraftingRecipe extends MultiblockRecipe
 	}
 
 	@Override
-	public int getTotalProcessTime()
+	public int getBaseTime()
 	{
 		return 180;
 	}
 	@Override
-	public int getTotalProcessEnergy()
+	public int getBaseEnergy()
 	{
 		return 23040;
 	}
@@ -246,13 +245,5 @@ public class BlueprintCraftingRecipe extends MultiblockRecipe
 			return list.toArray(new BlueprintCraftingRecipe[list.size()]);
 		}
 		return new BlueprintCraftingRecipe[0];
-	}
-
-	/**
-	 * registers a type of blueprint to be up for sale at the IE villager. Stacksize of the price will be slightly randomized (+- 2)
-	 */
-	public static void addVillagerTrade(String blueprintCategory, ItemStack villagerPrice)
-	{
-		villagerPrices.put(blueprintCategory, villagerPrice);
 	}
 }

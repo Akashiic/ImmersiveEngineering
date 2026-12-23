@@ -60,7 +60,7 @@ public class NEIMixerHandler extends NEIMachineHandler<MixerRecipe>
 		bindGui("mixer");
 		drawTexturedModalRect(40, 0, 68, 8, 74, 60);
 		drawTexturedModalRect(117, 19, 178, 17, 18, 13);
-		ClientUtils.drawSlot(139, 3, 16, 47);
+		ClientUtils.drawSlot(139, 18, 16, 47);
 	}
 	@Override
 	protected void drawTankOverlay(int x, int y)

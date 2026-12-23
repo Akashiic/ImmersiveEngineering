@@ -69,6 +69,10 @@ public class RedstoneControl
 		if(computers>0&&--computers==0)
 			computerEnabled = true;
 	}
+	public boolean isComputerEnabled()
+	{
+		return computerEnabled;
+	}
 	public void setComputerEnabled(boolean enabled)
 	{
 		computerEnabled = enabled;
