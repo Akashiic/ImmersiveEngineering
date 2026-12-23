@@ -11,6 +11,7 @@ import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.gui.IESlot;
 import blusunrize.immersiveengineering.common.util.TreeFeller;
 import blusunrize.immersiveengineering.common.util.compat.EtFuturumHelper;
+import blusunrize.immersiveengineering.common.util.ModernSound;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.block.Block;
 import net.minecraft.enchantment.Enchantment;
@@ -280,7 +281,7 @@ public class ItemBuzzsaw extends ItemDieselTool implements IScrollwheel
 		ItemSawblade blade = getBlade(stack);
 		if(blade==null||!blade.canStrip()||!player.canPlayerEdit(x, y, z, side, stack)||!EtFuturumHelper.stripLog(world, x, y, z))
 			return false;
-		world.playSoundEffect(x+.5, y+.5, z+.5, "minecraft_1.21.10:item.axe.strip", 1, 1);
+		ModernSound.AXE_STRIP.play(world, x+.5, y+.5, z+.5, 1, 1);
 		if(!world.isRemote)
 		{
 			ItemStack head = getHead(stack);

@@ -136,6 +136,7 @@ public class Config
 		setBoolean("gregtechcompat", config.get("general", "GregTech Compatability", true, "Set this to false to prevent wires from outputting GregTech EU").getBoolean());
 		setInt("euConversion", config.get("general", "EU Conversion", 4, "The amount of RF that equal 1 EU. 4 by default, so 4RF == 1EU and .25EU == 1RF").getInt());
 
+		setBoolean("engineerRaids", config.get("general", "Engineer Raids", true, "Set this to false to stop engineers from attacking villages in some nights").getBoolean());
 		IEProfession.readConfig(config);
 
 		Property propConnectorInput = config.get("machines", "Wire Connector Input", new int[]{256,1024,4096}, "In- and output rates of LV,MV and HV Wire Conenctors. This is independant of the transferrate of the wires.");

@@ -1,12 +1,5 @@
 package blusunrize.immersiveengineering.api.tool;
 
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.MovingObjectPosition;
-import net.minecraft.world.World;
-
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -14,6 +7,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.world.World;
 
 /**
  * Registry of everything a revolver can shoot. What makes one cartridge different from another of its type, such as
@@ -80,7 +81,7 @@ public class BulletHandler
 		{
 			return baseName;
 		}
-		default int getProjectileCount(EntityPlayer shooter)
+		default int getProjectileCount(EntityLivingBase shooter)
 		{
 			return 1;
 		}
@@ -89,7 +90,7 @@ public class BulletHandler
 		 * @param projectile the usual projectile, already in place and moving
 		 * @return what is put in the world instead of it, or the same
 		 */
-		default Entity getProjectile(EntityPlayer shooter, ItemStack cartridge, Entity projectile, boolean electro)
+		default Entity getProjectile(EntityLivingBase shooter, ItemStack cartridge, Entity projectile, boolean electro)
 		{
 			return projectile;
 		}

@@ -32,6 +32,23 @@ public class ShieldRenderer extends ShadedToolRenderer
 			GL11.glTranslatef(.40625f, -.125f, -.125f);
 		}
 	}
+	/** Draws a shield at the end of the left arm of a mob */
+	public void renderInLeftHand(ItemStack stack, EntityLivingBase holder, boolean raised)
+	{
+		GL11.glPushMatrix();
+		moveToHand(true);
+		GL11.glTranslatef(-.59375f, .375f, -.25f);
+		GL11.glRotatef(180, 0, 1, 0);
+		if(raised)
+		{
+			GL11.glRotatef(-30, 1, 0, 0);
+			GL11.glRotatef(-45, 0, 1, 0);
+			GL11.glTranslatef(-.1875f, .3125f, .4375f);
+		}
+		draw(stack, Place.THIRD_PERSON, holder, true);
+		GL11.glPopMatrix();
+	}
+
 	@Override
 	protected void render(ItemStack stack, Place place, EntityLivingBase holder)
 	{

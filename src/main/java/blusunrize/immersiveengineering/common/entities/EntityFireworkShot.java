@@ -32,7 +32,7 @@ public class EntityFireworkShot extends EntityFireworkRocket implements IEntityA
 		super(world);
 	}
 	/** @param from has the position and direction */
-	public EntityFireworkShot(World world, EntityPlayer shooter, Entity from, ItemStack rocket)
+	public EntityFireworkShot(World world, EntityLivingBase shooter, Entity from, ItemStack rocket)
 	{
 		super(world, from.posX, from.posY, from.posZ, rocket);
 		this.shooter = shooter;

@@ -115,7 +115,7 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 		if(extractEnergy(stack, consumption, true)==consumption&&findAmmo(stack, player)!=null)
 		{
 			player.setItemInUse(stack, getMaxItemUseDuration(stack));
-			player.playSound("immersiveengineering:"+(getChargeTime(stack) <= 20?"charge_fast": "charge_slow"), 1.5f, 1);
+			player.playSound(getChargeSound(getChargeTime(stack)), 1.5f, 1);
 		}
 		return stack;
 	}
@@ -198,6 +198,10 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 		}
 	}
 
+	public static String getChargeSound(int chargeTime)
+	{
+		return "immersiveengineering:"+(chargeTime <= 20?"charge_fast": "charge_slow");
+	}
 	public int getChargeTime(ItemStack railgun)
 	{
 		return (int)(40/(1+getUpgrades(railgun).getFloat("speed")));

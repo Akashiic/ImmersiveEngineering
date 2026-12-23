@@ -9,6 +9,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.common.util.ModernSound;
 import blusunrize.immersiveengineering.common.util.Utils;
 
 /** A lamp whose light a screwdriver sets; the metadata is the side of the block that it hangs on */
@@ -146,7 +147,7 @@ public class BlockLantern extends BlockIEShaped
 			boolean lit = world.isBlockIndirectlyGettingPowered(x, y, z)^tile.flag;
 			if(lit!=isLit(meta))
 			{
-				world.playSoundEffect(x+.5, y+.5, z+.5, "random.click", .3f, lit?.6f: .5f);
+				(lit?ModernSound.COPPER_BULB_ON: ModernSound.COPPER_BULB_OFF).play(world, x+.5, y+.5, z+.5, 1, 1);
 				world.setBlockMetadataWithNotify(x, y, z, meta^LIT, 3);
 			}
 		}

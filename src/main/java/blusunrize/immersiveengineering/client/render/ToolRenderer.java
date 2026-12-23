@@ -77,6 +77,19 @@ public class ToolRenderer implements IItemRenderer
 		if(display!=null)
 			apply(display);
 		pose(stack, place, holder);
+		draw(stack, place, holder, type!=ItemRenderType.INVENTORY);
+		GL11.glPopMatrix();
+	}
+	/** Goes from the end of an arm of a biped to where the canonical game starts with the display of what is in the hand */
+	protected static void moveToHand(boolean left)
+	{
+		GL11.glRotatef(-90, 1, 0, 0);
+		GL11.glRotatef(180, 0, 1, 0);
+		GL11.glTranslatef(left?-.0625f: .0625f, .125f, -.625f);
+	}
+	/** Draws the model around the current position */
+	protected void draw(ItemStack stack, Place place, EntityLivingBase holder, boolean rescales)
+	{
 		GL11.glTranslatef(-.5f, -.5f, -.5f);
 		boolean culls = GL11.glIsEnabled(GL11.GL_CULL_FACE);
 		boolean blends = GL11.glIsEnabled(GL11.GL_BLEND);
@@ -88,13 +101,12 @@ public class ToolRenderer implements IItemRenderer
 		ClientUtils.bindAtlas(0);
 		render(stack, place, holder);
 		GL11.glColor4f(1, 1, 1, 1);
-		if(type!=ItemRenderType.INVENTORY)
+		if(rescales)
 			GL11.glDisable(GL12.GL_RESCALE_NORMAL);
 		if(!blends)
 			GL11.glDisable(GL11.GL_BLEND);
 		if(culls)
 			GL11.glEnable(GL11.GL_CULL_FACE);
-		GL11.glPopMatrix();
 	}
 
 	/** Goes from where this version of the game puts an item to where the canonical one starts with the display of its model */
@@ -121,9 +133,7 @@ public class ToolRenderer implements IItemRenderer
 				GL11.glRotatef(-20, 1, 0, 0);
 				GL11.glTranslatef(0, -.1875f, .3125f);
 				GL11.glTranslatef(.0625f, -.4375f, -.0625f);
-				GL11.glRotatef(-90, 1, 0, 0);
-				GL11.glRotatef(180, 0, 1, 0);
-				GL11.glTranslatef(.0625f, .125f, -.625f);
+				moveToHand(false);
 				break;
 			case FIRST_PERSON:
 				GL11.glTranslatef(.5f, .5f, .5f);

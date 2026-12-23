@@ -1,6 +1,5 @@
 package blusunrize.immersiveengineering.common;
 
-import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -85,6 +84,7 @@ import blusunrize.immersiveengineering.common.blocks.stone.MapSamples;
 import blusunrize.immersiveengineering.common.blocks.wooden.ItemBlockCrate;
 import blusunrize.immersiveengineering.common.crafting.RecipeAttachment;
 import blusunrize.immersiveengineering.common.entities.EntityPropertiesShaderCart;
+import blusunrize.immersiveengineering.common.entities.illager.EngineerRaid;
 import blusunrize.immersiveengineering.common.items.ItemShield;
 import blusunrize.immersiveengineering.common.items.ItemSkyhook;
 import blusunrize.immersiveengineering.common.util.GliderFlight;
@@ -99,6 +99,7 @@ import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.compat.computercraft.TileEntityRequest;
 import blusunrize.immersiveengineering.common.util.network.MessageMinecartShaderSync;
 import blusunrize.immersiveengineering.common.util.network.MessageNoisyToolAttack;
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
 import blusunrize.immersiveengineering.common.util.network.ServerNetworkTaskQueue;
 
 public class EventHandler
@@ -230,6 +231,7 @@ public class EventHandler
 	{
 		if(event.phase==TickEvent.Phase.END && FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER)
 		{
+			EngineerRaid.tick(event.world);
 			// CC tile entity requests
 			Iterator<TileEntityRequest> it;
 			it = cachedRequestResults.iterator();

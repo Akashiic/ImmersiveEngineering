@@ -12,6 +12,7 @@ import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.network.MessageItemCooldown;
+import blusunrize.immersiveengineering.common.util.ModernSound;
 import cofh.api.energy.IEnergyContainerItem;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -171,7 +172,7 @@ public class ItemShield extends ItemUpgradeableTool implements IShaderEquipableI
 		if(stack==null||!(stack.getItem() instanceof ItemShield)||player.getItemInUseDuration() < RAISING_TIME||player.capabilities.disableDamage||!isInFront(player, event.source))
 			return;
 		event.setCanceled(true);
-		player.worldObj.playSoundAtEntity(player, "mob.zombie.wood", .4f, .8f+player.getRNG().nextFloat()*.4f);
+		player.worldObj.playSoundAtEntity(player, ModernSound.SHIELD_BLOCK.getName(), 1, .8f+player.getRNG().nextFloat()*.4f);
 		if(event.ammount >= 3)
 		{
 			((ItemShield)stack.getItem()).onHit(stack, player, event.source);
@@ -191,13 +192,14 @@ public class ItemShield extends ItemUpgradeableTool implements IShaderEquipableI
 				disable(player);
 		}
 	}
-	private static boolean isInFront(EntityPlayer player, DamageSource source)
+	/** @return whether a shield that is held up catches the attack */
+	public static boolean isInFront(EntityLivingBase holder, DamageSource source)
 	{
 		Entity origin = source.getSourceOfDamage();
 		if(source.isUnblockable()||origin==null)
 			return false;
-		Vec3 look = player.getLook(1);
-		return (player.posX-origin.posX)*look.xCoord+(player.posZ-origin.posZ)*look.zCoord < 0;
+		Vec3 look = holder.getLook(1);
+		return (holder.posX-origin.posX)*look.xCoord+(holder.posZ-origin.posZ)*look.zCoord < 0;
 	}
 	/** Takes down the shield of a player for some seconds */
 	public static void disable(EntityPlayer player)
@@ -209,7 +211,7 @@ public class ItemShield extends ItemUpgradeableTool implements IShaderEquipableI
 		player.clearItemInUse();
 		if(player instanceof EntityPlayerMP)
 			ImmersiveEngineering.packetHandler.sendTo(new MessageItemCooldown(stack.getItem(), DISABLED_TIME), (EntityPlayerMP)player);
-		player.worldObj.playSoundAtEntity(player, "random.break", .8f, .8f+player.getRNG().nextFloat()*.4f);
+		player.worldObj.playSoundAtEntity(player, ModernSound.SHIELD_BREAK.getName(), .8f, .8f+player.getRNG().nextFloat()*.4f);
 	}
 
 	private void onHit(ItemStack stack, EntityPlayer player, DamageSource source)

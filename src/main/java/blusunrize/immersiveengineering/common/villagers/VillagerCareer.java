@@ -201,7 +201,7 @@ public class VillagerCareer
 			if(profession!=null&&workplace!=null&&getDistanceSq() <= WORK_RANGE*WORK_RANGE)
 				restockIfPossible();
 		}
-		if(time%WORK_INTERVAL==0&&profession!=null&&workplace!=null&&villager.worldObj.isDaytime()&&getDistanceSq() <= SOUND_RANGE*SOUND_RANGE&&villager.getRNG().nextBoolean())
+		if(time%WORK_INTERVAL==0&&profession!=null&&profession.workSound!=null&&workplace!=null&&villager.worldObj.isDaytime()&&getDistanceSq() <= SOUND_RANGE*SOUND_RANGE&&villager.getRNG().nextBoolean())
 			villager.playSound(profession.workSound, 1, 1);
 	}
 	private double getDistanceSq()

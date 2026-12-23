@@ -50,7 +50,7 @@ public class IEBullets
 				(shot, shooter, hit) -> IEDamageSources.causeBuckshotDamage(shot, shooter), damage("Buck"), true, false, SHELL)
 		{
 			@Override
-			public int getProjectileCount(EntityPlayer shooter)
+			public int getProjectileCount(EntityLivingBase shooter)
 			{
 				return 10;
 			}
@@ -70,7 +70,7 @@ public class IEBullets
 				world.createExplosion(shooter, projectile.posX, projectile.posY, projectile.posZ, 2, world.getGameRules().getGameRuleBooleanValue("mobGriefing"));
 			}
 			@Override
-			public Entity getProjectile(EntityPlayer shooter, ItemStack cartridge, Entity projectile, boolean electro)
+			public Entity getProjectile(EntityLivingBase shooter, ItemStack cartridge, Entity projectile, boolean electro)
 			{
 				if(projectile instanceof EntityRevolvershot)
 				{
@@ -99,12 +99,12 @@ public class IEBullets
 				(shot, shooter, hit) -> IEDamageSources.causeDragonsbreathDamage(shot, shooter), damage("Dragon"), true, true, SHELL)
 		{
 			@Override
-			public int getProjectileCount(EntityPlayer shooter)
+			public int getProjectileCount(EntityLivingBase shooter)
 			{
 				return 30;
 			}
 			@Override
-			public Entity getProjectile(EntityPlayer shooter, ItemStack cartridge, Entity projectile, boolean electro)
+			public Entity getProjectile(EntityLivingBase shooter, ItemStack cartridge, Entity projectile, boolean electro)
 			{
 				((EntityRevolvershot)projectile).setTickLimit(10);
 				projectile.setFire(3);

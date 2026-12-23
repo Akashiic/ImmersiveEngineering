@@ -1,16 +1,17 @@
 package blusunrize.immersiveengineering.common.items.bullets;
 
-import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
-import blusunrize.immersiveengineering.common.entities.EntityFireworkShot;
+import java.util.List;
+
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
-
-import java.util.List;
+import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
+import blusunrize.immersiveengineering.common.entities.EntityFireworkShot;
 
 public class FireworkBullet implements IBullet
 {
@@ -29,7 +30,7 @@ public class FireworkBullet implements IBullet
 	}
 
 	@Override
-	public Entity getProjectile(EntityPlayer shooter, ItemStack cartridge, Entity projectile, boolean electro)
+	public Entity getProjectile(EntityLivingBase shooter, ItemStack cartridge, Entity projectile, boolean electro)
 	{
 		return new EntityFireworkShot(projectile.worldObj, shooter, projectile, getRocket(cartridge));
 	}

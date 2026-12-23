@@ -5,6 +5,7 @@ import java.util.Locale;
 import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
+import blusunrize.immersiveengineering.common.util.ModernSound;
 import net.minecraft.block.Block;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.tileentity.TileEntity;
@@ -15,11 +16,11 @@ import net.minecraftforge.common.config.Configuration;
 /** The professions of engineer villagers. Each has its own workstation */
 public enum IEProfession
 {
-	ENGINEER("minecraft_1.21.10:entity.villager.work_mason"),
-	MACHINIST("minecraft_1.21.10:entity.villager.work_toolsmith"),
+	ENGINEER(ModernSound.WORK_MASON.getName()),
+	MACHINIST(ModernSound.WORK_TOOLSMITH.getName()),
 	ELECTRICIAN("immersiveengineering:spark"),
-	OUTFITTER("minecraft_1.21.10:entity.villager.work_cartographer"),
-	GUNSMITH("immersiveengineering:revolverReload");
+	OUTFITTER(ModernSound.WORK_CARTOGRAPHER.getName()),
+	GUNSMITH("immersiveengineering:revolver_reload");
 
 	private static final int FIRST_ID = 512;
 

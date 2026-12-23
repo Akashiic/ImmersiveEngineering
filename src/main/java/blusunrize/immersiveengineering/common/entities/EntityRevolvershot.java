@@ -71,7 +71,7 @@ public class EntityRevolvershot extends Entity implements IEntityAdditionalSpawn
 	 * @param direction of length 1
 	 * @return what comes out of a barrel for one projectile of the cartridge, not yet in the world
 	 */
-	public static Entity create(World world, EntityPlayer shooter, Vec3 start, Vec3 direction, ItemStack cartridge, boolean electro)
+	public static Entity create(World world, EntityLivingBase shooter, Vec3 start, Vec3 direction, ItemStack cartridge, boolean electro)
 	{
 		IBullet type = BulletHandler.getBullet(cartridge);
 		EntityRevolvershot shot = new EntityRevolvershot(world);
@@ -84,7 +84,7 @@ public class EntityRevolvershot extends Entity implements IEntityAdditionalSpawn
 		return type.getProjectile(shooter, cartridge, shot, electro);
 	}
 	/** Shoots all projectiles of a cartridge, those that have several with some spread */
-	public static void shoot(World world, EntityPlayer shooter, Vec3 start, Vec3 direction, ItemStack cartridge, boolean electro)
+	public static void shoot(World world, EntityLivingBase shooter, Vec3 start, Vec3 direction, ItemStack cartridge, boolean electro)
 	{
 		int count = BulletHandler.getBullet(cartridge).getProjectileCount(shooter);
 		for(int i=0; i<count; i++)

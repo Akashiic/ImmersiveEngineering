@@ -11,6 +11,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.common.util.ModernSound;
 
 /** Metadata: side it opens to-2, 4 if it is open, 8 for the upper half */
 public class BlockIETrapdoor extends BlockIEShaped
@@ -63,7 +64,10 @@ public class BlockIETrapdoor extends BlockIEShaped
 		if((meta&4)!=0==open)
 			return;
 		world.setBlockMetadataWithNotify(x, y, z, meta^4, 2);
-		world.playAuxSFXAtEntity(player, 1003, x, y, z, 0);
+		if(getMaterial()==Material.iron)
+			(open?ModernSound.IRON_TRAPDOOR_OPEN: ModernSound.IRON_TRAPDOOR_CLOSE).playInBlock(world, x, y, z);
+		else
+			world.playAuxSFXAtEntity(player, 1003, x, y, z, 0);
 	}
 	@Override
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ)

@@ -1,10 +1,5 @@
 package blusunrize.immersiveengineering.common.items;
 
-import blusunrize.immersiveengineering.common.util.ShaderEffects;
-import net.minecraft.util.ResourceLocation;
-import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseRevolver;
-import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
-import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -17,6 +12,7 @@ import com.google.common.collect.Multimap;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.item.EntityItem;
@@ -28,21 +24,25 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.shader.IShaderEquipableItem;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseRevolver;
 import blusunrize.immersiveengineering.api.tool.BulletHandler;
+import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
 import blusunrize.immersiveengineering.api.tool.IBulletContainer;
 import blusunrize.immersiveengineering.api.tool.ITool;
+import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
 import blusunrize.immersiveengineering.common.entities.EntityRevolvershot;
 import blusunrize.immersiveengineering.common.gui.IESlot;
 import blusunrize.immersiveengineering.common.util.IEAchievements;
 import blusunrize.immersiveengineering.common.util.ItemCooldowns;
 import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.ShaderEffects;
 import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.network.MessageSpeedloaderSync;
 
@@ -213,7 +213,7 @@ public class ItemRevolver extends ItemUpgradeableTool implements IShaderEquipabl
 	}
 
 	/** @return how loud it was */
-	public static float fireProjectile(World world, EntityPlayer shooter, ItemStack revolver, IBullet bullet, ItemStack cartridge)
+	public static float fireProjectile(World world, EntityLivingBase shooter, ItemStack revolver, IBullet bullet, ItemStack cartridge)
 	{
 		ItemRevolver item = (ItemRevolver)revolver.getItem();
 		EntityRevolvershot.shoot(world, shooter, Vec3.createVectorHelper(shooter.posX, shooter.posY+shooter.getEyeHeight(), shooter.posZ),

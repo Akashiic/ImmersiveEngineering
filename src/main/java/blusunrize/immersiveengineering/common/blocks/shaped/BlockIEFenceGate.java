@@ -2,7 +2,6 @@ package blusunrize.immersiveengineering.common.blocks.shaped;
 
 import java.util.List;
 
-import blusunrize.immersiveengineering.common.IEContent;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFence;
 import net.minecraft.block.BlockFenceGate;
@@ -15,6 +14,8 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import blusunrize.immersiveengineering.common.IEContent;
+import blusunrize.immersiveengineering.common.util.ModernSound;
 
 /** Metadata: side it faces-2, 4 if it is open, 8 if it is powered */
 public class BlockIEFenceGate extends BlockIEShaped
@@ -80,8 +81,15 @@ public class BlockIEFenceGate extends BlockIEShaped
 		if((meta&4)==0 && opposite((meta&3)+2)==looked)
 			meta = meta&12|looked-2;
 		world.setBlockMetadataWithNotify(x, y, z, meta^4, 2);
-		world.playAuxSFXAtEntity(player, 1003, x, y, z, 0);
+		playSound(world, x, y, z, (meta&4)==0, player);
 		return true;
+	}
+	private void playSound(World world, int x, int y, int z, boolean open, EntityPlayer player)
+	{
+		if(getMaterial()==Material.iron)
+			(open?ModernSound.COPPER_DOOR_OPEN: ModernSound.COPPER_DOOR_CLOSE).playInBlock(world, x, y, z);
+		else
+			world.playAuxSFXAtEntity(player, 1003, x, y, z, 0);
 	}
 	@Override
 	public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor)
@@ -94,7 +102,7 @@ public class BlockIEFenceGate extends BlockIEShaped
 			return;
 		world.setBlockMetadataWithNotify(x, y, z, meta&3|(powered?12: 0), 2);
 		if((meta&4)!=0!=powered)
-			world.playAuxSFXAtEntity(null, 1003, x, y, z, 0);
+			playSound(world, x, y, z, powered, null);
 	}
 	@Override
 	public boolean getBlocksMovement(IBlockAccess world, int x, int y, int z)

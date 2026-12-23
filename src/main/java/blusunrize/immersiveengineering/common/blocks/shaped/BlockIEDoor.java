@@ -14,6 +14,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import blusunrize.immersiveengineering.common.util.ModernSound;
 
 /**
  * Metadata of the lower half: side it was looked at from-2, 4 if it is open; of the upper half: 8, 1 for a hinge on the right, 2 if it is powered
@@ -128,7 +129,10 @@ public class BlockIEDoor extends BlockIEShaped implements ItemBlockFlat.IFlatIte
 			return;
 		world.setBlockMetadataWithNotify(x, lowerY, z, meta^4, 2);
 		world.markBlockRangeForRenderUpdate(x, lowerY, z, x, lowerY+1, z);
-		world.playAuxSFXAtEntity(player, 1003, x, lowerY, z, 0);
+		if(getMaterial()==Material.iron)
+			(open?ModernSound.IRON_DOOR_OPEN: ModernSound.IRON_DOOR_CLOSE).playInBlock(world, x, lowerY, z);
+		else
+			world.playAuxSFXAtEntity(player, 1003, x, lowerY, z, 0);
 	}
 	@Override
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ)

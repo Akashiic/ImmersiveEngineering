@@ -7,6 +7,7 @@ import blusunrize.immersiveengineering.api.excavator.MineralVein;
 import blusunrize.immersiveengineering.common.crafting.canon.CanonNames;
 import blusunrize.immersiveengineering.common.util.Lib;
 import blusunrize.immersiveengineering.common.util.Utils;
+import blusunrize.immersiveengineering.common.util.ModernSound;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumAction;
@@ -141,7 +142,7 @@ public class ItemSurveyTools extends ItemIEBase
 		point.setInteger("z", z);
 		point.setString("hintText", IChatComponent.Serializer.func_150696_a(hint));
 		points.appendTag(point);
-		world.playSoundAtEntity(player, "minecraft_1.21.10:item.book.page_turn", 1, 1+(world.rand.nextFloat()-world.rand.nextFloat())*.4f);
+		ModernSound.PAGE_TURN.play(world, player.posX, player.posY, player.posZ, 1, 1+(world.rand.nextFloat()-world.rand.nextFloat())*.4f);
 		stack.damageItem(1, player);
 		return stack;
 	}

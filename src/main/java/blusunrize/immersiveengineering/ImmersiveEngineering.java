@@ -11,6 +11,7 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
+import cpw.mods.fml.common.event.FMLConstructionEvent;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
@@ -36,9 +37,11 @@ import blusunrize.immersiveengineering.common.EventHandler;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityChunkLoader;
 import blusunrize.immersiveengineering.common.crafting.ArcRecycling;
+import blusunrize.immersiveengineering.common.entities.illager.EngineerRaid;
 import blusunrize.immersiveengineering.common.items.ItemRevolver;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.ModernSound;
 import blusunrize.immersiveengineering.common.util.TreeFeller;
 import blusunrize.immersiveengineering.common.util.commands.CommandHandler;
 import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
@@ -85,6 +88,11 @@ public class ImmersiveEngineering
 
 	public static final SimpleNetworkWrapper packetHandler = NetworkRegistry.INSTANCE.newSimpleChannel(MODID);
 
+	@Mod.EventHandler
+	public void construct(FMLConstructionEvent event)
+	{
+		ModernSound.register();
+	}
 	@Mod.EventHandler
 	public void preInit(FMLPreInitializationEvent event)
 	{
@@ -190,6 +198,7 @@ public class ImmersiveEngineering
 		WireSyncManager.onServerStopped();
 		TreeFeller.clear();
 		IEWorldGen.clear();
+		EngineerRaid.clear();
 	}
 
 	public static CreativeTabs creativeTab = new CreativeTabs(MODID)
