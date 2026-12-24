@@ -26,8 +26,8 @@ public class ItemDrillhead extends ItemIEBase implements IDrillHead
 		super("drillhead", 1, "steel","iron");
 		perms = new DrillHeadPerm[this.subNames.length];
 		//Maximal damage is slightly proportionate to pickaxes
-		addPerm(0, new DrillHeadPerm("ingotSteel",3,1,3,10,7,8000,"immersiveengineering:drill_diesel"));
-		addPerm(1, new DrillHeadPerm("ingotIron",2,1,2,9,6,4000,"immersiveengineering:drill_iron"));
+		addPerm(0, new DrillHeadPerm("ingotSteel",3,1,3,10,7,10000,"drill_diesel"));
+		addPerm(1, new DrillHeadPerm("ingotIron",2,1,2,9,6,6000,"drill_iron"));
 	}
 
 	DrillHeadPerm[] perms;
@@ -40,7 +40,7 @@ public class ItemDrillhead extends ItemIEBase implements IDrillHead
 	{
 		if(stack.getItemDamage()>=0 && stack.getItemDamage()<perms.length)
 			return perms[stack.getItemDamage()];
-		return new DrillHeadPerm("",0,0,0,0,0,0,"immersiveengineering:textures/models/drill_diesel");
+		return new DrillHeadPerm("",0,0,0,0,0,0,"drill_diesel");
 	}
 
 	@Override
@@ -48,10 +48,10 @@ public class ItemDrillhead extends ItemIEBase implements IDrillHead
 	{
 		if(stack.getItemDamage()<getSubNames().length)
 		{
-			list.add( StatCollector.translateToLocalFormatted(Lib.DESC_FLAVOUR+"drillhead.size", getMiningSize(stack),getMiningDepth(stack)));
-			list.add( StatCollector.translateToLocalFormatted(Lib.DESC_FLAVOUR+"drillhead.level", Utils.getHarvestLevelName(getMiningLevel(stack))));
-			list.add( StatCollector.translateToLocalFormatted(Lib.DESC_FLAVOUR+"drillhead.speed", Utils.formatDouble(getMiningSpeed(stack), "0.###")));
-			list.add( StatCollector.translateToLocalFormatted(Lib.DESC_FLAVOUR+"drillhead.damage", Utils.formatDouble(getAttackDamage(stack), "0.###")));
+			list.add( StatCollector.translateToLocalFormatted(Lib.CANON_DESC+"flavour.drillhead.size", getMiningSize(stack),getMiningDepth(stack)));
+			list.add( StatCollector.translateToLocalFormatted(Lib.CANON_DESC+"flavour.drillhead.level", Utils.getHarvestLevelName(getMiningLevel(stack))));
+			list.add( StatCollector.translateToLocalFormatted(Lib.CANON_DESC+"flavour.drillhead.speed", Utils.formatDouble(getMiningSpeed(stack), "0.###")));
+			list.add( StatCollector.translateToLocalFormatted(Lib.CANON_DESC+"flavour.drillhead.damage", Utils.formatDouble(getAttackDamage(stack), "0.###")));
 
 			int maxDmg = getMaximumHeadDamage(stack);
 			int dmg = maxDmg-getHeadDamage(stack);
@@ -79,7 +79,7 @@ public class ItemDrillhead extends ItemIEBase implements IDrillHead
 	{
 		super.registerIcons(ir);
 		for(DrillHeadPerm p : this.perms)
-			p.icon = ir.registerIcon(p.texture);
+			p.icon = ir.registerIcon("immersiveengineering:"+p.texture);
 	}
 
 	@Override
@@ -161,6 +161,11 @@ public class ItemDrillhead extends ItemIEBase implements IDrillHead
 	{
 		DrillHeadPerm perm = getHeadPerm(head);
 		return perm.icon!=null?perm.icon: IEContent.itemDrill.icons[0];
+	}
+	/** @return the name of the texture on the sheet of the blocks */
+	public String getDrillTextureName(ItemStack head)
+	{
+		return "immersiveengineering:item/"+getHeadPerm(head).texture;
 	}
 
 

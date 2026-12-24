@@ -1,28 +1,31 @@
 package blusunrize.immersiveengineering.common.util.compat.agricraft;
 
+import blusunrize.immersiveengineering.api.crafting.StackWithChance;
+import blusunrize.immersiveengineering.api.crafting.ClocheRenderFunction.Plant;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-import blusunrize.immersiveengineering.api.tool.BelljarHandler;
-import blusunrize.immersiveengineering.api.tool.BelljarHandler.IPlantHandler;
-import blusunrize.immersiveengineering.api.tool.BelljarHandler.PlantRenderInfo;
-import blusunrize.immersiveengineering.common.util.IELogger;
-import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ResourceLocation;
+import blusunrize.immersiveengineering.api.crafting.ClocheRecipe;
+import blusunrize.immersiveengineering.api.crafting.ClocheRenderFunction;
+import blusunrize.immersiveengineering.common.util.IELogger;
+import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 
 /** Soft integration for the installed AgriCraft 1.5.2-evernife-v1 runtime. */
 public class AgriCraftHelper extends IECompatModule
 {
-	private static final float CLOCHE_BASE_GROWTH_STEP = .003125f;
-	private final Random fallbackRandom = new Random();
+	/** How long the crops of the game take in the cloche */
+	private static final int BASE_TIME = 800;
+	private final Random random = new Random();
 
 	private Object apiV2;
 	private Method apiIsHandled;
@@ -56,7 +59,7 @@ public class AgriCraftHelper extends IECompatModule
 		try
 		{
 			resolveReflection();
-			BelljarHandler.registerHandlerFirst(new AgriPlantHandler());
+			ClocheRecipe.recipeList.add(0, new GeneticRecipe());
 			IELogger.info("Garden Cloche AgriCraft compat: genetic seed handler registered.");
 		}
 		catch(Exception e)
@@ -209,14 +212,14 @@ public class AgriCraftHelper extends IECompatModule
 		{
 			Object requirement = plantGetGrowthRequirement.invoke(plant);
 			if(requirement==null)
-				return BelljarHandler.isDirtSoil(soil);
+				return isDirt(soil);
 
 			Block actualBlock = itemBlock(soil);
 			int actualMeta = itemBlockMetadata(soil);
 			if(testSoil(requirement, actualBlock, actualMeta))
 				return true;
 
-			return BelljarHandler.isDirtSoil(soil)
+			return isDirt(soil)
 					&& testSoil(requirement, Blocks.farmland, 0);
 		}
 		catch(Exception e)
@@ -244,15 +247,15 @@ public class AgriCraftHelper extends IECompatModule
 		}
 	}
 
-	private PlantRenderInfo[] getRenderInfo(Object plant, float growth)
+	private List<Plant> getPlants(Object plant, float growth)
 	{
 		if(plant==null)
-			return new PlantRenderInfo[0];
+			return Collections.emptyList();
 		try
 		{
 			Block block = (Block)plantGetBlock.invoke(plant);
 			if(block==null || block==Blocks.air)
-				return new PlantRenderInfo[0];
+				return Collections.emptyList();
 			int stage = Math.max(0, Math.min(7, Math.round(7f*growth)));
 			int meta = getRenderMetadata(plant, block, stage);
 
@@ -262,9 +265,7 @@ public class AgriCraftHelper extends IECompatModule
 					Method fruitMethod = plant.getClass().getMethod("getFruitBlock");
 					Object fruitObj = fruitMethod.invoke(plant);
 					if(fruitObj instanceof Block)
-						return new PlantRenderInfo[]{
-								new PlantRenderInfo(block, meta, .875f, 0f, 0f, 0f),
-								new PlantRenderInfo((Block)fruitObj, 0, .5f, 0f, .15f, .15f)};
+						return Arrays.asList(new Plant(block, meta), new Plant((Block)fruitObj, 0, .25f, .15f, .4f, .5f));
 				}
 				catch(NoSuchMethodException ignored)
 				{
@@ -280,9 +281,7 @@ public class AgriCraftHelper extends IECompatModule
 				if(stage>maxBottom)
 				{
 					int bottomMeta = getRenderMetadata(plant, block, maxBottom);
-					return new PlantRenderInfo[]{
-							new PlantRenderInfo(block, bottomMeta, .875f, 0f, 0f, 0f),
-							new PlantRenderInfo(block, meta, .875f, 0f, .8125f, 0f)};
+					return Arrays.asList(new Plant(block, bottomMeta), new Plant(block, meta, 0, 1, 0, 1));
 				}
 			}
 			catch(NoSuchMethodException ignored)
@@ -292,88 +291,81 @@ public class AgriCraftHelper extends IECompatModule
 			{
 			}
 
-			return new PlantRenderInfo[]{new PlantRenderInfo(block, meta, .875f, 0f, 0f, 0f)};
+			return Collections.singletonList(new Plant(block, meta));
 		}
 		catch(Exception e)
 		{
-			return new PlantRenderInfo[0];
+			return Collections.emptyList();
 		}
 	}
 
-	private final class AgriPlantHandler implements IPlantHandler
+	private static boolean isDirt(ItemStack soil)
 	{
-		@Override
-		public boolean isValid(ItemStack seed)
-		{
-			return isRecognizedGeneticSeed(seed);
-		}
+		return ClocheRecipe.isValidCombination(new ItemStack(Items.wheat_seeds), soil);
+	}
 
-		@Override
-		public boolean isCorrectSoil(ItemStack seed, ItemStack soil)
+	/** One recipe for all analysed seeds, whose outcome depends on their stats */
+	private final class GeneticRecipe extends ClocheRecipe
+	{
+		private GeneticRecipe()
 		{
-			return AgriCraftHelper.this.isCorrectSoil(getPlant(seed), soil);
+			super(new ArrayList<StackWithChance>(), new ItemStack(Items.wheat_seeds), new ItemStack(Blocks.dirt), BASE_TIME, null, new ClocheRenderFunction()
+			{
+				@Override
+				public float getScale(ItemStack seed, float growth)
+				{
+					return .875f;
+				}
+				@Override
+				public List<Plant> getPlants(ItemStack seed, float growth)
+				{
+					return AgriCraftHelper.this.getPlants(getPlant(seed), growth);
+				}
+			});
 		}
-
 		@Override
-		public float getGrowthStep(ItemStack seed, ItemStack soil, float growth, TileEntity tile, float fertilizer)
+		public boolean isSeed(ItemStack stack)
 		{
-			Object plant = getPlant(seed);
-			if(plant==null)
-				return 0f;
+			return isRecognizedGeneticSeed(stack);
+		}
+		@Override
+		public boolean isSoil(ItemStack seed, ItemStack stack)
+		{
+			return seed==null?isDirt(stack): isCorrectSoil(getPlant(seed), stack);
+		}
+		@Override
+		public int getTime(ItemStack seed, ItemStack soil)
+		{
 			try
 			{
-				float growthRate = ((Number)plantGetGrowthRate.invoke(plant)).floatValue();
+				float growthRate = ((Number)plantGetGrowthRate.invoke(getPlant(seed))).floatValue();
 				float growthBonus = 1f+getStat(seed, statsGetGrowth)/10f;
 				float probability = growthRate*growthBonus*getGlobalGrowthMultiplier()/100f;
-				return CLOCHE_BASE_GROWTH_STEP*Math.max(0f, probability)*fertilizer;
+				return probability>0?Math.max(1, (int)(BASE_TIME/probability/getSoilModifier(seed, soil))): Integer.MAX_VALUE;
 			}
 			catch(Exception e)
 			{
-				return 0f;
+				return Integer.MAX_VALUE;
 			}
 		}
-
 		@Override
 		@SuppressWarnings("unchecked")
-		public ItemStack[] getOutput(ItemStack seed, ItemStack soil, TileEntity tile)
+		public List<ItemStack> getOutputs(ItemStack seed, ItemStack soil)
 		{
-			Object plant = getPlant(seed);
-			if(plant==null)
-				return new ItemStack[0];
+			List<ItemStack> outputs = new ArrayList<ItemStack>();
 			try
 			{
-				Random random = tile!=null && tile.getWorldObj()!=null?tile.getWorldObj().rand:fallbackRandom;
-				List<ItemStack> harvested = (List<ItemStack>)plantGetFruitsOnHarvest.invoke(
-						plant, getStat(seed, statsGetGain), random);
-				ArrayList<ItemStack> outputs = new ArrayList<ItemStack>();
+				List<ItemStack> harvested = (List<ItemStack>)plantGetFruitsOnHarvest.invoke(getPlant(seed), getStat(seed, statsGetGain), random);
 				if(harvested!=null)
 					for(ItemStack stack : harvested)
 						if(stack!=null && stack.getItem()!=null && stack.stackSize>0)
 							outputs.add(stack.copy());
-				return outputs.toArray(new ItemStack[outputs.size()]);
 			}
 			catch(Exception e)
 			{
-				return new ItemStack[0];
+				IELogger.error("The harvest of "+seed+" failed: "+e);
 			}
-		}
-
-		@Override
-		public float resetGrowth(ItemStack seed, ItemStack soil, float growth, TileEntity tile)
-		{
-			return 0f;
-		}
-
-		@Override
-		public PlantRenderInfo[] getRenderInfo(ItemStack seed, ItemStack soil, float growth, TileEntity tile)
-		{
-			return AgriCraftHelper.this.getRenderInfo(getPlant(seed), growth);
-		}
-
-		@Override
-		public ResourceLocation getSoilTexture(ItemStack seed, ItemStack soil, TileEntity tile)
-		{
-			return null;
+			return outputs;
 		}
 	}
 }

@@ -14,6 +14,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidContainerItem;
 import net.minecraftforge.fluids.IFluidHandler;
@@ -70,7 +71,7 @@ public class ItemJerrycan extends ItemIEBase implements IFluidContainerItem
 	@Override
 	public boolean hasContainerItem(ItemStack stack)
 	{
-		return ItemNBTHelper.hasKey(stack, "jerrycanDrain");
+		return ItemNBTHelper.hasKey(stack, "jerrycanDrain")||getFluid(stack)!=null;
 	}
 	@Override
 	public ItemStack getContainerItem(ItemStack stack)
@@ -80,6 +81,12 @@ public class ItemJerrycan extends ItemIEBase implements IFluidContainerItem
 			ItemStack ret = stack.copy();
 			this.drain(ret, ItemNBTHelper.getInt(stack, "jerrycanDrain"), true);
 			ItemNBTHelper.remove(ret, "jerrycanDrain");
+			return ret;
+		}
+		if(getFluid(stack)!=null)
+		{
+			ItemStack ret = stack.copy();
+			this.drain(ret, FluidContainerRegistry.BUCKET_VOLUME, true);
 			return ret;
 		}
 		return stack;

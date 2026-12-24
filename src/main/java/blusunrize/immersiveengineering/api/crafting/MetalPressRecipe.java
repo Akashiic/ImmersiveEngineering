@@ -1,22 +1,24 @@
 package blusunrize.immersiveengineering.api.crafting;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 import com.google.common.collect.ArrayListMultimap;
-
-import blusunrize.immersiveengineering.api.ApiUtils;
-import blusunrize.immersiveengineering.api.ComparableItemStack;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
+import blusunrize.immersiveengineering.api.ApiUtils;
+import blusunrize.immersiveengineering.api.ComparableItemStack;
 
 /**
  * @author BluSunrize - 07.01.2016
  *
- * The recipe for the extruder
+ * The recipe for the metal press
  */
-public class MetalPressRecipe
+public class MetalPressRecipe extends MultiblockRecipe
 {
 	public final Object input;
 	public final ComparableItemStack mold;
@@ -30,7 +32,7 @@ public class MetalPressRecipe
 		this.input = ApiUtils.convertToValidRecipeInput(input);
 		this.mold = ApiUtils.createComparableItemStack(mould);
 		this.energy = energy;
-		inputSize = this.input instanceof ItemStack?((ItemStack)this.input).stackSize:1;
+		inputSize = ApiUtils.getInputSize(this.input);
 	}
 	public MetalPressRecipe setInputSize(int size)
 	{
@@ -40,8 +42,40 @@ public class MetalPressRecipe
 		return this;
 	}
 
+	@Override
+	public int getBaseTime()
+	{
+		return 60;
+	}
+	@Override
+	public int getBaseEnergy()
+	{
+		return energy;
+	}
+	@Override
+	public List<IngredientStack> getItemInputs()
+	{
+		return Collections.singletonList(IngredientStack.from(input).copyWithSize(inputSize));
+	}
+	@Override
+	public List<ItemStack> getItemOutputs()
+	{
+		return stacks(output);
+	}
+	/** Finds out what to do with the input when it depends on it, like when it gets packed */
+	public MetalPressRecipe getActualRecipe(ItemStack input)
+	{
+		return this;
+	}
+	public boolean matches(ItemStack input)
+	{
+		return ApiUtils.stackMatchesObject(input, this.input);
+	}
+
 
 	public static ArrayListMultimap<ComparableItemStack, MetalPressRecipe> recipeList = ArrayListMultimap.create();
+	/** Recipes that calculate their results; not shown anywhere */
+	public static final Map<ComparableItemStack, MetalPressRecipe> specialRecipes = new HashMap<ComparableItemStack, MetalPressRecipe>();
 	public static MetalPressRecipe addRecipe(ItemStack output, Object input, ItemStack mold, int energy)
 	{
 		MetalPressRecipe r = new MetalPressRecipe(output, input, mold, energy);
@@ -53,26 +87,24 @@ public class MetalPressRecipe
 		if(mould==null || input==null)
 			return null;
 		ComparableItemStack comp = ApiUtils.createComparableItemStack(mould);
-		List<MetalPressRecipe> list = recipeList.get(comp);
-		for(MetalPressRecipe recipe : list)
-			if(ApiUtils.stackMatchesObject(input, recipe.input) && (!checkStackSize||input.stackSize>=recipe.inputSize))
+		for(MetalPressRecipe recipe : recipeList.get(comp))
+			if(recipe.matches(input) && (!checkStackSize||input.stackSize>=recipe.inputSize))
 				return recipe;
-		return null;
+		MetalPressRecipe special = specialRecipes.get(comp);
+		MetalPressRecipe actual = special==null?null: special.getActualRecipe(input);
+		return actual!=null&&(!checkStackSize||input.stackSize>=actual.inputSize)?actual: null;
 	}
 	public static List<MetalPressRecipe> removeRecipes(ItemStack output)
 	{
-		List<MetalPressRecipe> list = new ArrayList();
-		for(ComparableItemStack mold : recipeList.keySet())
+		List<MetalPressRecipe> list = new ArrayList<MetalPressRecipe>();
+		Iterator<MetalPressRecipe> it = recipeList.values().iterator();
+		while(it.hasNext())
 		{
-			Iterator<MetalPressRecipe> it = recipeList.get(mold).iterator();
-			while(it.hasNext())
+			MetalPressRecipe ir = it.next();
+			if(OreDictionary.itemMatches(ir.output, output, true))
 			{
-				MetalPressRecipe ir = it.next();
-				if(OreDictionary.itemMatches(ir.output, output, true))
-				{
-					list.add(ir);
-					it.remove();
-				}
+				list.add(ir);
+				it.remove();
 			}
 		}
 		return list;
@@ -82,6 +114,7 @@ public class MetalPressRecipe
 	{
 		if(itemStack==null)
 			return false;
-		return recipeList.containsKey(ApiUtils.createComparableItemStack(itemStack));
+		ComparableItemStack comp = ApiUtils.createComparableItemStack(itemStack);
+		return recipeList.containsKey(comp)||specialRecipes.containsKey(comp);
 	}
 }

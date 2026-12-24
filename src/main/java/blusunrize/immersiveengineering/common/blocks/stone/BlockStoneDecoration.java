@@ -20,6 +20,16 @@ public class BlockStoneDecoration extends BlockIEBase
 		this.setResistance(20.0F);
 		for(int i=0; i<this.subNames.length; i++)
 			this.setMetaLightOpacity(i, 255);
+		this.setMetaStrength(0, 2, 10);
+		this.setMetaStrength(1, 2, 8);
+		this.setMetaStrength(2, 2, 8);
+		this.setMetaStrength(3, 5, 6);
+		this.setMetaStrength(4, 2, 10);
+		this.setMetaStrength(5, 2, 10);
+		this.setMetaStrength(6, 2.5f, 12);
+		this.setMetaVariants(0, "stone_decoration/hempcrete/hempcrete", 8);
+		this.setMetaVariants(4, "stone_decoration/concrete/concrete", 8);
+		this.setMetaVariants(5, "stone_decoration/concrete_tile/concrete_tile", 8);
 	}
 
 	@Override
@@ -32,8 +42,10 @@ public class BlockStoneDecoration extends BlockIEBase
 	@SideOnly(Side.CLIENT)
 	public void registerBlockIcons(IIconRegister iconRegister)
 	{
+		registerVariants(iconRegister);
 		for(int i=0; i<icons.length; i++)
-			icons[i][0] = iconRegister.registerIcon("immersiveengineering:"+name+"_"+subNames[i]);
+			if(!hasVariants(i))
+				icons[i][0] = iconRegister.registerIcon("immersiveengineering:"+name+"_"+subNames[i]);
 	}
 
 	@Override

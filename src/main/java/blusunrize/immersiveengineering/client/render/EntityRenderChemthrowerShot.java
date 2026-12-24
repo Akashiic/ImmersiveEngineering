@@ -39,6 +39,8 @@ public class EntityRenderChemthrowerShot extends Render
 			GL11.glScalef(.25f, .25f, .25f);
 			tessellator.startDrawingQuads();
 			tessellator.setNormal(0.0F, 1.0F, 0.0F);
+			tessellator.setBrightness(entity.getBrightnessForRender(f1));
+			tessellator.setColorOpaque_I(((EntityChemthrowerShot)entity).getColor());
 			tessellator.addVertexWithUV(-.25,-.25,0, icon.getInterpolatedU(4), icon.getInterpolatedV(4));
 			tessellator.addVertexWithUV( .25,-.25,0, icon.getInterpolatedU(0), icon.getInterpolatedV(4));
 			tessellator.addVertexWithUV( .25, .25,0, icon.getInterpolatedU(0), icon.getInterpolatedV(0));

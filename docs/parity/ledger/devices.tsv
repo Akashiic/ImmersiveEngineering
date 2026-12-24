@@ -1,0 +1,114 @@
+block	connector_lv	PRESENT	metalDevice:0 TileEntityConnectorLV	M	own block, canonical network, loss, limits and model
+block	connector_mv	PRESENT	metalDevice:2 TileEntityConnectorMV	S	own block, canonical network, loss, limits and model
+block	connector_hv	PRESENT	metalDevice:6 TileEntityConnectorHV	S	own block, canonical network, loss, limits and model
+block	connector_lv_relay	PRESENT	-	S	own block, canonical network, loss, limits and model
+block	connector_mv_relay	PRESENT	-	S	own block, canonical network, loss, limits and model
+block	connector_hv_relay	PRESENT	metalDevice:5 TileEntityRelayHV	S	own block, canonical network, loss, limits and model
+block	connector_structural	PRESENT	metalDecoration:8 TileEntityConnectorStructural	S	own block, turns by hammer
+block	connector_redstone	PRESENT	-	M	16 channels, in/out, screen
+block	connector_probe	PRESENT	-	M	comparator of the block and item frames, screen
+block	connector_bundled	PRESENT	-	M	IRedstoneBundle in place of the capability
+block	redstone_state_cell	PRESENT	-	M	screen and channels
+block	redstone_timer	PRESENT	-	M	screen and channels
+block	redstone_switchboard	PRESENT	-	M	two networks, screen
+block	siren	PRESENT	-	M	sounds, screen, glow; outputs follow a channel change at once
+block	feedthrough	PRESENT	-	L	LV, MV, HV and redstone, keeps the middle block
+block	razor_wire	PRESENT	-	M	damage, slowdown, LV wire sink, shock along the row; in the wire phase
+block	breaker_switch	PRESENT	metalDevice2:0 TileEntityBreakerSwitch	M	one wire per end
+block	redstone_breaker	PRESENT	metalDevice2:9 TileEntityRedstoneBreaker	S	as breaker_switch, takes HV
+block	current_transformer	PRESENT	metalDevice2:2 TileEntityEnergyMeter	M	voltmeter reading, comparator
+block	transformer	PRESENT	metalDevice:4 TileEntityTransformer	M	3 blocks high
+block	transformer_hv	PRESENT	metalDevice:8 TileEntityTransformerHV	M	3 blocks high
+block	post_transformer	PRESENT	metalDevice:4 with postAttached	S	own block
+block	capacitor_lv	PRESENT	metalDevice:1 TileEntityCapacitorLV	S	own block, six sides with three modes, canonical rates
+block	capacitor_mv	PRESENT	metalDevice:3 TileEntityCapacitorMV	S	own block, six sides with three modes, canonical rates
+block	capacitor_hv	PRESENT	metalDevice:7 TileEntityCapacitorHV	S	own block, six sides with three modes, canonical rates
+block	capacitor_creative	PRESENT	metalDevice2:8 TileEntityCapacitorCreative	S	own block, endless
+block	dynamo	PRESENT	metalDevice:9 TileEntityDynamo	S	own block, output into every neighbour
+block	thermoelectric_generator	PRESENT	metalDevice:10 TileEntityThermoelectricGen	S	formula sqrt(dT)/2 and sources equal; blue ice and magma block do not exist in 1.7.10. data recipe/thermoelectric
+block	watermill	PRESENT	woodenDevice:1 TileEntityWatermill	M	one block with 37 parts, torque by flow, turns dynamos; test for the owner side fixed
+block	windmill	PRESENT	woodenDevice:2 TileEntityWindmill; woodenDevice:3 TileEntityWindmillAdvanced	M	one block, up to 8 sails, wind and height, dynamo behind
+block	furnace_heater	PRESENT	metalDevice:12 TileEntityFurnaceHeater	M	own block, sides, doubles and heats like canon
+block	blastfurnace_preheater	PRESENT	metalDevice2:11 TileEntityBlastFurnacePreheater	S	three high, 32/t, fan
+block	charging_station	PRESENT	metalDevice2:10 TileEntityChargingStation	S	buffer 32000 and rate max(average offered energy, 256)/t equal; ours also charges IC2 items
+block	electric_lantern	PRESENT	metalDevice2:3 TileEntityElectricLantern	S	canonical model and wire
+block	floodlight	PRESENT	metalDevice2:4 TileEntityFloodlight	M	turning, redstone, saved state fixed (canon mixes two NBT keys)
+block	fake_light	PRESENT	blockFakeLight TileEntityFakeLight	-	light 15, no collision, interdiction 1024 (32 blocks), removed when its floodlight is off. FakeLightBlock.java
+block	sample_drill	PRESENT	metalDevice:14 TileEntitySampleDrill	M	three high, veins, computer methods
+block	coresample	PRESENT	-	M	block and item with layers per ore, overlay, marks on maps (item frames follow with the mixins of phase 8)
+block	cloche	PRESENT	metalDevice2:12 TileEntityGardenCloche	M	canonical recipes, screen, fertilizer, soils, fluid
+block	tesla_coil	PRESENT	TileEntityTeslaCoil (empty stub, not registered)	M	two parts, redstone, low power, shocks, Faraday suit follows in phase 8
+block	electromagnet	PRESENT	-	M	pulls items, 24/t
+block	turret_gun	PRESENT	-	L	screen, whitelist, owner
+block	turret_chem	PRESENT	-	M	screen, whitelist, owner
+block	fluid_pipe	PRESENT	metalDevice2:5 TileEntityFluidPipe	M	own block, covers, pressure, hammer
+block	fluid_pump	PRESENT	metalDevice2:6 TileEntityFluidPump	M	own block, two parts, infinite water, pressure
+block	fluid_placer	PRESENT	-	M	like canon
+block	pipe_valve	PRESENT	-	S	like canon
+block	wooden_barrel	PRESENT	woodenDevice:6 TileEntityWoodenBarrel	S	own block
+block	metal_barrel	PRESENT	metalDevice2:7 TileEntityMetalBarrel	S	own block
+block	fluid_sorter	PRESENT	-	M	like canon
+block	sorter	PRESENT	metalDevice:13 TileEntityConveyorSorter	M	own block, filters, damage/NBT/tags
+block	item_batcher	PRESENT	-	M	like canon
+block	crate	PRESENT	woodenDevice:4 TileEntityWoodenCrate	S	own block, keeps its contents
+block	reinforced_crate	PRESENT	-	S	explosion proof, keeps its contents
+block	workbench	PRESENT	-	M	own block, screen, config widgets and shader slot
+block	craftingtable	PRESENT	-	M	like canon
+block	circuit_table	PRESENT	-	L	like canon
+block	logic_unit	PRESENT	-	M	like canon
+block	machine_interface	PRESENT	-	M	like canon
+block	turntable	PRESENT	-	M	like canon
+block	blueprint_shelf	PRESENT	-	M	like canon
+block	toolbox_block	PRESENT	-	M	like canon
+block	hatch	PRESENT	-	S	like canon
+block	chute_iron	PRESENT	-	M	like canon, hammer
+block	chute_steel	PRESENT	-	S	like canon, hammer
+block	chute_aluminum	PRESENT	-	S	like canon, hammer
+block	chute_copper	PRESENT	-	S	like canon, hammer
+block	chute_colored_*	PRESENT	-	S	16 colours
+block	balloon	PRESENT	-	S	own block, styles, dyes, shader, pops from projectiles
+block	conveyor_basic	PRESENT	metalDevice:11 TileEntityConveyorBelt	M	own type system, canonical models
+block	conveyor_dropper	PRESENT	metalDevice:15 TileEntityConveyorBelt(dropping)	S	like canon
+block	conveyor_vertical	PRESENT	-	M	like canon
+block	conveyor_splitter	PRESENT	-	M	like canon
+block	conveyor_extract	PRESENT	-	M	like canon, screen
+block	conveyor_redstone	PRESENT	-	S	like canon
+conveyor	ConveyorBase	PRESENT	BlockMetalDevices.onEntityCollidedWithBlock	L	like canon
+conveyor	BasicConveyor	PRESENT	metalDevice:11	S	like canon
+conveyor	DropConveyor	PRESENT	metalDevice:15	S	like canon
+conveyor	VerticalConveyor	PRESENT	-	M	like canon
+conveyor	SplitConveyor	PRESENT	-	M	like canon
+conveyor	ExtractConveyor	PRESENT	-	M	like canon
+conveyor	RedstoneConveyor	PRESENT	-	S	like canon
+fluid	creosote	PRESENT	IEContent.fluidCreosote	S	density/viscosity 1230/2000 equal; bucket present; bucket burn time 800 to check in fuels. IEFluids.java
+block	creosote_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	plantoil	PRESENT	IEContent.fluidPlantoil	S	density/viscosity 920/1000 equal; bucket present. IEFluids.java
+block	plantoil_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	ethanol	PRESENT	IEContent.fluidEthanol	S	density/viscosity 790/1000 equal; bucket present. IEFluids.java
+block	ethanol_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	biodiesel	PRESENT	IEContent.fluidBiodiesel	S	density/viscosity 880/1000 equal; bucket present. IEFluids.java
+block	biodiesel_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	concrete	PRESENT	IEContent.fluidConcrete	S	density/viscosity 2400/4000 equal, bucket
+block	concrete_fluid_block	PRESENT	BlockIEFluidConcreteLegacy	S	tick 20, endurece na idade 31, laje nos níveis 5 a 7, prende os pés de quem está dentro
+fluid	herbicide	PRESENT	-	S	density and viscosity equal, bucket
+block	herbicide_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	redstone_acid	PRESENT	-	S	density and viscosity equal, bucket
+block	redstone_acid_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	acetaldehyde	PRESENT	-	S	density and viscosity equal, bucket
+block	acetaldehyde_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	phenolic_resin	PRESENT	-	S	density and viscosity equal, bucket
+block	phenolic_resin_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+fluid	high_power_biodiesel	PRESENT	-	S	density and viscosity equal, bucket
+block	high_power_biodiesel_fluid_block	PRESENT	-	S	BlockIEFluidLegacy: flows, never makes sources, same effect
+menu	Cloche	PRESENT	ContainerGardenCloche/GuiGardenCloche	S	canonical layout and texture
+menu	Sorter	PRESENT	ContainerSorter/GuiSorter	M	canonical layout and texture
+menu	WoodenCrate	PRESENT	ContainerCrate/GuiCrate	S	canonical layout and texture
+menu	Workbench	PRESENT	ContainerModWorkbench	M	as canon
+menu	CraftingTable	PRESENT	-	S	canonical layout and texture
+menu	CircuitTable	PRESENT	-	M	canonical layout and texture
+menu	FluidSorter	PRESENT	-	M	canonical layout and texture
+menu	ItemBatcher	PRESENT	-	M	canonical layout and texture
+menu	LogicUnit	PRESENT	-	S	canonical layout and texture
+menu	Turret_Gun	PRESENT	-	M	canonical layout and texture
+menu	Turret_Chem	PRESENT	-	S	canonical layout and texture
+menu	ToolboxBlock	PRESENT	ContainerToolbox (item only)	S	canonical layout and texture

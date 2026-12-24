@@ -1,33 +1,44 @@
 package blusunrize.immersiveengineering.common.items;
 
-import java.util.HashSet;
 import java.util.List;
 
-import blusunrize.immersiveengineering.api.shader.IShaderEquipableItem;
-import blusunrize.immersiveengineering.api.tool.ITool;
-import blusunrize.immersiveengineering.api.tool.RailgunHandler;
-import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.entities.EntityRailgunShot;
-import blusunrize.immersiveengineering.common.gui.IESlot;
-import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
-import blusunrize.immersiveengineering.common.util.Utils;
 import cofh.api.energy.IEnergyContainerItem;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
-import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.api.shader.IShaderEquipableItem;
+import blusunrize.immersiveengineering.api.shader.impl.ShaderCaseRailgun;
+import blusunrize.immersiveengineering.api.tool.IScrollwheel;
+import blusunrize.immersiveengineering.api.tool.ITool;
+import blusunrize.immersiveengineering.api.tool.RailgunHandler;
+import blusunrize.immersiveengineering.api.tool.RailgunHandler.RailgunProjectileProperties;
+import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
+import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.entities.EntityRailgunShot;
+import blusunrize.immersiveengineering.common.gui.IESlot;
+import blusunrize.immersiveengineering.common.util.IEAchievements;
+import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.ShaderEffects;
+import blusunrize.immersiveengineering.common.util.Utils;
 
-public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipableItem, IEnergyContainerItem, IZoomTool, ITool
+public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipableItem, IEnergyContainerItem, IZoomTool, ITool, IScrollwheel
 {
+	private static final float SPEED = 20;
+	/** Where the last projectile came from */
+	private static final String AMMO_SLOT = "ammoSlot";
+	private static final float[] ZOOM_STEPS = {.1f, .15625f, .2f, .25f, .3125f, .4f, .5f, .625f};
+
 	public ItemRailgun()
 	{
 		super("railgun", 1, "RAILGUN");
@@ -36,17 +47,15 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 	@Override
 	public int getInternalSlots(ItemStack stack)
 	{
-		return 2+1;
+		return 2;
 	}
 	@Override
 	public Slot[] getWorkbenchSlots(Container container, ItemStack stack, IInventory invItem)
 	{
-		return new Slot[]
-				{
-						new IESlot.Upgrades(container, invItem,0, 80,32, "RAILGUN", stack, true),
-						new IESlot.Upgrades(container, invItem,1,100,32, "RAILGUN", stack, true),
-						new IESlot.Shader(container, invItem,2,130,32, stack)
-				};
+		return new Slot[]{
+				new IESlot.Upgrades(container, invItem, 0, 80, 32, "RAILGUN", stack, true),
+				new IESlot.Upgrades(container, invItem, 1, 100, 32, "RAILGUN", stack, true)
+		};
 	}
 	@Override
 	public boolean canModify(ItemStack stack)
@@ -54,180 +63,34 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 		return true;
 	}
 	@Override
-	public void recalculateUpgrades(ItemStack stack)
-	{
-		super.recalculateUpgrades(stack);
-		if(this.getEnergyStored(stack)>this.getMaxEnergyStored(stack))
-			ItemNBTHelper.setInt(stack, "energy", this.getMaxEnergyStored(stack));
-	}
-	@Override
-	public void clearUpgrades(ItemStack stack)
-	{
-		super.clearUpgrades(stack);
-		if(this.getEnergyStored(stack)>this.getMaxEnergyStored(stack))
-			ItemNBTHelper.setInt(stack, "energy", this.getMaxEnergyStored(stack));
-	}
-
-
-	@Override
-	public void setShaderItem(ItemStack stack, ItemStack shader)
-	{
-		ItemStack[] contained = this.getContainedItems(stack);
-		contained[2] = shader;
-		this.setContainedItems(stack, contained);
-	}
-	@Override
-	public ItemStack getShaderItem(ItemStack stack)
-	{
-		ItemStack[] contained = this.getContainedItems(stack);
-		return contained[2];
-	}
-	@Override
-	public String getShaderType()
-	{
-		return "railgun";
-	}
-
-	@Override
-	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv)
-	{
-		ItemStack shader = getShaderItem(stack);
-		if(shader!=null)
-			list.add(EnumChatFormatting.DARK_GRAY+shader.getDisplayName());
-		String stored = this.getEnergyStored(stack)+"/"+this.getMaxEnergyStored(stack);
-		list.add(StatCollector.translateToLocalFormatted("desc.ImmersiveEngineering.info.energyStored", stored));
-	}
-	@Override
-	public String getUnlocalizedName(ItemStack stack)
-	{
-		//		if(stack.getItemDamage()!=1)
-		//		{
-		//			String tag = getRevolverDisplayTag(stack);
-		//			if(!tag.isEmpty())
-		//				return this.getUnlocalizedName()+"."+tag;
-		//		}
-		return super.getUnlocalizedName(stack);
-	}
-	@Override
-	public boolean isFull3D()
+	public boolean isTool(ItemStack item)
 	{
 		return true;
 	}
 
-	//	@Override
-	//	public Multimap getAttributeModifiers(ItemStack stack)
-	//	{
-	//		Multimap multimap = super.getAttributeModifiers(stack);
-	//		double melee = getUpgrades(stack).getDouble("melee");
-	//		if(melee!=0)
-	//			multimap.put(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(field_111210_e, "Weapon modifier", melee, 0));
-	//		double speed = getUpgrades(stack).getDouble("speed");
-	//		if(speed!=0)
-	//			multimap.put(SharedMonsterAttributes.movementSpeed.getAttributeUnlocalizedName(), new AttributeModifier(field_111210_e, "Weapon modifier", speed, 1));
-	//		return multimap;
-	//	}
-
 	@Override
-	public EnumAction getItemUseAction(ItemStack p_77661_1_)
+	public ResourceLocation getShaderType()
 	{
-		return EnumAction.bow;
+		return ShaderCaseRailgun.TYPE;
 	}
 
 	@Override
-	public void onUpdate(ItemStack stack, World world, Entity ent, int slot, boolean inHand)
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced)
 	{
-		//		if(!world.isRemote && stack.getItemDamage()!=1 && ent!=null && ItemNBTHelper.hasKey(stack, "blocked"))
-		//		{
-		//			int l = ItemNBTHelper.handleDelayedSoundsForStack(stack, "casings", ent);
-		//			if(l==0)
-		//				ItemNBTHelper.setDelayedSoundsForStack(stack, "cylinderFill", "tile.piston.in",.3f,3, 1,6,1);
-		//			l = ItemNBTHelper.handleDelayedSoundsForStack(stack, "cylinderFill", ent);
-		//			if(l==0)
-		//				ItemNBTHelper.setDelayedSoundsForStack(stack, "cylinderClose", "fire.ignite",.6f,5, 1,6,1);
-		//			l = ItemNBTHelper.handleDelayedSoundsForStack(stack, "cylinderClose", ent);
-		//			if(l==0)
-		//				ItemNBTHelper.setDelayedSoundsForStack(stack, "cylinderSpin", "note.hat",.1f,5, 5,8,1);
-		//			l = ItemNBTHelper.handleDelayedSoundsForStack(stack, "cylinderSpin", ent);
-		//			if(l==0)
-		//				ItemNBTHelper.remove(stack, "blocked");
-		//		}
-	}
-
-	@Override
-	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player)
-	{
-		int energy = Config.getInt("railgun_consumption");
-		float energyMod = 1 + this.getUpgrades(stack).getFloat("consumption");
-		energy = (int)(energy*energyMod);
-		if(this.extractEnergy(stack, energy, true)==energy && findAmmo(player)!=null)
-		{
-			player.setItemInUse(stack, this.getMaxItemUseDuration(stack));
-			String sound = "chargeSlow";
-			if(getChargeTime(stack)<=20)
-				sound = "chargeFast";
-			player.playSound("immersiveengineering:"+sound, 1.5f, 1);
-		}
-		return stack;
+		list.add(StatCollector.translateToLocalFormatted(Lib.CANON_DESC+"info.energyStored", getEnergyStored(stack)+"/"+getMaxEnergyStored(stack)));
 	}
 	@Override
-	public void onUsingTick(ItemStack stack, EntityPlayer player, int count)
+	@SideOnly(Side.CLIENT)
+	public boolean isFull3D()
 	{
-		int inUse = this.getMaxItemUseDuration(stack)-count;
-		if(inUse>getChargeTime(stack) && inUse%20 == player.getRNG().nextInt(20))
-			player.playSound("immersiveengineering:spark", .8f+(.2f*player.getRNG().nextFloat()), .5f+(.5f*player.getRNG().nextFloat()));
+		return true;
 	}
 	@Override
-	public void onPlayerStoppedUsing(ItemStack stack, World world, EntityPlayer player, int timeLeft)
+	public EnumAction getItemUseAction(ItemStack stack)
 	{
-		int inUse = this.getMaxItemUseDuration(stack)-timeLeft;
-		if(inUse<getChargeTime(stack))
-			return;
-		int energy = Config.getInt("railgun_consumption");
-		float energyMod = 1 + this.getUpgrades(stack).getFloat("consumption");
-		energy = (int)(energy*energyMod);
-		if(this.extractEnergy(stack, energy, true)==energy)
-		{
-			int ammoSlot = findAmmoSlot(player);
-			if(ammoSlot>=0)
-			{
-				ItemStack ammo = player.inventory.mainInventory[ammoSlot];
-				Vec3 vec = player.getLookVec();
-				float speed = 20;
-				EntityRailgunShot shot = new EntityRailgunShot(player.worldObj, player, vec.xCoord*speed,vec.yCoord*speed,vec.zCoord*speed, Utils.copyStackWithAmount(ammo, 1));
-				player.inventory.decrStackSize(ammoSlot, 1);
-				player.playSound("immersiveengineering:railgunFire", 1, .5f+(.5f*player.getRNG().nextFloat()));
-				this.extractEnergy(stack, energy, false);
-				if(!world.isRemote)
-					player.worldObj.spawnEntityInWorld(shot);
-			}
-		}
+		return EnumAction.none;
 	}
-
-	public static ItemStack findAmmo(EntityPlayer player)
-	{
-		int slot = findAmmoSlot(player);
-		return slot>=0?player.inventory.mainInventory[slot]:null;
-	}
-	public static int findAmmoSlot(EntityPlayer player)
-	{
-		ItemStack[] inventory = player.inventory.mainInventory;
-		for(int i=0; i<inventory.length; i++)
-		{
-			ItemStack stack = inventory[i];
-			if(stack == null)
-				continue;
-			RailgunHandler.RailgunProjectileProperties prop = RailgunHandler.getProjectileProperties(stack);
-			if(prop!=null)
-				return i;
-		}
-		return -1;
-	}
-
-	public int getChargeTime(ItemStack railgun)
-	{
-		return (int)(40/(1+this.getUpgrades(railgun).getFloat("speed")));
-	}
-
 	@Override
 	public int getMaxItemUseDuration(ItemStack stack)
 	{
@@ -235,38 +98,133 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 	}
 
 	@Override
-	public void removeFromWorkbench(EntityPlayer player, ItemStack stack)
+	public void onUpdate(ItemStack stack, World world, Entity entity, int slot, boolean inHand)
 	{
-		//		ItemStack[] contents = this.getContainedItems(stack);
-		//		if(contents[18]!=null&&contents[19]!=null)
-		//			player.triggerAchievement(IEAchievements.upgradeRevolver);
+		//A change of the item while it charges would interrupt that, so its slot has to be known before
+		if(inHand&&!world.isRemote&&entity instanceof EntityPlayer&&!((EntityPlayer)entity).isUsingItem())
+		{
+			int ammoSlot = findAmmoSlot(stack, (EntityPlayer)entity);
+			if(ammoSlot >= 0&&ammoSlot!=getAmmoSlot(stack))
+				ItemNBTHelper.setInt(stack, AMMO_SLOT, ammoSlot);
+		}
+	}
+	@Override
+	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player)
+	{
+		int consumption = Config.getInt("railgun_consumption");
+		if(extractEnergy(stack, consumption, true)==consumption&&findAmmo(stack, player)!=null)
+		{
+			player.setItemInUse(stack, getMaxItemUseDuration(stack));
+			player.playSound(getChargeSound(getChargeTime(stack)), 1.5f, 1);
+		}
+		return stack;
+	}
+	@Override
+	public void onUsingTick(ItemStack stack, EntityPlayer player, int count)
+	{
+		int inUse = getMaxItemUseDuration(stack)-count;
+		if(inUse > getChargeTime(stack)&&inUse%20==itemRand.nextInt(20))
+		{
+			player.playSound("immersiveengineering:spark", .8f+.2f*itemRand.nextFloat(), .5f+.5f*itemRand.nextFloat());
+			if(!player.worldObj.isRemote)
+				ShaderEffects.show(player.worldObj, stack, Utils.getLivingFrontPos(player, .4375), null, .0625f);
+		}
+	}
+	@Override
+	public void onPlayerStoppedUsing(ItemStack stack, World world, EntityPlayer player, int timeLeft)
+	{
+		if(getMaxItemUseDuration(stack)-timeLeft < getChargeTime(stack))
+			return;
+		int consumption = Config.getInt("railgun_consumption");
+		int slot = findAmmoSlot(stack, player);
+		if(slot < 0||extractEnergy(stack, consumption, true)!=consumption)
+			return;
+		player.playSound("immersiveengineering:railgun_fire", 1, .5f+.5f*itemRand.nextFloat());
+		if(world.isRemote)
+			return;
+		fireProjectile(world, player, player.inventory.decrStackSize(slot, 1));
+		extractEnergy(stack, consumption, false);
+		ShaderEffects.show(world, stack, Utils.getLivingFrontPos(player, .75), player.getLookVec(), .125f);
+	}
+	/** Shoots without a sound */
+	public static Entity fireProjectile(World world, EntityLivingBase shooter, ItemStack ammo)
+	{
+		RailgunProjectileProperties properties = RailgunHandler.getProjectileProperties(ammo);
+		Entity shot = new EntityRailgunShot(world, shooter, SPEED, ammo);
+		if(properties!=null)
+			shot = properties.getProjectile(shooter instanceof EntityPlayer?(EntityPlayer)shooter: null, ammo, shot);
+		world.spawnEntityInWorld(shot);
+		return shot;
+	}
+
+	private static boolean isAmmo(EntityPlayer player, int slot)
+	{
+		ItemStack stack = slot < 0||slot >= player.inventory.getSizeInventory()?null: player.inventory.getStackInSlot(slot);
+		return stack!=null&&RailgunHandler.getProjectileProperties(stack)!=null;
+	}
+	private static int getAmmoSlot(ItemStack railgun)
+	{
+		return ItemNBTHelper.hasKey(railgun, AMMO_SLOT)?ItemNBTHelper.getInt(railgun, AMMO_SLOT): -1;
+	}
+	private static int findAmmoSlot(ItemStack railgun, EntityPlayer player)
+	{
+		int last = getAmmoSlot(railgun);
+		if(isAmmo(player, last))
+			return last;
+		for(int i = 0; i < player.inventory.getSizeInventory(); i++)
+			if(isAmmo(player, i))
+				return i;
+		return -1;
+	}
+	/** @return what would be shot next, or null */
+	public static ItemStack findAmmo(ItemStack railgun, EntityPlayer player)
+	{
+		int slot = findAmmoSlot(railgun, player);
+		return slot < 0?null: player.inventory.getStackInSlot(slot);
+	}
+	@Override
+	public void onScrollwheel(ItemStack stack, EntityPlayer player, boolean forward)
+	{
+		int count = player.inventory.getSizeInventory();
+		int slot = Math.max(0, getAmmoSlot(stack));
+		for(int i = 1; i < count; i++)
+		{
+			int next = (slot+(forward?i: count-i))%count;
+			if(isAmmo(player, next))
+			{
+				ItemNBTHelper.setInt(stack, AMMO_SLOT, next);
+				return;
+			}
+		}
+	}
+
+	public static String getChargeSound(int chargeTime)
+	{
+		return "immersiveengineering:"+(chargeTime <= 20?"charge_fast": "charge_slow");
+	}
+	public int getChargeTime(ItemStack railgun)
+	{
+		return (int)(40/(1+getUpgrades(railgun).getFloat("speed")));
 	}
 
 	@Override
 	public int receiveEnergy(ItemStack container, int maxReceive, boolean simulate)
 	{
 		int stored = getEnergyStored(container);
-		int accepted = Math.min(maxReceive, getMaxEnergyStored(container)-stored);
-		if(!simulate)
-		{
-			stored += accepted;
-			ItemNBTHelper.setInt(container, "energy", stored);
-		}
+		int accepted = Math.max(0, Math.min(maxReceive, getMaxEnergyStored(container)-stored));
+		if(!simulate&&accepted > 0)
+			ItemNBTHelper.setInt(container, "energy", stored+accepted);
 		return accepted;
 	}
 	@Override
 	public int extractEnergy(ItemStack container, int maxExtract, boolean simulate)
 	{
 		int stored = getEnergyStored(container);
-		int extracted = Math.min(maxExtract, stored);
-		if(!simulate)
-		{
-			stored -= extracted;
-			ItemNBTHelper.setInt(container, "energy", stored);
-		}
+		int extracted = Math.max(0, Math.min(maxExtract, stored));
+		if(!simulate&&extracted > 0)
+			ItemNBTHelper.setInt(container, "energy", stored-extracted);
 		return extracted;
 	}
-
 	@Override
 	public int getEnergyStored(ItemStack container)
 	{
@@ -275,41 +233,25 @@ public class ItemRailgun extends ItemUpgradeableTool implements IShaderEquipable
 	@Override
 	public int getMaxEnergyStored(ItemStack container)
 	{
-		return 8000+this.getUpgrades(container).getInteger("capacity");
-	}
-
-
-	public String[] compileRender(ItemStack stack)
-	{
-		HashSet<String> render = new HashSet<String>();
-		render.add("frame");
-		render.add("barrel");
-		render.add("grip");
-		render.add("capacitors");
-		render.add("sled");
-		render.add("wires");
-		NBTTagCompound upgrades = this.getUpgrades(stack);
-		if(upgrades.getDouble("speed")>0)
-			render.add("upgrade_speed");
-		if(upgrades.getBoolean("scope"))
-			render.add("upgrade_scope");
-		return render.toArray(new String[render.size()]);
+		return 8000;
 	}
 
 	@Override
 	public boolean canZoom(ItemStack stack, EntityPlayer player)
 	{
-		return this.getUpgrades(stack).getBoolean("scope");
+		return getUpgrades(stack).getBoolean("scope");
 	}
-	float[] zoomSteps = new float[]{.1f,.15625f,.2f,.25f, .3125f, .4f, .5f,.625f};
 	@Override
 	public float[] getZoomSteps(ItemStack stack, EntityPlayer player)
 	{
-		return zoomSteps;
+		return ZOOM_STEPS;
 	}
 
 	@Override
-	public boolean isTool(ItemStack item) {
-		return true;
+	public void removeFromWorkbench(EntityPlayer player, ItemStack stack)
+	{
+		ItemStack[] contents = getContainedItems(stack);
+		if(contents[0]!=null&&contents[1]!=null)
+			IEAchievements.unlock(player, "tools/upgrade_railgun");
 	}
 }

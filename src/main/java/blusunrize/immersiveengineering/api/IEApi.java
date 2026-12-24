@@ -28,11 +28,6 @@ public class IEApi
 	public static HashMap<String, ItemStack> oreOutputPreference = new HashMap<String, ItemStack>();
 
 	/**
-	 * The TextureSheet id for the revolver's icons
-	 */
-	public static int revolverTextureSheetID;
-
-	/**
 	 * This map stores a list of OreDict prefixes (ingot, plate, gear, nugget) and their ingot relation (ingot:component) <br>
 	 * Examples:<br>"plate"-{1,1},<br>"nugget"-{1,9},<br>"block"-{9,1},<br>"gear"-{4,1}
 	 */

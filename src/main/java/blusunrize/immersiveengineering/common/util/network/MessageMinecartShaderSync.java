@@ -1,33 +1,29 @@
 package blusunrize.immersiveengineering.common.util.network;
 
-import io.netty.buffer.ByteBuf;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.item.EntityMinecart;
-import net.minecraft.item.ItemStack;
-import net.minecraft.world.World;
-import net.minecraftforge.common.DimensionManager;
-import blusunrize.immersiveengineering.ImmersiveEngineering;
-import blusunrize.immersiveengineering.client.models.ModelShaderMinecart;
-import blusunrize.immersiveengineering.common.entities.EntityPropertiesShaderCart;
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.common.entities.EntityPropertiesShaderCart;
 
+/** Asks for the shader of a minecart, or tells it */
 public class MessageMinecartShaderSync implements IMessage
 {
-	int dimension;
-	int entityID;
-	boolean request=false;
-	ItemStack shader;
-	public MessageMinecartShaderSync(Entity entity, Object o)
+	private int entityID;
+	private String shader = "";
+
+	public MessageMinecartShaderSync(Entity entity)
 	{
-		this.dimension = entity.worldObj.provider.dimensionId;
-		this.entityID = entity.getEntityId();
-		if(o instanceof EntityPropertiesShaderCart)
-			shader = ((EntityPropertiesShaderCart)o).getShader();
-		else
-			request = true;
+		entityID = entity.getEntityId();
+		EntityPropertiesShaderCart properties = EntityPropertiesShaderCart.get(entity);
+		if(properties!=null&&properties.getShader()!=null)
+			shader = properties.getShader().toString();
 	}
 	public MessageMinecartShaderSync()
 	{
@@ -36,21 +32,14 @@ public class MessageMinecartShaderSync implements IMessage
 	@Override
 	public void fromBytes(ByteBuf buf)
 	{
-		this.dimension = buf.readInt();
-		this.entityID = buf.readInt();
-		this.request = buf.readBoolean();
-		if(!request)
-			this.shader = ByteBufUtils.readItemStack(buf);
+		entityID = buf.readInt();
+		shader = ByteBufUtils.readUTF8String(buf);
 	}
-
 	@Override
 	public void toBytes(ByteBuf buf)
 	{
-		buf.writeInt(this.dimension);
-		buf.writeInt(this.entityID);
-		buf.writeBoolean(this.request);
-		if(!request)
-			ByteBufUtils.writeItemStack(buf,this.shader); 
+		buf.writeInt(entityID);
+		ByteBufUtils.writeUTF8String(buf, shader);
 	}
 
 	public static class HandlerServer implements IMessageHandler<MessageMinecartShaderSync, IMessage>
@@ -58,17 +47,12 @@ public class MessageMinecartShaderSync implements IMessage
 		@Override
 		public IMessage onMessage(MessageMinecartShaderSync message, MessageContext ctx)
 		{
-			World world = DimensionManager.getWorld(message.dimension);
-			if(world!=null)
-			{
-				Entity entity = world.getEntityByID(message.entityID);
-				if(entity!=null)
-				{
-					EntityPropertiesShaderCart properties = (EntityPropertiesShaderCart)entity.getExtendedProperties(EntityPropertiesShaderCart.PROPERTY_NAME);
-					if(properties!=null)
-						ImmersiveEngineering.packetHandler.sendToAll(new MessageMinecartShaderSync(entity, properties));
-				}
-			}
+			EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+			ServerNetworkTaskQueue.enqueue(player, () -> {
+				Entity cart = player.worldObj.getEntityByID(message.entityID);
+				if(EntityPropertiesShaderCart.get(cart)!=null)
+					ImmersiveEngineering.packetHandler.sendTo(new MessageMinecartShaderSync(cart), player);
+			});
 			return null;
 		}
 	}
@@ -78,12 +62,9 @@ public class MessageMinecartShaderSync implements IMessage
 		public IMessage onMessage(MessageMinecartShaderSync message, MessageContext ctx)
 		{
 			World world = ImmersiveEngineering.proxy.getClientWorld();
-			if(world!=null)
-			{
-				Entity entity = world.getEntityByID(message.entityID);
-				if(entity instanceof EntityMinecart)
-					ModelShaderMinecart.shadedCarts.put(message.entityID, message.shader);
-			}
+			EntityPropertiesShaderCart properties = world==null?null: EntityPropertiesShaderCart.get(world.getEntityByID(message.entityID));
+			if(properties!=null)
+				properties.setShader(message.shader.isEmpty()?null: new ResourceLocation(message.shader));
 			return null;
 		}
 	}

@@ -1,0 +1,195 @@
+{
+	"size": [
+		5,
+		19,
+		6
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:concrete"
+		},
+		{
+			"block": "immersiveengineering:radiator"
+		},
+		{
+			"block": "immersiveengineering:light_engineering"
+		},
+		{
+			"block": "immersiveengineering:sheetmetal_steel",
+			"tag": "c:sheetmetals/steel"
+		},
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "immersiveengineering:sheetmetal_aluminum",
+			"tag": "c:sheetmetals/aluminum"
+		},
+		{
+			"block": "immersiveengineering:slab_sheetmetal_aluminum",
+			"half": "top"
+		},
+		{
+			"block": "immersiveengineering:slab_sheetmetal_aluminum",
+			"half": "bottom"
+		},
+		{
+			"block": "immersiveengineering:alu_fence",
+			"tag": "c:fences/aluminum"
+		}
+	],
+	"layers": [
+		[
+			"     ",
+			" aaa ",
+			" aaa ",
+			" aaa ",
+			" bdd ",
+			" cee "
+		],
+		[
+			"     ",
+			" aaa ",
+			" aaa ",
+			" aaa ",
+			" bdd ",
+			" cee "
+		],
+		[
+			"     ",
+			" aaa ",
+			" aaa ",
+			" aaa ",
+			"     ",
+			"     "
+		],
+		[
+			"     ",
+			" aaa ",
+			" aaa ",
+			" aaa ",
+			"     ",
+			"     "
+		],
+		[
+			"     ",
+			" aaa ",
+			" aaa ",
+			" aaa ",
+			"     ",
+			"     "
+		],
+		[
+			"     ",
+			" aaa ",
+			" aaa ",
+			" aaa ",
+			"     ",
+			"     "
+		],
+		[
+			"     ",
+			" aaa ",
+			" aaa ",
+			" aaa ",
+			"     ",
+			"     "
+		],
+		[
+			"     ",
+			" aaa ",
+			" aaa ",
+			" aaa ",
+			"     ",
+			"     "
+		],
+		[
+			"     ",
+			" aaa ",
+			" aaa ",
+			" aaa ",
+			"     ",
+			"     "
+		],
+		[
+			"     ",
+			" aaa ",
+			" aaa ",
+			" aaa ",
+			"     ",
+			"     "
+		],
+		[
+			" gfg ",
+			"gfffg",
+			"fffff",
+			"gfffg",
+			" gfg ",
+			"     "
+		],
+		[
+			"fffff",
+			"f   f",
+			"f e f",
+			"f   f",
+			"fffff",
+			"     "
+		],
+		[
+			"fffff",
+			"f e f",
+			"feeef",
+			"f e f",
+			"fffff",
+			"     "
+		],
+		[
+			"fffff",
+			"f   f",
+			"f e f",
+			"f   f",
+			"fffff",
+			"     "
+		],
+		[
+			" hfh ",
+			"hfffh",
+			"fffff",
+			"hfffh",
+			" hfh ",
+			"     "
+		],
+		[
+			"     ",
+			"  i  ",
+			" ifi ",
+			"  i  ",
+			"     ",
+			"     "
+		],
+		[
+			"     ",
+			"     ",
+			"  f  ",
+			"     ",
+			"     ",
+			"     "
+		],
+		[
+			"     ",
+			"     ",
+			"  i  ",
+			"     ",
+			"     ",
+			"     "
+		],
+		[
+			"     ",
+			"     ",
+			"  i  ",
+			"     ",
+			"     ",
+			"     "
+		]
+	]
+}

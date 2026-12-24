@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.api.crafting.IngredientStack;
 import java.lang.reflect.Method;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -11,10 +12,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.ModContainer;
+import cpw.mods.fml.common.registry.GameData;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IEntityOwnable;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
@@ -30,7 +38,9 @@ import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.scoreboard.Team;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
@@ -51,10 +61,8 @@ import net.minecraftforge.fluids.IFluidHandler;
 import net.minecraftforge.oredict.OreDictionary;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.DirectionalChunkCoords;
-import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
-import cpw.mods.fml.common.Loader;
-import cpw.mods.fml.common.ModContainer;
-import cpw.mods.fml.common.registry.GameData;
+import blusunrize.immersiveengineering.common.fluids.FluidPotion;
+import blusunrize.immersiveengineering.common.util.inventory.IItemRouter;
 
 public class Utils
 {
@@ -102,6 +110,27 @@ public class Utils
 		return s2;
 	}
 	static String[] dyeNames = {"Black","Red","Green","Brown","Blue","Purple","Cyan","LightGray","Gray","Pink","Lime","Yellow","LightBlue","Magenta","Orange","White"};
+	/** @return who is in a cone from start along the direction, but for its first part of the given length */
+	public static List<EntityLivingBase> getTargetsInCone(World world, Vec3 start, Vec3 direction, float spread, float truncation)
+	{
+		double length = direction.lengthVector();
+		Vec3 axis = direction.normalize();
+		double radius = Math.tan(spread/2)*length;
+		Vec3 end = start.addVector(direction.xCoord, direction.yCoord, direction.zCoord);
+		AxisAlignedBB box = AxisAlignedBB.getBoundingBox(Math.min(start.xCoord, end.xCoord), Math.min(start.yCoord, end.yCoord), Math.min(start.zCoord, end.zCoord),
+				Math.max(start.xCoord, end.xCoord), Math.max(start.yCoord, end.yCoord), Math.max(start.zCoord, end.zCoord)).expand(radius, radius, radius);
+		List<EntityLivingBase> targets = new ArrayList<EntityLivingBase>();
+		for(Object o : world.getEntitiesWithinAABB(EntityLivingBase.class, box))
+		{
+			EntityLivingBase entity = (EntityLivingBase)o;
+			Vec3 way = Vec3.createVectorHelper(entity.posX-start.xCoord, entity.boundingBox.minY-start.yCoord, entity.posZ-start.zCoord);
+			double along = way.dotProduct(axis);
+			double aside = Math.sqrt(Math.max(0, way.dotProduct(way)-along*along));
+			if(along > truncation&&along < length&&aside < along/length*radius)
+				targets.add(entity);
+		}
+		return targets;
+	}
 	public static int getDye(ItemStack stack)
 	{
 		if(stack==null)
@@ -143,19 +172,6 @@ public class Utils
 			return new DirectionalChunkCoords((ChunkCoordinates)object, direction);
 		if(object instanceof TileEntity)
 			return new DirectionalChunkCoords(((TileEntity)object).xCoord,((TileEntity)object).yCoord,((TileEntity)object).zCoord, direction);
-		return null;
-	}
-
-	public static IImmersiveConnectable toIIC(Object object, World world)
-	{
-		if(object instanceof IImmersiveConnectable)
-			return (IImmersiveConnectable)object;
-		else if(object instanceof ChunkCoordinates && world!=null && world.blockExists(((ChunkCoordinates) object).posX, ((ChunkCoordinates) object).posY, ((ChunkCoordinates) object).posZ))
-		{
-			TileEntity te = world.getTileEntity(((ChunkCoordinates) object).posX, ((ChunkCoordinates) object).posY, ((ChunkCoordinates) object).posZ);
-			if(te instanceof IImmersiveConnectable)
-				return (IImmersiveConnectable) te;
-		}
 		return null;
 	}
 
@@ -245,6 +261,11 @@ public class Utils
 		if(stack==null)
 			return false;
 		return stack.getItem().getToolClasses(stack).contains(Lib.TOOL_HAMMER);
+	}
+
+	public static boolean isScrewdriver(ItemStack stack)
+	{
+		return stack!=null && stack.getItem().getToolClasses(stack).contains(Lib.TOOL_SCREWDRIVER);
 	}
 
 	public static Vec3 getFlowVector(World world, int x, int y, int z)
@@ -342,8 +363,62 @@ public class Utils
 		if(angleY!=0)
 			vec1.rotateAroundY((float)angleY);
 		if(angleZ!=0)
-			vec1.rotateAroundZ((float)angleZ);
+		{
+			//Vec3 only has this one on the client
+			double sin = MathHelper.sin((float)angleZ), cos = MathHelper.cos((float)angleZ), x = vec1.xCoord;
+			vec1.xCoord = x*cos+vec1.yCoord*sin;
+			vec1.yCoord = vec1.yCoord*cos-x*sin;
+		}
 		return vec1;
+	}
+	/** Vec3.subtract, which is missing on a dedicated server */
+	public static Vec3 getWay(Vec3 from, Vec3 to)
+	{
+		return Vec3.createVectorHelper(to.xCoord-from.xCoord, to.yCoord-from.yCoord, to.zCoord-from.zCoord);
+	}
+	/** TileEntity.getDistanceFrom, which is missing on a dedicated server */
+	public static double getDistanceSq(TileEntity tile, Entity entity)
+	{
+		return entity.getDistanceSq(tile.xCoord+.5, tile.yCoord+.5, tile.zCoord+.5);
+	}
+
+	/** @return whether they are the same, on allied teams, or the target belongs to the entity or to an ally of it */
+	public static boolean isAllied(Entity entity, Entity target)
+	{
+		if(entity.equals(target))
+			return true;
+		if(!(entity instanceof EntityLivingBase))
+			return false;
+		Team team = ((EntityLivingBase)entity).getTeam();
+		if(team!=null&&target instanceof EntityLivingBase&&team.isSameTeam(((EntityLivingBase)target).getTeam()))
+			return true;
+		Entity owner = target instanceof IEntityOwnable?((IEntityOwnable)target).getOwner(): null;
+		if(owner==null)
+			return false;
+		return entity.equals(owner)||team!=null&&owner instanceof EntityLivingBase&&team.isSameTeam(((EntityLivingBase)owner).getTeam());
+	}
+
+	/** All monsters in reach go for the target */
+	@SuppressWarnings("unchecked")
+	public static void attractEnemies(EntityLivingBase target, float radius)
+	{
+		for(EntityCreature mob : (List<EntityCreature>)target.worldObj.getEntitiesWithinAABB(EntityCreature.class, target.boundingBox.expand(radius, radius, radius)))
+			if(mob instanceof IMob)
+			{
+				mob.setAttackTarget(target);
+				mob.setTarget(target);
+				mob.faceEntity(target, 180, 0);
+			}
+	}
+
+	public static double generateLuckInfluencedDouble(double median, double deviation, double luck, Random rng, boolean isBad, double luckScale)
+	{
+		double number = rng.nextDouble()*deviation;
+		if(isBad)
+			number = -number;
+		number += luckScale*luck;
+		number = deviation<0?Math.max(number, deviation): Math.min(number, deviation);
+		return median+number;
 	}
 
 	public static boolean isVecInEntityHead(EntityLivingBase entity, Vec3 vec)
@@ -385,6 +460,12 @@ public class Utils
 		return tag;
 	}
 
+	/** @return the fluid that a block is, also if it flows, or null */
+	public static Fluid getFluid(Block block)
+	{
+		return block==Blocks.flowing_water?FluidRegistry.WATER: block==Blocks.flowing_lava?FluidRegistry.LAVA:
+				block instanceof IFluidBlock?((IFluidBlock)block).getFluid(): FluidRegistry.lookupFluidForBlock(block);
+	}
 	public static FluidStack drainFluidBlock(World world, int x, int y, int z, boolean doDrain)
 	{
 		Block b = world.getBlock(x, y, z);
@@ -453,6 +534,33 @@ public class Utils
 		return containers;
 	}
 
+	/** @return a full bucket of the fluid, or null if there is none */
+	public static ItemStack getBucketOf(FluidStack fluid)
+	{
+		FluidStack full = fluid.copy();
+		full.amount = FluidContainerRegistry.BUCKET_VOLUME;
+		ItemStack empty = new ItemStack(Items.bucket);
+		ItemStack potion = FluidPotion.fillBucket(full, empty);
+		return potion!=null?potion: FluidContainerRegistry.fillFluidContainer(full, empty);
+	}
+
+	public static boolean hasPlayerIngredient(EntityPlayer player, IngredientStack ingredient)
+	{
+		int amount = ingredient.getInputSize();
+		for(ItemStack stack : player.inventory.mainInventory)
+			if(ingredient.matchesItemStackIgnoringSize(stack))
+				amount -= stack.stackSize;
+		return amount<=0;
+	}
+	public static void consumePlayerIngredient(EntityPlayer player, IngredientStack ingredient)
+	{
+		int amount = ingredient.getInputSize();
+		for(int i = 0; i<player.inventory.mainInventory.length&&amount>0; i++)
+			if(ingredient.matchesItemStackIgnoringSize(player.inventory.mainInventory[i]))
+				amount -= player.inventory.decrStackSize(i, amount).stackSize;
+		player.inventory.markDirty();
+	}
+
 	public static String nameFromStack(ItemStack stack)
 	{
 		if(stack==null)
@@ -469,6 +577,8 @@ public class Utils
 	{
 		if (stack == null || inventory == null)
 			return null;
+		if (inventory instanceof IItemRouter)
+			return ((IItemRouter) inventory).routeItem(side, stack, false);
 		int stackSize = stack.stackSize;
 		if (inventory instanceof ISidedInventory)
 		{
@@ -539,6 +649,8 @@ public class Utils
 	{
 		if(stack == null || inventory == null)
 			return false;
+		if(inventory instanceof IItemRouter)
+			return ((IItemRouter)inventory).routeItem(side, stack.copy(), true)==null;
 		if(inventory instanceof ISidedInventory)
 		{
 			ISidedInventory sidedInv = (ISidedInventory) inventory;
@@ -577,16 +689,23 @@ public class Utils
 		return false;
 	}
 
+	/** For buckets and the like, with potions too
+	 * @return null if it does not work */
+	public static ItemStack fillRegisteredContainer(FluidStack fluid, ItemStack container)
+	{
+		ItemStack potion = FluidPotion.fillBucket(fluid, container);
+		return potion!=null||FluidPotion.isPotion(fluid)?potion: FluidContainerRegistry.fillFluidContainer(fluid, container);
+	}
 	public static ItemStack fillFluidContainer(FluidTank tank, ItemStack containerIn, ItemStack containerOut)
 	{
 		if(tank.getFluidAmount()>0 && containerIn!=null)
 		{
 			if(FluidContainerRegistry.isEmptyContainer(containerIn))
 			{
-				ItemStack filledContainer = FluidContainerRegistry.fillFluidContainer(tank.getFluid(), containerIn);
+				ItemStack filledContainer = fillRegisteredContainer(tank.getFluid(), containerIn);
 				if(filledContainer!=null)
 				{
-					FluidStack fs = FluidContainerRegistry.getFluidForFilledItem(filledContainer);
+					FluidStack fs = getFluidFromItemStack(filledContainer);
 					if(fs.amount<=tank.getFluidAmount() && (containerOut==null || (OreDictionary.itemMatches(containerOut, filledContainer, true)&&ItemStack.areItemStackTagsEqual(containerOut, filledContainer))))
 					{
 						tank.drain(fs.amount, true);
@@ -675,8 +794,8 @@ public class Utils
 			return false;
 		if(FluidContainerRegistry.isEmptyContainer(equipped))
 		{
-			ItemStack filledStack = FluidContainerRegistry.fillFluidContainer(tankFluid, equipped);
-			FluidStack fluid = FluidContainerRegistry.getFluidForFilledItem(filledStack);
+			ItemStack filledStack = fillRegisteredContainer(tankFluid, equipped);
+			FluidStack fluid = getFluidFromItemStack(filledStack);
 			if(fluid==null || filledStack==null)
 				return false;
 			if(world.isRemote)
@@ -769,6 +888,9 @@ public class Utils
 		{
 			IFluidContainerItem container = (IFluidContainerItem)equipped.getItem();
 			fluid = container.getFluid(equipped);
+			//Some can only be emptied at once
+			if(fluid!=null)
+				fluid = container.drain(copyStackWithAmount(equipped, 1), handler.fill(ForgeDirection.UNKNOWN, fluid, false), false);
 			if(fluid!=null&&handler.fill(ForgeDirection.UNKNOWN, fluid, false)>0)
 			{
 				if(world.isRemote)
@@ -837,7 +959,7 @@ public class Utils
 		double min = start.xCoord;
 		double dif =end.xCoord-min;
 		double lengthAdd = Math.ceil(min)-start.xCoord;
-		Vec3 mov = start.subtract(end);
+		Vec3 mov = getWay(start, end);
 		if (mov.xCoord!=0)
 		{
 			mov = scalarProd(mov, 1 / mov.xCoord);
@@ -855,7 +977,7 @@ public class Utils
 			min = start.yCoord;
 			dif = end.yCoord-min;
 			lengthAdd = Math.ceil(min)-start.yCoord;
-			mov = start.subtract(end);
+			mov = getWay(start, end);
 			mov = scalarProd(mov, 1/mov.yCoord);
 
 			ray(dif, mov, start, lengthAdd, ret, world, checked, Blocks.iron_ore);
@@ -873,7 +995,7 @@ public class Utils
 			min = start.zCoord;
 			dif = end.zCoord - min;
 			lengthAdd = Math.ceil(min)-start.zCoord;
-			mov = start.subtract(end);
+			mov = getWay(start, end);
 			mov = scalarProd(mov, 1 / mov.zCoord);
 
 			ray(dif, mov, start, lengthAdd, ret, world, checked, Blocks.gold_ore);
@@ -1005,43 +1127,12 @@ public class Utils
 		return invList;
 	}
 
-	public static Map<String, Object> saveStack(ItemStack stack)
+	/** @return a point before the right hand of someone */
+	public static Vec3 getLivingFrontPos(EntityLivingBase entity, double offset)
 	{
-		HashMap<String, Object> ret = new HashMap<>();
-		if (stack!=null&&stack.getItem()!=null)
-		{
-			ret.put("size", stack.stackSize);
-			ret.put("name", Item.itemRegistry.getNameForObject(stack.getItem()));
-			ret.put("nameUnlocalized", stack.getUnlocalizedName());
-			ret.put("label", stack.getDisplayName());
-			ret.put("damage", stack.getItemDamage());
-			ret.put("maxDamage", stack.getMaxDamage());
-			ret.put("maxSize", stack.getMaxStackSize());
-			ret.put("hasTag", stack.hasTagCompound());
-		}
-		return ret;
-	}
-	public static Map<String, Object> saveFluidTank(FluidTank tank)
-	{
-		HashMap<String, Object> ret = new HashMap<>();
-		if (tank!=null&&tank.getFluid()!=null)
-		{
-			ret.put("name", tank.getFluid().getFluid().getUnlocalizedName());
-			ret.put("amount", tank.getFluidAmount());
-			ret.put("capacity", tank.getCapacity());
-			ret.put("hasTag", tank.getFluid().tag!=null);
-		}
-		return ret;
-	}
-	public static Map<String, Object> saveFluidStack(FluidStack tank)
-	{
-		HashMap<String, Object> ret = new HashMap<>();
-		if (tank!=null&&tank.getFluid()!=null)
-		{
-			ret.put("name", tank.getFluid().getUnlocalizedName());
-			ret.put("amount", tank.amount);
-			ret.put("hasTag", tank.tag!=null);
-		}
-		return ret;
+		double yaw = Math.toRadians(-entity.rotationYaw)-Math.PI;
+		double pitch = Math.toRadians(-entity.rotationPitch);
+		double flat = -offset*Math.cos(pitch);
+		return Vec3.createVectorHelper(entity.posX+.3125*Math.cos(yaw)+flat*Math.sin(yaw), entity.boundingBox.minY+entity.height*.75+offset*Math.sin(pitch), entity.posZ+flat*Math.cos(yaw)-.3125*Math.sin(yaw));
 	}
 }

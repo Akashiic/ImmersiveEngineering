@@ -1,103 +1,30 @@
 package blusunrize.immersiveengineering.client.render;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import org.lwjgl.opengl.GL11;
-
-import blusunrize.immersiveengineering.client.ClientUtils;
-import blusunrize.immersiveengineering.client.models.ModelIEObj;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices;
-import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalMultiblocks;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench.AutoWorkbenchProcess;
-import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.entity.RenderItem;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IIcon;
+import org.lwjgl.opengl.GL11;
+import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
+import blusunrize.immersiveengineering.common.blocks.metal.TileEntityAutoWorkbench;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.process.ProcessInWorld;
 
-public class TileRenderAutoWorkbench extends TileRenderIE
+public class TileRenderAutoWorkbench extends MachineRenderer<TileEntityAutoWorkbench>
 {
-	private final ModelIEObj model = createStaticModel("immersiveengineering:models/autoWorkbench.obj");
-	private final ModelIEObj mirroredModel = createStaticModel("immersiveengineering:models/autoWorkbenchMirrored.obj");
-	private final ModelIEObj animatedModel = new ModelIEObj("immersiveengineering:models/autoWorkbenchAnimated.obj")
-	{
-		@Override
-		public IIcon getBlockIcon(String groupName)
-		{
-			if("blueprint".equalsIgnoreCase(groupName))
-				return ((BlockMetalMultiblocks)IEContent.blockMetalMultiblocks).autoWorkbenchBlueprintIcon;
-			return IEContent.blockMetalMultiblocks.getIcon(0, BlockMetalMultiblocks.META_autoWorkbench);
-		}
-	};
-
-	private static ModelIEObj createStaticModel(String path)
-	{
-		return new ModelIEObj(path)
-		{
-			@Override
-			public IIcon getBlockIcon(String groupName)
-			{
-				if("conveyors_conveyor".equalsIgnoreCase(groupName))
-					return IEContent.blockMetalDevice.getIcon(0, BlockMetalDevices.META_conveyorBelt);
-				if("base_assembler".equalsIgnoreCase(groupName))
-					return IEContent.blockMetalMultiblocks.getIcon(0, BlockMetalMultiblocks.META_assembler);
-				return IEContent.blockMetalMultiblocks.getIcon(0, BlockMetalMultiblocks.META_autoWorkbench);
-			}
-		};
-	}
+	private static final String MODEL = "dynamic_auto_workbench_animated";
 
 	@Override
-	public void renderStatic(TileEntity tile, Tessellator tes, Matrix4 translationMatrix, Matrix4 rotationMatrix)
+	protected void render(TileEntityAutoWorkbench workbench, float partialTicks)
 	{
-		TileEntityAutoWorkbench workbench = (TileEntityAutoWorkbench)tile;
-		if(!workbench.formed || workbench.pos!=TileEntityAutoWorkbench.MASTER_POS)
-			return;
-		applyFacing(workbench.facing, rotationMatrix);
-		(workbench.mirrored?mirroredModel:model).render(tile, tes, translationMatrix, rotationMatrix, 0, false);
-	}
-
-	private static void applyFacing(int facing, Matrix4 matrix)
-	{
-		double angle = getFacingAngleRadians(facing);
-		if(angle!=0)
-			matrix.translate(.5, 0, .5).rotate(angle, 0, 1, 0).translate(-.5, 0, -.5);
-	}
-
-	private static double getFacingAngleRadians(int facing)
-	{
-		switch(facing)
-		{
-			case 3: return Math.PI;
-			case 4: return Math.PI/2;
-			case 5: return -Math.PI/2;
-			case 2:
-			default: return 0;
-		}
-	}
-
-	@Override
-	public void renderDynamic(TileEntity tile, double x, double y, double z, float partialTicks)
-	{
-		TileEntityAutoWorkbench workbench = (TileEntityAutoWorkbench)tile;
-		if(!workbench.formed || workbench.pos!=TileEntityAutoWorkbench.MASTER_POS || workbench.getWorldObj()==null)
-			return;
-
-		float[][] itemDisplays = new float[workbench.processQueue.size()][];
+		List<ProcessInWorld<BlueprintCraftingRecipe>> queue = workbench.processor.getQueue();
+		float[][] itemDisplays = new float[queue.size()][];
 		float drill = 0;
 		float lift = 0;
 		float press = 0;
 		float liftPress = 0;
 		for(int i=0; i<itemDisplays.length; i++)
 		{
-			AutoWorkbenchProcess process = workbench.processQueue.get(i);
-			if(process==null || process.processTick<=0 || process.processTick>=process.maxTicks)
+			ProcessInWorld<BlueprintCraftingRecipe> process = queue.get(i);
+			if(process.processTick<=0||process.processTick>=process.maxTicks)
 				continue;
 			float processTimer = process.processTick/(float)process.maxTicks*180f;
 			if(processTimer<=9)
@@ -177,80 +104,56 @@ public class TileRenderAutoWorkbench extends TileRenderIE
 			itemDisplays[i] = new float[]{processTimer, itemX, itemY, itemZ, itemAngle};
 		}
 
-		GL11.glPushMatrix();
-		GL11.glTranslatef((float)x+.5f, (float)y+.5f, (float)z+.5f);
-		GL11.glRotatef((float)Math.toDegrees(getFacingAngleRadians(workbench.facing)), 0, 1, 0);
 		if(workbench.mirrored)
-			GL11.glScalef(-1, 1, 1);
-
-		ClientUtils.bindAtlas(0);
-		RenderHelper.disableStandardItemLighting();
-		GL11.glDisable(GL11.GL_CULL_FACE);
-		if(workbench.inventory[0]!=null)
-			renderCenteredPart("blueprint");
+			mirror();
+		GL11.glTranslatef(.5f, .5f, .5f);
+		if(workbench.inventory.stacks[0]!=null)
+			drawPart("blueprint");
 
 		GL11.glPushMatrix();
 		GL11.glTranslatef(0, lift, 0);
-		renderCenteredPart("lift");
+		drawPart("lift");
 		GL11.glPopMatrix();
 
 		GL11.glPushMatrix();
 		GL11.glTranslatef(0, 0, -.9375f);
 		GL11.glRotatef(drill, 0, 1, 0);
-		renderCenteredPart("drill");
+		drawPart("drill");
 		GL11.glPopMatrix();
 
 		GL11.glPushMatrix();
 		GL11.glTranslatef(0, -.21875f, -.59375f);
-		GL11.glRotatef(press*90f, 1, 0, 0);
-		renderCenteredPart("press");
+		GL11.glRotatef(press*90, 1, 0, 0);
+		drawPart("press");
 		GL11.glPopMatrix();
 
 		GL11.glPushMatrix();
 		GL11.glTranslatef(0, liftPress, 0);
-		renderCenteredPart("pressLift");
+		drawPart("pressLift");
 		GL11.glPopMatrix();
-		GL11.glEnable(GL11.GL_CULL_FACE);
-		RenderHelper.enableStandardItemLighting();
 
 		for(int i=0; i<itemDisplays.length; i++)
 			if(itemDisplays[i]!=null)
 			{
-				AutoWorkbenchProcess process = workbench.processQueue.get(i);
-				List<ItemStack> display = getDisplayItems(process);
-				if(display.isEmpty())
-					continue;
-				if(display.size()<2)
-					renderProcessItem(tile, display.get(0), itemDisplays[i][1], itemDisplays[i][2],
-							itemDisplays[i][3], itemDisplays[i][4]);
-				else
-					renderProcessItems(tile, display, itemDisplays[i]);
+				List<ItemStack> display = queue.get(i).getDisplayItems();
+				if(display.size()==1)
+					drawItem(display.get(0), itemDisplays[i][1], itemDisplays[i][2], itemDisplays[i][3], itemDisplays[i][4]);
+				else if(!display.isEmpty())
+					drawItems(display, itemDisplays[i]);
 			}
-		AutoWorkbenchBlueprintRenderer.draw(workbench);
-		GL11.glPopMatrix();
+		BlueprintRenderer.draw(workbench);
+		if(workbench.mirrored)
+			endMirror();
 	}
-
-	private void renderCenteredPart(String part)
+	private static void drawPart(String part)
 	{
 		GL11.glPushMatrix();
 		GL11.glTranslatef(-.5f, -.5f, -.5f);
-		animatedModel.model.renderPart(part);
+		draw(MODEL, part);
 		GL11.glPopMatrix();
 	}
 
-	private static List<ItemStack> getDisplayItems(AutoWorkbenchProcess process)
-	{
-		ArrayList<ItemStack> display = new ArrayList<ItemStack>();
-		if(process.displaysOutput(0) && process.output!=null)
-			display.add(process.output);
-		else if(process.displayItems!=null)
-			for(ItemStack stack : process.displayItems)
-				if(stack!=null && stack.stackSize>0)
-					display.add(stack);
-		return display;
-	}
-
-	private void renderProcessItems(TileEntity tile, List<ItemStack> display, float[] state)
+	private void drawItems(List<ItemStack> display, float[] state)
 	{
 		int size = display.size();
 		int lines = (int)Math.ceil(size/2f);
@@ -278,32 +181,17 @@ public class TileRenderAutoWorkbench extends TileRenderIE
 					localY = -.34375f+(24-subProcess)/5f*.25f;
 				}
 			}
-			renderProcessItem(tile, display.get(i), localX, localY, localZ, angle);
+			drawItem(display.get(i), localX, localY, localZ, angle);
 		}
 	}
 
-	private void renderProcessItem(TileEntity tile, ItemStack stack, float x, float y, float z, float angle)
+	private static void drawItem(ItemStack stack, float x, float y, float z, float angle)
 	{
-		if(stack==null)
-			return;
 		GL11.glPushMatrix();
 		GL11.glTranslatef(x, y, z);
-		GL11.glRotatef(-angle, 1, 0, 0);
-		GL11.glScalef(.625f, .625f, .625f);
-		ItemStack rendered = stack.copy();
-		rendered.stackSize = 1;
-		EntityItem entity = new EntityItem(tile.getWorldObj(), 0, 0, 0, rendered);
-		entity.hoverStart = 0;
-		boolean previousInFrame = RenderItem.renderInFrame;
-		try
-		{
-			RenderItem.renderInFrame = true;
-			RenderManager.instance.renderEntityWithPosYaw(entity, 0, 0, 0, 0, 0);
-		}
-		finally
-		{
-			RenderItem.renderInFrame = previousInFrame;
-			GL11.glPopMatrix();
-		}
+		GL11.glRotatef(angle, 1, 0, 0);
+		GL11.glScalef(.3125f, .3125f, .5f);
+		MachineItems.draw(stack);
+		GL11.glPopMatrix();
 	}
 }

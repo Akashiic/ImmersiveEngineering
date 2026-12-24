@@ -1,0 +1,5 @@
+{
+"generator_fuel/biodiesel": {"type":"immersiveengineering:generator_fuel","burnTime":250,"fluidTag":"c:biodiesel"},
+"generator_fuel/creosote": {"type":"immersiveengineering:generator_fuel","burnTime":20,"fluidTag":"c:creosote"},
+"generator_fuel/high_power_biodiesel": {"type":"immersiveengineering:generator_fuel","burnTime":275,"fluidTag":"c:high_power_biodiesel"}
+}

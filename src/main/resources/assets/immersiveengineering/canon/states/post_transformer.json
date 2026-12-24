@@ -1,0 +1,1 @@
+{"item":null,"parts":[{"when":[{"facing":"east"}],"models":[{"name":"connector_transformer_post","y":270}]},{"when":[{"facing":"north"}],"models":[{"name":"connector_transformer_post","y":180}]},{"when":[{"facing":"south"}],"models":[{"name":"connector_transformer_post"}]},{"when":[{"facing":"west"}],"models":[{"name":"connector_transformer_post","y":90}]}]}

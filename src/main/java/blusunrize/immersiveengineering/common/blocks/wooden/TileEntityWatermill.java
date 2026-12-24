@@ -1,241 +1,276 @@
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockLiquid;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.Vec3;
 import net.minecraftforge.common.util.ForgeDirection;
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.blocks.TileEntityIEBase;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityDynamo;
+import net.minecraftforge.fluids.BlockFluidBase;
+import net.minecraftforge.fluids.IFluidBlock;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.api.energy.IRotationAcceptor;
+import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
 import blusunrize.immersiveengineering.common.util.Utils;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 
-public class TileEntityWatermill extends TileEntityIEBase
+public class TileEntityWatermill extends TileEntityDevice
 {
-	public int facing = 2;
-	public int[] offset={0,0};
-	public float rotation=0;
-	private Vec3 rotationVec = null;
-	public boolean canTurn = false;
-	public boolean multiblock = false;
-	public float prevRotation = 0;
+	/** Where water pushes the paddles, to the side and up. The first eleven are not above the wheel. */
+	private static final int[][] PADDLES = {{3, 1}, {3, 0}, {3, -1}, {2, -2}, {1, -3}, {0, -3}, {-1, -3}, {-2, -2}, {-3, -1}, {-3, 0}, {-3, 1},
+			{-2, 2}, {-1, 3}, {0, 3}, {1, 3}, {2, 2}};
+	private static final int BREASTSHOT_PADDLES = 11;
+	private static final int MAX_WHEELS = 3;
+
+	/** In whole turns */
+	private double rotation = 0;
+	private double speed = 0;
+	private double powerOut = 0;
+	/** The side with the dynamo, or -1 */
+	private int dynamo = -1;
+	private boolean updated = false;
+	/** When to look at the water again */
+	private long nextUpdate = 0;
 
 	@Override
 	public void updateEntity()
 	{
-		if(offset[0]!=0||offset[1]!=0)
+		if(dummy!=0)
 			return;
-		if(isBlocked())
+		rotation = (rotation+speed)%1;
+		if(worldObj.isRemote)
 		{
-			canTurn=false;
+			ImmersiveEngineering.proxy.handleTileSound("mill_creaking", this, speed!=0, .5f, 1);
 			return;
 		}
+		IRotationAcceptor acceptor = powerOut>0&&dynamo>=0?getDynamo(dynamo): null;
+		if(acceptor!=null)
+		{
+			acceptor.inputRotation(powerOut, ForgeDirection.getOrientation(dynamo^1));
+			if(isTurnOf(1024))
+				update(-1);
+		}
+		if(!updated || worldObj.getTotalWorldTime()>nextUpdate)
+			update(-1);
+	}
+	private IRotationAcceptor getDynamo(int side)
+	{
+		TileEntity tile = getNeighbour(side);
+		return tile instanceof IRotationAcceptor && ((IRotationAcceptor)tile).canAcceptRotation(ForgeDirection.getOrientation(side^1))?(IRotationAcceptor)tile: null;
+	}
+	private TileEntityWatermill getWheel(int side, int distance)
+	{
+		ForgeDirection dir = ForgeDirection.getOrientation(side);
+		TileEntity tile = Utils.getExistingTileEntity(worldObj, xCoord+distance*dir.offsetX, yCoord, zCoord+distance*dir.offsetZ);
+		return tile instanceof TileEntityWatermill && ((TileEntityWatermill)tile).dummy==0?(TileEntityWatermill)tile: null;
+	}
+	@Override
+	public void onNeighbourChange()
+	{
+		TileEntityWatermill axle = getPart(0);
+		if(axle!=null)
+			axle.nextUpdate = Math.min(axle.nextUpdate, worldObj.getTotalWorldTime());
+	}
+	/** @param search the direction in which wheels ask each other for the one with the dynamo, or -1 for both */
+	private void update(int search)
+	{
+		int facing = getFacing();
+		dynamo = getDynamo(facing)!=null?facing: getDynamo(facing^1)!=null?facing^1: -1;
+		if(dynamo>=0)
+			turnWheels(dynamo^1);
 		else
-			canTurn=getRotationVec().lengthVector()!=0;
-
-		if(!multiblock /*&& worldObj.isRemote*/ && worldObj.getTotalWorldTime()%256==((xCoord^zCoord)&255))
-		{
-			rotationVec=null;
-		}
-		prevRotation = rotation;
-
-		ForgeDirection fd = ForgeDirection.getOrientation(facing);
-		if(worldObj.getTileEntity(xCoord-fd.offsetX,yCoord,zCoord-fd.offsetZ) instanceof TileEntityDynamo&&!multiblock)
-		{
-			double power = getPower();
-			int l=1;
-			TileEntity tileEntity = worldObj.getTileEntity(xCoord+fd.offsetX*l,yCoord,zCoord+fd.offsetZ*l);
-			while (l<3
-					&& canUse(tileEntity))
+			for(int side : search<0?new int[]{facing, facing^1}: new int[]{search})
 			{
-				power += ((TileEntityWatermill)tileEntity).getPower();
-				l++;
-				tileEntity = worldObj.getTileEntity(xCoord+fd.offsetX*l,yCoord,zCoord+fd.offsetZ*l);
+				TileEntityWatermill wheel = getWheel(side, 1);
+				if(wheel!=null)
+					wheel.update(side);
 			}
-
-			double perTick = 360f/1440 * (1/360f) * power/l;
-			canTurn = perTick!=0;
-			rotation += perTick;
-			rotation %= 1;
-			for(int l2=1; l2<l; l2++)
-			{
-				tileEntity = worldObj.getTileEntity(xCoord+fd.offsetX*l2,yCoord,zCoord+fd.offsetZ*l2);
-				if(tileEntity instanceof TileEntityWatermill)
-				{
-					((TileEntityWatermill)tileEntity).rotation = rotation;
-					((TileEntityWatermill)tileEntity).canTurn = canTurn;
-					((TileEntityWatermill)tileEntity).multiblock = true;
-				}
-			}
-
-			if(!worldObj.isRemote)
-			{
-				TileEntityDynamo dynamo = (TileEntityDynamo)worldObj.getTileEntity(xCoord-fd.offsetX,yCoord-fd.offsetY,zCoord-fd.offsetZ);
-				if((facing==2||facing==3)&&dynamo.facing!=2&&dynamo.facing!=3)
-					return;
-				else if((facing==4||facing==5)&&dynamo.facing!=4&&dynamo.facing!=5)
-					return;
-				dynamo.inputRotation(Math.abs(power*.75), ForgeDirection.OPPOSITES[facing]);
-			}
-		}
-		else if(!multiblock)
+		updated = true;
+		nextUpdate = Long.MAX_VALUE;
+		markDirty();
+	}
+	/** All wheels in a row turn together with the one at the dynamo */
+	private void turnWheels(int step)
+	{
+		powerOut = 0;
+		speed = 0;
+		if(!isBlocked())
 		{
-			double perTick = 360f/1440 * (1/360f) * getPower();
-			canTurn = perTick!=0;
-			rotation += perTick;
-			rotation %= 1;
+			int wheels = 1;
+			double torque = getTorque();
+			for(TileEntityWatermill wheel; wheels<MAX_WHEELS && (wheel = getWheel(step, wheels))!=null && !wheel.isBlocked(); wheels++)
+				torque += wheel.getTorque();
+			powerOut = Math.abs(torque);
+			speed = .00025*torque/wheels;
 		}
-		if(multiblock)
-			multiblock=false;
+		sendUpdate();
+		boolean blocked = false;
+		for(int i=1; i<MAX_WHEELS; i++)
+		{
+			TileEntityWatermill wheel = getWheel(step, i);
+			if(wheel==null)
+				continue;
+			blocked |= wheel.isBlocked();
+			wheel.speed = blocked?0: speed;
+			wheel.rotation = blocked?0: rotation;
+			wheel.sendUpdate();
+		}
 	}
 
-	private boolean canUse(TileEntity tileEntity)
+	private int getX(int across)
 	{
-		if (!(tileEntity instanceof TileEntityWatermill))
+		return getFacing()>=4?xCoord: xCoord+across;
+	}
+	private int getZ(int across)
+	{
+		return getFacing()>=4?zCoord+across: zCoord;
+	}
+	/** @return the side in the plane of the wheel */
+	private ForgeDirection getSide(int across, int up)
+	{
+		return up<0?ForgeDirection.DOWN: up>0?ForgeDirection.UP: getFacing()>=4?(across<0?ForgeDirection.NORTH: ForgeDirection.SOUTH): across<0?ForgeDirection.WEST: ForgeDirection.EAST;
+	}
+	private boolean isWall(int across, int up, ForgeDirection side)
+	{
+		int x = getX(across), y = yCoord+up, z = getZ(across);
+		Block block = worldObj.getBlock(x, y, z);
+		if(block.isAir(worldObj, x, y, z))
 			return false;
-		TileEntityWatermill wm = (TileEntityWatermill) tileEntity;
-		return wm.offset[0]==0
-				&& wm.offset[1]==0
-				&& ( wm.facing==facing || wm.facing==ForgeDirection.OPPOSITES[facing] )
-				&& !wm.isBlocked()
-				&& !wm.multiblock;
+		return block.isSideSolid(worldObj, x, y, z, side) || block.renderAsNormalBlock() && block.getCollisionBoundingBoxFromPool(worldObj, x, y, z)!=null;
 	}
-
-	public boolean isBlocked()
+	private boolean isBlocked()
 	{
-		for(ForgeDirection fdY : new ForgeDirection[]{ForgeDirection.UP,ForgeDirection.DOWN})
-			for(ForgeDirection fdW : facing<=3?new ForgeDirection[]{ForgeDirection.EAST,ForgeDirection.WEST}: new ForgeDirection[]{ForgeDirection.SOUTH,ForgeDirection.NORTH})
-			{
-				Block b = worldObj.getBlock(xCoord+fdW.offsetX*2, yCoord+fdY.offsetY*2, zCoord+fdW.offsetZ*2);
-				if(b.isSideSolid(worldObj, xCoord+fdW.offsetX*2,yCoord+fdY.offsetY*2,zCoord+fdW.offsetZ*2, fdW.getOpposite()))
+		for(int a=-1; a<=1; a+=2)
+		{
+			for(int b=-1; b<=1; b+=2)
+				if(isWall(2*a, 2*b, getSide(-a, 0)) || isWall(2*a, 2*b, getSide(0, -b)))
 					return true;
-				if(b.isSideSolid(worldObj, xCoord+fdW.offsetX*2,yCoord+fdY.offsetY*2,zCoord+fdW.offsetZ*2, fdY.getOpposite()))
+			for(int b=-1; b<=1; b++)
+				if(isWall(3*a, b, getSide(-a, 0)) || isWall(b, 3*a, getSide(0, -a)))
 					return true;
-			}
+		}
 		return false;
 	}
 
-	public double getPower()
+	/** @return how high the water is in its own block, from 0 to 1 */
+	private double getWaterLevel(int across, int up)
 	{
-		return facing<=3?-getRotationVec().xCoord:getRotationVec().zCoord;
-	}
-	public void resetRotationVec()
-	{
-		rotationVec=null;
-	}
-	public Vec3 getRotationVec()
-	{
-		if(rotationVec==null)
+		int x = getX(across), y = yCoord+up, z = getZ(across);
+		Block block = worldObj.getBlock(x, y, z);
+		if(block instanceof BlockLiquid)
 		{
-			rotationVec = Vec3.createVectorHelper(0, 0, 0);
-			rotationVec = Utils.addVectors(rotationVec, getHorizontalVec());
-			rotationVec = Utils.addVectors(rotationVec, getVerticalVec());
-			//			worldObj.addBlockEvent(xCoord, yCoord, zCoord, getBlockType(), (int)((float)rotationVec.xCoord*10000f), (int)((float)rotationVec.zCoord*10000f));
+			int meta = worldObj.getBlockMetadata(x, y, z);
+			return (meta>=8?8: 8-meta)/9d;
 		}
-		return rotationVec;
+		return block instanceof IFluidBlock?Math.abs(((IFluidBlock)block).getFilledPercentage(worldObj, x, y, z)): 0;
 	}
-
-	Vec3 getHorizontalVec()
+	/** @return where the water in a block flows to, or null */
+	private Vec3 getFlow(int across, int up)
 	{
-		Vec3 dir = Vec3.createVectorHelper(0, 0, 0);
-		dir = Utils.addVectors(dir, Utils.getFlowVector(worldObj, xCoord-(facing<=3?1:0), yCoord+3, zCoord-(facing<=3?0:1)));
-		dir = Utils.addVectors(dir, Utils.getFlowVector(worldObj, xCoord, yCoord+3, zCoord));
-		dir = Utils.addVectors(dir, Utils.getFlowVector(worldObj, xCoord+(facing<=3?1:0), yCoord+3, zCoord+(facing<=3?0:1)));
-
-		dir = Utils.addVectors(dir, Utils.getFlowVector(worldObj, xCoord-(facing<=3?2:0), yCoord+2, zCoord-(facing<=3?0:2)));
-		dir = Utils.addVectors(dir, Utils.getFlowVector(worldObj, xCoord+(facing<=3?2:0), yCoord+2, zCoord+(facing<=3?0:2)));
-
-		dir = Utils.getFlowVector(worldObj, xCoord-(facing<=3?2:0), yCoord-2, zCoord-(facing<=3?0:2)).subtract(dir);
-		dir = Utils.getFlowVector(worldObj, xCoord+(facing<=3?2:0), yCoord-2, zCoord+(facing<=3?0:2)).subtract(dir);
-
-		dir = Utils.getFlowVector(worldObj, xCoord-(facing<=3?1:0), yCoord-3, zCoord-(facing<=3?0:1)).subtract(dir);
-		dir = Utils.getFlowVector(worldObj, xCoord, yCoord-3, zCoord).subtract(dir);
-		dir = Utils.getFlowVector(worldObj, xCoord+(facing<=3?1:0), yCoord-3, zCoord+(facing<=3?0:1)).subtract(dir);
-		return dir;
+		int x = getX(across), y = yCoord+up, z = getZ(across);
+		Block block = worldObj.getBlock(x, y, z);
+		if(block instanceof BlockFluidBase)
+			return ((BlockFluidBase)block).getFlowVector(worldObj, x, y, z);
+		if(!(block instanceof BlockLiquid))
+			return null;
+		Vec3 flow = Vec3.createVectorHelper(0, 0, 0);
+		block.velocityToAddToEntity(worldObj, x, y, z, null, flow);
+		return flow;
 	}
-	Vec3 getVerticalVec()
+	private boolean isSource(int across, int up)
 	{
-		Vec3 dir = Vec3.createVectorHelper(0, 0, 0);
-
-		Vec3 dirNeg = Vec3.createVectorHelper(0, 0, 0);
-		dirNeg = Utils.addVectors(dirNeg, Utils.getFlowVector(worldObj, xCoord-(facing<=3?2:0), yCoord+2, zCoord-(facing<=3?0:2)));
-		dirNeg = Utils.addVectors(dirNeg, Utils.getFlowVector(worldObj, xCoord-(facing<=3?3:0), yCoord+1, zCoord-(facing<=3?0:3)));
-		dirNeg = Utils.addVectors(dirNeg, Utils.getFlowVector(worldObj, xCoord-(facing<=3?3:0), yCoord+0, zCoord-(facing<=3?0:3)));
-		dirNeg = Utils.addVectors(dirNeg, Utils.getFlowVector(worldObj, xCoord-(facing<=3?3:0), yCoord-1, zCoord-(facing<=3?0:3)));
-		dirNeg = Utils.addVectors(dirNeg, Utils.getFlowVector(worldObj, xCoord-(facing<=3?2:0), yCoord-2, zCoord-(facing<=3?0:2)));
-		Vec3 dirPos = Vec3.createVectorHelper(0, 0, 0);
-		dirPos = Utils.addVectors(dirPos, Utils.getFlowVector(worldObj, xCoord+(facing<=3?2:0), yCoord+2, zCoord+(facing<=3?0:2)));
-		dirPos = Utils.addVectors(dirPos, Utils.getFlowVector(worldObj, xCoord+(facing<=3?3:0), yCoord+1, zCoord+(facing<=3?0:3)));
-		dirPos = Utils.addVectors(dirPos, Utils.getFlowVector(worldObj, xCoord+(facing<=3?3:0), yCoord+0, zCoord+(facing<=3?0:3)));
-		dirPos = Utils.addVectors(dirPos, Utils.getFlowVector(worldObj, xCoord+(facing<=3?3:0), yCoord-1, zCoord+(facing<=3?0:3)));
-		dirPos = Utils.addVectors(dirPos, Utils.getFlowVector(worldObj, xCoord+(facing<=3?2:0), yCoord-2, zCoord+(facing<=3?0:2)));
-
-		if(facing<=3)
+		int x = getX(across), y = yCoord+up, z = getZ(across);
+		Block block = worldObj.getBlock(x, y, z);
+		return block instanceof BlockLiquid?worldObj.getBlockMetadata(x, y, z)==0: block instanceof IFluidBlock && ((IFluidBlock)block).canDrain(worldObj, x, y, z);
+	}
+	private boolean isOvershot()
+	{
+		return getWaterLevel(-1, 3)>0 || getWaterLevel(0, 3)>0 || getWaterLevel(1, 3)>0 || getWaterLevel(-2, 2)>0 || getWaterLevel(2, 2)>0
+				|| getWaterLevel(-3, 1)>.8 || getWaterLevel(3, 1)>.8;
+	}
+	/** @return the torque around the axle, in the direction of the axis */
+	private double getTorque()
+	{
+		boolean overshot = isOvershot(), alongX = getFacing()>=4;
+		//Falling water gives the other wheels no torque out of their plane
+		double x = 0, y = 0, z = 0;
+		for(int i=0; i<(overshot?PADDLES.length: BREASTSHOT_PADDLES); i++)
 		{
-			dir.xCoord += dirNeg.yCoord;
-			dir.xCoord -= dirPos.yCoord;
+			int across = PADDLES[i][0], up = PADDLES[i][1];
+			Vec3 flow = getFlow(across, up);
+			if(flow==null)
+				continue;
+			double level = getWaterLevel(across, up);
+			int px = alongX?0: across, pz = alongX?across: 0;
+			x += (up*flow.zCoord-pz*flow.yCoord)*level;
+			y += (pz*flow.xCoord-px*flow.zCoord)*level;
+			z += (px*flow.yCoord-up*flow.xCoord)*level;
 		}
-		else
+		double torque = alongX?x: z;
+		if(!overshot && Math.sqrt(x*x+y*y+z*z)>=3.25)
 		{
-			dir.zCoord += dirNeg.yCoord;
-			dir.zCoord -= dirPos.yCoord;
+			torque = (torque+(torque>0?2.9116: -2.9116))*1.35;
+			x *= 1.35;
+			y *= 1.35;
+			z *= 1.35;
+			if(alongX)
+				x = torque;
+			else
+				z = torque;
 		}
-		return dir;
+		double length = Math.sqrt(x*x+y*y+z*z);
+		return (torque+getResistance(torque, length))*1.25;
 	}
-
-	public static boolean _Immovable()
+	/** Still water slows the wheel down */
+	private double getResistance(double torque, double length)
 	{
-		return true;
+		if(length<.1)
+			return 0;
+		double resistance = 0;
+		for(int[] paddle : PADDLES)
+			if(isSource(paddle[0], paddle[1]))
+				resistance += 2+.1*length;
+		return resistance>length?-.9*torque: torque>0?-resistance: resistance;
 	}
 
+	public double getRotation(float partialTicks)
+	{
+		return rotation+partialTicks*speed;
+	}
 	@Override
-	public boolean receiveClientEvent(int id, int arg)
+	public boolean canHammerRotate(EntityPlayer player, int side)
 	{
-		rotationVec = Vec3.createVectorHelper(id/10000f, 0, arg/10000f);
-		return true;
+		return false;
 	}
+	/** Everything of it turns */
+	@Override
+	public String getLook(String canonId)
+	{
+		return null;
+	}
+	@Override
+	@SideOnly(Side.CLIENT)
+	public AxisAlignedBB getRenderBoundingBox()
+	{
+		int x = getFacing()>=4?0: 2, z = 2-x;
+		return AxisAlignedBB.getBoundingBox(xCoord-x, yCoord-2, zCoord-z, xCoord+1+x, yCoord+3, zCoord+1+z);
+	}
+
 	@Override
 	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
 	{
-		facing = nbt.getInteger("facing");
-		prevRotation = nbt.getFloat("prevRotation");
-		offset = nbt.getIntArray("offset");
-		rotation = nbt.getFloat("rotation");
-
-		if(offset==null||offset.length<2)
-			offset=new int[]{0,0};
+		super.readCustomNBT(nbt, descPacket);
+		rotation = nbt.getDouble("rotation");
+		speed = nbt.getDouble("speed");
 	}
 	@Override
 	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
 	{
-		nbt.setInteger("facing", facing);
-		nbt.setFloat("prevRotation", prevRotation);
-		nbt.setIntArray("offset", offset);
-		nbt.setFloat("rotation", rotation);
-	}
-
-	@SideOnly(Side.CLIENT)
-	private AxisAlignedBB renderAABB;
-	@SideOnly(Side.CLIENT)
-	@Override
-	public AxisAlignedBB getRenderBoundingBox()
-	{
-		if(renderAABB==null)
-			if(offset[0]==0&&offset[1]==0)
-				renderAABB = AxisAlignedBB.getBoundingBox(xCoord-(facing<=3?2:0),yCoord-2,zCoord-(facing<=3?0:2), xCoord+(facing<=3?3:0),yCoord+3,zCoord+(facing<=3?0:3));
-			else
-				renderAABB = AxisAlignedBB.getBoundingBox(xCoord,yCoord,zCoord, xCoord,yCoord,zCoord);
-		return renderAABB;
-	}
-	@Override
-	public double getMaxRenderDistanceSquared()
-	{
-		return super.getMaxRenderDistanceSquared()*Config.getDouble("increasedTileRenderdistance");
-		//		if(Config.getBoolean("increasedTileRenderdistance"))
-		//			return super.getMaxRenderDistanceSquared()*1.5;
-		//		return super.getMaxRenderDistanceSquared();
+		super.writeCustomNBT(nbt, descPacket);
+		nbt.setDouble("rotation", rotation);
+		nbt.setDouble("speed", speed);
 	}
 }

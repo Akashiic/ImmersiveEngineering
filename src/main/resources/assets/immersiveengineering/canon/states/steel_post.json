@@ -1,0 +1,1 @@
+{"item":"item_steel_post","parts":[{"when":[{}],"models":[{"name":"steel_post_split"}]}],"display":{"gui":{"translation":[2.0,-6.0,-2.0],"rotation":[20.0,45.0,0.0],"scale":[0.3438,0.2344,0.3438]},"ground":0.125,"third_person":0.125,"first_person":0.125}}

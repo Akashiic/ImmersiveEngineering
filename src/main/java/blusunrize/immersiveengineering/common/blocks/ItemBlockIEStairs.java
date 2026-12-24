@@ -2,7 +2,6 @@ package blusunrize.immersiveengineering.common.blocks;
 
 import java.util.List;
 
-import blusunrize.immersiveengineering.common.util.Lib;
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
@@ -10,6 +9,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
+import blusunrize.immersiveengineering.common.crafting.canon.CanonNames;
+import blusunrize.immersiveengineering.common.util.Lib;
 
 public class ItemBlockIEStairs extends ItemBlock
 {
@@ -27,6 +28,11 @@ public class ItemBlockIEStairs extends ItemBlock
 	public void getSubItems(Item item, CreativeTabs tab, List itemList)
 	{
 		this.field_150939_a.getSubBlocks(item, tab, itemList);
+	}
+	@Override
+	public String getItemStackDisplayName(ItemStack stack)
+	{
+		return CanonNames.getDisplayName(stack, super.getItemStackDisplayName(stack));
 	}
 	@Override
 	public String getUnlocalizedName(ItemStack itemstack)

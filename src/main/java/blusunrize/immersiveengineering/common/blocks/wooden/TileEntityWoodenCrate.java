@@ -1,132 +1,178 @@
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraftforge.oredict.OreDictionary;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.blocks.TileEntityIEBase;
-import blusunrize.immersiveengineering.common.util.Utils;
+import net.minecraft.util.ChatAllowedCharacters;
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.MovingObjectPosition;
+import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.IBlockOverlayText;
+import blusunrize.immersiveengineering.common.blocks.devices.TileEntityInventoryDevice;
+import blusunrize.immersiveengineering.common.gui.ContainerCrate;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.inventory.CrateVariant;
 
-public class TileEntityWoodenCrate extends TileEntityIEBase implements IInventory
+/** Keeps its items when it is broken, but only after it was nailed shut with a hammer */
+public class TileEntityWoodenCrate extends TileEntityInventoryDevice implements IBlockOverlayText
 {
-	ItemStack[] inventory = new ItemStack[27];
-	@Override
-	public int getSizeInventory()
+	public static final int HITS_TO_SEAL = 6;
+	private static final int TICKS_BETWEEN_HITS = 10;
+	private String customName;
+	private NBTTagList enchantments;
+	private int sealingProgress = 0;
+	private long nextHit = 0;
+	public TileEntityWoodenCrate()
 	{
-		return inventory.length;
+		super(CrateVariant.SLOTS);
+		inventory.filter(0, CrateVariant.SLOTS-1, CrateVariant::canHold);
+	}
+	public boolean isSealed()
+	{
+		return sealingProgress>=HITS_TO_SEAL;
 	}
 
 	@Override
-	public ItemStack getStackInSlot(int slot)
+	public boolean canUpdate()
 	{
-		if(slot<inventory.length)
-			return inventory[slot];
-		return null;
+		return false;
 	}
 	@Override
-	public ItemStack decrStackSize(int slot, int amount)
+	public String getLook(String canonId)
 	{
-		ItemStack stack = getStackInSlot(slot);
-		if(stack != null)
-			if(stack.stackSize <= amount)
-				setInventorySlotContents(slot, null);
-			else
-			{
-				stack = stack.splitStack(amount);
-				if(stack.stackSize == 0)
-					setInventorySlotContents(slot, null);
-			}
-		return stack;
+		return canonId;
 	}
 	@Override
-	public ItemStack getStackInSlotOnClosing(int slot)
+	public boolean canHammerRotate(EntityPlayer player, int side)
 	{
-		ItemStack stack = getStackInSlot(slot);
-		if (stack != null)
-			setInventorySlotContents(slot, null);
-		return stack;
+		return false;
 	}
 	@Override
-	public void setInventorySlotContents(int slot, ItemStack stack)
+	public boolean useHammer(EntityPlayer player, int side)
 	{
-		inventory[slot] = stack;
-		if (stack != null && stack.stackSize > getInventoryStackLimit())
-			stack.stackSize = getInventoryStackLimit();
+		if(!player.isSneaking())
+			return false;
+		if(worldObj.isRemote || isSealed() || worldObj.getTotalWorldTime()<nextHit)
+			return true;
+		nextHit = worldObj.getTotalWorldTime()+TICKS_BETWEEN_HITS;
+		if(++sealingProgress>=HITS_TO_SEAL)
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+"crate_sealed"));
+		worldObj.playSoundAtEntity(player, "mob.zombie.wood", 1, 1);
+		markDirty();
+		return true;
+	}
+	@Override
+	public boolean activate(EntityPlayer player, int side, float hitX, float hitY, float hitZ)
+	{
+		return worldObj.isRemote || isSealed() || openGui(player);
+	}
+	@Override
+	public Container createContainer(InventoryPlayer player)
+	{
+		return isSealed()?null: new ContainerCrate(player, this);
+	}
+	@Override
+	public void receiveMessageFromClient(NBTTagCompound message)
+	{
+		if(!message.hasKey("name", 8))
+			return;
+		setCustomName(ChatAllowedCharacters.filerAllowedCharacters(message.getString("name")));
+		markDirty();
+		sendUpdate();
 	}
 
+	private void setCustomName(String name)
+	{
+		customName = name==null || name.isEmpty()?null: name.length()>ContainerCrate.MAX_NAME_LENGTH?name.substring(0, ContainerCrate.MAX_NAME_LENGTH): name;
+	}
 	@Override
 	public String getInventoryName()
 	{
-		return "IEWoodenCrate";
+		return customName!=null?customName: super.getInventoryName();
 	}
 	@Override
 	public boolean hasCustomInventoryName()
 	{
+		return customName!=null;
+	}
+	@Override
+	public String[] getOverlayText(EntityPlayer player, MovingObjectPosition mop, boolean hammer)
+	{
+		return customName==null?null: new String[]{customName};
+	}
+	@Override
+	public boolean useNixieFont(EntityPlayer player, MovingObjectPosition mop)
+	{
 		return false;
 	}
-
 	@Override
-	public int getInventoryStackLimit()
+	public int getComparatorSignal()
 	{
-		return 64;
+		return inventory.getComparatorValue(0, CrateVariant.SLOTS);
 	}
 
 	@Override
-	public boolean isUseableByPlayer(EntityPlayer player)
+	public ItemStack getDrop(EntityPlayer player)
 	{
-		return worldObj.getTileEntity(xCoord,yCoord,zCoord)!=this?false:player.getDistanceSq(xCoord+.5D,yCoord+.5D,zCoord+.5D)<=64;
+		ItemStack stack = new ItemStack(getBlockType());
+		if(isSealed())
+			writeContents(stack);
+		if(enchantments!=null)
+			stack.setTagInfo("ench", enchantments.copy());
+		if(customName!=null)
+			stack.setStackDisplayName(customName);
+		return stack;
 	}
-
-	@Override
-	public void openInventory()
+	public void writeContents(ItemStack stack)
 	{
+		NBTTagList contents = inventory.save();
+		if(contents.tagCount()>0)
+			stack.setTagInfo("inventory", contents);
 	}
 	@Override
-	public void closeInventory()
+	public void onPlaced(int side, float hitX, float hitY, float hitZ, EntityLivingBase placer, ItemStack stack)
 	{
+		if(stack.hasDisplayName())
+			setCustomName(stack.getDisplayName());
+		readContents(stack);
 	}
-
-	@Override
-	public boolean isItemValidForSlot(int slot, ItemStack stack)
+	public void readContents(ItemStack stack)
 	{
-		return !OreDictionary.itemMatches(new ItemStack(IEContent.blockWoodenDevice,1,4), stack, true);
+		if(!stack.hasTagCompound())
+			return;
+		inventory.load(stack.getTagCompound().getTagList("inventory", 10));
+		enchantments = stack.getEnchantmentTagList()==null?null: (NBTTagList)stack.getEnchantmentTagList().copy();
+	}
+	@Override
+	public void onBroken()
+	{
+		if(!isSealed())
+			super.onBroken();
 	}
 
 	@Override
 	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
 	{
 		if(!descPacket)
-		{
-			inventory = Utils.readInventory(nbt.getTagList("inventory", 10), 27);
-		}
+			super.readCustomNBT(nbt, false);
+		customName = nbt.hasKey("customName", 8)?nbt.getString("customName"): null;
+		enchantments = nbt.hasKey("enchantments", 9)?nbt.getTagList("enchantments", 10): null;
+		sealingProgress = nbt.getInteger("sealingProgress");
 	}
 	@Override
 	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
 	{
+		//The items are only sent to those who look into it
 		if(!descPacket)
-		{
-			writeInv(nbt, false);
-		}
+			super.writeCustomNBT(nbt, false);
+		if(customName!=null)
+			nbt.setString("customName", customName);
+		if(enchantments!=null)
+			nbt.setTag("enchantments", enchantments);
+		nbt.setInteger("sealingProgress", sealingProgress);
 	}
-	public void writeInv(NBTTagCompound nbt, boolean toItem)
-	{
-		boolean write = false;
-		NBTTagList invList = new NBTTagList();
-		for(int i=0; i<this.inventory.length; i++)
-			if(this.inventory[i] != null)
-			{
-				if(toItem)
-					write = true;
-				NBTTagCompound itemTag = new NBTTagCompound();
-				itemTag.setByte("Slot", (byte)i);
-				this.inventory[i].writeToNBT(itemTag);
-				invList.appendTag(itemTag);
-			}
-		if(!toItem || write)
-			nbt.setTag("inventory", invList);
-	}
-
 }

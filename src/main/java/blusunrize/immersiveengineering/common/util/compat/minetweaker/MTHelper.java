@@ -1,14 +1,5 @@
 package blusunrize.immersiveengineering.common.util.compat.minetweaker;
 
-import static minetweaker.api.minecraft.MineTweakerMC.getItemStack;
-import static minetweaker.api.minecraft.MineTweakerMC.getLiquidStack;
-
-import blusunrize.immersiveengineering.api.ManualHelper;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityCrusher;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityMetalPress;
-import blusunrize.immersiveengineering.common.util.IELogger;
-import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import minetweaker.MineTweakerAPI;
 import minetweaker.MineTweakerImplementationAPI;
@@ -21,6 +12,11 @@ import minetweaker.api.oredict.IOreDictEntry;
 import minetweaker.util.IEventHandler;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
+import static minetweaker.api.minecraft.MineTweakerMC.getItemStack;
+import static minetweaker.api.minecraft.MineTweakerMC.getLiquidStack;
+import blusunrize.immersiveengineering.api.ManualHelper;
+import blusunrize.immersiveengineering.common.util.IELogger;
+import blusunrize.immersiveengineering.common.util.compat.IECompatModule;
 
 public class MTHelper extends IECompatModule
 {
@@ -38,6 +34,7 @@ public class MTHelper extends IECompatModule
 	public void postInit()
 	{
 		MineTweakerAPI.registerClass(BlastFurnace.class);
+		MineTweakerAPI.registerClass(AlloySmelter.class);
 		MineTweakerAPI.registerClass(CokeOven.class);
 		MineTweakerAPI.registerClass(Crusher.class);
 		MineTweakerAPI.registerClass(Squeezer.class);
@@ -103,11 +100,8 @@ public class MTHelper extends IECompatModule
 		@Override
 		public void handle(ReloadEvent event)
 		{
-			ExcavatorHandler.recalculateChances(false);
 			if (ManualHelper.ieManualInstance!=null)
-				ManualHelper.ieManualInstance.recalculateAllRecipes();
-			TileEntityCrusher.recipeCache.clear();
-			TileEntityMetalPress.minSizePerMold = null;
+				ManualHelper.ieManualInstance.reset();
 		}
 	}
 

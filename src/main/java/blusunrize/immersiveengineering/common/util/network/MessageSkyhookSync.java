@@ -1,33 +1,33 @@
 package blusunrize.immersiveengineering.common.util.network;
 
-import io.netty.buffer.ByteBuf;
-import net.minecraft.entity.Entity;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.ChunkCoordinates;
-import net.minecraft.util.Vec3;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.client.ClientUtils;
-import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.entity.Entity;
+import net.minecraft.world.World;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.api.wires.Connection;
+import blusunrize.immersiveengineering.api.wires.ConnectionPoint;
+import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
 
+/** Tells the rider where a skyhook is */
 public class MessageSkyhookSync implements IMessage
 {
-	int entityID;
-	Connection connection;
-	ChunkCoordinates target;
-	Vec3[] subPoints;
-	int targetPoint;
+	private int entity;
+	private Connection connection;
+	private ConnectionPoint start;
+	private double linePos;
+	private double speed;
 
-	public MessageSkyhookSync(EntitySkylineHook entity)
+	public MessageSkyhookSync(EntitySkylineHook hook, Connection connection, ConnectionPoint start, double linePos, double speed)
 	{
-		entityID = entity.getEntityId();
-		connection = entity.connection;
-		target = entity.target;
-		subPoints = entity.subPoints;
-		targetPoint = entity.targetPoint;
+		this.entity = hook.getEntityId();
+		this.connection = connection;
+		this.start = start;
+		this.linePos = linePos;
+		this.speed = speed;
 	}
 	public MessageSkyhookSync()
 	{
@@ -36,33 +36,27 @@ public class MessageSkyhookSync implements IMessage
 	@Override
 	public void fromBytes(ByteBuf buf)
 	{
-		entityID = buf.readInt();
-		NBTTagCompound tag = ByteBufUtils.readTag(buf);
-		connection = Connection.readFromNBT(tag);
-		target = new ChunkCoordinates(buf.readInt(),buf.readInt(),buf.readInt());
-		int l = buf.readInt();
-		subPoints = new Vec3[l];
-		for(int i=0; i<l; i++)
-			subPoints[i] = Vec3.createVectorHelper(buf.readDouble(), buf.readDouble(), buf.readDouble());
-		targetPoint = buf.readInt();
+		entity = buf.readInt();
+		connection = new Connection(ByteBufUtils.readTag(buf));
+		start = buf.readBoolean()?connection.getEndA(): connection.getEndB();
+		linePos = buf.readDouble();
+		speed = buf.readDouble();
 	}
-
 	@Override
 	public void toBytes(ByteBuf buf)
 	{
-		buf.writeInt(entityID);
-		ByteBufUtils.writeTag(buf,connection.writeToNBT()); 
-		buf.writeInt(target.posX);
-		buf.writeInt(target.posY);
-		buf.writeInt(target.posZ);
-		buf.writeInt(subPoints.length);
-		for(Vec3 v : subPoints)
-		{
-			buf.writeDouble(v.xCoord);
-			buf.writeDouble(v.yCoord);
-			buf.writeDouble(v.zCoord);
-		}
-		buf.writeInt(targetPoint);
+		buf.writeInt(entity);
+		ByteBufUtils.writeTag(buf, connection.toNBT());
+		buf.writeBoolean(connection.getEndA().equals(start));
+		buf.writeDouble(linePos);
+		buf.writeDouble(speed);
+	}
+	/** @param hook what has the number of the entity on this side */
+	public void applyTo(World world)
+	{
+		Entity hook = world==null?null: world.getEntityByID(entity);
+		if(hook instanceof EntitySkylineHook)
+			((EntitySkylineHook)hook).setConnectionAndPos(connection, start, linePos, speed);
 	}
 
 	public static class Handler implements IMessageHandler<MessageSkyhookSync, IMessage>
@@ -70,14 +64,7 @@ public class MessageSkyhookSync implements IMessage
 		@Override
 		public IMessage onMessage(MessageSkyhookSync message, MessageContext ctx)
 		{
-			Entity ent = ClientUtils.mc().theWorld.getEntityByID(message.entityID);
-			if(ent instanceof EntitySkylineHook)
-			{
-				((EntitySkylineHook)ent).connection = message.connection;
-				((EntitySkylineHook)ent).target = message.target;
-				((EntitySkylineHook)ent).subPoints = message.subPoints;
-				((EntitySkylineHook)ent).targetPoint = message.targetPoint;
-			}
+			ImmersiveEngineering.proxy.receiveSkyhook(message);
 			return null;
 		}
 	}

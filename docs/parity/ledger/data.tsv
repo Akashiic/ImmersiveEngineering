@@ -1,0 +1,1339 @@
+config	IEClientConfig.badEyesight	PRESENT	-	S	manual em negrito e escuro, padrão false
+config	IEClientConfig.disableFancyTESR	ADAPT	-	S	a 1.7.10 ilumina torreta e estufa com o lightmap do jogo, não há versão cara para desligar
+config	IEClientConfig.earDefenders_SoundBlacklist	PRESENT	-	S	config "Earmuffs Blacklist"
+config	IEClientConfig.enableVBO	ADAPT	-	S	modelos em display lists; sem VBO para desligar
+config	IEClientConfig.fancyItemHolding	PRESENT	Config fancyItemHolding	S	arm poses through UniMixins
+config	IEClientConfig.fluidFractions	PRESENT	-	S	ApiUtils.enableFractionDisplay, padrão true
+config	IEClientConfig.increasedTileRenderdistance	PRESENT	common/Config.java	S	1.5
+config	IEClientConfig.manualGuiScale	PRESENT	common/Config.java	S	inteiro, padrão 4
+config	IEClientConfig.showTextOverlay	PRESENT	common/Config.java	S	padrão true
+config	IEClientConfig.showUpdateNews	PRESENT	common/Config.java	S	true
+config	IEClientConfig.stencilBufferEnabled	ADAPT	-	S	o canônico só pede o stencil no framebuffer; nada nosso o usa
+config	IEClientConfig.tagTooltips	PRESENT	-	S	nomes do OreDictionary, só com F3+H, padrão false
+config	IECommonConfig.?.enableWireLogger	PRESENT	-	S	WireLogger, padrão false
+config	IECommonConfig.?.validateNets	ADAPT	-	S	no canônico nada lê a opção; validateConnections faz a limpeza
+config	IECommonConfig.importantInfo	NA	-	S	notice text about the split config files
+config	IECommonConfig.preferredOres	PRESENT	common/Config.java	S	[ImmersiveEngineering, minecraft]
+config	IEServerConfig.?.air_exposure	PRESENT	OreVein	S	per ore as canon, category ores
+config	IEServerConfig.?.attempts_per_chunk	PRESENT	OreVein	S	per ore as canon, category ores
+config	IEServerConfig.?.distribution	PRESENT	OreVein	S	per ore as canon, category ores
+config	IEServerConfig.?.energyModifier	PRESENT	common/Config.java	M	as mesmas máquinas; o canônico troca energia e tempo em algumas, aqui não
+config	IEServerConfig.?.input	PRESENT	common/Config.java	S	256/1024/4096
+config	IEServerConfig.?.maxLength	PRESENT	common/Config.java	S	os oito tipos de fio
+config	IEServerConfig.?.max_y	PRESENT	common/Config.java	S	alturas remapeadas para 0-256
+config	IEServerConfig.?.min_y	PRESENT	common/Config.java	S	alturas remapeadas para 0-256
+config	IEServerConfig.?.output	PRESENT	common/Config.java	S	256/1024/4096
+config	IEServerConfig.?.retrogen_enable	PRESENT	OreVein	S	per ore as canon, category ores
+config	IEServerConfig.?.storage	PRESENT	common/Config.java	S	100000/1000000/4000000
+config	IEServerConfig.?.timeModifier	PRESENT	common/Config.java	M	as mesmas máquinas do energyModifier
+config	IEServerConfig.?.vein_size	PRESENT	OreVein	S	per ore as canon, category ores
+config	IEServerConfig.distanceLoss	PRESENT	common/Config.java	M	.0125/.003/.0008 over the full wire length, compounding along the path
+config	IEServerConfig.excavator.chance	PRESENT	common/Config.java	S	limiar .9 do ruído, com nome novo na configuração
+config	IEServerConfig.excavator.initial_depletion	PRESENT	Config excavator_initial_depletion	S	.2
+config	IEServerConfig.excavator.particles	PRESENT	common/Config.java	S	true
+config	IEServerConfig.excavator.speed	PRESENT	common/Config.java	S	1
+config	IEServerConfig.excavator.yield	PRESENT	Config excavator_yield	S	38400 per vein
+config	IEServerConfig.machines.dieselGen_output	PRESENT	common/Config.java	S	4096
+config	IEServerConfig.machines.dynamo_output	PRESENT	common/Config.java	S	3
+config	IEServerConfig.machines.external_heater.consumption	PRESENT	common/Config.java	S	8
+config	IEServerConfig.machines.external_heater.speedupConsumption	PRESENT	common/Config.java	S	24
+config	IEServerConfig.machines.floodlight.spawnPrevent	PRESENT	common/Config.java	S	true
+config	IEServerConfig.machines.garden_cloche.growth_modifier	PRESENT	common/Config.java	S	1
+config	IEServerConfig.machines.lantern.spawnPrevent	PRESENT	common/Config.java	S	true
+config	IEServerConfig.machines.lightning_output	PRESENT	common/Config.java	S	16000000
+config	IEServerConfig.machines.pump.placeCobble	PRESENT	common/Config.java	S	true
+config	IEServerConfig.machines.recycle	PRESENT	common/Config.java	S	arcfurnace_recycle; canon key is only a notice, recycling is switched off by datapack
+config	IEServerConfig.machines.refinery.energyModifier	PRESENT	common/Config.java	S	modificador sobre a energia da receita
+config	IEServerConfig.machines.teslacoil.damage	PRESENT	Config teslacoil_damage	S	6
+config	IEServerConfig.machines.thermoelectric_output	PRESENT	common/Config.java	S	1; same sqrt(dT)/2 formula
+config	IEServerConfig.ores.retrogen_excavator_veins	PRESENT	IEWorldGen	S	as canon
+config	IEServerConfig.ores.retrogen_key	PRESENT	IEWorldGen	M	as canon
+config	IEServerConfig.ores.retrogen_log_flagChunk	PRESENT	IEWorldGen	S	as canon
+config	IEServerConfig.ores.retrogen_log_remaining	PRESENT	IEWorldGen	S	as canon
+config	IEServerConfig.tools.chemthrower.scroll	PRESENT	Config chemthrower_scroll	S	true
+config	IEServerConfig.transferRate	PRESENT	common/Config.java	S	2048/8192/32768
+config	IEServerConfig.wireConnectorInput	PRESENT	common/Config.java	S	256/1024/4096
+config	IEServerConfig.wires.blocksBreakWires	PRESENT	Config blocksBreakWires	M	true
+config	IEServerConfig.wires.enableWireDamage	PRESENT	Config enableWireDamage	M	true
+config	IEServerConfig.wires.sanitizeConnections	PRESENT	common/Config.java	S	validateConnections, false
+loot	advancements/shader_epic	PRESENT	-	S	recompensa da conquista, IEAchievements.giveReward
+loot	advancements/shader_masterwork	PRESENT	-	S	recompensa da conquista, IEAchievements.giveReward
+loot	advancements/shader_rare	PRESENT	-	S	recompensa da conquista, IEAchievements.giveReward
+loot	chests/engineers_house	PRESENT	EngineerCrateLoot	S	canonical pool
+loot	entities/bulwark	PRESENT	EntityBulwark	S	as canon
+loot	entities/commando	PRESENT	EntityCommando	S	as canon
+loot	entities/fusilier	PRESENT	EntityFusilier	S	as canon
+loot	gameplay/hero_of_the_village/electrician	ADAPT	-	S	no raids/Hero of the Village in 1.7.10; drop, or use as a rare gift from the electrician villager
+loot	gameplay/hero_of_the_village/engineer	ADAPT	-	S	no raids/Hero of the Village in 1.7.10; drop, or use as a rare gift from the engineer villager
+loot	gameplay/hero_of_the_village/gunsmith	ADAPT	-	S	no raids/Hero of the Village in 1.7.10; drop, or use as a rare gift from the gunsmith villager
+loot	gameplay/hero_of_the_village/machinist	ADAPT	-	S	no raids/Hero of the Village in 1.7.10; drop, or use as a rare gift from the machinist villager
+loot	gameplay/hero_of_the_village/outfitter	ADAPT	-	S	no raids/Hero of the Village in 1.7.10; drop, or use as a rare gift from the outfitter villager
+recipe	alloysmelter/brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/insulating_glass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	alloysmelter/rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arc_recycling_list	PRESENT	ArcRecyclingThreadHandler.java	S	generated list, 100t/51200, output scaled by durability; config-gated in both
+recipe	arcfurnace/alloy_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/alloy_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/dust_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/insulating_glass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/netherite_scrap	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/ore_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	arcfurnace/raw_block_aluminum	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_ardite	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_cobalt	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_copper	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_gold	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_iron	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_lead	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_nickel	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_osmium	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_platinum	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_silver	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_tin	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_tungsten	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_uranium	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_block_zinc	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_aluminum	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_ardite	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_cobalt	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_copper	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_gold	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_iron	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_lead	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_nickel	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_osmium	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_platinum	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_silver	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_tin	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_tungsten	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_uranium	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/raw_ore_zinc	PRESENT	canon/recipes	S	carregada do JSON do canônico, com as saídas de chance.
+recipe	arcfurnace/steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/fuel_charcoal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/fuel_charcoal_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/fuel_coke	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/fuel_coke_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blastfurnace/steel_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/banner_bevels	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_hammer	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_ornate	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_screwdriver	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_treatedwood	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_warning	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_windmill	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_wirecutter	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/banner_wolf	PRESENT	-	S	loaded from the canonical file when Et Futurum is there
+recipe	blueprint/bullet_armorpiercing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_armorpiercing_netherite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_buckshot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_casull	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_dragonsbreath	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_explosive	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_flare_green	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_flare_red	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_flare_yellow	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_homing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_potion	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/bullet_wolfpack	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/circuit_board	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/component_electronic	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/component_electronic_adv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/component_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/component_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/electron_tube	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/light_bulb	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_bullet_casing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_gear	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_packing_4	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_packing_9	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_plate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_rod	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_unpacking	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/mold_wire	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/robot_wolf	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_double_down	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_double_left	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_double_right	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_double_up	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_down	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_left	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_right	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_arrow_up	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_attention	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_cat	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_cold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_creeper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_ear_defenders	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_electric	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_falling	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_fire	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_hot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_magnet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_shrieker	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_sound	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_turret	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_villager	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	blueprint/warning_sign_warden	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/black_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/blue_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/brown_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/copper_aging	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/copper_aging2	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/copper_aging3	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/cyan_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/duroplast_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/duroplast_plate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/empty_shell	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/ersatz_leather	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/graphite_electrode	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/gray_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/green_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/grindingdisk	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/light_blue_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/light_gray_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/lime_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/magenta_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/mud	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/orange_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/pink_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/plate_hop_graphite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/purple_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/red_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/sponge	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/white_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	bottling/yellow_concrete_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/allium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/azure_bluet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/bamboo	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/beetroot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/blue_orchid	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/brown_mushroom	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/cactus	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/carrot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/chorus_fruit	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/cornflower	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/crimson_fungus	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon fluid=F:lava input=crimson_fungus render={type=generic,block=crimson_fungus} results=[crimson_fungus] soil=crimson_nylium time=560
+recipe	cloche/dandelion	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/fern	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/glow_berries	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=glow_berries render={type=crop,block=cave_vines} results=[glow_berries] soil=moss_block time=640
+recipe	cloche/hemp	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/lilac	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/lily_of_the_valley	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/melon	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/moss	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=moss_block render={type=generic,block=moss_carpet} results=[moss_block] soil=#cobblestones time=1200
+recipe	cloche/nether_wart	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/orange_tulip	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/oxeye_daisy	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/peony	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/pink_tulip	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/pitcher_plant	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=pitcher_pod render={type=doublecrop,block=pitcher_crop,doublingAge=3} results=[pitcher_plant] soil=dirt time=1200
+recipe	cloche/poppy	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/potato	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/pumpkin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/red_mushroom	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/red_tulip	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/rose_bush	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/short_grass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/sugar_cane	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/sunflower	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/sweet_berries	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/torchflower	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon input=torchflower_seeds render={type=crop,block=torchflower_crop} results=[torchflower] soil=dirt time=1200
+recipe	cloche/warped_fungus	ADAPT	-	S	plant or soil not in 1.7.10; only if a mod (e.g. Et Futurum) provides it; canon fluid=F:lava input=warped_fungus render={type=generic,block=warped_fungus} results=[warped_fungus] soil=warped_nylium time=560
+recipe	cloche/wheat	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/white_tulip	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cloche/wither_rose	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cokeoven/charcoal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cokeoven/coke	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	cokeoven/coke_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alloybrick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alloybrick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alloybrick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_catwalk	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_catwalk_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_fence	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_fence_gate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_post	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_grate_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_grate_top_from_standard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_grate_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_standard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_standard_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_standard_from_wooden_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_standard_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_wooden_top_from_grate_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_wooden_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_scaffolding_wooden_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_slope	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_wallmount	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/alu_window	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/aluminum_hanging_sign	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/aluminum_sign	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_faraday_boots	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_faraday_chestplate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_faraday_helmet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_faraday_leggings	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_steel_boots	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_steel_chestplate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_steel_helmet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/armor_steel_leggings	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/axe_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/balloon	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/basic_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blastbrick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blastbrick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blastbrick_reinforced	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blastbrick_reinforced_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blastbrick_reinforced_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blastbrick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blastfurnace_preheater	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blueprint_bannerpatterns	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blueprint_bullets	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blueprint_components	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blueprint_molds	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blueprint_shelf	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/blueprint_warning_sign	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/breaker_switch	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/bullet_firework	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/buzzsaw	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/cagelamp	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/capacitor_hv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/capacitor_lv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/capacitor_mv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/charging_station	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chemthrower	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_black	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_black_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_blue	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_blue_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_brown	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_brown_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_cyan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_cyan_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_gray	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_gray_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_green	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_green_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_light_blue	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_light_blue_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_light_gray	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_light_gray_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_lime	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_lime_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_magenta	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_magenta_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_orange	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_orange_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_pink	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_pink_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_purple	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_purple_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_red	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_red_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_white	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_white_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_yellow	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_colored_yellow_dyeing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/chute_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/circuit_table	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/clinker_brick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/clinker_brick_quoin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/clinker_brick_sill	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/clinker_brick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/cloche	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/coal_coke_to_coke	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/coil_hv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/coil_lv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/coil_mv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/coke_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/coke_to_coal_coke	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/coke_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/cokebrick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/cokebrick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/cokebrick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/component_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/component_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_brick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_brick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_leaded	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_leaded_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_leaded_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_pillar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_reinforced	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_reinforced_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_reinforced_tile	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_reinforced_tile_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_reinforced_tile_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_reinforced_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_tile	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_tile_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_tile_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/concrete_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_bundled	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_hv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_hv_relay	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_lv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_lv_relay	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_mv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_mv_relay	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_probe	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_redstone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/connector_structural	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/constantan_mix	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_basic	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_basic_covered	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_dropper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_dropper_covered	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_extract	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_extract_covered	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_redstone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_splitter	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_splitter_covered	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_vertical	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/conveyor_vertical_covered	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/copper_ingot_to_nugget_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/craftingtable	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/crate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/current_transformer	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/curtain_colour	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/cushion	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/drill	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/drillhead_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/drillhead_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/dynamo	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/earmuffs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/earmuffs_colour	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/electric_lantern	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/electromagnet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/electrum_mix	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/empty_casing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/empty_shell	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ersatz_leather	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/fertilizer	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/fiberboard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/floodlight	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/fluid_pipe	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/fluid_placer	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/fluid_pump	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/fluid_sorter	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/fluorescent_tube	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/furnace_heater	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/generator	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/glider	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/grit_sand	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/gunpart_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/gunpart_drum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/gunpart_hammer	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/gunpowder_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/gunpowder_from_dusts	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammer	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hammercrushing_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hatch	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/heavy_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hemp_fabric	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hempcrete	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hempcrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hempcrete_brick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hempcrete_brick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hempcrete_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hempcrete_pillar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hempcrete_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/hoe_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_aluminum_to_nugget_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_aluminum_to_storage_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_constantan_to_nugget_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_constantan_to_storage_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_electrum_to_nugget_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_electrum_to_storage_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_lead_to_nugget_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_lead_to_storage_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_nickel_to_nugget_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_nickel_to_storage_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_silver_to_nugget_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_silver_to_storage_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_steel_to_nugget_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_steel_to_storage_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_uranium_to_nugget_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/ingot_uranium_to_storage_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/insulating_glass_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/insulating_glass_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/item_batcher	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/jerrycan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/lantern	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/lead_white	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/light_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/logic_unit	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/machine_interface	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/maintenance_kit	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/manual	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/metal_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/metal_ladder_alu	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/metal_ladder_none	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/metal_ladder_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/minecart_metalbarrel	PRESENT	canon/recipes	M	loaded from the canonical file
+recipe	crafting/minecart_reinforcedcrate	PRESENT	canon/recipes	M	loaded from the canonical file
+recipe	crafting/minecart_woodenbarrel	PRESENT	canon/recipes	M	loaded from the canonical file
+recipe	crafting/minecart_woodencrate	PRESENT	canon/recipes	M	loaded from the canonical file
+recipe	crafting/netherite_ingot_to_nugget_netherite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_aluminum_to_ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_constantan_to_ingot_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_copper_to_copper_ingot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_electrum_to_ingot_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_lead_to_ingot_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_netherite_to_netherite_ingot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_nickel_to_ingot_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_silver_to_ingot_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_steel_to_ingot_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/nugget_uranium_to_ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/paper_from_sawdust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/pickaxe_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/pipe_valve	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_aluminum_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_constantan_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_copper_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_electrum_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_gold_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_iron_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_lead_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_nickel_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_silver_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_steel_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/plate_uranium_hammering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/powerpack	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/radiator	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/railgun	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_aluminum_to_raw_block_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_block_aluminum_to_raw_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_block_lead_to_raw_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_block_nickel_to_raw_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_block_silver_to_raw_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_block_uranium_to_raw_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_hammercrushing_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_lead_to_raw_block_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_nickel_to_raw_block_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_silver_to_raw_block_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/raw_uranium_to_raw_block_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/razor_wire	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/redstone_acid	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/redstone_breaker	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/redstone_state_cell	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/redstone_switchboard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/redstone_timer	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/reinforced_crate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/reinforced_window	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/resonanz_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/revolver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/rockcutter	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/rs_engineering	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sample_drill	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sawblade	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sawdust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/screwdriver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_aluminum_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_aluminum_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_black	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_black_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_black_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_blue	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_blue_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_blue_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_brown	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_brown_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_brown_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_cyan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_cyan_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_cyan_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_gray	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_gray_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_gray_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_green	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_green_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_green_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_blue	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_blue_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_blue_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_gray	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_gray_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_light_gray_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_lime	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_lime_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_lime_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_magenta	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_magenta_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_magenta_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_orange	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_orange_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_orange_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_pink	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_pink_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_pink_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_purple	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_purple_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_purple_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_red	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_red_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_red_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_white	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_white_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_white_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_yellow	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_yellow_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_colored_yellow_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_constantan_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_constantan_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_copper_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_copper_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_electrum_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_electrum_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_gold_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_gold_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_iron_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_iron_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_lead_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_lead_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_nickel_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_nickel_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_silver_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_silver_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_steel_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_steel_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_uranium_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sheetmetal_uranium_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/shield	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/shovel_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/siren	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/skyhook	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/slag_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/slag_brick_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/slag_brick_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sorter	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/speedloader	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_alu_scaffolding_grate_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_alu_scaffolding_standard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_alu_scaffolding_wooden_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_clinker_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_concrete	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_concrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_concrete_leaded	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_concrete_tile	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_hempcrete	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_hempcrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_slag_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_steel_scaffolding_grate_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_steel_scaffolding_standard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_steel_scaffolding_wooden_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_treated_wood_horizontal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_treated_wood_packaged	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stairs_treated_wood_vertical	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_catwalk	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_catwalk_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_fence	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_fence_gate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_hanging_sign	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_post	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_grate_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_grate_top_from_standard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_grate_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_standard	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_standard_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_standard_from_wooden_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_standard_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_wooden_top_from_grate_top	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_wooden_top_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_scaffolding_wooden_top_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_sign	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_slope	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_trapdoor	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_wallmount	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/steel_window	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stick_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stick_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stick_netherite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stick_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/stick_treated	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_aluminum_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_aluminum_to_ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_aluminum_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_constantan_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_constantan_to_ingot_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_constantan_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_electrum_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_electrum_to_ingot_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_electrum_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_lead_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_lead_to_ingot_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_lead_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_nickel_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_nickel_to_ingot_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_nickel_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_silver_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_silver_to_ingot_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_silver_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_steel_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_steel_to_ingot_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_steel_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_uranium_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_uranium_to_ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/storage_uranium_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/string	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/strip_curtain	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/strip_lv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/strip_mv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/survey_tools	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/sword_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/tesla_coil	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/thermoelectric_generator	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/tinted_glass_lead_wire	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolbox	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_buzzsaw_spareblades	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_chemthrower_focus	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_chemthrower_multitank	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_drill_capacity	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_drill_damage	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_drill_fortune	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_drill_lube	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_drill_waterproof	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_powerpack_antenna	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_powerpack_induction	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_powerpack_magnet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_powerpack_tesla	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_railgun_capacitors	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_railgun_scope	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_revolver_bayonet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_revolver_electro	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_revolver_magazine	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_shield_flash	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_shield_magnet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_shield_shock	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_skyhook_insulation	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_skyhook_mace	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/toolupgrade_skyhook_slope	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/torch	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/transformer	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/transformer_hv	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_catwalk	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_catwalk_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_door_framed_from_treated_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_door_from_treated_door_framed	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_fence	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_fence_gate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_post	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_scaffold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_trapdoor	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_trapdoor_framed_from_treated_trapdoor	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_trapdoor_from_treated_trapdoor_framed	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wallmount	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_window	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_hanging_sign	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_horizontal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_horizontal_from_packaged	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_horizontal_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_horizontal_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_packaged_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_packaged_from_vertical	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_packaged_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_sign	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_vertical_from_horizontal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_vertical_from_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/treated_wood_vertical_to_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/turntable	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/turret_chem	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/turret_gun	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/voltmeter	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_clinker_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_concrete	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_concrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_concrete_leaded	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_concrete_tile	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_hempcrete	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_hempcrete_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wall_slag_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/watermill	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/waterwheel_segment	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/windmill	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/windmill_blade	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/windmill_sail	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wire_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wire_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wire_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wire_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wire_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_copper_ins	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_electrum_ins	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_redstone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_structure_rope	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecoil_structure_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wirecutter	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wooden_barrel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/wooden_grip	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crafting/workbench	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/amethyst	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/black_dye	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/blaze_powder	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/blue_dye	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/bone_meal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/clay	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/coal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/coal_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/coarse_dirt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/cobblestone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/coke	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/coke_block	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/dark_prismarine	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/deepslate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/glass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/glowstone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/graphite_ingot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/graphite_plate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/gravel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ingot_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/nether_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/nether_wart	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_coal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_diamond	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_emerald	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_fluorite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_lapis	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_quartz	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_redstone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/ore_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/prismarine	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/prismarine_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/quartz	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_block_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/raw_ore_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/red_sandstone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/sandstone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/slag	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/slag_brick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/stone	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/white_dye	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	crusher/wool	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	earmuffs_attach	PRESENT	RecipeAttachment	S	as canon
+recipe	fermenter/apple	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/beetroot	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/glow_berries	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/honey	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/melon_slice	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/potato	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/sugar_cane	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fermenter/sweet_berries	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fertilizer/bonemeal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fertilizer/fertilizer	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fertilizer/saltpeter	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fertilizer/slag	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	fertilizer/sulfur	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	flare_bullet_color	PRESENT	RecipeColouring	S	as canon
+recipe	generator_fuel/biodiesel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	generator_fuel/creosote	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	generator_fuel/high_power_biodiesel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	ie_item_repair	PRESENT	vanilla repair recipe	S	the 1.7.10 vanilla recipe has the same rule and bonus
+recipe	jerrycan_refill	PRESENT	RecipeJerrycan	S	as canon
+recipe	metalpress/blaze_rod	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/bullet_casing	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/gear_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/melon	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/plate_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_netherite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/rod_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_ardite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_brass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_bronze	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_cobalt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_constantan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_copper	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_electrum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_invar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_manyullyn	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_osmium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_platinum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_rose_gold	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_steel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_tin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_tungsten	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	metalpress/wire_zinc	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/alluvial_sift	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/amethyst_crevasse	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/ancient_debris	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/ancient_seabed	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/auricupride	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/banded_iron	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/beryl	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/bituminous_coal	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/chalcopyrite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/cinnabar	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/cooled_lava_tube	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/galena	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/hardened_clay_pan	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/igneous_rock	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/laterite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/lazulitic_intrusion	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/mephitic_quarzite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/nether_silt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/pentlandite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/rich_auricupride	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/silt	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/uraninite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mineral/wolframite	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mixer/concrete	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mixer/herbicide	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mixer/redstone_acid	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	mixer_potion_list	PRESENT	-	M	every brewing step of 1.7.10
+recipe	potion_bottling_list	PRESENT	-	M	250 mB for each potion and water
+recipe	potion_bullet_fill	PRESENT	RecipePotionBullets.java	S	phial cartridge + any potion
+recipe	powerpack_attach	PRESENT	RecipeAttachment	S	as canon
+recipe	refinery/acetaldehyde	PRESENT	-	S	carregada do JSON do canônico.
+recipe	refinery/biodiesel	PRESENT	common/IEContent.java	S	carregada do JSON do canônico, com catalisador.
+recipe	refinery/high_power_biodiesel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	refinery/resin	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	revolver_cycle	PRESENT	RecipeRevolver.java	S	revolver alone -> same revolver, cylinder advanced
+recipe	sawmill/acacia_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/acacia_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/acacia_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/acacia_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/acacia_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/bamboo_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/bamboo_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/bamboo_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/bamboo_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/birch_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/birch_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/birch_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/birch_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/birch_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/bookshelf	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/cherry_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/cherry_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/cherry_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/cherry_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/cherry_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/crimson_door	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
+recipe	sawmill/crimson_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
+recipe	sawmill/crimson_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/crimson_stairs	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
+recipe	sawmill/crimson_wood	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
+recipe	sawmill/dark_oak_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/dark_oak_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/dark_oak_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/dark_oak_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/dark_oak_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/jungle_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/jungle_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/jungle_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/jungle_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/jungle_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/mangrove_door	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
+recipe	sawmill/mangrove_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
+recipe	sawmill/mangrove_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/mangrove_stairs	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
+recipe	sawmill/mangrove_wood	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
+recipe	sawmill/oak_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/oak_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/oak_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/oak_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/oak_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/spruce_door	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/spruce_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/spruce_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/spruce_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/spruce_wood	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/stripped_acacia_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/stripped_bamboo_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
+recipe	sawmill/stripped_birch_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/stripped_cherry_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/stripped_crimson_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
+recipe	sawmill/stripped_dark_oak_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/stripped_jungle_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/stripped_mangrove_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
+recipe	sawmill/stripped_oak_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/stripped_spruce_log	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/stripped_warped_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
+recipe	sawmill/treated_wood_horizontal_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/treated_wood_horizontal_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/treated_wood_packaged_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/treated_wood_packaged_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/treated_wood_vertical_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/treated_wood_vertical_stairs	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/warped_door	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 800 energy
+recipe	sawmill/warped_log	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
+recipe	sawmill/warped_slab	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	sawmill/warped_stairs	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
+recipe	sawmill/warped_wood	ADAPT	-	S	wood type not in 1.7.10; register for the sawmill only if a mod provides it; 1600 energy
+recipe	shaderbag_downgrading	PRESENT	-	S	RecipeShaderBags.java
+recipe	smelting/concrete_brick_cracked	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/copper_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/copper_ingot_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/gold_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/gold_ingot_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/hempcrete_brick_cracked	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_aluminum	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_aluminum2	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_aluminum3	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_aluminum_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_aluminum_from_blasting2	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_aluminum_from_blasting3	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_aluminum_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_aluminum_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_constantan_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_constantan_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_electrum_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_electrum_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_lead	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_lead2	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_lead3	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_lead_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_lead_from_blasting2	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_lead_from_blasting3	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_lead_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_lead_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_nickel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_nickel2	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_nickel3	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_nickel_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_nickel_from_blasting2	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_nickel_from_blasting3	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_nickel_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_nickel_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_silver	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_silver2	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_silver3	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_silver_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_silver_from_blasting2	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_silver_from_blasting3	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_silver_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_silver_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_steel_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_steel_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_uranium	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_uranium2	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_uranium3	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_uranium_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_uranium_from_blasting2	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_uranium_from_blasting3	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/ingot_uranium_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/ingot_uranium_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/iron_ingot_from_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/iron_ingot_from_dust_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/lead_red	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_aluminum_recycle_faraday_boots	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_aluminum_recycle_faraday_boots_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/nugget_aluminum_recycle_faraday_chestplate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_aluminum_recycle_faraday_chestplate_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/nugget_aluminum_recycle_faraday_helmet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_aluminum_recycle_faraday_helmet_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/nugget_aluminum_recycle_faraday_leggings	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_aluminum_recycle_faraday_leggings_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/nugget_steel_recycle_axe	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_steel_recycle_axe_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/nugget_steel_recycle_pick	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_steel_recycle_pick_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/nugget_steel_recycle_shovel	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_steel_recycle_shovel_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/nugget_steel_recycle_steel_boots	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_steel_recycle_steel_boots_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/nugget_steel_recycle_steel_chestplate	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_steel_recycle_steel_chestplate_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/nugget_steel_recycle_steel_helmet	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_steel_recycle_steel_helmet_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/nugget_steel_recycle_steel_leggings	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_steel_recycle_steel_leggings_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/nugget_steel_recycle_sword	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smelting/nugget_steel_recycle_sword_from_blasting	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	smelting/slag_glass	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	smoking/clinker_brick	PRESENT	EtFuturumWorkstations	S	alto-forno ou defumador do Et Futurum; sem ele, a receita comum da fornalha
+recipe	speedloader_load	PRESENT	RecipeSpeedloader	S	as canon
+recipe	squeezer/beetroot_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	squeezer/graphite_dust	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	squeezer/hemp_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	squeezer/melon_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	squeezer/pumpkin_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	squeezer/wheat_seeds	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	stonecutting/concrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_brick2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_chiseled	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_chiseled2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_pillar	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_pillar2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_quarter	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_sheet	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_three_quarter	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_tile	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_tile2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_tile3	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/concrete_tile4	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete3	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete_chiseled	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/hempcrete_pillar	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_clinker_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_brick2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_leaded	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_reinforced	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_reinforced_tile	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_tile	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_concrete_tile2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_hempcrete	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_hempcrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_hempcrete_brick2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slab_slag_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/slag_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_clinker_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete_brick2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete_leaded	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete_tile	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_concrete_tile2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_hempcrete	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_hempcrete_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_hempcrete_brick2	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/stairs_slag_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/wall_clinker_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	stonecutting/wall_slag_brick	PRESENT	StonecuttingRecipe	S	cortador de pedra do Et Futurum, com tela própria; sem ele, bancada para o que só sai dali
+recipe	thermoelectric/blue_ice	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	thermoelectric/ice	PRESENT	common/IEContent.java	S	blockIce 260K
+recipe	thermoelectric/magma	PRESENT	canon/recipes	S	loaded from the canonical file
+recipe	thermoelectric/packed_ice	PRESENT	common/IEContent.java	S	blockPackedIce 240K
+recipe	thermoelectric/snow	PRESENT	canon/recipes	S	snow layers and blocks, 273 K
+recipe	thermoelectric/uranium	PRESENT	common/IEContent.java	S	blockUranium 2000K
+recipe	windmill/ocean	PRESENT	canon/recipes	S	loaded from the canonical file
+worldgen	configured_feature/mineral_veins	PRESENT	api/tool/ExcavatorHandler.java	L	noise, radius, no overlap, weights by biome; veins for chunks made before follow with the retrogen of phase 9
+worldgen	placed_feature/mineral_veins	PRESENT	api/tool/ExcavatorHandler.java	M	once for every new chunk

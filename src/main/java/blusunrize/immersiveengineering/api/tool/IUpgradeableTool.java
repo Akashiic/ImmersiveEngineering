@@ -45,4 +45,17 @@ public interface IUpgradeableTool extends IInternalStorageItem
 	 */
 	public abstract Slot[] getWorkbenchSlots(Container container, ItemStack stack, IInventory invItem);
 
+	/**
+	 * @return the upgrade as it leaves the tool, for those that carry something from the tool with them
+	 */
+	public default ItemStack getUpgradeAfterRemoval(ItemStack stack, ItemStack upgrade)
+	{
+		return upgrade;
+	}
+	/**
+	 * Is called after an upgrade was taken out of the tool
+	 */
+	public default void removeUpgrade(ItemStack stack, EntityPlayer player, ItemStack upgrade)
+	{
+	}
 }

@@ -1,25 +1,24 @@
 package blusunrize.immersiveengineering.api;
 
+import org.apache.commons.lang3.math.Fraction;
+import java.util.Locale;
+import com.google.common.collect.ImmutableMap;
+import blusunrize.immersiveengineering.api.wires.IImmersiveConnectable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Map;
 import java.util.TreeMap;
 
+import cpw.mods.fml.common.registry.GameData;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagInt;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
-import blusunrize.immersiveengineering.api.energy.IICProxy;
-import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.api.energy.WireType;
-import cpw.mods.fml.common.registry.GameData;
 
 public class ApiUtils
 {
@@ -92,30 +91,20 @@ public class ApiUtils
 	}
 	public static String getMetalComponentType(ItemStack stack, String... componentTypes)
 	{
-		ItemStack comp = copyStackWithAmount(stack, 1);
-		for(String oreName : OreDictionary.getOreNames())//This is super ugly, but I don't want to force the latest forge ._.
-			for(int iType=0; iType<componentTypes.length; iType++)
-				if(oreName.startsWith(componentTypes[iType]))
-				{
-					ArrayList<ItemStack> s = OreDictionary.getOres(oreName);
-					for(ItemStack st : s)
-						if(ItemStack.areItemStacksEqual(comp, st))
-							return componentTypes[iType];
-				}
-		return null;
+		String[] typeAndMetal = getMetalComponentTypeAndMetal(stack, componentTypes);
+		return typeAndMetal==null?null: typeAndMetal[0];
 	}
 	public static String[] getMetalComponentTypeAndMetal(ItemStack stack, String... componentTypes)
 	{
-		ItemStack comp = copyStackWithAmount(stack, 1);
-		for(String oreName : OreDictionary.getOreNames())//This is super ugly, but I don't want to force the latest forge ._.
-			for(int iType=0; iType<componentTypes.length; iType++)
-				if(oreName.startsWith(componentTypes[iType]))
-				{
-					ArrayList<ItemStack> s = OreDictionary.getOres(oreName);
-					for(ItemStack st : s)
-						if(ItemStack.areItemStacksEqual(comp, st))
-							return new String[]{componentTypes[iType], oreName.substring(componentTypes[iType].length())};
-				}
+		if(stack==null||stack.getItem()==null)
+			return null;
+		for(int id : OreDictionary.getOreIDs(stack))
+		{
+			String oreName = OreDictionary.getOreName(id);
+			for(String type : componentTypes)
+				if(oreName.startsWith(type))
+					return new String[]{type, oreName.substring(type.length())};
+		}
 		return null;
 	}
 	public static boolean isIngot(ItemStack stack)
@@ -178,8 +167,6 @@ public class ApiUtils
 			return (ChunkCoordinates)object;
 		if(object instanceof TileEntity)
 			return new ChunkCoordinates(((TileEntity)object).xCoord,((TileEntity)object).yCoord,((TileEntity)object).zCoord);
-		if (object instanceof IICProxy)
-			return ((IICProxy)object).getPos();
 		return null;
 	}
 	public static IImmersiveConnectable toIIC(Object object, World world)
@@ -198,59 +185,6 @@ public class ApiUtils
 	public static Vec3 addVectors(Vec3 vec0, Vec3 vec1)
 	{
 		return vec0.addVector(vec1.xCoord,vec1.yCoord,vec1.zCoord);
-	}
-
-	public static Vec3[] getConnectionCatenary(Connection connection, Vec3 start, Vec3 end)
-	{
-		boolean vertical = connection.end.posX==connection.start.posX && connection.end.posZ==connection.start.posZ;
-
-		if(vertical)
-			return new Vec3[]{Vec3.createVectorHelper(end.xCoord, end.yCoord, end.zCoord)};
-
-		double dx = (end.xCoord)-(start.xCoord);
-		double dy = (end.yCoord)-(start.yCoord);
-		double dz = (end.zCoord)-(start.zCoord);
-		double dw = Math.sqrt(dx*dx + dz*dz);
-		double k = Math.sqrt(dx*dx + dy*dy + dz*dz) * connection.cableType.getSlack();
-		double l = 0;
-		int limiter = 0;
-		while(!vertical && limiter<300)
-		{
-			limiter++;
-			l += 0.01;
-			if (Math.sinh(l)/l >= Math.sqrt(k*k - dy*dy)/dw)
-				break;
-		}
-		double a = dw/2/l;
-		double p = (0+dw-a*Math.log((k+dy)/(k-dy)))*0.5;
-		double q = (dy+0-k*Math.cosh(l)/Math.sinh(l))*0.5;
-
-		int vertices = 16;
-		Vec3[] vex = new Vec3[vertices];
-
-		for(int i=0; i<vertices; i++)
-		{
-			float n1 = (i+1)/(float)vertices;
-			double x1 = 0 + dx * n1;
-			double z1 = 0 + dz * n1;
-			double y1 = a * Math.cosh((( Math.sqrt(x1*x1+z1*z1) )-p)/a)+q;
-			vex[i] = Vec3.createVectorHelper(start.xCoord+x1, start.yCoord+y1, start.zCoord+z1);
-		}
-		vex[vertices-1] = Vec3.createVectorHelper(end.xCoord, end.yCoord, end.zCoord);
-
-		return vex;
-	}
-
-	public static WireType getWireTypeFromNBT(NBTTagCompound tag, String key)
-	{
-		//Legacy code for old save data, where types used to be integers
-		if(tag.getTag(key) instanceof NBTTagInt)
-		{
-			int i = tag.getInteger(key);
-			return i==1?WireType.ELECTRUM: i==2?WireType.STEEL: i==3?WireType.STRUCTURE_ROPE: i==4?WireType.STRUCTURE_STEEL: WireType.COPPER;
-		}
-		else
-			return WireType.getValue(tag.getString(key));
 	}
 
 	public static Object convertToValidRecipeInput(Object input)
@@ -275,6 +209,14 @@ public class ApiUtils
 		}
 		else
 			throw new RuntimeException("Recipe Inputs must always be ItemStack, Item, Block or String (OreDictionary name), "+input+" is invalid");
+	}
+
+	/** @return how many items a recipe input takes: the size of the stack, or of the first one in a list of alternatives */
+	public static int getInputSize(Object input)
+	{
+		if(input instanceof ArrayList)
+			return ((ArrayList)input).isEmpty()?1: getInputSize(((ArrayList)input).get(0));
+		return input instanceof ItemStack?Math.max(1, ((ItemStack)input).stackSize): 1;
 	}
 
 	public static ItemStack getItemStackFromObject(Object o)
@@ -334,5 +276,30 @@ public class ApiUtils
 					return 1;
 			}
 		}
+	}
+
+	/** Set by the config. If it is false, decimals take the place of fractions */
+	public static boolean enableFractionDisplay = true;
+	private static final Map<Fraction, String> FRACTIONS = ImmutableMap.<Fraction, String>builder()
+			.put(Fraction.ONE_HALF, "\u00BD").put(Fraction.ONE_QUARTER, "\u00BC").put(Fraction.THREE_QUARTERS, "\u00BE")
+			.put(Fraction.ONE_THIRD, "\u2153").put(Fraction.TWO_THIRDS, "\u2154")
+			.put(Fraction.ONE_FIFTH, "\u2155").put(Fraction.TWO_FIFTHS, "\u2156").put(Fraction.THREE_FIFTHS, "\u2157").put(Fraction.FOUR_FIFTHS, "\u2158")
+			.put(Fraction.getFraction(1, 8), "\u215B").put(Fraction.getFraction(3, 8), "\u215C")
+			.put(Fraction.getFraction(1, 9), "\u2151").put(Fraction.getFraction(1, 10), "\u2152")
+			.build();
+
+	/** @param amount in millibuckets
+	 *  @return how many buckets that is, like 1 ½ */
+	public static String getBucketFraction(int amount)
+	{
+		String full = amount>=1000?Integer.toString(amount/1000): "";
+		int rest = amount%1000;
+		if(rest<=0)
+			return full;
+		String symbol = FRACTIONS.get(Fraction.getReducedFraction(rest, 1000));
+		if(enableFractionDisplay&&symbol!=null)
+			return full.isEmpty()?symbol: full+" "+symbol;
+		String decimal = String.format(Locale.ENGLISH, "%.2f", rest/1000d);
+		return full.isEmpty()?decimal: full+decimal.substring(1);
 	}
 }

@@ -9,14 +9,12 @@ import org.lwjgl.opengl.GL11;
 
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.blocks.wooden.BlockWoodenDecoration;
-import blusunrize.immersiveengineering.common.blocks.wooden.TileEntityWallmount;
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 
 public class BlockRenderWoodenDecoration implements ISimpleBlockRenderingHandler
 {
 	public static int renderID = RenderingRegistry.getNextAvailableRenderId();
-	private static final TileEntityWallmount wallmount = new TileEntityWallmount();
 	@Override
 	public void renderInventoryBlock(Block block, int metadata, int modelId, RenderBlocks renderer)
 	{
@@ -53,12 +51,6 @@ public class BlockRenderWoodenDecoration implements ISimpleBlockRenderingHandler
 				renderer.setRenderBounds(0,0,0, 1,1,1);
 				ClientUtils.drawInventoryBlock(block, metadata, renderer);
 			}
-			else if(metadata==6)
-			{
-				Tessellator.instance.startDrawingQuads();
-				ClientUtils.handleStaticTileRenderer(wallmount);
-				Tessellator.instance.draw();
-			}
 		}catch(Exception e)
 		{
 			e.printStackTrace();
@@ -75,28 +67,28 @@ public class BlockRenderWoodenDecoration implements ISimpleBlockRenderingHandler
 			renderer.renderStandardBlock(block, x, y, z);
 			BlockWoodenDecoration wd = (BlockWoodenDecoration)block;
 
-			if(wd.canConnectFenceTo(world, x+1, y, z))
+			if(wd.canConnectFenceTo(world, x+1, y, z, 5))
 			{
 				renderer.setRenderBounds(.625,.375,.4375, 1,.5625,.5625);
 				renderer.renderStandardBlock(block, x, y, z);
 				renderer.setRenderBounds(.625,.75,.4375, 1,.9375,.5625);
 				renderer.renderStandardBlock(block, x, y, z);
 			}
-			if(wd.canConnectFenceTo(world, x-1, y, z))
+			if(wd.canConnectFenceTo(world, x-1, y, z, 4))
 			{
 				renderer.setRenderBounds(0,.375,.4375, .375,.5625,.5625);
 				renderer.renderStandardBlock(block, x, y, z);
 				renderer.setRenderBounds(0,.75,.4375, .375,.9375,.5625);
 				renderer.renderStandardBlock(block, x, y, z);
 			}
-			if(wd.canConnectFenceTo(world, x, y, z+1))
+			if(wd.canConnectFenceTo(world, x, y, z+1, 3))
 			{
 				renderer.setRenderBounds(.4375,.375,.625, .5625,.5625,1);
 				renderer.renderStandardBlock(block, x, y, z);
 				renderer.setRenderBounds(.4375,.75,.625, .5625,.9375,1);
 				renderer.renderStandardBlock(block, x, y, z);
 			}
-			if(wd.canConnectFenceTo(world, x, y, z-1))
+			if(wd.canConnectFenceTo(world, x, y, z-1, 2))
 			{
 				renderer.setRenderBounds(.4375,.375,0, .5625,.5625,.375);
 				renderer.renderStandardBlock(block, x, y, z);
@@ -127,12 +119,6 @@ public class BlockRenderWoodenDecoration implements ISimpleBlockRenderingHandler
 			renderer.renderMaxZ+=block.shouldSideBeRendered(world,x,y,z+1,3)?f:f1;
 			renderer.renderFromInside=false;
 			return renderer.renderStandardBlock(block, x, y, z);
-		}
-		else if(world.getBlockMetadata(x, y, z)==6)
-		{
-			TileEntityWallmount tile = (TileEntityWallmount)world.getTileEntity(x, y, z);
-			ClientUtils.handleStaticTileRenderer(tile);
-			return true;
 		}
 		else
 		{

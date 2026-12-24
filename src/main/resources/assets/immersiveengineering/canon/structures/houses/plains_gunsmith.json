@@ -1,0 +1,465 @@
+{
+	"size": [
+		10,
+		11,
+		9
+	],
+	"entrance": [
+		0,
+		0,
+		4
+	],
+	"front": "west",
+	"palette": [
+		{
+			"blocks": [
+				"minecraft:log:0"
+			],
+			"kind": "log",
+			"axis": "y"
+		},
+		{
+			"blocks": [
+				"minecraft:cobblestone"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:wool:13"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:brick_block"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:hardened_clay"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:planks:1"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:log:0"
+			],
+			"kind": "log",
+			"axis": "z"
+		},
+		{
+			"blocks": [
+				"minecraft:log:0"
+			],
+			"kind": "log",
+			"axis": "x"
+		},
+		{
+			"blocks": [
+				"minecraft:planks:0"
+			]
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:treatedWood:0"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:stained_hardened_clay:0"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:stone_stairs"
+			],
+			"kind": "stairs",
+			"facing": "east",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:stone_stairs"
+			],
+			"kind": "stairs",
+			"facing": "south",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:stone_stairs"
+			],
+			"kind": "stairs",
+			"facing": "north",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:stone_stairs"
+			],
+			"kind": "stairs",
+			"facing": "west",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:wooden_door"
+			],
+			"kind": "door",
+			"facing": "west",
+			"half": "lower",
+			"right": true
+		},
+		{
+			"blocks": [
+				"minecraft:spruce_stairs"
+			],
+			"kind": "stairs",
+			"facing": "north",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"minecraft:brick_stairs"
+			],
+			"kind": "stairs",
+			"facing": "east",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"minecraft:iron_bars"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:brick_stairs"
+			],
+			"kind": "stairs",
+			"facing": "west",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"minecraft:wooden_door"
+			],
+			"kind": "door",
+			"facing": "west",
+			"half": "upper",
+			"right": true
+		},
+		{
+			"blocks": [
+				"minecraft:spruce_stairs"
+			],
+			"kind": "stairs",
+			"facing": "east",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"minecraft:spruce_stairs"
+			],
+			"kind": "stairs",
+			"facing": "north",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:glass_pane"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:brick_stairs"
+			],
+			"kind": "stairs",
+			"facing": "south",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"minecraft:brick_stairs"
+			],
+			"kind": "stairs",
+			"facing": "north",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:brick_stairs"
+			],
+			"kind": "stairs",
+			"facing": "south",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:brick_stairs"
+			],
+			"kind": "stairs",
+			"facing": "north",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"minecraft:oak_stairs"
+			],
+			"kind": "stairs",
+			"facing": "east",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:spruce_stairs"
+			],
+			"kind": "stairs",
+			"facing": "south",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"minecraft:spruce_stairs"
+			],
+			"kind": "stairs",
+			"facing": "west",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:woodenStairs:0"
+			],
+			"kind": "stairs",
+			"facing": "south",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:woodenStairs:0"
+			],
+			"kind": "stairs",
+			"facing": "north",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"etfuturum:fence_spruce",
+				"minecraft:fence"
+			]
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:lantern:0"
+			],
+			"kind": "lantern",
+			"facing": "down"
+		},
+		{
+			"blocks": [
+				"minecraft:brick_stairs"
+			],
+			"kind": "stairs",
+			"facing": "east",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:brick_stairs"
+			],
+			"kind": "stairs",
+			"facing": "west",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:stone_slab:4"
+			],
+			"kind": "slab",
+			"type": "bottom"
+		},
+		{
+			"blocks": [
+				"etfuturum:stone_wall:3",
+				"minecraft:cobblestone_wall"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:stone_stairs"
+			],
+			"kind": "stairs",
+			"facing": "east",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:crate:0"
+			],
+			"kind": "crate"
+		},
+		{
+			"blocks": [
+				"minecraft:coal_block"
+			]
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:workbench:0"
+			],
+			"kind": "device",
+			"facing": "east"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:workbench:0"
+			],
+			"kind": "device",
+			"facing": "east",
+			"multiblockslave": true
+		},
+		{
+			"blocks": [
+				"etfuturum:green_bed",
+				"minecraft:bed"
+			],
+			"kind": "bed",
+			"facing": "south",
+			"part": "foot"
+		},
+		{
+			"blocks": [
+				"etfuturum:green_bed",
+				"minecraft:bed"
+			],
+			"kind": "bed",
+			"facing": "south",
+			"part": "head"
+		}
+	],
+	"layers": [
+		[
+			"     ddd  ",
+			" ammmbbba ",
+			" lccceeeo ",
+			" lccceeeo ",
+			"Nbccceeeo ",
+			" lccceeeo ",
+			"Olccceeeo ",
+			" annnnnna ",
+			"          "
+		],
+		[
+			"     rdt  ",
+			" abbbdPda ",
+			" bff rstb ",
+			" bq a   b ",
+			" p     Qb ",
+			" b     Rb ",
+			" b     Ob ",
+			" abbbbbba ",
+			"          "
+		],
+		[
+			"      d   ",
+			" ahhhd da ",
+			" g v    g ",
+			" g wa   x ",
+			" u      a ",
+			" g      x ",
+			" g      g ",
+			" ahxaaxha ",
+			"          "
+		],
+		[
+			"yyyyyyyyyy",
+			"zabbbd daz",
+			" x  f z i ",
+			" i Da   i ",
+			" C      i ",
+			" i      i ",
+			" x      i ",
+			"AaiiiiiiaA",
+			"BBBBBBBBBB"
+		],
+		[
+			"          ",
+			"djjjjjjjjd",
+			" g  frdtg ",
+			" gf fE  g ",
+			" gfDfE  g ",
+			" gfffE  g ",
+			" gfffE  gA",
+			"djjjjjjjjd",
+			"          "
+		],
+		[
+			"          ",
+			"yFFFFFFFFy",
+			"zk  H d kz",
+			" kH HH  k ",
+			" kS  H  k ",
+			" kT  H  k ",
+			"Ak   H  kd",
+			"BGGGGGGGGB",
+			"          "
+		],
+		[
+			"          ",
+			"          ",
+			"djjjjjdjjd",
+			" k      k ",
+			" x      x ",
+			" k      k ",
+			"djjjjjjjjd",
+			"          ",
+			"          "
+		],
+		[
+			"          ",
+			"          ",
+			"yFFFFFdFFy",
+			"zk      kz",
+			" k   I  k ",
+			"Ak      kA",
+			"BGGGGGGGGB",
+			"          ",
+			"          "
+		],
+		[
+			"          ",
+			"      A   ",
+			"      B   ",
+			"yFFFFFFFFy",
+			"JhhhhhhhaK",
+			"BGGGGGGGGB",
+			"          ",
+			"          ",
+			"          "
+		],
+		[
+			"          ",
+			"      d   ",
+			"          ",
+			"          ",
+			"tLLLLLLLLr",
+			"          ",
+			"          ",
+			"          ",
+			"          "
+		],
+		[
+			"          ",
+			"      M   ",
+			"          ",
+			"          ",
+			"          ",
+			"          ",
+			"          ",
+			"          ",
+			"          "
+		]
+	]
+}

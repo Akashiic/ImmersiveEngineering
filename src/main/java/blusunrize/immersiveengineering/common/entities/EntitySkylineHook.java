@@ -1,332 +1,358 @@
 package blusunrize.immersiveengineering.common.entities;
 
-import blusunrize.immersiveengineering.ImmersiveEngineering;
-import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.common.items.ItemSkyhook;
-import blusunrize.immersiveengineering.common.util.IEAchievements;
-import blusunrize.immersiveengineering.common.util.IELogger;
-import blusunrize.immersiveengineering.common.util.SkylineHelper;
-import blusunrize.immersiveengineering.common.util.Utils;
-import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.network.play.server.S12PacketEntityVelocity;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.api.wires.CatenaryData;
+import blusunrize.immersiveengineering.api.wires.Connection;
+import blusunrize.immersiveengineering.api.wires.ConnectionPoint;
+import blusunrize.immersiveengineering.api.wires.GlobalWireNetwork;
+import blusunrize.immersiveengineering.api.wires.IImmersiveConnectable;
+import blusunrize.immersiveengineering.api.wires.LocalWireNetwork;
+import blusunrize.immersiveengineering.api.wires.utils.WireUtils;
+import blusunrize.immersiveengineering.common.items.ItemSkyhook;
+import blusunrize.immersiveengineering.common.util.IEAchievements;
+import blusunrize.immersiveengineering.common.util.SkylineHelper;
+import blusunrize.immersiveengineering.common.util.network.MessageSkyhookSync;
 
+/** Slides along the wires with its rider, who can push it as well */
 public class EntitySkylineHook extends Entity
 {
-	public Connection connection;
-	public ChunkCoordinates target;
-	public Vec3[] subPoints;
-	public int targetPoint=0;
+	private static final double GRAVITY = 10;
+	private static final double LIMIT_SPEED = .25;
+	private static final double MOVE_SPEED_HOR = .25;
+	private static final double MOVE_SPEED_VERT = .1;
+	private static final double FRICTION = .99;
+	/** From the wire to the feet */
+	private static final double RIDER_OFFSET = -2.475;
+
+	private Connection connection;
+	private ConnectionPoint start;
+	/** From 0 at the start to 1 at the other end */
+	private double linePos;
+	/** Blocks per tick; vertical if the wire is */
+	private double horizontalSpeed;
+	private double angle;
+	private boolean limitSpeed;
+	private final Set<ChunkCoordinates> ignored = new HashSet<ChunkCoordinates>();
+	private EntityPlayer rider;
+
 	public EntitySkylineHook(World world)
 	{
 		super(world);
-		this.setSize(.125f,.125f);
-		//		this.noClip=true;
+		setSize(.125f, .125f);
+		noClip = true;
 	}
-	public EntitySkylineHook(World world, double x, double y, double z, Connection connection, ChunkCoordinates target, Vec3[] subPoints)
+	public EntitySkylineHook(World world, Connection connection, ConnectionPoint start, double linePos, double horizontalSpeed, boolean limitSpeed, float slopeModifier)
 	{
-		super(world);
-		//		this.noClip=true;
-		this.setSize(0.125F, 0.125F);
-		this.setLocationAndAngles(x, y, z, this.rotationYaw, this.rotationPitch);
-		this.setPosition(x, y, z);
-		this.connection = connection;
-		this.target = target;
-		this.subPoints = subPoints;
-
-		float f1 = MathHelper.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
-		this.rotationYaw = (float)(Math.atan2(this.motionZ, this.motionX) * 180.0D / Math.PI) + 90.0F;
-
-		for (this.rotationPitch = (float)(Math.atan2((double)f1, this.motionY) * 180.0D / Math.PI) - 90.0F; this.rotationPitch - this.prevRotationPitch < -180.0F; this.prevRotationPitch -= 360.0F);
-
-		while (this.rotationPitch - this.prevRotationPitch >= 180.0F)
-			this.prevRotationPitch += 360.0F;
-		while (this.rotationYaw - this.prevRotationYaw < -180.0F)
-			this.prevRotationYaw -= 360.0F;
-		while (this.rotationYaw - this.prevRotationYaw >= 180.0F)
-			this.prevRotationYaw += 360.0F;
+		this(world);
+		this.limitSpeed = limitSpeed;
+		dataWatcher.updateObject(20, slopeModifier);
+		setConnectionAndPos(connection, start, linePos, horizontalSpeed);
+		prevPosX = lastTickPosX = posX;
+		prevPosY = lastTickPosY = posY;
+		prevPosZ = lastTickPosZ = posZ;
 	}
-	protected void entityInit() {}
-
-
-	@SideOnly(Side.CLIENT)
 	@Override
-	public boolean isInRangeToRenderDist(double p_70112_1_)
+	protected void entityInit()
 	{
-		double d1 = this.boundingBox.getAverageEdgeLength() * 4.0D;
-		d1 *= 64.0D;
-		return p_70112_1_ < d1 * d1;
+		dataWatcher.addObject(20, 1f);
+	}
+	private float getSlopeModifier()
+	{
+		return dataWatcher.getWatchableObjectFloat(20);
 	}
 
+	public void setConnectionAndPos(Connection connection, ConnectionPoint start, double linePos, double speed)
+	{
+		this.connection = connection;
+		this.start = start;
+		this.linePos = linePos;
+		this.horizontalSpeed = speed;
+		Vec3 pos = getPlace();
+		setPosition(pos.xCoord, pos.yCoord, pos.zCoord);
+		CatenaryData catenary = connection.getCatenaryData();
+		if(!catenary.isVertical)
+			angle = Math.atan2(catenary.delta.zCoord, catenary.delta.xCoord);
+		ignored.clear();
+		LocalWireNetwork net = GlobalWireNetwork.getNetwork(worldObj).getNullableLocalNet(start);
+		IImmersiveConnectable first = net==null?null: net.getConnector(start), second = net==null?null: net.getConnector(connection.getOtherEnd(start));
+		if(first!=null && second!=null)
+		{
+			ignored.addAll(first.getIgnored(second));
+			ignored.addAll(second.getIgnored(first));
+		}
+	}
+	private Vec3 getPlace()
+	{
+		return connection.getPoint(linePos, start).addVector(start.getX(), start.getY(), start.getZ());
+	}
+	private int getStartSign()
+	{
+		return connection.getEndB().equals(start)?-1: 1;
+	}
+	private double getHorizontalLength()
+	{
+		CatenaryData catenary = connection.getCatenaryData();
+		return catenary.isVertical?Math.abs(catenary.delta.yCoord): catenary.horLength;
+	}
+	private double getSpeedPerHorizontal(Connection connection, ConnectionPoint start, double pos)
+	{
+		if(connection.getCatenaryData().isVertical)
+			return 1;
+		double slope = connection.getSlope(pos, start);
+		return Math.sqrt(slope*slope+1)*getSlopeModifier();
+	}
+	public double getSpeed()
+	{
+		return connection==null?0: Math.abs(horizontalSpeed)*getSpeedPerHorizontal(connection, start, linePos);
+	}
 
 	@Override
 	public void onUpdate()
 	{
-		EntityPlayer player = null;
-		if(this.riddenByEntity instanceof EntityPlayer)
-			player = ((EntityPlayer)this.riddenByEntity);
-		if(this.ticksExisted==1&&!worldObj.isRemote)
+		prevPosX = lastTickPosX = posX;
+		prevPosY = lastTickPosY = posY;
+		prevPosZ = lastTickPosZ = posZ;
+		if(ticksExisted==1 && worldObj.isRemote)
+			ImmersiveEngineering.proxy.startSkyhookSound(this);
+		EntityPlayer player = riddenByEntity instanceof EntityPlayer?(EntityPlayer)riddenByEntity: null;
+		if(player==null && rider!=null)
+			onDismounted();
+		if(connection==null || player==null || !isHolding(player))
 		{
-			IELogger.debug("init tick at "+System.currentTimeMillis());
-			if(player instanceof EntityPlayerMP)
-				ImmersiveEngineering.packetHandler.sendTo(new MessageSkyhookSync(this), (EntityPlayerMP)player);
-		}
-		super.onUpdate();
-		if (worldObj.getTotalWorldTime()%3==0)
-		{
-			//		if(this.ticksExisted>40)
-			//			this.setDead();
-			//		if(worldObj.isRemote)
-			//			return;
-			//check whether ground is near
-			boolean upper = !isAir(worldObj, (int) posX, (int) posY - 1, (int) posZ);
-			boolean lower = !isAir(worldObj, (int) posX, (int) posY - 2, (int) posZ);
-			if (upper || lower)
-			{
+			if(!worldObj.isRemote)
 				setDead();
-				if (player instanceof EntityPlayerMP && !worldObj.isRemote)
-				{
-					if (upper)
-						setPlayerPos((EntityPlayerMP) player, player.posX, Math.ceil(player.posY) + 2.5, player.posZ);
-					else
-						setPlayerPos((EntityPlayerMP) player, player.posX, Math.ceil(player.posY) + 1.5, player.posZ);
-				}
-				return;
-			} 
+			return;
 		}
-		if(subPoints!=null && targetPoint<subPoints.length-1)
+		rider = player;
+		if(ticksExisted%5==1 && player instanceof EntityPlayerMP)
+			sendUpdate((EntityPlayerMP)player);
+		player.fallDistance = 0;
+		if(!moveByPlayer(player))
+			moveByGravity();
+		double speed = getSpeed();
+		if(limitSpeed && speed>LIMIT_SPEED)
+			horizontalSpeed *= LIMIT_SPEED/speed;
+		double step = horizontalSpeed;
+		double toEnd = getHorizontalLength()*(horizontalSpeed>0?1-linePos: -linePos);
+		ConnectionPoint reached = null;
+		if(horizontalSpeed!=0 && Math.abs(horizontalSpeed)>Math.abs(toEnd))
 		{
-			double dist = subPoints[targetPoint].distanceTo(Vec3.createVectorHelper(posX,posY,posZ));
-			IELogger.debug("dist: "+dist);
-			if(dist<=0)
-			{
-				this.posX = subPoints[targetPoint].xCoord;
-				this.posY = subPoints[targetPoint].yCoord;
-				this.posZ = subPoints[targetPoint].zCoord;
-				targetPoint++;
-				if (player instanceof EntityPlayerMP)
-					ImmersiveEngineering.packetHandler.sendTo(new MessageSkyhookSync(this), (EntityPlayerMP)player);
-				IELogger.debug("next vertex: "+targetPoint);
-				return;
-			}
-			float speed = 2f;
-			if(player!=null && player.getCurrentEquippedItem()!=null&&player.getCurrentEquippedItem().getItem() instanceof ItemSkyhook)
-				speed = ((ItemSkyhook)player.getCurrentEquippedItem().getItem()).getSkylineSpeed(player.getCurrentEquippedItem());
-			Vec3 moveVec = SkylineHelper.getSubMovementVector(Vec3.createVectorHelper(posX, posY, posZ), subPoints[targetPoint], speed);
-			motionX = moveVec.xCoord;//*speed;
-			motionY = moveVec.yCoord;//*speed;
-			motionZ = moveVec.zCoord;//*speed;
+			reached = horizontalSpeed>0?connection.getOtherEnd(start): start;
+			step = toEnd;
 		}
-
-		if(target!=null&&targetPoint==subPoints.length-1)
+		horizontalSpeed *= FRICTION;
+		linePos += step/getHorizontalLength();
+		Vec3 pos = getPlace();
+		motionX = pos.xCoord-posX;
+		motionY = pos.yCoord-posY;
+		motionZ = pos.zCoord-posZ;
+		if(!isValidPosition(pos.xCoord, pos.yCoord, pos.zCoord, player))
 		{
-			TileEntity end = this.worldObj.getTileEntity(target.posX, target.posY, target.posZ);
-			IImmersiveConnectable iicEnd = Utils.toIIC(end, worldObj);
-			if(iicEnd==null)
-			{
-				this.setDead();
-				return;
-			}
-			Vec3 vEnd = Vec3.createVectorHelper(target.posX, target.posY, target.posZ);
-			vEnd = Utils.addVectors(vEnd, iicEnd.getConnectionOffset(connection));
-
-
-			double gDist = vEnd.distanceTo(Vec3.createVectorHelper(posX, posY, posZ));
-			IELogger.debug("distance to goal: "+gDist);
-			if(gDist<=.3)
-			{
-				reachedTarget(end);
-				return;
-			}
-			else if(gDist>5)
-			{
+			if(!worldObj.isRemote)
 				setDead();
-				return;
-			}
+			return;
 		}
-		this.posX += this.motionX;
-		this.posY += this.motionY;
-		this.posZ += this.motionZ;
-		float f1 = MathHelper.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
-		this.rotationYaw = (float)(Math.atan2(this.motionZ, this.motionX) * 180.0D / Math.PI) + 90.0F;
-
-		for (this.rotationPitch = (float)(Math.atan2((double)f1, this.motionY) * 180.0D / Math.PI) - 90.0F; this.rotationPitch - this.prevRotationPitch < -180.0F; this.prevRotationPitch -= 360.0F);
-
-		while (this.rotationPitch - this.prevRotationPitch >= 180.0F)
-			this.prevRotationPitch += 360.0F;
-		while (this.rotationYaw - this.prevRotationYaw < -180.0F)
-			this.prevRotationYaw -= 360.0F;
-		while (this.rotationYaw - this.prevRotationYaw >= 180.0F)
-			this.prevRotationYaw += 360.0F;
-
-		this.rotationPitch = this.prevRotationPitch + (this.rotationPitch - this.prevRotationPitch) * 0.2F;
-		this.rotationYaw = this.prevRotationYaw + (this.rotationYaw - this.prevRotationYaw) * 0.2F;
-
-		if (this.isInWater())
-		{
-			for (int j = 0; j < 4; ++j)
-			{
-				float f3 = 0.25F;
-				this.worldObj.spawnParticle("bubble", this.posX - this.motionX * (double)f3, this.posY - this.motionY * (double)f3, this.posZ - this.motionZ * (double)f3, this.motionX, this.motionY, this.motionZ);
-			}
-		}
-
-		if(player!=null)
-		{
-			double dx = this.posX-this.prevPosX;
-			double dy = this.posY-this.prevPosY;
-			double dz = this.posZ-this.prevPosZ;
-			int distTrvl = Math.round(MathHelper.sqrt_double(dx*dx + dy*dy + dz*dz) * 100.0F);
-			if(distTrvl>0)
-				player.addStat(IEAchievements.statDistanceSkyhook, distTrvl);
-			if(player instanceof EntityPlayerMP)
-				if(((EntityPlayerMP)player).func_147099_x().writeStat(IEAchievements.statDistanceSkyhook)>100000)
-					player.triggerAchievement(IEAchievements.skyhookPro);
-		}
-
-		this.setPosition(this.posX, this.posY, this.posZ);
+		setPosition(pos.xCoord, pos.yCoord, pos.zCoord);
+		if(isInWater())
+			for(int i=0; i<4; i++)
+				worldObj.spawnParticle("bubble", posX-motionX*.25, posY-motionY*.25, posZ-motionZ*.25, motionX, motionY, motionZ);
+		int distance = Math.round(MathHelper.sqrt_double(motionX*motionX+motionY*motionY+motionZ*motionZ)*100);
+		if(distance>0)
+			player.addStat(IEAchievements.statDistanceSkyhook, distance);
+		if(player instanceof EntityPlayerMP && ((EntityPlayerMP)player).func_147099_x().writeStat(IEAchievements.statDistanceSkyhook)>100000)
+			IEAchievements.unlock(player, "tools/skyhook_distance");
+		if(reached!=null)
+			switchConnection(reached, player, step);
 	}
-
-	public void reachedTarget(TileEntity end)
+	private static boolean isHolding(EntityPlayer player)
 	{
-		this.setDead();
-		IELogger.debug("last tick at "+System.currentTimeMillis());
-		if(!(this.riddenByEntity instanceof EntityPlayer))
-			return;
-		ItemStack hook = ((EntityPlayer)this.riddenByEntity).getCurrentEquippedItem();
-		if(hook==null || !(hook.getItem() instanceof ItemSkyhook))
-			return;
-		Connection line = SkylineHelper.getTargetConnection(worldObj, target.posX,target.posY,target.posZ, (EntityLivingBase)this.riddenByEntity, connection);
-
-		if(line!=null)
-		{
-			((EntityPlayer)this.riddenByEntity).setItemInUse(hook, hook.getItem().getMaxItemUseDuration(hook));
-			SkylineHelper.spawnHook((EntityPlayer)this.riddenByEntity, end, line);
-			//					ChunkCoordinates cc0 = line.end==target?line.start:line.end;
-			//					ChunkCoordinates cc1 = line.end==target?line.end:line.start;
-			//					double dx = cc0.posX-cc1.posX;
-			//					double dy = cc0.posY-cc1.posY;
-			//					double dz = cc0.posZ-cc1.posZ;
-			//
-			//					EntityZiplineHook zip = new EntityZiplineHook(worldObj, target.posX+.5,target.posY+.5,target.posZ+.5, line, cc0);
-			//					zip.motionX = dx*.05f;
-			//					zip.motionY = dy*.05f;
-			//					zip.motionZ = dz*.05f;
-			//					if(!worldObj.isRemote)
-			//						worldObj.spawnEntityInWorld(zip);
-			//					ItemSkyHook.existingHooks.put(this.riddenByEntity.getCommandSenderName(), zip);
-			//					this.riddenByEntity.mountEntity(zip);
-		}
+		return player.getCurrentEquippedItem()!=null && player.getCurrentEquippedItem().getItem() instanceof ItemSkyhook;
+	}
+	/** Only the rider and the server know what the rider wants */
+	private boolean moveByPlayer(EntityPlayer player)
+	{
+		double direction;
+		if(connection.getCatenaryData().isVertical)
+			direction = -player.moveForward*Math.sin(Math.toRadians(player.rotationPitch))*Math.signum(connection.getCatenaryData().delta.yCoord)*getStartSign();
 		else
 		{
-			((EntityPlayer)this.riddenByEntity).motionX = motionX;
-			((EntityPlayer)this.riddenByEntity).motionY = motionY;
-			((EntityPlayer)this.riddenByEntity).motionZ = motionZ;
-			IELogger.debug("player motion: "+((EntityPlayer)this.riddenByEntity).motionX+","+((EntityPlayer)this.riddenByEntity).motionY+","+((EntityPlayer)this.riddenByEntity).motionZ);
+			double toLine = Math.toRadians(player.rotationYaw)+Math.PI/2-angle;
+			direction = (Math.cos(toLine)*player.moveForward+Math.sin(toLine)*player.moveStrafing)*getStartSign();
 		}
+		if(direction==0)
+			return false;
+		double slope = connection.getSlope(linePos, start), slopeAhead = Math.signum(direction)*slope;
+		if(slopeAhead<=-.1)
+			return false;
+		double speed = MOVE_SPEED_VERT, slopeFactor = 1;
+		if(!connection.getCatenaryData().isVertical)
+		{
+			double steepness = Math.atan(slopeAhead)/(Math.PI/2);
+			speed = steepness*MOVE_SPEED_VERT+(1-steepness)*MOVE_SPEED_HOR;
+			slopeFactor = 1/(Math.sqrt(1+slope*slope)*getSlopeModifier());
+		}
+		horizontalSpeed = (3*horizontalSpeed+direction*speed*slopeFactor)/4;
+		return true;
+	}
+	private void moveByGravity()
+	{
+		CatenaryData catenary = connection.getCatenaryData();
+		double acceleration;
+		if(catenary.isVertical)
+			acceleration = -GRAVITY*Math.signum(catenary.delta.yCoord*getStartSign());
+		else
+		{
+			double param = (connection.transformPosition(linePos, start)*getHorizontalLength()-catenary.offsetX)/catenary.scale;
+			double cosh = Math.cosh(param), sinh = Math.sinh(param);
+			//From https://physics.stackexchange.com/a/83592: the x coordinate of the final vector, with 20 ticks per second
+			double speedSq = horizontalSpeed*horizontalSpeed*cosh*cosh*20*20;
+			acceleration = -sinh/(cosh*cosh)*(GRAVITY+speedSq/(catenary.scale*cosh))*getStartSign();
+		}
+		horizontalSpeed += acceleration/(20*20);
+	}
+	private void sendUpdate(EntityPlayerMP player)
+	{
+		ImmersiveEngineering.packetHandler.sendTo(new MessageSkyhookSync(this, connection, start, linePos, horizontalSpeed), player);
+	}
+	/** Goes on with the wire that is closest to where the player looks */
+	private void switchConnection(ConnectionPoint end, EntityPlayer player, double lastStep)
+	{
+		Vec3 look = player.getLookVec();
+		Connection next = null;
+		double best = Double.NEGATIVE_INFINITY;
+		LocalWireNetwork net = GlobalWireNetwork.getNetwork(worldObj).getNullableLocalNet(end);
+		if(net!=null)
+			for(Connection other : net.getConnections(end))
+			{
+				if(other.equals(connection) || other.isInternal())
+					continue;
+				CatenaryData catenary = other.getCatenaryData();
+				Vec3 along = WireUtils.vec(catenary.delta.xCoord, catenary.delta.yCoord, catenary.delta.zCoord).normalize();
+				double fit = along.dotProduct(look)*(end.equals(other.getEndA())?1: -1);
+				if(fit>best)
+				{
+					best = fit;
+					next = other;
+				}
+			}
+		if(next==null)
+		{
+			if(!worldObj.isRemote)
+				setDead();
+			return;
+		}
+		double factor = getSpeedPerHorizontal(connection, end, 0)/getSpeedPerHorizontal(next, end, 0);
+		setConnectionAndPos(next, end, Math.abs(horizontalSpeed-lastStep)*factor/Math.max(1, getHorizontalLength()), Math.abs(horizontalSpeed)*factor);
+		if(player instanceof EntityPlayerMP)
+			sendUpdate((EntityPlayerMP)player);
+	}
+
+	/** Players may touch blocks a bit, as long as they do not stand on them */
+	@SuppressWarnings("unchecked")
+	public boolean isValidPosition(double x, double y, double z, EntityPlayer player)
+	{
+		boolean vertical = connection.getCatenaryData().isVertical;
+		double radius = player.width/2, height = player.height, feet = y+RIDER_OFFSET;
+		AxisAlignedBB body = AxisAlignedBB.getBoundingBox(x-radius, feet, z-radius, x+radius, feet+height, z+radius);
+		double volume = 0, area = 0, bodyArea = player.width*player.width;
+		List<AxisAlignedBB> boxes = new ArrayList<AxisAlignedBB>();
+		for(int bx=MathHelper.floor_double(body.minX); bx<=MathHelper.floor_double(body.maxX); bx++)
+			for(int by=MathHelper.floor_double(body.minY)-1; by<=MathHelper.floor_double(body.maxY); by++)
+				for(int bz=MathHelper.floor_double(body.minZ); bz<=MathHelper.floor_double(body.maxZ); bz++)
+					if(worldObj.blockExists(bx, by, bz) && !ignored.contains(new ChunkCoordinates(bx, by, bz)))
+						worldObj.getBlock(bx, by, bz).addCollisionBoxesToList(worldObj, bx, by, bz, body, boxes, player);
+		for(AxisAlignedBB box : boxes)
+		{
+			double boxArea = Math.max(0, Math.min(box.maxX, body.maxX)-Math.max(box.minX, body.minX))*Math.max(0, Math.min(box.maxZ, body.maxZ)-Math.max(box.minZ, body.minZ));
+			volume += boxArea*Math.max(0, Math.min(box.maxY, body.maxY)-Math.max(box.minY, body.minY));
+			if(volume*(vertical?5: 10)>bodyArea*height)
+				return false;
+			if(!vertical && box.minY<body.minY+.05*height && box.maxY>body.minY)
+			{
+				area += boxArea;
+				if(area>.5*bodyArea)
+					return false;
+			}
+		}
+		return true;
 	}
 
 	@Override
-	public Vec3 getLookVec()
+	public void setDead()
 	{
-		float f1;
-		float f2;
-		float f3;
-		float f4;
-
-		//		if (1 == 1.0F)
-		//		{
-		f1 = MathHelper.cos(-this.rotationYaw * 0.017453292F - (float)Math.PI);
-		f2 = MathHelper.sin(-this.rotationYaw * 0.017453292F - (float)Math.PI);
-		f3 = -MathHelper.cos(-this.rotationPitch * 0.017453292F);
-		f4 = MathHelper.sin(-this.rotationPitch * 0.017453292F);
-		return Vec3.createVectorHelper((double)(f2 * f3), (double)f4, (double)(f1 * f3));
-		//		}
-		//		else
-		//		{
-		//			f1 = this.prevRotationPitch + (this.rotationPitch - this.prevRotationPitch) * 1;
-		//			f2 = this.prevRotationYaw + (this.rotationYaw - this.prevRotationYaw) * 1;
-		//			f3 = MathHelper.cos(-f2 * 0.017453292F - (float)Math.PI);
-		//			f4 = MathHelper.sin(-f2 * 0.017453292F - (float)Math.PI);
-		//			float f5 = -MathHelper.cos(-f1 * 0.017453292F);
-		//			float f6 = MathHelper.sin(-f1 * 0.017453292F);
-		//			return Vec3.createVectorHelper((double)(f4 * f5), (double)f6, (double)(f3 * f5));
-		//		}
+		if(riddenByEntity!=null)
+			riddenByEntity.mountEntity(null);
+		onDismounted();
+		super.setDead();
 	}
-
-	@Override
-	public boolean shouldRiderSit()
+	/** The player keeps the speed */
+	private void onDismounted()
 	{
-		return false;
-	}
-
-	@Override
-	public boolean isInvisible()
-	{
-		return true;	
-	}
-	@Override
-	public boolean canRenderOnFire()
-	{
-		return false;	
-	}
-	@Override
-	public boolean isPushedByWater()
-	{
-		return false;
+		EntityPlayer player = rider;
+		rider = null;
+		if(player==null)
+			return;
+		double feet = posY+RIDER_OFFSET;
+		if(player instanceof EntityPlayerMP)
+			player.setPositionAndUpdate(posX, feet, posZ);
+		else
+			player.setPosition(posX, feet+player.yOffset, posZ);
+		player.motionX = motionX;
+		player.motionY = motionY;
+		player.motionZ = motionZ;
+		if(motionY<0)
+		{
+			player.fallDistance = SkylineHelper.getFallDistance(motionY);
+			player.onGround = false;
+		}
+		if(player instanceof EntityPlayerMP)
+			((EntityPlayerMP)player).playerNetServerHandler.sendPacket(new S12PacketEntityVelocity(player));
+		SkyhookUser.get(player).onDismounted(this, player);
 	}
 
 	@Override
 	public double getMountedYOffset()
 	{
-		return -2;
-	}
-
-	@Override
-	protected void writeEntityToNBT(NBTTagCompound nbt)
-	{
-	}
-
-	@Override
-	protected void readEntityFromNBT(NBTTagCompound nbt)
-	{
-	}
-
-	@Override
-	public float getCollisionBorderSize()
-	{
-		return 0.0F;
-	}
-	@SideOnly(Side.CLIENT)
-	@Override
-	public float getShadowSize()
-	{
-		return 0.0F;
+		//Players are half a block lower than that
+		return RIDER_OFFSET+.5;
 	}
 	@Override
-	public float getBrightness(float p_70013_1_)
+	public boolean shouldRiderSit()
 	{
-		return 1.0F;
+		return false;
 	}
-	@SideOnly(Side.CLIENT)
 	@Override
-	public int getBrightnessForRender(float p_70070_1_)
+	public boolean isInvisible()
 	{
-		return 15728880;
+		return true;
+	}
+	@Override
+	public boolean canRenderOnFire()
+	{
+		return false;
+	}
+	@Override
+	public boolean isPushedByWater()
+	{
+		return false;
 	}
 	@Override
 	public boolean canBeCollidedWith()
@@ -334,32 +360,31 @@ public class EntitySkylineHook extends Entity
 		return false;
 	}
 	@Override
-	public boolean attackEntityFrom(DamageSource p_70097_1_, float p_70097_2_)
+	public boolean attackEntityFrom(DamageSource source, float amount)
 	{
-		this.setDead();
+		if(!worldObj.isRemote)
+			setDead();
 		return true;
-		//		return false;
 	}
-	//	@Override
-	//	protected void readEntityFromNBT(NBTTagCompound p_70037_1_) {
-	//		// TODO Auto-generated method stub
-	//		
-	//	}
-	//	@Override
-	//	protected void writeEntityToNBT(NBTTagCompound p_70014_1_) {
-	//		// TODO Auto-generated method stub
-	//		
-	//	}
-	public boolean isAir(World w, int x, int y, int z)
+	/** The client moves it by itself */
+	@Override
+	@SideOnly(Side.CLIENT)
+	public void setPositionAndRotation2(double x, double y, double z, float yaw, float pitch, int steps)
 	{
-		ChunkCoordinates pos = new ChunkCoordinates(x, y, z);
-		if (connection!=null&&(pos.equals(connection.start)||pos.equals(connection.end)))
-			return true;
-		Block b = w.getBlock(x, y, z);
-		return b==null||b.isAir(w, x, y, z);
+		if(connection==null)
+			setPosition(x, y, z);
 	}
-	public void setPlayerPos(EntityPlayerMP player, double x, double y, double z)
+	@Override
+	public boolean writeToNBTOptional(NBTTagCompound nbt)
 	{
-		player.playerNetServerHandler.setPlayerLocation(x, y, z, player.rotationYaw, player.rotationPitch);
+		return false;
+	}
+	@Override
+	protected void readEntityFromNBT(NBTTagCompound nbt)
+	{
+	}
+	@Override
+	protected void writeEntityToNBT(NBTTagCompound nbt)
+	{
 	}
 }

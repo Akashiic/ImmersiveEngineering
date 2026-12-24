@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.common.util;
 
+import net.minecraft.potion.PotionEffect;
+import net.minecraft.world.World;
+import net.minecraft.util.AxisAlignedBB;
 import java.lang.reflect.Field;
 import java.util.UUID;
 
@@ -18,6 +21,13 @@ public class IEPotions
 	public static Potion slippery;
 	public static Potion conductive;
 	public static Potion sticky;
+	/** Keeps endermen from teleporting */
+	public static Potion stunned;
+	/** On those who stand in concrete that has set */
+	public static Potion concreteFeet;
+	/** Blinded by a shield */
+	public static Potion flashed;
+	public static Potion incognito;
 
 	public static void init()
 	{
@@ -33,9 +43,46 @@ public class IEPotions
 		conductive = new IEPotion(potionID, true,0x690000,0, false,2).setPotionName("immersiveengineering.potion.conductive");
 
 		potionID = getPotionID(potionID, "Sticky");
-		sticky = new IEPotion(potionID, true,0x9c6800,0, false,3).setPotionName("immersiveengineering.potion.sticky").func_111184_a(SharedMonsterAttributes.movementSpeed, new UUID(potionUUIDBase,01L).toString(), -0.50000000298023224D, 2);
+		sticky = new IEPotion(potionID, true,0x9c6800,0, false,3).setPotionName("immersiveengineering.potion.sticky").func_111184_a(SharedMonsterAttributes.movementSpeed, new UUID(potionUUIDBase,01L).toString(), -0.2D, 2);
 
 		IEApi.potions = new Potion[]{flammable,slippery,conductive,sticky};
+	}
+
+	/**
+	 * The effects that nothing asks for before the game runs. Many mods have fixed ids for their effects and make them later than we do,
+	 * so these wait for them and move away from any id that is taken by then.
+	 */
+	public static void postInit()
+	{
+		long potionUUIDBase = 109406000905L;
+
+		int potionID = getFreePotionID(24, "Incognito");
+		incognito = new IEPotion(potionID, false,0x624a98,0, false,7).setPotionName("effect.immersiveengineering.incognito").func_111184_a(SharedMonsterAttributes.knockbackResistance, new UUID(potionUUIDBase,02L).toString(), 1, 0);
+
+		potionID = getFreePotionID(potionID, "Stunned");
+		stunned = new IEPotion(potionID, true,0x624a98,0, false,4).setPotionName("effect.immersiveengineering.stunned");
+
+		potionID = getFreePotionID(potionID, "Concrete Feet");
+		concreteFeet = new IEPotion(potionID, true,0x624a98,0, false,5).setPotionName("effect.immersiveengineering.concrete_feet").func_111184_a(SharedMonsterAttributes.movementSpeed, new UUID(potionUUIDBase,03L).toString(), -2, 2);
+
+		potionID = getFreePotionID(potionID, "Flashed");
+		flashed = new IEPotion(potionID, true,0x624a98,0, false,6).setPotionName("effect.immersiveengineering.flashed").func_111184_a(SharedMonsterAttributes.movementSpeed, new UUID(potionUUIDBase,04L).toString(), -0.15, 2);
+	}
+
+	/** Until they leave the concrete */
+	public static void applyConcreteFeet(World world, int x, int y, int z)
+	{
+		for(Object living : world.getEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(x, y, z, x+1, y+1, z+1)))
+			((EntityLivingBase)living).addPotionEffect(new PotionEffect(concreteFeet.id, Integer.MAX_VALUE));
+	}
+
+	private static int getFreePotionID(int id, String name)
+	{
+		int potionID = getPotionID(id, name);
+		if(Potion.potionTypes[potionID]==null)
+			return potionID;
+		Config.removePotionID(name);
+		return getPotionID(id, name);
 	}
 
 	public static int getPotionID(int id, String name)
@@ -46,7 +93,7 @@ public class IEPotions
 		if (Potion.potionTypes.length <= potionID)
 			setPotionArrayLength(potionID + 1);
 
-		return id;
+		return potionID;
 	}
 
 	public static void setPotionArrayLength(int length)

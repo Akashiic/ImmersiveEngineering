@@ -1,454 +1,272 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
 import java.util.ArrayList;
+import java.util.List;
 
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockExcavator;
-import blusunrize.immersiveengineering.common.util.FakePlayerUtil;
-import blusunrize.immersiveengineering.common.util.Utils;
-import cofh.api.energy.EnergyStorage;
-import cofh.api.energy.IEnergyReceiver;
+import cofh.api.energy.IEnergyStorage;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Blocks;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.ForgeEventFactory;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
+import blusunrize.immersiveengineering.api.excavator.MineralMix;
+import blusunrize.immersiveengineering.api.excavator.MineralVein;
+import blusunrize.immersiveengineering.api.excavator.MineralWorldInfo;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
+import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.AveragingEnergyStorage;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Cell;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Face;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MultiblockTemplate;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.RedstoneControl;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
+import blusunrize.immersiveengineering.common.util.FakePlayerUtil;
 
-public class TileEntityExcavator extends TileEntityMultiblockPart implements IEnergyReceiver
+public class TileEntityExcavator extends TileEntityMachine
 {
-	public int facing = 2;
-	public EnergyStorage energyStorage = new EnergyStorage(64000);
-	public boolean active = false;
-	public boolean computerControlled;
-	public boolean computerOn;
+	public static final Cell WHEEL_CENTER = new Cell(1, 1, 1);
+	private static final Cell REDSTONE = new Cell(0, 1, 5);
+	private static final Cell[] COMPARATORS = {REDSTONE};
+	/** Where blocks have to go, from the center of the wheel on; in the order in which they are dug up */
+	private static final Cell[] IN_THE_WAY = {
+			new Cell(0, -4, 0), new Cell(0, -4, 1), new Cell(0, -4, 2), new Cell(0, -4, -1), new Cell(0, -4, -2),
+			new Cell(1, -4, 1), new Cell(-1, -4, 1), new Cell(1, -4, 0), new Cell(-1, -4, 0), new Cell(1, -4, -1), new Cell(-1, -4, -1)
+	};
+	/** From north to west, south and east */
+	private static final int[] COUNTER_CLOCKWISE = {-1, -1, 4, 5, 3, 2};
+
+	public final AveragingEnergyStorage energyStorage = new AveragingEnergyStorage(64000);
+	public final RedstoneControl redstone = new RedstoneControl(this, REDSTONE);
+	public boolean active;
 
 	@Override
-	public ItemStack getOriginalBlock()
+	public MultiblockTemplate getTemplate()
 	{
-		if(pos<0)
-			return null;
-		int h = pos%9/3;
-		int l = pos/9;
-		int w = pos%3;
-		ItemStack s = MultiblockExcavator.instance.getStructureManual()[h][5-l][w];
-		return s!=null?s.copy():null;
+		return IEMultiblocks.EXCAVATOR;
+	}
+	public static int turnCounterClockwise(int side)
+	{
+		return COUNTER_CLOCKWISE[side];
+	}
+
+	/** @return the wheel if it is there and complete, or null */
+	public TileEntityBucketWheel getWheel()
+	{
+		TileEntity tile = getTile(WHEEL_CENTER);
+		return tile instanceof TileEntityBucketWheel&&((TileEntityBucketWheel)tile).isMaster()?(TileEntityBucketWheel)tile: null;
 	}
 
 	@Override
-	public TileEntityExcavator master()
+	protected void tickServer()
 	{
-		if(offset[0]==0&&offset[1]==0&&offset[2]==0)
-			return null;
-		TileEntity te = worldObj.getTileEntity(xCoord-offset[0], yCoord-offset[1], zCoord-offset[2]);
-		return te instanceof TileEntityExcavator?(TileEntityExcavator)te : null;
-	}
+		TileEntityBucketWheel wheel = getWheel();
+		if(wheel==null)
+			return;
+		wheel.reverseRotation = turnCounterClockwise(wheel.facing)!=facing;
+		if(wheel.active!=active)
+		{
+			wheel.active = active;
+			wheel.markDirty();
+			wheel.sync();
+			sync();
+		}
+		int target = wheel.rotation%45>40?Math.round(wheel.rotation/360*8)%8: -1;
 
-	@Override
-	public void updateEntity()
-	{
-		if(!formed || pos!=4)
+		int consumption = Config.getInt("excavator_consumption");
+		active = redstone.isEnabled()&&energyStorage.extractEnergy(consumption, true)>=consumption;
+		if(!active)
+			return;
+		energyStorage.extractEnergy(consumption, false);
+		markDirty();
+		if(target<0)
 			return;
 
-		int[] wheelAxis = {xCoord+(facing==5?-4:facing==4?4:0),yCoord,zCoord+(facing==3?-4:facing==2?4:0)};
-
-		int ff = ForgeDirection.ROTATION_MATRIX[facing][1];
-		float rot = 0;
-		int target = -1;
-		TileEntityBucketWheel wheel = null;
-		TileEntity center = worldObj.getTileEntity(wheelAxis[0], wheelAxis[1], wheelAxis[2]);
-
-		if(!worldObj.isRemote)
+		boolean changed = false;
+		int down = (target+4)%8;
+		if(wheel.digStacks[down]==null)
 		{
-			if(center instanceof TileEntityBucketWheel)
+			ItemStack dug = digBlocksInTheWay();
+			if(dug==null)
+				dug = digOre();
+			wheel.digStacks[down] = dug;
+			changed = dug!=null;
+		}
+		ItemStack top = wheel.digStacks[target];
+		if(top!=null)
+		{
+			wheel.digStacks[target] = null;
+			changed = true;
+			output(top, new Cell(1, 1, 6), Face.FRONT);
+			if(Block.getBlockFromItem(top.getItem())!=Blocks.air)
 			{
-				if(((TileEntityBucketWheel) center).facing==ff)
-				{
-					wheel = ((TileEntityBucketWheel) center);
-					if(active!=wheel.active)
-						worldObj.addBlockEvent(wheel.xCoord, wheel.yCoord, wheel.zCoord, wheel.getBlockType(), 0, active? 1: 0);
-					rot = wheel.rotation;
-					if(rot%45>40)
-						target = Math.round(rot/360f*8)%8;
-				}
-
-				//Fix the wheel if necessary
-				if(((TileEntityBucketWheel)center).facing!=ff || ((TileEntityBucketWheel)center).mirrored!=this.mirrored)
-					for(int h=-3;h<=3;h++)
-						for(int w=-3;w<=3;w++)
-						{
-							TileEntity te = worldObj.getTileEntity(wheelAxis[0]+(facing>3?w:0), wheelAxis[1]+h, wheelAxis[2]+(facing<4?w:0));
-							if(te instanceof TileEntityBucketWheel)
-							{
-								((TileEntityBucketWheel)te).facing = ff;
-								((TileEntityBucketWheel)te).mirrored = this.mirrored;
-								te.markDirty();
-								worldObj.markBlockForUpdate(te.xCoord,te.yCoord,te.zCoord);
-							}
-						}
+				spawnParticles(top);
+				Vec3 hopper = toWorld(.5, 2.5, 1.5);
+				worldObj.playSoundEffect(hopper.xCoord, hopper.yCoord, hopper.zCoord, "immersiveengineering:ore_dump", .875f, 1);
 			}
-			boolean update = false;
-			ExcavatorHandler.MineralMix mineral = ExcavatorHandler.getRandomMineral(worldObj, wheelAxis[0]>>4, wheelAxis[2]>>4);
-			boolean enabled;
-			if (computerControlled)
-				enabled = computerOn;
-			else
-				enabled = !worldObj.isBlockIndirectlyGettingPowered(xCoord+(facing==3?-1:facing==2?1:0)*(mirrored?-1:1),yCoord,zCoord+(facing==4?-1:facing==5?1:0)*(mirrored?-1:1));
-			if(wheel!=null && enabled)
-			{
-				int consumed = Config.getInt("excavator_consumption");
-				int extracted = energyStorage.extractEnergy(consumed, true);
-				if(extracted>=consumed)
-				{
-					energyStorage.extractEnergy(consumed, false);
-					active = true;
-					update = true;
-
-					if(target>=0 && target<8)
-					{
-						if(wheel.digStacks[(target+4)%8]==null)
-						{
-							ItemStack blocking = this.digBlocksInTheWay(wheel);
-							if(blocking!=null)
-							{
-								wheel.digStacks[(target+4)%8] = blocking;
-								wheel.markDirty();
-								worldObj.markBlockForUpdate(wheel.xCoord, wheel.yCoord, wheel.zCoord);
-							}
-							else if(mineral!=null 
-									&& !worldObj.isAirBlock(wheel.xCoord+(facing==5?2:facing==4?-2:0),wheel.yCoord-5,wheel.zCoord+(facing==3?2:facing==2?-2:0))
-									&& !worldObj.isAirBlock(wheel.xCoord+(facing==5?-2:facing==4?2:0),wheel.yCoord-5,wheel.zCoord+(facing==3?-2:facing==2?2:0))
-									&& !worldObj.isAirBlock(wheel.xCoord+(facing==5?1:facing==4?-1:0),wheel.yCoord-5,wheel.zCoord+(facing==3?1:facing==2?-1:0))
-									&& !worldObj.isAirBlock(wheel.xCoord+(facing==5?-1:facing==4?1:0),wheel.yCoord-5,wheel.zCoord+(facing==3?-1:facing==2?1:0))
-									&& !worldObj.isAirBlock(wheel.xCoord,wheel.yCoord-5,wheel.zCoord))
-							{
-								ItemStack ore = mineral.getRandomOre(worldObj.rand);
-								float configChance = worldObj.rand.nextFloat();
-								float failChance = worldObj.rand.nextFloat();
-								if(ore!=null && configChance>Config.getDouble("excavator_chance") && failChance>mineral.failChance)
-								{
-									wheel.digStacks[(target+4)%8] = ore;
-									wheel.markDirty();
-									worldObj.markBlockForUpdate(wheel.xCoord, wheel.yCoord, wheel.zCoord);
-								}
-								ExcavatorHandler.depleteMinerals(worldObj, wheelAxis[0]>>4, wheelAxis[2]>>4);
-							}
-						}
-						if(wheel.digStacks[target]!=null)
-						{
-							this.outputItem(wheel.digStacks[target].copy());
-							Block b = Block.getBlockFromItem(wheel.digStacks[target].getItem());
-							if(b!=null&&b!=Blocks.air)
-								wheel.particleStack = wheel.digStacks[target].copy();
-							wheel.digStacks[target] = null;
-							wheel.markDirty();
-							worldObj.markBlockForUpdate(wheel.xCoord, wheel.yCoord, wheel.zCoord);
-						}
-					}
-				}
-				else
-				{
-					active= false;
-					update = true;
-				}
-			}
-			else if(active)
-			{
-				active=false;
-				update = true;
-			}
-			if(update)
-			{
-				this.markDirty();
-				worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-			}
-
+		}
+		if(changed)
+		{
+			wheel.markDirty();
+			wheel.sync();
 		}
 	}
-
-	public void outputItem(ItemStack stack)
+	@Override
+	@SideOnly(Side.CLIENT)
+	protected void tickClient()
 	{
-		ForgeDirection fd = ForgeDirection.getOrientation(facing);
-		TileEntity inventory = this.worldObj.getTileEntity(xCoord+fd.offsetX, yCoord, zCoord+fd.offsetZ);
-		if(isInventory(inventory, ForgeDirection.OPPOSITES[facing]))
-			stack = Utils.insertStackIntoInventory((IInventory)inventory, stack, ForgeDirection.OPPOSITES[facing]);
-
-		if(stack != null)
-		{
-			EntityItem ei = new EntityItem(worldObj, xCoord+.5+fd.offsetX, yCoord+.5, zCoord+.5+fd.offsetZ, stack.copy());
-			ei.motionX = (0.075F * fd.offsetX);
-			ei.motionY = 0.025000000372529D;
-			ei.motionZ = (0.075F * fd.offsetZ);
-			this.worldObj.spawnEntityInWorld(ei);
-		}
-	}
-	boolean isInventory(TileEntity tile, int side)
-	{
-		if(tile instanceof ISidedInventory && ((ISidedInventory)tile).getAccessibleSlotsFromSide(side).length>0)
-			return true;
-		if(tile instanceof IInventory && ((IInventory)tile).getSizeInventory()>0)
-			return true;
-		return false;
+		ImmersiveEngineering.proxy.handleMachineSound("ore_conveyor", this, active, .125f, .5, 1.5, 1.5);
 	}
 
-	ItemStack digBlocksInTheWay(TileEntityBucketWheel wheel)
+	private void spawnParticles(ItemStack stack)
 	{
-		ItemStack s = digBlock(wheel.xCoord,wheel.yCoord-4,wheel.zCoord);
-		if(s!=null)
-			return s;
-		//Backward 1
-		s = digBlock(wheel.xCoord+(facing==5?1:facing==4?-1:0),wheel.yCoord-4,wheel.zCoord+(facing==3?1:facing==2?-1:0));
-		if(s!=null)
-			return s;
-		//Backward 2
-		s = digBlock(wheel.xCoord+(facing==5?2:facing==4?-2:0),wheel.yCoord-4,wheel.zCoord+(facing==3?2:facing==2?-2:0));
-		if(s!=null)
-			return s;
-		//Forward 1
-		s = digBlock(wheel.xCoord+(facing==5?-1:facing==4?1:0),wheel.yCoord-4,wheel.zCoord+(facing==3?-1:facing==2?1:0));
-		if(s!=null)
-			return s;
-		//Forward 2
-		s = digBlock(wheel.xCoord+(facing==5?-2:facing==4?2:0),wheel.yCoord-4,wheel.zCoord+(facing==3?-2:facing==2?2:0));
-		if(s!=null)
-			return s;
-
-		//Backward+Sides
-		s = digBlock(wheel.xCoord+(facing==5?1:facing==4?-1:1),wheel.yCoord-4,wheel.zCoord+(facing==3?1:facing==2?-1:1));
-		if(s!=null)
-			return s;
-		s = digBlock(wheel.xCoord+(facing==5?1:facing==4?-1:-1),wheel.yCoord-4,wheel.zCoord+(facing==3?1:facing==2?-1:-1));
-		if(s!=null)
-			return s;
-		//Center Sides
-		s = digBlock(wheel.xCoord+(facing<4?1:0),wheel.yCoord-4,wheel.zCoord+(facing>3?1:0));
-		if(s!=null)
-			return s;
-		s = digBlock(wheel.xCoord+(facing<4?-1:0),wheel.yCoord-4,wheel.zCoord+(facing>3?-1:0));
-		if(s!=null)
-			return s;
-		//Forward+Sides
-		s = digBlock(wheel.xCoord+(facing==5?-1:facing==4?1:1),wheel.yCoord-4,wheel.zCoord+(facing==3?-1:facing==2?1:1));
-		if(s!=null)
-			return s;
-		s = digBlock(wheel.xCoord+(facing==5?-1:facing==4?1:-1),wheel.yCoord-4,wheel.zCoord+(facing==3?-1:facing==2?1:-1));
-		if(s!=null)
-			return s;
-		return null;
+		if(!Config.getBoolean("excavator_particles")||!(worldObj instanceof WorldServer))
+			return;
+		Vec3 top = toWorld(1.5, 3.5, 1.5);
+		Cell way = getOrientation().toWorld(Face.RIGHT.step);
+		((WorldServer)worldObj).func_147487_a("iconcrack_"+Item.getIdFromItem(stack.getItem())+"_"+stack.getItemDamage(),
+				top.xCoord+.375*way.x, top.yCoord-1, top.zCoord+.375*way.z, 128, .375*way.x, -.5, .375*way.z, .075);
 	}
 
-
-	ItemStack digBlock(int x, int y, int z)
+	private ItemStack digBlocksInTheWay()
 	{
 		if(!(worldObj instanceof WorldServer))
 			return null;
-		FakePlayer fakePlayer = FakePlayerUtil.getFakePlayer((WorldServer) worldObj);
-		Block block = worldObj.getBlock(x,y,z);
-		int meta = worldObj.getBlockMetadata(x, y, z);
-		if(block!=null && !worldObj.isAirBlock(x, y, z) && block.getPlayerRelativeBlockHardness(fakePlayer, worldObj, x, y, z)!=0)
+		for(Cell way : IN_THE_WAY)
 		{
-			if(!block.canHarvestBlock(fakePlayer, meta))
-				return null;
-			block.onBlockHarvested(worldObj, x,y,z, meta, fakePlayer);
-			if(block.removedByPlayer(worldObj, fakePlayer, x,y,z, true))
-			{
-				block.onBlockDestroyedByPlayer( worldObj, x,y,z, meta);
-				if(block.canSilkHarvest(worldObj, fakePlayer, x, y, z, meta))
-				{
-					ArrayList<ItemStack> items = new ArrayList<ItemStack>();
-					Item bitem = Item.getItemFromBlock(block);
-					if(bitem==null)
-						return null;
-					int m = 0;
-					if(bitem!=null && bitem.getHasSubtypes())
-						m = meta;
-					ItemStack itemstack = new ItemStack(bitem, 1, m);
-					if (itemstack != null)
-						items.add(itemstack);
-
-					ForgeEventFactory.fireBlockHarvesting(items, worldObj, block, x, y, z, meta, 0, 1.0f, true, fakePlayer);
-
-					for(int i=0; i<items.size(); i++)
-						if(i!=0)
-						{
-							EntityItem ei = new EntityItem(worldObj, xCoord+.5, yCoord+.5, zCoord+.5, items.get(i).copy());
-							this.worldObj.spawnEntityInWorld(ei);
-						}
-					worldObj.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(block) + (meta << 12));
-					if(items.size()>0)
-						return items.get(0);
-				}
-				else
-				{
-					block.harvestBlock(worldObj, fakePlayer, x,y,z, meta);
-					worldObj.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(block) + (meta << 12));
-				}
-			}
+			ItemStack dug = digBlock(toWorld(WHEEL_CENTER.plus(way)));
+			if(dug!=null)
+				return dug;
 		}
 		return null;
 	}
-
+	/** @return the first thing that comes out of the block, or null */
+	private ItemStack digBlock(Cell place)
+	{
+		int x = place.x, y = place.y, z = place.z;
+		Block block = worldObj.getBlock(x, y, z);
+		int meta = worldObj.getBlockMetadata(x, y, z);
+		if(block.isAir(worldObj, x, y, z)||block.getMaterial().isLiquid()||block.getBlockHardness(worldObj, x, y, z)<0)
+			return null;
+		FakePlayer player = FakePlayerUtil.getFakePlayer((WorldServer)worldObj);
+		if(!block.canHarvestBlock(player, meta))
+			return null;
+		List<ItemStack> drops = new ArrayList<ItemStack>();
+		boolean silkTouch = block.canSilkHarvest(worldObj, player, x, y, z, meta);
+		if(silkTouch)
+		{
+			Item item = Item.getItemFromBlock(block);
+			if(item!=null)
+				drops.add(new ItemStack(item, 1, item.getHasSubtypes()?meta: 0));
+		}
+		else
+			drops.addAll(block.getDrops(worldObj, x, y, z, meta, 0));
+		block.onBlockHarvested(worldObj, x, y, z, meta, player);
+		if(!block.removedByPlayer(worldObj, player, x, y, z, true))
+			return null;
+		block.onBlockDestroyedByPlayer(worldObj, x, y, z, meta);
+		ArrayList<ItemStack> items = new ArrayList<ItemStack>(drops);
+		ForgeEventFactory.fireBlockHarvesting(items, worldObj, block, x, y, z, meta, 0, 1, silkTouch, player);
+		for(int i=1; i<items.size(); i++)
+			worldObj.spawnEntityInWorld(new EntityItem(worldObj, x+.5, y+.5, z+.5, items.get(i).copy()));
+		worldObj.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(block)+(meta<<12));
+		return items.isEmpty()?null: items.get(0);
+	}
+	private ItemStack digOre()
+	{
+		Cell wheel = toWorld(WHEEL_CENTER);
+		MineralVein vein = ExcavatorHandler.getRandomMineral(worldObj, wheel.x, wheel.z);
+		if(vein==null || vein.isDepleted())
+			return null;
+		MineralMix mineral = vein.getMineral();
+		ItemStack ore = mineral.getRandomOre(worldObj.rand);
+		vein.deplete();
+		if(ore==null)
+			return null;
+		if(worldObj.rand.nextFloat()<mineral.failChance || worldObj.rand.nextFloat()<vein.getFailChance(wheel.x, wheel.z))
+			ore = mineral.getRandomSpoil(worldObj.rand);
+		if(ore==null)
+			return null;
+		Block block = Block.getBlockFromItem(ore.getItem());
+		if(block!=Blocks.air)
+		{
+			Vec3 place = toWorld(1.5, -1.5, 1.5);
+			worldObj.playSoundEffect(place.xCoord, place.yCoord, place.zCoord, block.stepSound.getBreakSound(), 1, 1);
+		}
+		return ore;
+	}
 
 	@Override
-	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	protected IEnergyStorage getEnergyPort(Cell cell, Face side)
 	{
-		super.readCustomNBT(nbt, descPacket);
-		facing = nbt.getInteger("facing");
-		active = nbt.getBoolean("active");
-		energyStorage.readFromNBT(nbt);
+		return cell.isBetween(2, 0, 4, 2, 2, 4)&&(side==null||side==Face.LEFT)?energyStorage: null;
 	}
 	@Override
-	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	protected MachineCheck<?>[] getChecks()
 	{
-		super.writeCustomNBT(nbt, descPacket);
-		nbt.setInteger("facing", facing);
+		return MachineChecks.of(
+				MachineChecks.active(() -> active));
+	}
+	@Override
+	protected RedstoneControl getRedstoneControl()
+	{
+		return redstone;
+	}
+	@Override
+	protected Cell[] getComparatorCells()
+	{
+		return COMPARATORS;
+	}
+	@Override
+	protected int getComparatorValue(Cell cell)
+	{
+		if(getWheel()==null)
+			return 0;
+		Cell wheel = toWorld(WHEEL_CENTER);
+		MineralWorldInfo info = ExcavatorHandler.getMineralWorldInfo(worldObj, wheel.x, wheel.z);
+		if(info==null || info.veins.isEmpty())
+			return 0;
+		if(ExcavatorHandler.mineralVeinYield<=0)
+			return 15;
+		long depletion = 0;
+		for(MineralVein vein : info.veins)
+			depletion += vein.getDepletion();
+		depletion /= info.veins.size();
+		return MathHelper.ceiling_float_int(Math.max(ExcavatorHandler.mineralVeinYield-depletion, 0)/(float)ExcavatorHandler.mineralVeinYield*15);
+	}
+
+	@Override
+	protected void save(NBTTagCompound nbt)
+	{
+		nbt.setTag("energy", energyStorage.save());
+		redstone.save(nbt);
+	}
+	@Override
+	protected void load(NBTTagCompound nbt)
+	{
+		energyStorage.load(nbt.getCompoundTag("energy"));
+		redstone.load(nbt);
+	}
+	@Override
+	protected void writeSync(NBTTagCompound nbt)
+	{
 		nbt.setBoolean("active", active);
-		energyStorage.writeToNBT(nbt);
-	}
-
-	@Override
-	public void invalidate()
-	{
-		super.invalidate();
-
-		if(formed && !worldObj.isRemote)
-		{
-			int f = facing;
-			int il = pos/9;
-			int ih = (pos%9/3)-1;
-			int iw = (pos%3)-1;
-			if(mirrored)
-				iw = -iw;
-			int startX = xCoord-(f==4?il: f==5?-il: f==2?-iw : iw);
-			int startY = yCoord-ih;
-			int startZ = zCoord-(f==2?il: f==3?-il: f==5?-iw : iw);
-
-			int[] wheelAxis = {startX+(facing==5?-4:facing==4?4:0),startY,startZ+(facing==3?-4:facing==2?4:0)};
-			TileEntity center = worldObj.getTileEntity(wheelAxis[0], wheelAxis[1], wheelAxis[2]);
-			if(center instanceof TileEntityBucketWheel)
-			{
-				((TileEntityBucketWheel)center).active = false;
-				center.markDirty();
-				worldObj.markBlockForUpdate(wheelAxis[0], wheelAxis[1], wheelAxis[2]);
-			}
-
-			for(int l=0;l<6;l++)
-				for(int w=-1;w<=1;w++)
-					for(int h=-1;h<=1;h++)
-					{
-						int ww = mirrored?-w:w;
-						int xx = (f==4?l: f==5?-l: f==2?-ww : ww);
-						int yy = h;
-						int zz = (f==2?l: f==3?-l: f==5?-ww : ww);
-
-						ItemStack s = null;
-						TileEntity te = worldObj.getTileEntity(startX+xx,startY+yy,startZ+zz);
-						if(te instanceof TileEntityExcavator)
-						{
-							s = ((TileEntityExcavator)te).getOriginalBlock();
-							((TileEntityExcavator)te).formed=false;
-						}
-						if(startX+xx==xCoord && startY+yy==yCoord && startZ+zz==zCoord)
-							s = this.getOriginalBlock();
-						if(s!=null && Block.getBlockFromItem(s.getItem())!=null)
-						{
-							if(startX+xx==xCoord && startY+yy==yCoord && startZ+zz==zCoord)
-								worldObj.spawnEntityInWorld(new EntityItem(worldObj, xCoord+.5,yCoord+.5,zCoord+.5, s));
-							else
-							{
-								if(Block.getBlockFromItem(s.getItem())==IEContent.blockMetalMultiblocks)
-									worldObj.setBlockToAir(startX+xx,startY+yy,startZ+zz);
-								worldObj.setBlock(startX+xx,startY+yy,startZ+zz, Block.getBlockFromItem(s.getItem()), s.getItemDamage(), 0x3);
-							}
-						}
-					}
-		}
-	}
-
-
-	@Override
-	public boolean canConnectEnergy(ForgeDirection from)
-	{
-		return formed && (pos==11||pos==14||pos==17) && from!=ForgeDirection.UP&&from!=ForgeDirection.DOWN;
 	}
 	@Override
-	public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate)
+	protected void readSync(NBTTagCompound nbt)
 	{
-		TileEntityExcavator master = master();
-		if(formed && master!=null && (pos==11||pos==14||pos==17) && from!=ForgeDirection.UP&&from!=ForgeDirection.DOWN)
-		{
-			int rec = master.energyStorage.receiveEnergy(maxReceive, simulate);
-			master.markDirty();
-			return rec;
-		}
-		return 0;
-	}
-	@Override
-	public int getEnergyStored(ForgeDirection from)
-	{
-		TileEntityExcavator master = master();
-		if(master!=null)
-			return master.energyStorage.getEnergyStored();
-		return energyStorage.getEnergyStored();
-	}
-	@Override
-	public int getMaxEnergyStored(ForgeDirection from)
-	{
-		TileEntityExcavator master = master();
-		if(master!=null)
-			return master.energyStorage.getMaxEnergyStored();
-		return energyStorage.getMaxEnergyStored();
-	}
-
-	@SideOnly(Side.CLIENT)
-	private AxisAlignedBB renderAABB;
-	@Override
-	@SideOnly(Side.CLIENT)
-	public AxisAlignedBB getRenderBoundingBox()
-	{
-		if(renderAABB==null)
-			if(pos==4)
-				renderAABB = AxisAlignedBB.getBoundingBox(xCoord-(facing==5?5:facing==4?0:1),yCoord-1,zCoord-(facing==3?5:facing==2?0:1), xCoord+(facing==4?6:facing==5?1:2),yCoord+2,zCoord+(facing==2?6:facing==3?1:2));
-			else
-				renderAABB = AxisAlignedBB.getBoundingBox(xCoord,yCoord,zCoord, xCoord,yCoord,zCoord);
-		return renderAABB;
-	}
-	@Override
-	@SideOnly(Side.CLIENT)
-	public double getMaxRenderDistanceSquared()
-	{
-		return super.getMaxRenderDistanceSquared()*Config.getDouble("increasedTileRenderdistance");
-	}
-	@Override
-	public float[] getBlockBounds()
-	{
-		int fl = facing;
-		int fw = facing;
-		if(mirrored)
-			fw = ForgeDirection.OPPOSITES[fw];
-
-		if(pos==42)
-			return new float[]{fl==4||fl==5?-.5f:0,0,fl==2||fl==3?-.5f:0,  fl==4||fl==5?1.5f:1,.5f,fl==2||fl==3?1.5f:1};
-		else if(pos==29||pos==38||pos==47)
-			return new float[]{fw==2?.25f:0,0,fw==5?.25f:0, fw==3?.75f:1,1,fw==4?.75f:1};
-		else if(pos==44)
-			return new float[]{fw==3?.875f:0,0,fw==4?.875f:0, fw==2?.125f:1,1,fw==5?.125f:1};
-		else if(pos==35)
-			return new float[]{fl==5?.375f:fl==4?.5f:0,0,fl==3?.375f:fl==2?.5f:0,  fl==5?.5f:fl==4?.625f:1,1,fl==3?.5f:fl==2?.625f:1};
-		else if(pos==53)
-			return new float[]{fl==4?.375f: fl==5?.5f:0,0,fl==2?.375f:fl==3?.5f:0,  fl==4?.5f:fl==5?.625f:1,1,fl==2?.5f:fl==3?.625f:1};
-		return new float[]{0,0,0,1,1,1};
+		active = nbt.getBoolean("active");
 	}
 }

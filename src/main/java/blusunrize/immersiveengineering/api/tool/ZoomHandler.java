@@ -13,6 +13,16 @@ public class ZoomHandler
 	public static float fovZoom = 1;
 	public static boolean isZooming = false;
 
+	/** @return the index of the step that is closest to the current zoom */
+	public static int getCurrentZoomStep(float[] steps)
+	{
+		int closest = -1;
+		for(int i = 0; i < steps.length; i++)
+			if(closest==-1||Math.abs(steps[i]-fovZoom) < Math.abs(steps[closest]-fovZoom))
+				closest = i;
+		return closest;
+	}
+
 	/**
 	 * @author BluSunrize - 25.12.2015
 	 *

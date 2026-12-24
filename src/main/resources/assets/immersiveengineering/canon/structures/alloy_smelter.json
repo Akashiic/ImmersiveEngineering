@@ -1,0 +1,22 @@
+{
+	"size": [
+		2,
+		2,
+		2
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:alloybrick"
+		}
+	],
+	"layers": [
+		[
+			"aa",
+			"aa"
+		],
+		[
+			"aa",
+			"aa"
+		]
+	]
+}

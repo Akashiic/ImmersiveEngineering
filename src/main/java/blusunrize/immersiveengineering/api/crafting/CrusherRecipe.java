@@ -3,6 +3,7 @@ package blusunrize.immersiveengineering.api.crafting;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Random;
 
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
@@ -14,7 +15,7 @@ import blusunrize.immersiveengineering.api.IEApi;
  *
  * The recipe for the crusher
  */
-public class CrusherRecipe
+public class CrusherRecipe extends MultiblockRecipe
 {
 	public final String oreInputString;
 	public final Object input;
@@ -65,6 +66,43 @@ public class CrusherRecipe
 		return this;
 	}
 
+	@Override
+	public int getBaseTime()
+	{
+		return 50;
+	}
+	@Override
+	public int getBaseEnergy()
+	{
+		return energy;
+	}
+	@Override
+	public int getMultipleProcessTicks()
+	{
+		return 4;
+	}
+	@Override
+	public List<IngredientStack> getItemInputs()
+	{
+		return ingredients(input);
+	}
+	@Override
+	public List<ItemStack> getItemOutputs()
+	{
+		return stacks(output);
+	}
+	@Override
+	public List<ItemStack> getActualItemOutputs()
+	{
+		List<ItemStack> outputs = stacks(output);
+		if(secondaryOutput!=null)
+			for(int i=0; i<secondaryOutput.length; i++)
+				if(random.nextFloat()<secondaryChance[i])
+					outputs.add(secondaryOutput[i]);
+		return outputs;
+	}
+
+	private static final Random random = new Random();
 	public static ArrayList<CrusherRecipe> recipeList = new ArrayList<CrusherRecipe>();
 	public static CrusherRecipe addRecipe(ItemStack output, Object input, int energy)
 	{

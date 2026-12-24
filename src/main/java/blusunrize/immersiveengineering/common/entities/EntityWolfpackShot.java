@@ -1,11 +1,11 @@
 package blusunrize.immersiveengineering.common.entities;
 
+import blusunrize.immersiveengineering.common.items.bullets.WolfpackBullet;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.item.ItemStack;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.util.IEDamageSources;
 
 public class EntityWolfpackShot extends EntityRevolvershotHoming
 {
@@ -15,26 +15,17 @@ public class EntityWolfpackShot extends EntityRevolvershotHoming
 		trackCountdown = 15;
 		redirectionSpeed = .1875;
 	}
-	public EntityWolfpackShot(World world, double x, double y, double z, double ax, double ay, double az, int type)
-	{
-		super(world, x, y, z, ax, ay, az, type);
-		trackCountdown = 15;
-		redirectionSpeed = .1875;
-	}
-	public EntityWolfpackShot(World world, EntityLivingBase living, double ax, double ay, double az, int type, ItemStack stack)
-	{
-		super(world, living, ax, ay, az, type, stack);
-		trackCountdown = 15;
-		redirectionSpeed = .1875;
-	}
 
+	@Override
 	protected void onImpact(MovingObjectPosition mop)
 	{
-		if(!this.worldObj.isRemote && mop.entityHit != null)
+		if(!this.worldObj.isRemote&&mop.entityHit!=null)
 		{
-			if(mop.entityHit.hurtResistantTime>0)
-				mop.entityHit.hurtResistantTime=0;
-			mop.entityHit.attackEntityFrom(IEDamageSources.causeWolfpackDamage(this, shootingEntity), (float)Config.getDouble("BulletDamage-WolfpackPart"));
+			mop.entityHit.hurtResistantTime = 0;
+			getBullet().onHitTarget(worldObj, mop, shootingEntity, this, false, getCartridge());
+			if(shootingEntity instanceof EntityPlayer)
+				WolfpackBullet.empowerWolves(worldObj, Vec3.createVectorHelper(posX, posY, posZ), (EntityPlayer)shootingEntity,
+						mop.entityHit instanceof EntityLivingBase?(EntityLivingBase)mop.entityHit: null);
 		}
 		this.setDead();
 	}

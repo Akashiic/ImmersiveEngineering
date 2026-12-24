@@ -1,916 +1,354 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineChecks;
+import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.MachineCheck;
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.List;
 
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.blocks.multiblocks.MultiblockAssembler;
-import blusunrize.immersiveengineering.common.util.Utils;
-import cofh.api.energy.EnergyStorage;
-import cofh.api.energy.IEnergyReceiver;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.block.Block;
-import net.minecraft.entity.item.EntityItem;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.ISidedInventory;
-import net.minecraft.inventory.InventoryCrafting;
+import cofh.api.energy.IEnergyStorage;
+import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.AxisAlignedBB;
-import net.minecraftforge.common.util.ForgeDirection;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidContainerRegistry;
-import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTank;
-import net.minecraftforge.fluids.FluidTankInfo;
-import net.minecraftforge.fluids.IFluidHandler;
-import net.minecraftforge.oredict.OreDictionary;
-import net.minecraftforge.oredict.ShapedOreRecipe;
-import net.minecraftforge.oredict.ShapelessOreRecipe;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.IEMultiblocks;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.AveragingEnergyStorage;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Cell;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.Face;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.FluidPort;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.ItemPort;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MachineFluids;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.MultiblockTemplate;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.RedstoneControl;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.SlotInventory;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.TileEntityMachine;
+import blusunrize.immersiveengineering.common.gui.ContainerAssembler;
+import blusunrize.immersiveengineering.common.gui.ContainerMachine;
+import blusunrize.immersiveengineering.common.util.Lib;
 
-public class TileEntityAssembler extends TileEntityMultiblockPart implements ISidedInventory, IEnergyReceiver, IFluidHandler
+public class TileEntityAssembler extends TileEntityMachine
 {
-	public int facing = 2;
-	public EnergyStorage energyStorage = new EnergyStorage(16000);
-	public ItemStack[] inventory = new ItemStack[18+3];
-	public CrafterPatternInventory[] patterns = {new CrafterPatternInventory(this),new CrafterPatternInventory(this),new CrafterPatternInventory(this)};
-	public FluidTank[] tanks = {new FluidTank(8000),new FluidTank(8000),new FluidTank(8000)};
-	public boolean computerControlled = false;
-	public boolean[] computerOn = new boolean[3];
+	public static final int NUM_PATTERNS = 3;
+	public static final int NUM_TANKS = 3;
+	private static final int NUM_INPUT_SLOTS = 18;
+	private static final Cell ITEM_INPUT = new Cell(1, 1, 2);
+	private static final Cell FLUID_INPUT = new Cell(1, 0, 2);
+	private static final Cell ENERGY = new Cell(1, 2, 1);
+	private static final Cell[] REDSTONE = {new Cell(0, 0, 1), new Cell(2, 0, 1)};
 
-	@Override
-	public TileEntityAssembler master()
+	public final AveragingEnergyStorage energyStorage = new AveragingEnergyStorage(32000);
+	public final FluidTank[] tanks = {new FluidTank(8000), new FluidTank(8000), new FluidTank(8000)};
+	/** The results wait in the last slots, one for each pattern */
+	public final SlotInventory inventory = new SlotInventory(this, NUM_INPUT_SLOTS+NUM_PATTERNS);
+	public final CrafterPatternInventory[] patterns = {new CrafterPatternInventory(this), new CrafterPatternInventory(this), new CrafterPatternInventory(this)};
+	private final ItemPort itemInput = ItemPort.Slots.input(inventory, 0, NUM_INPUT_SLOTS+NUM_PATTERNS);
+	private final FluidPort fluidInput = new FluidPort(true, false, tanks)
 	{
-		if(offset[0]==0&&offset[1]==0&&offset[2]==0)
-			return null;
-		TileEntity te = worldObj.getTileEntity(xCoord-offset[0], yCoord-offset[1], zCoord-offset[2]);
-		return te instanceof TileEntityAssembler?(TileEntityAssembler)te : null;
-	}
-
-	@Override
-	public ItemStack getOriginalBlock()
-	{
-		if(pos<0)
-			return null;
-		ItemStack s = MultiblockAssembler.instance.getStructureManual() [pos/9][pos%9/3][pos%3];
-		return s!=null?s.copy():null;
-	}
-	@Override
-	public void updateEntity()
-	{
-		if(!formed || pos!=13)
-			return;
-
-		if(worldObj.isRemote || worldObj.getTotalWorldTime()%16!=((xCoord^zCoord)&15))
-			return;
-
-		boolean update = false;
-		ItemStack[][] outputBuffer = new ItemStack[patterns.length][0];
-		for(int p=0; p<patterns.length; p++)
+		@Override
+		protected void changed()
 		{
-			if (computerControlled&&!computerOn[p])
+			markDirty();
+		}
+	};
+	public final RedstoneControl redstone = new RedstoneControl(this, false, false, REDSTONE);
+	/** Whether results can also be used by the patterns before them */
+	public boolean recursiveIngredients;
+	public boolean playsSound;
+
+	@Override
+	public MultiblockTemplate getTemplate()
+	{
+		return IEMultiblocks.ASSEMBLER;
+	}
+
+	/** What one pattern made, first its result, then the containers that are left */
+	private static class Crafted
+	{
+		private final int pattern;
+		private final List<ItemStack> stacks = new ArrayList<ItemStack>();
+
+		private Crafted(int pattern)
+		{
+			this.pattern = pattern;
+		}
+	}
+
+	@Override
+	protected void tickClient()
+	{
+		ImmersiveEngineering.proxy.handleMachineSound("assembler", this, playsSound, .625f, 1.5, 1.5, 1.5);
+	}
+	@Override
+	protected void tickServer()
+	{
+		boolean enabled = redstone.isEnabled();
+		if(!enabled)
+			setPlaysSound(false);
+		if(!isTurn(16)||!enabled)
+			return;
+		List<Crafted> crafted = craft();
+		for(int i=0; i<inventory.stacks.length; i++)
+			if(inventory.stacks[i]!=null&&inventory.stacks[i].stackSize<=0)
+				inventory.stacks[i] = null;
+		for(Crafted made : crafted)
+			for(int i=0; i<made.stacks.size(); i++)
+				if(made.stacks.get(i).stackSize>0)
+					store(made.stacks.get(i), made.pattern, i==0);
+		for(int i=0; i<NUM_PATTERNS; i++)
+		{
+			ItemStack waiting = inventory.stacks[NUM_INPUT_SLOTS+i];
+			if(waiting!=null&&!isIngredient(waiting, i))
+			{
+				inventory.stacks[NUM_INPUT_SLOTS+i] = pushOut(waiting);
+				markDirty();
+			}
+		}
+		setPlaysSound(!crafted.isEmpty());
+	}
+	private void setPlaysSound(boolean playsSound)
+	{
+		if(this.playsSound==playsSound)
+			return;
+		this.playsSound = playsSound;
+		sync();
+	}
+	private ItemStack pushOut(ItemStack stack)
+	{
+		return insertInto(stack, new Cell(1, 1, -1), Face.FRONT);
+	}
+
+	private List<Crafted> craft()
+	{
+		List<Crafted> done = new ArrayList<Crafted>();
+		int consumption = Config.getInt("assembler_consumption");
+		for(int p=0; p<NUM_PATTERNS; p++)
+		{
+			List<CrafterPatternInventory.Query> queries = patterns[p].getQueries();
+			ItemStack output = patterns[p].getOutput();
+			if(queries==null||output==null||!canPut(NUM_INPUT_SLOTS+p, output))
 				continue;
-			CrafterPatternInventory pattern = patterns[p];
-			if(pattern.inv[9]!=null && canOutput(pattern.inv[9], p))
-			{
-				ItemStack output = pattern.inv[9].copy();
-				ArrayList<ItemStack> queryList = new ArrayList();//List of all available inputs in the inventory
-				for(ItemStack[] bufferedStacks : outputBuffer)
-					for(ItemStack stack : bufferedStacks)
-						if(stack!=null)
-							queryList.add(stack.copy());
-				for(ItemStack stack : this.inventory)
-					if(stack!=null)
-						queryList.add(stack.copy());
-
-				int consumed = Config.getInt("assembler_consumption");
-				if(this.hasIngredients(pattern, queryList) && this.energyStorage.extractEnergy(consumed, true)==consumed)
-				{
-					this.energyStorage.extractEnergy(consumed, false);
-					ArrayList<ItemStack> outputList = new ArrayList<ItemStack>();//List of all outputs for the current recipe. This includes discarded containers
-					outputList.add(output);
-
-					Object[] oreInputs = null;
-					ArrayList<Integer> usedOreSlots = new ArrayList();
-					if(pattern.recipe instanceof ShapedOreRecipe||pattern.recipe instanceof ShapelessOreRecipe)
-					{
-						oreInputs = pattern.recipe instanceof ShapedOreRecipe?((ShapedOreRecipe)pattern.recipe).getInput():((ShapelessOreRecipe)pattern.recipe).getInput().toArray();
-					}
-					for(int i=0; i<9; i++)
-						if(pattern.inv[i]!=null)
-						{
-							Object query = pattern.inv[i].copy();
-							int querySize = pattern.inv[i].stackSize;
-							if(FluidContainerRegistry.getFluidForFilledItem(pattern.inv[i])!=null)
-							{
-								FluidStack fs = FluidContainerRegistry.getFluidForFilledItem(pattern.inv[i]);
-								fs.amount *= querySize;
-								boolean hasFluid = false;
-								for(FluidTank tank : tanks)
-									if(tank.getFluid()!=null && tank.getFluid().containsFluid(fs))
-									{
-										hasFluid=true;
-										break;
-									}
-								if(hasFluid)
-									query = fs;
-							}
-
-							if(query instanceof ItemStack && oreInputs!=null)
-								for(int iOre=0; iOre<oreInputs.length; iOre++)
-									if(!usedOreSlots.contains(Integer.valueOf(iOre)))
-										if(Utils.stackMatchesObject((ItemStack)query, oreInputs[iOre], true))
-										{
-											query = oreInputs[iOre];
-											querySize = 1;
-											break;
-										}
-							boolean taken = false;
-							for(int j=0; j<outputBuffer.length; j++)
-							{
-								if(taken = consumeItem(query, querySize, outputBuffer[j], outputList))
-									break;
-							}
-							if(!taken)
-								this.consumeItem(query, querySize, inventory, outputList);
-						}
-					outputBuffer[p]=outputList.toArray(new ItemStack[outputList.size()]);
-					update = true;
-				}
-			}
+			List<ItemStack> available = new ArrayList<ItemStack>();
+			for(Crafted made : done)
+				available.addAll(made.stacks);
+			for(ItemStack stack : inventory.stacks)
+				if(stack!=null)
+					available.add(stack);
+			if(energyStorage.extractEnergy(consumption, true)<consumption||!consume(queries, available, true, null))
+				continue;
+			energyStorage.extractEnergy(consumption, false);
+			Crafted made = new Crafted(p);
+			made.stacks.add(output.copy());
+			consume(queries, available, false, made.stacks);
+			done.add(made);
+			markDirty();
 		}
-		TileEntity inventory = this.worldObj.getTileEntity(xCoord+(facing==4?2:facing==5?-2:0),yCoord,zCoord+(facing==2?2:facing==3?-2:0));
-		for(int buffer=0; buffer<outputBuffer.length; buffer++)
-			if(outputBuffer[buffer]!=null && outputBuffer[buffer].length>0)
-				for(int iOutput=0; iOutput<outputBuffer[buffer].length; iOutput++)
-				{
-					ItemStack output = outputBuffer[buffer][iOutput];
-					if(output!=null && output.stackSize>0)	
-					{
-						if(!isRecipeIngredient(output, buffer))
-							if((inventory instanceof ISidedInventory && ((ISidedInventory)inventory).getAccessibleSlotsFromSide(facing).length>0)
-									||(inventory instanceof IInventory && ((IInventory)inventory).getSizeInventory()>0))
-							{
-								output = Utils.insertStackIntoInventory((IInventory)inventory, output, facing);
-								if(output==null || output.stackSize<=0)
-									continue;
-							}
-
-						int free = -1;
-						if(iOutput==0)//Main recipe output
-						{
-							if(this.inventory[18+buffer]==null && free<0)
-								free = 18+buffer;
-							else if(this.inventory[18+buffer]!=null && OreDictionary.itemMatches(output, this.inventory[18+buffer], true) && this.inventory[18+buffer].stackSize+output.stackSize<=this.inventory[18+buffer].getMaxStackSize())
-							{
-								this.inventory[18+buffer].stackSize += output.stackSize;
-								free = -1;
-								break;
-							}
-						}
-						else
-							for(int i=0; i<this.inventory.length; i++)
-							{
-								if(this.inventory[i]==null && free<0)
-									free = i;
-								else if(this.inventory[i]!=null && OreDictionary.itemMatches(output, this.inventory[i], true) && this.inventory[i].stackSize+output.stackSize<=this.inventory[i].getMaxStackSize())
-								{
-									this.inventory[i].stackSize += output.stackSize;
-									free = -1;
-									break;
-								}
-							}
-						if(free>=0)
-							this.inventory[free] = output.copy();
-					}
-				}
-		for (int i = 0;i<3;i++)
-			if((inventory instanceof ISidedInventory && ((ISidedInventory)inventory).getAccessibleSlotsFromSide(facing).length>0)
-					||(inventory instanceof IInventory && ((IInventory)inventory).getSizeInventory()>0))
-				if (!isRecipeIngredient(this.inventory[18+i], i))
-					this.inventory[18+i] = Utils.insertStackIntoInventory((IInventory)inventory, this.inventory[18+i], facing);
-		if(update)
-		{
-			this.markDirty();
-			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-		}
+		return done;
 	}
-	public boolean consumeItem(Object query, int querySize, ItemStack[] inventory, ArrayList<ItemStack> containerItems)
+	/** @param remains is filled with the containers that are left */
+	private boolean consume(List<CrafterPatternInventory.Query> queries, List<ItemStack> available, boolean simulate, List<ItemStack> remains)
 	{
-		if(query instanceof FluidStack)
-			for(FluidTank tank : tanks)
-				if(tank.getFluid()!=null && tank.getFluid().containsFluid((FluidStack)query))
+		int[] items = new int[available.size()];
+		for(int i=0; i<items.length; i++)
+			items[i] = available.get(i).stackSize;
+		int[] fluids = new int[NUM_TANKS];
+		for(int i=0; i<NUM_TANKS; i++)
+			fluids[i] = tanks[i].getFluidAmount();
+		for(CrafterPatternInventory.Query query : queries)
+		{
+			boolean found = false;
+			if(query.fluid!=null)
+				for(int i=0; i<NUM_TANKS&&!found; i++)
+					if(fluids[i]>=query.fluid.amount&&query.fluid.isFluidEqual(tanks[i].getFluid()))
+					{
+						fluids[i] -= query.fluid.amount;
+						if(!simulate)
+							tanks[i].drain(query.fluid.amount, true);
+						found = true;
+					}
+			for(int i=0; i<items.length&&!found; i++)
+				if(items[i]>0&&query.matches(available.get(i)))
 				{
-					tank.drain(((FluidStack)query).amount, true);
-					markDirty();
-					worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+					items[i]--;
+					if(!simulate)
+					{
+						ItemStack rest = getRest(available.get(i).splitStack(1));
+						if(rest!=null)
+							remains.add(rest);
+					}
+					found = true;
+				}
+			if(!found)
+				return false;
+		}
+		return true;
+	}
+	private static ItemStack getRest(ItemStack used)
+	{
+		ItemStack rest = used.getItem().hasContainerItem(used)?used.getItem().getContainerItem(used): null;
+		return rest==null||rest.isItemStackDamageable()&&rest.getItemDamage()>rest.getMaxDamage()?null: rest;
+	}
+
+	private void store(ItemStack stack, int pattern, boolean isResult)
+	{
+		if(!isIngredient(stack, pattern))
+			stack = pushOut(stack);
+		if(stack==null||stack.stackSize<=0)
+			return;
+		if(isResult)
+		{
+			put(NUM_INPUT_SLOTS+pattern, stack);
+			return;
+		}
+		for(int i=0; i<inventory.stacks.length; i++)
+			if(canPut(i, stack))
+			{
+				put(i, stack);
+				return;
+			}
+		drop(stack, new Cell(1, 1, -1), Face.FRONT);
+	}
+	private boolean canPut(int slot, ItemStack stack)
+	{
+		ItemStack here = inventory.stacks[slot];
+		return here==null||ItemPort.areSame(here, stack)&&here.stackSize+stack.stackSize<=here.getMaxStackSize();
+	}
+	private void put(int slot, ItemStack stack)
+	{
+		if(inventory.stacks[slot]==null)
+			inventory.stacks[slot] = stack.copy();
+		else
+			inventory.stacks[slot].stackSize += stack.stackSize;
+		markDirty();
+	}
+	/** @return whether another pattern needs what one made */
+	private boolean isIngredient(ItemStack stack, int pattern)
+	{
+		for(int p=recursiveIngredients?0: pattern; p<NUM_PATTERNS; p++)
+			for(int i=0; i<9; i++)
+			{
+				ItemStack shown = patterns[p].inv[i];
+				if(shown!=null&&shown.getItem()==stack.getItem()&&(!stack.getHasSubtypes()||shown.getItemDamage()==stack.getItemDamage()))
 					return true;
-				}
-
-		for(int i=0; i<inventory.length; i++)
-			if(inventory[i]!=null && Utils.stackMatchesObject(inventory[i], query, true))
-			{
-				int taken = Math.min(querySize, inventory[i].stackSize);
-				boolean doTake = true;
-				if(inventory[i].getItem().hasContainerItem(inventory[i]))
-				{
-					ItemStack container = inventory[i].getItem().getContainerItem(inventory[i]);
-					if(container!=null && inventory[i].getItem().doesContainerItemLeaveCraftingGrid(inventory[i]))
-					{
-						containerItems.add(container.copy());
-						if(inventory[i].stackSize-taken<=0)
-						{
-							inventory[i]=null;
-							doTake=false;
-						}
-					}
-					else if(inventory[i].stackSize-taken<=0)
-					{
-						inventory[i] = container;
-						doTake=false;
-					}
-				}
-				if(doTake)
-				{
-					inventory[i].stackSize -= taken;
-					if(inventory[i].stackSize<=0)
-						inventory[i]=null;
-				}
-				querySize -= taken;
-				if(querySize<=0)
-					break;
 			}
-		return query==null || querySize<=0;
-	}
-	public boolean hasIngredients(CrafterPatternInventory pattern, ArrayList<ItemStack> queryList)
-	{
-		Object[] oreInputs = null;
-		ArrayList<Integer> usedOreSlots = new ArrayList();
-		if(pattern.recipe instanceof ShapedOreRecipe||pattern.recipe instanceof ShapelessOreRecipe)
-		{
-			oreInputs = pattern.recipe instanceof ShapedOreRecipe?((ShapedOreRecipe)pattern.recipe).getInput():((ShapelessOreRecipe)pattern.recipe).getInput().toArray();
-		}
-		boolean match = true;
-		for(int i=0; i<9; i++)
-			if(pattern.inv[i]!=null)
-			{
-				if(FluidContainerRegistry.getFluidForFilledItem(pattern.inv[i])!=null)
-				{
-					FluidStack fs = FluidContainerRegistry.getFluidForFilledItem(pattern.inv[i]);
-					boolean hasFluid = false;
-					for(FluidTank tank : tanks)
-						if(tank.getFluid()!=null && tank.getFluid().containsFluid(fs))
-						{
-							hasFluid=true;
-							break;
-						}
-					if(hasFluid)
-						continue;
-				}
-
-				Object query = pattern.inv[i].copy();
-				int querySize = pattern.inv[i].stackSize;
-				if(oreInputs!=null)
-				{
-					for(int iOre=0; iOre<oreInputs.length; iOre++)
-						if(!usedOreSlots.contains(Integer.valueOf(iOre)))
-							if(Utils.stackMatchesObject((ItemStack)query, oreInputs[iOre], true))
-							{
-								query = oreInputs[iOre];
-								querySize = 1;
-								break;
-							}
-				}
-
-				Iterator<ItemStack> it = queryList.iterator();
-				while(it.hasNext())
-				{
-					ItemStack next = it.next();
-					if(Utils.stackMatchesObject(next, query, true))
-					{
-						int taken = Math.min(querySize, next.stackSize);
-						next.stackSize -= taken;
-						if(next.stackSize<=0)
-							it.remove();
-						querySize -= taken;
-						if(querySize<=0)
-							break;
-					}
-				}
-				if(querySize>0)
-				{
-					match = false;
-					break;
-				}
-			}
-		return match;
-	}
-	
-	public boolean canOutput(ItemStack output, int iPattern)
-	{
-		if(this.inventory[18+iPattern]==null)
-			return true;
-		else if(OreDictionary.itemMatches(output, this.inventory[18+iPattern], true) && ItemStack.areItemStackTagsEqual(output, this.inventory[18+iPattern]) && this.inventory[18+iPattern].stackSize+output.stackSize<=this.inventory[18+iPattern].getMaxStackSize())
-			return true;
-		return false;
-	}
-	
-	public boolean isRecipeIngredient(ItemStack stack, int slot)
-	{
-		if(slot-1<patterns.length)
-		{
-			for(int p=slot+1; p<patterns.length; p++)
-			{
-				CrafterPatternInventory pattern = patterns[p];
-				for(int i=0; i<9; i++)
-					if(pattern.inv[i]!=null && OreDictionary.itemMatches(pattern.inv[i], stack, false))
-						return true;
-			}
-		}
 		return false;
 	}
 
 	@Override
-	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	protected IEnergyStorage getEnergyPort(Cell cell, Face side)
 	{
-		super.readCustomNBT(nbt, descPacket);
-		facing = nbt.getInteger("facing");
-		energyStorage.readFromNBT(nbt);
-
-		tanks[0].readFromNBT(nbt.getCompoundTag("tank0"));
-		tanks[1].readFromNBT(nbt.getCompoundTag("tank1"));
-		tanks[2].readFromNBT(nbt.getCompoundTag("tank2"));
-
-		if(!descPacket)
-		{
-			inventory = Utils.readInventory(nbt.getTagList("inventory", 10), 21);
-			for(int iPattern=0; iPattern<patterns.length; iPattern++)
-			{
-				NBTTagList patternList = nbt.getTagList("pattern"+iPattern, 10);
-				patterns[iPattern] = new CrafterPatternInventory(this);
-				patterns[iPattern].readFromNBT(patternList);
-			}
-		}
+		return cell.equals(ENERGY)&&(side==null||side==Face.UP)?energyStorage: null;
 	}
 	@Override
-	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	protected FluidPort getFluidPort(Cell cell, Face side)
 	{
-		super.writeCustomNBT(nbt, descPacket);
-		nbt.setInteger("facing", facing);
-		energyStorage.writeToNBT(nbt);
-
-		NBTTagCompound tankTag0 = tanks[0].writeToNBT(new NBTTagCompound());
-		nbt.setTag("tank0", tankTag0);
-		NBTTagCompound tankTag1 = tanks[1].writeToNBT(new NBTTagCompound());
-		nbt.setTag("tank1", tankTag1);
-		NBTTagCompound tankTag2 = tanks[2].writeToNBT(new NBTTagCompound());
-		nbt.setTag("tank2", tankTag2);
-
-		if(!descPacket)
-		{
-			nbt.setTag("inventory", Utils.writeInventory(inventory));
-			for(int iPattern=0; iPattern<patterns.length; iPattern++)
-			{
-				NBTTagList patternList = new NBTTagList();
-				patterns[iPattern].writeToNBT(patternList);
-				nbt.setTag("pattern"+iPattern, patternList);
-			}
-		}
+		return cell.equals(FLUID_INPUT)&&(side==null||side==Face.BACK)?fluidInput: null;
+	}
+	@Override
+	protected ItemPort getItemPort(Cell cell, Face side)
+	{
+		return cell.equals(ITEM_INPUT)&&side==Face.BACK?itemInput: null;
+	}
+	@Override
+	protected MachineCheck<?>[] getChecks()
+	{
+		return MachineChecks.of(
+				MachineChecks.items(MachineInterfaceHandler.ITEM_INPUT, inventory, 0, NUM_INPUT_SLOTS),
+				MachineChecks.tank("assembler/tank_0", tanks[0]),
+				MachineChecks.tank("assembler/tank_1", tanks[1]),
+				MachineChecks.tank("assembler/tank_2", tanks[2]),
+				MachineChecks.items(MachineInterfaceHandler.ITEM_OUTPUT, inventory, NUM_INPUT_SLOTS, NUM_PATTERNS),
+				MachineChecks.energy(energyStorage));
+	}
+	@Override
+	protected RedstoneControl getRedstoneControl()
+	{
+		return redstone;
+	}
+	@Override
+	protected Cell[] getComparatorCells()
+	{
+		return REDSTONE;
+	}
+	@Override
+	protected int getComparatorValue(Cell cell)
+	{
+		return inventory.getComparatorValue(0, NUM_INPUT_SLOTS);
 	}
 
+	@Override
+	protected int getGuiId()
+	{
+		return Lib.GUIID_Assembler;
+	}
+	@Override
+	public ContainerMachine<?> createContainer(InventoryPlayer player)
+	{
+		return new ContainerAssembler(player, this);
+	}
 	@Override
 	public void receiveMessageFromClient(NBTTagCompound message)
 	{
 		if(message.hasKey("buttonID"))
 		{
 			int id = message.getInteger("buttonID");
-			if(id>=0 && id<patterns.length)
-			{
-				CrafterPatternInventory pattern = patterns[id];
-				for(int i=0; i<pattern.inv.length; i++)
-					pattern.inv[i] = null;
-			}
+			if(id>=0&&id<NUM_PATTERNS)
+				patterns[id].clear();
+			else if(id==NUM_PATTERNS)
+				recursiveIngredients = !recursiveIngredients;
 		}
-		else if(message.hasKey("patternSync"))
-		{
-			int r = message.getInteger("recipe");
-			NBTTagList list = message.getTagList("patternSync", 10);
-			CrafterPatternInventory pattern = patterns[r];
-			for(int i=0; i<list.tagCount(); i++)
-			{
-				NBTTagCompound itemTag = list.getCompoundTagAt(i);
-				pattern.inv[itemTag.getInteger("slot")] = ItemStack.loadItemStackFromNBT(itemTag);
-			}
-		}
+		markDirty();
+	}
+	@Override
+	protected void addDrops(List<ItemStack> drops)
+	{
+		inventory.addDrops(drops);
 	}
 
 	@Override
-	public boolean receiveClientEvent(int id, int arg)
+	protected void save(NBTTagCompound nbt)
 	{
-		return false;
-	}
-
-	@SideOnly(Side.CLIENT)
-	private AxisAlignedBB renderAABB;
-	@Override
-	@SideOnly(Side.CLIENT)
-	public AxisAlignedBB getRenderBoundingBox()
-	{
-		if(renderAABB==null)
-			if(pos==4)
-				renderAABB = AxisAlignedBB.getBoundingBox(xCoord-1,yCoord,zCoord-1, xCoord+2,yCoord+3,zCoord+2);
-			else
-				renderAABB = AxisAlignedBB.getBoundingBox(xCoord,yCoord,zCoord, xCoord,yCoord,zCoord);
-		return renderAABB;
+		nbt.setTag("inventory", inventory.save());
+		for(int i=0; i<NUM_PATTERNS; i++)
+			nbt.setTag("pattern"+i, patterns[i].save());
+		redstone.save(nbt);
+		writeGui(nbt);
 	}
 	@Override
-	@SideOnly(Side.CLIENT)
-	public double getMaxRenderDistanceSquared()
+	protected void load(NBTTagCompound nbt)
 	{
-		return super.getMaxRenderDistanceSquared()*Config.getDouble("increasedTileRenderdistance");
+		inventory.load(nbt.getTagList("inventory", 10));
+		for(int i=0; i<NUM_PATTERNS; i++)
+			patterns[i].load(nbt.getTagList("pattern"+i, 10));
+		redstone.load(nbt);
+		readGui(nbt);
 	}
 	@Override
-	public float[] getBlockBounds()
+	protected void writeSync(NBTTagCompound nbt)
 	{
-		if(pos<9 || pos==10||pos==13||pos==16 || pos==22)
-			return new float[]{0,0,0,1,1,1};
-
-		float xMin = 0;
-		float yMin = 0;
-		float zMin = 0;
-		float xMax = 1;
-		float yMax = 1;
-		float zMax = 1;
-
-		if((pos%9<3 && facing==2)||(pos%9>=6 && facing==3))
-			zMin = .25f;
-		else if((pos%9<3 && facing==3)||(pos%9>=6 && facing==2))
-			zMax = .75f;
-		else if((pos%9<3 && facing==4)||(pos%9>=6 && facing==5))
-			xMin = .25f;
-		else if((pos%9<3 && facing==5)||(pos%9>=6 && facing==4))
-			xMax = .75f;
-
-		if((pos%3==0 && facing==4)||(pos%3==2 && facing==5))
-			zMin = .1875f;
-		else if((pos%3==0 && facing==5)||(pos%3==2 && facing==4))
-			zMax = .8125f;
-		else if((pos%3==0 && facing==3)||(pos%3==2 && facing==2))
-			xMin = .1875f;
-		else if((pos%3==0 && facing==2)||(pos%3==2 && facing==3))
-			xMax = .8125f;
-
-		return new float[]{xMin,yMin,zMin, xMax,yMax,zMax};
-	}
-
-	@Override
-	public void invalidate()
-	{
-		super.invalidate();
-
-		if(formed && !worldObj.isRemote)
-		{
-			//			int f = facing;
-			TileEntity master = master();
-			if(master==null)
-				master = this;
-
-			int startX = master.xCoord;
-			int startY = master.yCoord;
-			int startZ = master.zCoord;
-
-			for(int yy=-1;yy<=1;yy++)
-				for(int zz=-1;zz<=1;zz++)
-					for(int xx=-1;xx<=1;xx++)
-					{
-						ItemStack s = null;
-						TileEntity te = worldObj.getTileEntity(startX+xx,startY+yy,startZ+zz);
-						if(te instanceof TileEntityAssembler)
-						{
-							s = ((TileEntityAssembler)te).getOriginalBlock();
-							((TileEntityAssembler)te).formed=false;
-						}
-						if(startX+xx==xCoord && startY+yy==yCoord && startZ+zz==zCoord)
-							s = this.getOriginalBlock();
-						if(s!=null && Block.getBlockFromItem(s.getItem())!=null)
-						{
-							if(startX+xx==xCoord && startY+yy==yCoord && startZ+zz==zCoord)
-								worldObj.spawnEntityInWorld(new EntityItem(worldObj, xCoord+.5,yCoord+.5,zCoord+.5, s));
-							else
-							{
-								if(Block.getBlockFromItem(s.getItem())==IEContent.blockMetalMultiblocks)
-									worldObj.setBlockToAir(startX+xx,startY+yy,startZ+zz);
-								worldObj.setBlock(startX+xx,startY+yy,startZ+zz, Block.getBlockFromItem(s.getItem()), s.getItemDamage(), 0x3);
-							}
-							TileEntity tile = worldObj.getTileEntity(startX+xx,startY+yy,startZ+zz);
-							if(tile instanceof TileEntityStructuralArm)
-								((TileEntityStructuralArm)tile).facing = facing<4?(xx==-1?4:5):(zz==-1?2:3);
-						}
-					}
-		}
-	}
-
-	@Override
-	public int getSizeInventory()
-	{
-		if(!formed)
-			return 0;
-		return inventory.length;
+		nbt.setBoolean("playsSound", playsSound);
 	}
 	@Override
-	public ItemStack getStackInSlot(int slot)
+	protected void readSync(NBTTagCompound nbt)
 	{
-		if(!formed)
-			return null;
-		TileEntityAssembler master = master();
-		if(master!=null)
-			return master.getStackInSlot(slot);
-		if(slot<inventory.length)
-			return inventory[slot];
-		return null;
+		playsSound = nbt.getBoolean("playsSound");
 	}
 	@Override
-	public ItemStack decrStackSize(int slot, int amount)
+	public void writeGui(NBTTagCompound nbt)
 	{
-		if(!formed)
-			return null;
-		TileEntityAssembler master = master();
-		if(master!=null)
-			return master.decrStackSize(slot,amount);
-		ItemStack stack = getStackInSlot(slot);
-		if(stack != null)
-			if(stack.stackSize <= amount)
-				setInventorySlotContents(slot, null);
-			else
-			{
-				stack = stack.splitStack(amount);
-				if(stack.stackSize == 0)
-					setInventorySlotContents(slot, null);
-			}
-		this.markDirty();
-		return stack;
+		nbt.setTag("energy", energyStorage.save());
+		for(int i=0; i<NUM_TANKS; i++)
+			nbt.setTag("tank"+i, tanks[i].writeToNBT(new NBTTagCompound()));
+		nbt.setBoolean("recursiveIngredients", recursiveIngredients);
 	}
 	@Override
-	public ItemStack getStackInSlotOnClosing(int slot)
+	public void readGui(NBTTagCompound nbt)
 	{
-		if(!formed)
-			return null;
-		TileEntityAssembler master = master();
-		if(master!=null)
-			return master.getStackInSlotOnClosing(slot);
-		ItemStack stack = getStackInSlot(slot);
-		if (stack != null)
-			setInventorySlotContents(slot, null);
-		return stack;
+		energyStorage.load(nbt.getCompoundTag("energy"));
+		for(int i=0; i<NUM_TANKS; i++)
+			MachineFluids.load(tanks[i], nbt.getCompoundTag("tank"+i));
+		recursiveIngredients = nbt.getBoolean("recursiveIngredients");
 	}
-	@Override
-	public void setInventorySlotContents(int slot, ItemStack stack)
-	{
-		if(!formed)
-			return;
-		TileEntityAssembler master = master();
-		if(master!=null)
-		{
-			master.setInventorySlotContents(slot,stack);
-			return;
-		}
-		inventory[slot] = stack;
-		if (stack != null && stack.stackSize > getInventoryStackLimit())
-			stack.stackSize = getInventoryStackLimit();
-		this.markDirty();
-	}
-	@Override
-	public String getInventoryName()
-	{
-		return "IEAssembler";
-	}
-	@Override
-	public boolean hasCustomInventoryName()
-	{
-		return false;
-	}
-	@Override
-	public int getInventoryStackLimit()
-	{
-		return 64;
-	}
-	@Override
-	public boolean isUseableByPlayer(EntityPlayer player)
-	{
-		return worldObj.getTileEntity(xCoord,yCoord,zCoord)!=this?false:formed&&player.getDistanceSq(xCoord+.5D,yCoord+.5D,zCoord+.5D)<=64;
-	}
-	@Override
-	public void openInventory()
-	{
-	}
-	@Override
-	public void closeInventory()
-	{
-	}
-	@Override
-	public boolean isItemValidForSlot(int slot, ItemStack stack)
-	{
-		if(!formed||stack==null)
-			return false;
-		TileEntityAssembler master = master();
-		if(master!=null && slot<18)
-			return master.isItemValidForSlot(slot,stack);
-		return true;
-	}
-	@Override
-	public int[] getAccessibleSlotsFromSide(int side)
-	{
-		if(!formed)
-			return new int[0];
-		if(pos==10||pos==16)
-			return new int[]{0,1,2,3,4,5,6,7,8, 9,10,11,12,13,14,15,16,17};
-		return new int[0];
-	}
-	@Override
-	public boolean canInsertItem(int slot, ItemStack stack, int side)
-	{
-		if(!formed)
-			return true;
-		TileEntityAssembler master = master();
-		if(master==null)
-			return isItemValidForSlot(slot,stack);
-		else if(pos==10)
-			return master.canInsertItem(slot,stack,side);
-		return false;
-	}
-	@Override
-	public boolean canExtractItem(int slot, ItemStack stack, int side)
-	{
-		if(!formed)
-			return true;
-		TileEntityAssembler master = master();
-		if(master==null)
-			return true;
-		else if(pos==16)
-			return master.canExtractItem(slot,stack,side);
-		return false;
-	}
-
-	@Override
-	public boolean canConnectEnergy(ForgeDirection from)
-	{
-		return formed && pos==22 && from==ForgeDirection.UP;
-	}
-	@Override
-	public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate)
-	{
-		TileEntityAssembler master = master();
-		if(formed && pos==22 && from==ForgeDirection.UP && master!=null)
-		{
-			int rec = master.energyStorage.receiveEnergy(maxReceive, simulate);
-			master.markDirty();
-			if(rec>0)
-				worldObj.markBlockForUpdate(master.xCoord, master.yCoord, master.zCoord);
-			return rec;
-		}
-		return 0;
-	}
-	@Override
-	public int getEnergyStored(ForgeDirection from)
-	{
-		TileEntityAssembler master = master();
-		if(master!=null)
-			return master.energyStorage.getEnergyStored();
-		return energyStorage.getEnergyStored();
-	}
-	@Override
-	public int getMaxEnergyStored(ForgeDirection from)
-	{
-		TileEntityAssembler master = master();
-		if(master!=null)
-			return master.energyStorage.getMaxEnergyStored();
-		return energyStorage.getMaxEnergyStored();
-	}
-
-	@Override
-	public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
-	{
-		if(resource==null)
-			return 0;
-		TileEntityAssembler master = master();
-		if(master!=null)
-			return master.fill(from, resource, doFill);
-		int fill = -1;
-		for(FluidTank tank : tanks)
-			if(tank.getFluid()!=null && tank.getFluid().isFluidEqual(resource))
-			{
-				fill = tank.fill(resource, doFill);
-				break;
-			}
-		if(fill==-1)
-			for(FluidTank tank : tanks)
-			{
-				fill = tank.fill(resource, doFill);
-				if(fill>0)
-					break;
-			}
-		if(fill>0)
-		{
-			markDirty();
-			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-		}
-		return fill<0?0:fill;
-	}
-	@Override
-	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain)
-	{
-		return null;
-	}
-	@Override
-	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
-	{
-		return null;
-	}
-	@Override
-	public boolean canFill(ForgeDirection from, Fluid fluid)
-	{
-		return formed && pos==1 && from==ForgeDirection.getOrientation(facing);
-	}
-	@Override
-	public boolean canDrain(ForgeDirection from, Fluid fluid)
-	{
-		return false;
-	}
-	@Override
-	public FluidTankInfo[] getTankInfo(ForgeDirection from)
-	{
-		if(pos==1 && from==ForgeDirection.getOrientation(facing))
-		{
-			TileEntityAssembler master = master();
-			if(master!=null)
-				return new FluidTankInfo[]{master.tanks[0].getInfo(), master.tanks[1].getInfo(), master.tanks[2].getInfo()};
-			else
-				return new FluidTankInfo[]{tanks[0].getInfo(),tanks[1].getInfo(),tanks[2].getInfo()};
-		}
-		return new FluidTankInfo[0];
-	}
-
-	public static class CrafterPatternInventory implements IInventory
-	{
-		public ItemStack[] inv = new ItemStack[10];
-		public IRecipe recipe;
-		final TileEntityAssembler tile;
-		public CrafterPatternInventory(TileEntityAssembler tile)
-		{
-			this.tile = tile;
-		}
-
-		@Override
-		public int getSizeInventory()
-		{
-			return 10;
-		}
-		@Override
-		public ItemStack getStackInSlot(int slot)
-		{
-			return inv[slot];
-		}
-
-		@Override
-		public ItemStack decrStackSize(int slot, int amount)
-		{
-			ItemStack stack = getStackInSlot(slot);
-
-			if(slot<9 && stack != null)
-				if(stack.stackSize <= amount)
-					setInventorySlotContents(slot, null);
-				else
-				{
-					stack = stack.splitStack(amount);
-					if(stack.stackSize == 0)
-						setInventorySlotContents(slot, null);
-				}
-			return stack;
-		}
-		@Override
-		public ItemStack getStackInSlotOnClosing(int slot)
-		{
-			ItemStack stack = getStackInSlot(slot);
-			if (stack != null)
-				setInventorySlotContents(slot, null);
-			return stack;
-		}
-		@Override
-		public void setInventorySlotContents(int slot, ItemStack stack)
-		{
-			if(slot<9)
-			{
-				inv[slot] = stack;
-				if (stack != null && stack.stackSize > getInventoryStackLimit())
-					stack.stackSize = getInventoryStackLimit();
-			}
-			recalculateOutput();
-		}
-
-		public void recalculateOutput()
-		{
-			InventoryCrafting invC = new Utils.InventoryCraftingFalse(3, 3);
-			for(int j=0; j<9; j++)
-				invC.setInventorySlotContents(j, inv[j]);
-			this.recipe = Utils.findRecipe(invC, tile.getWorldObj());
-			this.inv[9] = recipe!=null?recipe.getCraftingResult(invC):null;
-		}
-
-		public ArrayList<ItemStack> getTotalPossibleOutputs()
-		{
-			ArrayList<ItemStack> outputList = new ArrayList<ItemStack>();
-			outputList.add(inv[9].copy());
-			for(int i=0; i<9; i++)
-			{
-				if(FluidContainerRegistry.getFluidForFilledItem(inv[i])!=null)
-				{
-					FluidStack fs = FluidContainerRegistry.getFluidForFilledItem(inv[i]);
-					boolean hasFluid = false;
-					for(FluidTank tank : tile.tanks)
-						if(tank.getFluid()!=null && tank.getFluid().containsFluid(fs))
-						{
-							hasFluid=true;
-							break;
-						}
-					if(hasFluid)
-						continue;
-				}
-				ItemStack container = inv[i].getItem().getContainerItem(inv[i]);
-				if(container!=null && inv[i].getItem().doesContainerItemLeaveCraftingGrid(inv[i]))
-					outputList.add(container.copy());
-			}
-			return outputList;
-		}
-
-		@Override
-		public String getInventoryName()
-		{
-			return "IECrafterPattern";
-		}
-
-		@Override
-		public boolean hasCustomInventoryName()
-		{
-			return false;
-		}
-
-		@Override
-		public int getInventoryStackLimit()
-		{
-			return 1;
-		}
-
-		@Override
-		public boolean isUseableByPlayer(EntityPlayer player)
-		{
-			return true;
-		}
-
-		@Override
-		public void openInventory(){}
-		@Override
-		public void closeInventory(){}
-
-		@Override
-		public boolean isItemValidForSlot(int slot, ItemStack stack)
-		{
-			return true;
-		}
-		@Override
-		public void markDirty()
-		{
-			this.tile.markDirty();
-		}
-
-		public void writeToNBT(NBTTagList list)
-		{
-			for(int i=0; i<this.inv.length; i++)
-				if(this.inv[i] != null)
-				{
-					NBTTagCompound itemTag = new NBTTagCompound();
-					itemTag.setByte("Slot", (byte)i);
-					this.inv[i].writeToNBT(itemTag);
-					list.appendTag(itemTag);
-				}
-
-		}
-		public void readFromNBT(NBTTagList list)
-		{
-			for (int i=0; i<list.tagCount(); i++)
-			{
-				NBTTagCompound itemTag = list.getCompoundTagAt(i);
-				int slot = itemTag.getByte("Slot") & 255;
-				if(slot>=0 && slot<getSizeInventory())
-					this.inv[slot] = ItemStack.loadItemStackFromNBT(itemTag);
-			}
-			recalculateOutput();
-		}
-	}
-
 }

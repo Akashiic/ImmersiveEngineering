@@ -1,118 +1,127 @@
 package blusunrize.immersiveengineering.common.blocks.metal;
 
-import blusunrize.immersiveengineering.common.Config;
-import blusunrize.immersiveengineering.common.blocks.TileEntityIEBase;
 import cofh.api.energy.EnergyStorage;
 import cofh.api.energy.IEnergyReceiver;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.common.util.ForgeDirection;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
+import blusunrize.immersiveengineering.common.blocks.shaped.BlockIEShaped;
 
-public class TileEntityBlastFurnacePreheater extends TileEntityIEBase implements IEnergyReceiver
+/** Stands beside an improved blast furnace, which tells it when to work. The energy comes in from above. */
+public class TileEntityBlastFurnacePreheater extends TileEntityDevice implements IEnergyReceiver
 {
+	public static final int ANGLE_PER_TICK = 20;
 	public boolean active;
-	public int dummy = 0;
-	public EnergyStorage energyStorage = new EnergyStorage(8000);
-	public int facing = 2;
+	/** The turn of its fan in degrees */
 	public float angle = 0;
-	public long lastRenderTick = -1;
+	private final EnergyStorage energyStorage = new EnergyStorage(8000);
 
-	@Override
-	public boolean canUpdate()
-	{
-		return false;
-	}
-
+	/** @return how many ticks the furnace gains */
 	public int doSpeedup()
 	{
-		int consumed = Config.getInt("preheater_consumption"); 
-		if(this.energyStorage.extractEnergy(consumed, true)==consumed)
+		TileEntityBlastFurnacePreheater master = getPart(0);
+		if(master==null)
+			return 0;
+		int consumed = Config.getInt("preheater_consumption");
+		if(master.energyStorage.extractEnergy(consumed, true)!=consumed)
 		{
-
-			if (!active)
-			{
-				active = true;
-				worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-			}
-			this.energyStorage.extractEnergy(consumed, false);
-			return 1;
+			turnOff();
+			return 0;
 		}
-		if (active)
-		{
-			active = false;
-			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-		}
-		return 0;
+		master.setWorking(true);
+		master.energyStorage.extractEnergy(consumed, false);
+		return 1;
 	}
-	
 	public void turnOff()
 	{
-		active = false;
-		worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+		TileEntityBlastFurnacePreheater master = getPart(0);
+		if(master!=null)
+			master.setWorking(false);
 	}
-	
-	@Override
-	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	private void setWorking(boolean working)
 	{
-		dummy = nbt.getInteger("dummy");
-		facing = nbt.getInteger("facing");
-		energyStorage.readFromNBT(nbt);
-		active = nbt.getBoolean("active");
-		if(descPacket)
-			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+		if(active!=working)
+		{
+			active = working;
+			sendUpdate();
+		}
 	}
 
 	@Override
-	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	public void updateEntity()
 	{
-		nbt.setInteger("dummy", dummy);
-		nbt.setInteger("facing", facing);
-		nbt.setBoolean("active", active);
-		energyStorage.writeToNBT(nbt);
+		if(!worldObj.isRemote || dummy>0)
+			return;
+		if(active)
+			angle = (angle+ANGLE_PER_TICK)%180;
+		ImmersiveEngineering.proxy.handleTileSound("preheater", this, active, .5f, 1);
+	}
+	@Override
+	public void invalidate()
+	{
+		super.invalidate();
+		if(worldObj.isRemote)
+			ImmersiveEngineering.proxy.stopTileSound("preheater", this);
+	}
+	@Override
+	public void onChunkUnload()
+	{
+		super.onChunkUnload();
+		if(worldObj.isRemote)
+			ImmersiveEngineering.proxy.stopTileSound("preheater", this);
+	}
+	@Override
+	public String getLook(String canonId)
+	{
+		return canonId+"[facing="+BlockIEShaped.SIDES[getFacing()]+"]@0,"+dummy+",0";
 	}
 
 	@Override
 	public boolean canConnectEnergy(ForgeDirection from)
 	{
-		return from==ForgeDirection.UP&&dummy==2;
+		return dummy==2 && from==ForgeDirection.UP && getPart(0)!=null;
 	}
-
 	@Override
-	public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate)
+	public int receiveEnergy(ForgeDirection from, int amount, boolean simulate)
 	{
-		if(dummy>0)
-		{
-			TileEntity te = worldObj.getTileEntity(xCoord, yCoord-dummy, zCoord);
-			if(te instanceof TileEntityBlastFurnacePreheater)	
-				return ((TileEntityBlastFurnacePreheater)te).receiveEnergy(from, maxReceive, simulate);
-			return 0;
-		}
-		return energyStorage.receiveEnergy(maxReceive, simulate);
+		return worldObj.isRemote || !canConnectEnergy(from)?0: this.<TileEntityBlastFurnacePreheater>getPart(0).energyStorage.receiveEnergy(amount, simulate);
 	}
-
 	@Override
 	public int getEnergyStored(ForgeDirection from)
 	{
-		if(dummy>0)
-		{
-			TileEntity te = worldObj.getTileEntity(xCoord, yCoord-dummy, zCoord);
-			if(te instanceof TileEntityBlastFurnacePreheater)	
-				return ((TileEntityBlastFurnacePreheater)te).getEnergyStored(from);
-			return 0;
-		}
 		return energyStorage.getEnergyStored();
 	}
-
 	@Override
 	public int getMaxEnergyStored(ForgeDirection from)
 	{
-		if(dummy>0)
-		{
-			TileEntity te = worldObj.getTileEntity(xCoord, yCoord-dummy, zCoord);
-			if(te instanceof TileEntityBlastFurnacePreheater)	
-				return ((TileEntityBlastFurnacePreheater)te).getMaxEnergyStored(from);
-			return 0;
-		}
 		return energyStorage.getMaxEnergyStored();
+	}
+
+	@Override
+	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	{
+		super.readCustomNBT(nbt, descPacket);
+		active = nbt.getBoolean("active");
+		if(!descPacket)
+			energyStorage.readFromNBT(nbt);
+	}
+	@Override
+	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
+	{
+		super.writeCustomNBT(nbt, descPacket);
+		nbt.setBoolean("active", active);
+		if(!descPacket)
+			energyStorage.writeToNBT(nbt);
+	}
+	@Override
+	@SideOnly(Side.CLIENT)
+	public AxisAlignedBB getRenderBoundingBox()
+	{
+		return AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord+1, yCoord+3, zCoord+1);
 	}
 }

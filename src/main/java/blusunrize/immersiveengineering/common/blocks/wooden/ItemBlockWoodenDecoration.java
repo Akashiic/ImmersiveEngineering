@@ -117,24 +117,4 @@ public class ItemBlockWoodenDecoration extends ItemBlockIEBase
 	{
 		return true;
 	}
-
-	@Override
-	public boolean placeBlockAt(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ, int meta)
-	{
-		boolean ret = super.placeBlockAt(stack, player, world, x, y, z, side, hitX, hitY, hitZ, meta);
-		if(ret)
-		{
-			TileEntity tileEntity = world.getTileEntity(x, y, z);
-			if(tileEntity instanceof TileEntityWallmount)
-			{
-				int playerViewQuarter = MathHelper.floor_double(player.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
-				int f = playerViewQuarter==0 ? 2:playerViewQuarter==1 ? 5:playerViewQuarter==2 ? 3: 4;
-				((TileEntityWallmount)tileEntity).facing = f;
-				((TileEntityWallmount)tileEntity).inverted = side==1?false: side==0?true: hitY>.5;
-				if(side<2)
-					((TileEntityWallmount)tileEntity).sideAttached = side+1;
-			}
-		}
-		return ret;
-	}
 }

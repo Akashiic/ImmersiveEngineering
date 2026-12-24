@@ -3,7 +3,6 @@ package blusunrize.immersiveengineering.common.util.compat;
 import com.pahimar.ee3.init.Abilities;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
-import blusunrize.immersiveengineering.common.Config;
 import blusunrize.immersiveengineering.common.IEContent;
 
 import com.pahimar.ee3.api.exchange.EnergyValueRegistryProxy;
@@ -57,7 +56,7 @@ public class EE3Helper extends IECompatModule
 		addValue(new ItemStack(IEContent.itemBullet,1,7), homingVal);
 		addValue(new ItemStack(IEContent.itemBullet,1,8), 96 +192 +homingVal*4);
 		float silverNugget = (512/9f);
-		addValue(new ItemStack(IEContent.itemBullet,1,9), 213+192 +getBulletMetal(512)+(int)(silverNugget*(Config.getBoolean("hardmodeBulletRecipes")?3:1)));
+		addValue(new ItemStack(IEContent.itemBullet,1,9), 213+192 +getBulletMetal(512)+(int)silverNugget);
 		addValue(new ItemStack(IEContent.itemBullet,1,10),213+192 +256+1);//Quartz+Glass
 
 		addValue(IEContent.fluidCreosote, 0.128f);
@@ -67,13 +66,10 @@ public class EE3Helper extends IECompatModule
 
 	}
 
-	//for hardmode bullets
+	/** The value of two nuggets */
 	static int getBulletMetal(int ingot)
 	{
-		if(Config.getBoolean("hardmodeBulletRecipes"))
-			return ingot;
-		else
-			return (int)((ingot/9f)*2);
+		return (int)((ingot/9f)*2);
 	}
 
 	static void addValue(Object o, float val)

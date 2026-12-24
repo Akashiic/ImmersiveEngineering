@@ -17,6 +17,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.common.blocks.IProjectileTarget;
 
 public abstract class EntityIEProjectile extends EntityArrow//Yes I have to extend arrow or else it's all weird and broken >_>
 {
@@ -152,47 +153,23 @@ public abstract class EntityIEProjectile extends EntityArrow//Yes I have to exte
 			else
 				nextPos = Vec3.createVectorHelper(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
 
-			if(movingobjectposition==null || movingobjectposition.entityHit==null)
+			MovingObjectPosition entityHit;
+			while(!this.isDead && (entityHit = findEntity(currentPos, nextPos))!=null)
 			{
-				Entity entity = null;
-				List list = this.worldObj.getEntitiesWithinAABBExcludingEntity(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0D, 1.0D, 1.0D));
-				double d0 = 0.0D;
-				for (int i = 0; i < list.size(); ++i)
-				{
-					Entity entity1 = (Entity)list.get(i);
-					if(entity1.canBeCollidedWith() && (!entity1.isEntityEqual(this.shootingEntity) || this.ticksInAir>5))
-					{
-						float f = 0.3F;
-						AxisAlignedBB axisalignedbb = entity1.boundingBox.expand((double)f, (double)f, (double)f);
-						MovingObjectPosition movingobjectposition1 = axisalignedbb.calculateIntercept(currentPos, nextPos);
-
-						if (movingobjectposition1 != null)
-						{
-							double d1 = currentPos.distanceTo(movingobjectposition1.hitVec);
-							if (d1 < d0 || d0 == 0.0D)
-							{
-								entity = entity1;
-								d0 = d1;
-							}
-						}
-					}
-				}
-				if(entity!=null)
-					movingobjectposition = new MovingObjectPosition(entity);
+				if(!this.isBurning() && this.canIgnite() && entityHit.entityHit.isBurning())
+					this.setFire(3);
+				this.onImpact(entityHit);
+				this.onEntityPassed(entityHit.entityHit);
+				movingobjectposition = null;
 			}
-
+			if(this.isDead)
+				return;
 			if(movingobjectposition!=null)
 			{
-				if(!this.isBurning() && this.canIgnite() && movingobjectposition.entityHit!=null && movingobjectposition.entityHit.isBurning())
-					this.setFire(3);
-				if(movingobjectposition.entityHit instanceof EntityLivingBase)
+				if(movingobjectposition.typeOfHit==MovingObjectPosition.MovingObjectType.BLOCK)
 				{
 					this.onImpact(movingobjectposition);
-					this.setDead();
-				}
-				else if(movingobjectposition.typeOfHit==MovingObjectPosition.MovingObjectType.BLOCK)
-				{
-					this.onImpact(movingobjectposition);
+					IProjectileTarget.hit(worldObj, movingobjectposition.blockX, movingobjectposition.blockY, movingobjectposition.blockZ, this);
 					this.blockX = movingobjectposition.blockX;
 					this.blockY = movingobjectposition.blockY;
 					this.blockZ = movingobjectposition.blockZ;
@@ -254,6 +231,38 @@ public abstract class EntityIEProjectile extends EntityArrow//Yes I have to exte
 			this.setPosition(this.posX, this.posY, this.posZ);
 			this.func_145775_I();
 		}
+	}
+
+	/** @return the nearest entity on the way that can be hit, or null */
+	private MovingObjectPosition findEntity(Vec3 from, Vec3 to)
+	{
+		Entity nearest = null;
+		double shortest = 0;
+		for(Object o : this.worldObj.getEntitiesWithinAABBExcludingEntity(this, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1, 1, 1)))
+		{
+			Entity entity = (Entity)o;
+			if(!canHitEntity(entity))
+				continue;
+			MovingObjectPosition hit = entity.boundingBox.expand(.3, .3, .3).calculateIntercept(from, to);
+			if(hit==null)
+				continue;
+			double distance = from.distanceTo(hit.hitVec);
+			if(nearest==null || distance<shortest)
+			{
+				nearest = entity;
+				shortest = distance;
+			}
+		}
+		return nearest==null?null: new MovingObjectPosition(nearest);
+	}
+	protected boolean canHitEntity(Entity entity)
+	{
+		return entity.canBeCollidedWith() && (!entity.isEntityEqual(this.shootingEntity) || this.ticksInAir>5);
+	}
+	/** Is called after an entity was hit. What doesn't end here has to make sure that the same entity isn't hit again. */
+	protected void onEntityPassed(Entity entity)
+	{
+		this.setDead();
 	}
 
 	@Override

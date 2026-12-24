@@ -1,0 +1,275 @@
+{
+	"size": [
+		8,
+		10,
+		8
+	],
+	"entrance": [
+		2,
+		1,
+		0
+	],
+	"front": "north",
+	"palette": [
+		{
+			"blocks": [
+				"minecraft:grass"
+			]
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:stoneDecoration:4"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:dirt"
+			]
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:treatedWood:0"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:cobblestone"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:mossy_cobblestone"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:brick_block"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:planks:1"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:log:1"
+			],
+			"kind": "log",
+			"axis": "y"
+		},
+		{
+			"blocks": [
+				"minecraft:log:1"
+			],
+			"kind": "log",
+			"axis": "z"
+		},
+		{
+			"blocks": [
+				"minecraft:log:1"
+			],
+			"kind": "log",
+			"axis": "x"
+		},
+		{
+			"blocks": [
+				"minecraft:cobblestone_wall"
+			]
+		},
+		{
+			"blocks": [
+				"etfuturum:door_spruce",
+				"minecraft:wooden_door"
+			],
+			"kind": "door",
+			"facing": "south",
+			"half": "lower",
+			"right": true
+		},
+		{
+			"blocks": [
+				"minecraft:ladder"
+			],
+			"kind": "ladder",
+			"facing": "north"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:lantern:0"
+			],
+			"kind": "lantern",
+			"facing": "up"
+		},
+		{
+			"blocks": [
+				"etfuturum:door_spruce",
+				"minecraft:wooden_door"
+			],
+			"kind": "door",
+			"facing": "south",
+			"half": "upper",
+			"right": true
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:treatedWoodSlab:0"
+			],
+			"kind": "slab",
+			"type": "top"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:lantern:0"
+			],
+			"kind": "lantern",
+			"facing": "down"
+		},
+		{
+			"blocks": [
+				"minecraft:brick_stairs"
+			],
+			"kind": "stairs",
+			"facing": "west",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"minecraft:glass_pane"
+			]
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:crate:0"
+			],
+			"kind": "crate"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:turntable:0"
+			],
+			"kind": "device",
+			"facing": "up"
+		},
+		{
+			"blocks": [
+				"etfuturum:green_bed",
+				"minecraft:bed"
+			],
+			"kind": "bed",
+			"facing": "north",
+			"part": "head"
+		},
+		{
+			"blocks": [
+				"etfuturum:green_bed",
+				"minecraft:bed"
+			],
+			"kind": "bed",
+			"facing": "north",
+			"part": "foot"
+		}
+	],
+	"layers": [
+		[
+			"aacaaaaa",
+			"abdbbbaa",
+			"abddddba",
+			"abdddddb",
+			"abdddddb",
+			"abddddba",
+			"abbbbbaa",
+			"aaaaaaaa"
+		],
+		[
+			" l      ",
+			" emefe  ",
+			" f    g ",
+			" e     g",
+			" e    vg",
+			" en  ug ",
+			" eeeee  ",
+			"        "
+		],
+		[
+			" o      ",
+			" epeee  ",
+			" e    g ",
+			" f     g",
+			" e     g",
+			" en   g ",
+			" eeeee  ",
+			"        "
+		],
+		[
+			"        ",
+			" feeef  ",
+			" eqqqqg ",
+			" eqqqq s",
+			" eqqqqrs",
+			" fnqqqg ",
+			" eeeee  ",
+			"        "
+		],
+		[
+			"        ",
+			" hihih  ",
+			" iw ui  ",
+			" hx  hs ",
+			" h   hs ",
+			" i   i  ",
+			" hihih  ",
+			"        "
+		],
+		[
+			"        ",
+			" hitih  ",
+			" i   i  ",
+			" t   t  ",
+			" t   t  ",
+			" i   i  ",
+			" hitih  ",
+			"        "
+		],
+		[
+			"j     j ",
+			"jhihihj ",
+			"ji   ij ",
+			"jh   hj ",
+			"jh   hj ",
+			"ji   ij ",
+			"jhihihj ",
+			"j     j "
+		],
+		[
+			" j   j  ",
+			" jkkkj  ",
+			" j   j  ",
+			" j   j  ",
+			" j   j  ",
+			" j   j  ",
+			" jkkkj  ",
+			" j   j  "
+		],
+		[
+			"  j j   ",
+			"  jhj   ",
+			"  j j   ",
+			"  jrj   ",
+			"  j j   ",
+			"  j j   ",
+			"  jhj   ",
+			"  j j   "
+		],
+		[
+			"   j    ",
+			"   j    ",
+			"   j    ",
+			"   j    ",
+			"   j    ",
+			"   j    ",
+			"   j    ",
+			"   j    "
+		]
+	]
+}

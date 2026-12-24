@@ -1,0 +1,7 @@
+{
+"fertilizer/bonemeal": {"type":"immersiveengineering:fertilizer","growthModifier":1.3,"input":{"item":"minecraft:bone_meal"}},
+"fertilizer/fertilizer": {"type":"immersiveengineering:fertilizer","growthModifier":1.6,"input":{"item":"immersiveengineering:fertilizer"}},
+"fertilizer/saltpeter": {"type":"immersiveengineering:fertilizer","growthModifier":1.2,"input":{"tag":"c:dusts/saltpeter"}},
+"fertilizer/slag": {"type":"immersiveengineering:fertilizer","growthModifier":1.3,"input":{"tag":"c:slag"}},
+"fertilizer/sulfur": {"type":"immersiveengineering:fertilizer","growthModifier":1.1,"input":{"tag":"c:dusts/sulfur"}}
+}

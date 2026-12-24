@@ -1,0 +1,1 @@
+{"item":null,"parts":[{"when":[{"facing":"east"}],"models":[{"name":"warning_sign_ear_defenders","y":90}]},{"when":[{"facing":"north"}],"models":[{"name":"warning_sign_ear_defenders"}]},{"when":[{"facing":"south"}],"models":[{"name":"warning_sign_ear_defenders","y":180}]},{"when":[{"facing":"west"}],"models":[{"name":"warning_sign_ear_defenders","y":270}]}]}

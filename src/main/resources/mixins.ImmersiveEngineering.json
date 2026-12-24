@@ -1,0 +1,37 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "blusunrize.immersiveengineering.mixins",
+	"refmap": "mixins.ImmersiveEngineering.refmap.json",
+	"target": "@env(DEFAULT)",
+	"compatibilityLevel": "JAVA_8",
+	"mixins": [
+		"BlockDynamicLiquidMixin",
+		"BlockFluidClassicMixin",
+		"BlockMixin",
+		"BlockWallMixin",
+		"ContainerMixin",
+		"EnchantmentMixin",
+		"EntityFireballMixin",
+		"EntityPlayerAccessor",
+		"EntityPlayerMixin",
+		"EntityThrowableMixin",
+		"EntityVillagerMixin",
+		"ForgeHooksMixin",
+		"MerchantRecipeListMixin",
+		"StatFileWriterMixin",
+		"StatisticsFileMixin"
+	],
+	"client": [
+		"client.GuiAchievementMixin",
+		"client.GuiAchievementsMixin",
+		"client.GuiScreenMixin",
+		"client.MapItemRendererMixin",
+		"client.ModelBipedMixin",
+		"client.RenderBipedMixin",
+		"client.RenderItemMixin",
+		"client.RenderPlayerMixin",
+		"client.RenderVillagerMixin",
+		"client.SoundManagerMixin"
+	]
+}

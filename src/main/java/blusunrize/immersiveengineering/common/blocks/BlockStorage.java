@@ -13,17 +13,20 @@ public class BlockStorage extends BlockIEBase
 	{
 		super("storage",Material.iron,2,ItemBlockIEBase.class, subNames);
 		for(int i=0; i<subNames.length; i++)
+		{
 			this.setMetaLightOpacity(i, 255);
+			this.setMetaStrength(i, 5, 10);
+		}
 	}
 
 	@Override
 	public void registerBlockIcons(IIconRegister iconRegister)
 	{
 		for(int i=0;i<subNames.length;i++)
-			if(subNames[i].startsWith("Coil"))
+			if(subNames[i].equals("Uranium"))
 			{
-				icons[i][0] = iconRegister.registerIcon("immersiveengineering:"+name+"_"+subNames[i]+"_top");
-				icons[i][1] = iconRegister.registerIcon("immersiveengineering:"+name+"_"+subNames[i]+"_side");
+				icons[i][0] = iconRegister.registerIcon("immersiveengineering:metal/storage_uranium_top");
+				icons[i][1] = iconRegister.registerIcon("immersiveengineering:metal/storage_uranium_side");
 			}
 			else
 			{
@@ -35,7 +38,7 @@ public class BlockStorage extends BlockIEBase
 	@Override
 	public boolean isBeaconBase(IBlockAccess world, int x, int y, int z, int bx, int by, int bz)
 	{
-		return world.getBlockMetadata(x, y, z)<8;
+		return true;
 	}
 
 	@Override

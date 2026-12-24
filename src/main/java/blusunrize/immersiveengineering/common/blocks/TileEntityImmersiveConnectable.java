@@ -1,254 +1,182 @@
 package blusunrize.immersiveengineering.common.blocks;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 
-import java.util.Set;
-
-import net.minecraft.client.Minecraft;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraft.block.Block;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
-import net.minecraft.network.NetworkManager;
-import net.minecraft.network.Packet;
-import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
-import blusunrize.immersiveengineering.api.ApiUtils;
-import blusunrize.immersiveengineering.api.DimensionBlockPos;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
 import blusunrize.immersiveengineering.api.TargetingInfo;
-import blusunrize.immersiveengineering.api.energy.IICProxy;
-import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.api.energy.WireType;
-import blusunrize.immersiveengineering.common.util.IELogger;
-import blusunrize.immersiveengineering.common.util.Utils;
+import blusunrize.immersiveengineering.api.wires.Connection;
+import blusunrize.immersiveengineering.api.wires.ConnectionPoint;
+import blusunrize.immersiveengineering.api.wires.GlobalWireNetwork;
+import blusunrize.immersiveengineering.api.wires.IImmersiveConnectable;
+import blusunrize.immersiveengineering.api.wires.LocalWireNetwork;
+import blusunrize.immersiveengineering.api.wires.WireType;
+import blusunrize.immersiveengineering.api.wires.utils.WireUtils;
+import blusunrize.immersiveengineering.common.Config;
+import blusunrize.immersiveengineering.common.blocks.devices.TileEntityDevice;
 
-public abstract class TileEntityImmersiveConnectable extends TileEntityIEBase implements IImmersiveConnectable
+/** A tile that wires end at. By default, it has one point for them. */
+public abstract class TileEntityImmersiveConnectable extends TileEntityDevice implements IImmersiveConnectable
 {
-	protected WireType limitType = null;
+	public GlobalWireNetwork getNet()
+	{
+		return GlobalWireNetwork.getNetwork(worldObj);
+	}
+	protected LocalWireNetwork getLocalNet(int index)
+	{
+		return getNet().getLocalNet(getPoint(index));
+	}
+	protected ConnectionPoint getPoint(int index)
+	{
+		return new ConnectionPoint(xCoord, yCoord, zCoord, index);
+	}
+	protected boolean isFree(int index)
+	{
+		for(Connection connection : getLocalNet(index).getConnections(getPoint(index)))
+			if(!connection.isInternal())
+				return false;
+		return true;
+	}
+	/** To be called when the points moved */
+	protected void updateWireEnds()
+	{
+		for(ConnectionPoint point : getConnectionPoints())
+			for(Connection connection : new ArrayList<Connection>(getNet().getLocalNet(point).getConnections(point)))
+				if(!connection.isInternal())
+					getNet().updateCatenaryData(connection);
+	}
 
-	protected boolean canTakeLV()
+	@Override
+	public void validate()
 	{
-		return false;
+		super.validate();
+		getNet().onConnectorLoad(this);
 	}
-	protected boolean canTakeMV()
+	@Override
+	public void onChunkUnload()
 	{
-		return false;
+		super.onChunkUnload();
+		getNet().onConnectorUnload(this);
 	}
-	protected boolean canTakeHV()
-	{
-		return false;
-	}
-
 	@Override
 	public void invalidate()
 	{
+		boolean wasRemoved = isInvalid();
 		super.invalidate();
-		if(worldObj!=null&&(!worldObj.isRemote||!Minecraft.getMinecraft().isSingleplayer()))
-			ImmersiveNetHandler.INSTANCE.clearAllConnectionsFor(Utils.toCC(this),worldObj, !worldObj.isRemote);
+		if(wasRemoved || worldObj==null)
+			return;
+		GlobalWireNetwork net = getNet();
+		if(!worldObj.isRemote)
+		{
+			net.removeAllConnectionsAt(this, connection -> net.drop(connection, xCoord+.5, yCoord+.5, zCoord+.5));
+			net.removeConnector(this);
+		}
+		//The server tells about the end of the wires
+		else if(WireUtils.hasAnyConnections(net, this))
+			net.onConnectorUnload(this);
+		else
+			net.removeConnector(this);
+	}
+	@Override
+	public boolean shouldRefresh(Block oldBlock, Block newBlock, int oldMeta, int newMeta, World world, int x, int y, int z)
+	{
+		return oldBlock!=newBlock;
 	}
 
-	@Override
-	public void onEnergyPassthrough(int amount)
-	{
-	}
-	
-	@Override
-	public boolean allowEnergyToPass(Connection con)
-	{
-		return true;
-	}
-	
 	@Override
 	public boolean canConnect()
 	{
 		return true;
 	}
 	@Override
-	public boolean isEnergyOutput()
+	public ChunkCoordinates getConnectionMaster(WireType cableType, TargetingInfo target)
+	{
+		return getPosition();
+	}
+	@Override
+	public void connectCable(WireType cableType, ConnectionPoint target, IImmersiveConnectable other, ConnectionPoint otherTarget)
+	{
+	}
+	@Override
+	public void removeCable(Connection connection, ConnectionPoint attachedPoint)
+	{
+		this.markDirty();
+	}
+	@Override
+	public ConnectionPoint getTargetedPoint(TargetingInfo info, ChunkCoordinates offset)
+	{
+		return getPoint(0);
+	}
+	@Override
+	public Collection<ChunkCoordinates> getIgnored(IImmersiveConnectable other)
+	{
+		return Collections.singleton(getPosition());
+	}
+	@Override
+	public Collection<ConnectionPoint> getConnectionPoints()
+	{
+		return Collections.singletonList(getPoint(0));
+	}
+	@Override
+	public Collection<Connection> getInternalConnections()
+	{
+		return Collections.emptyList();
+	}
+	@Override
+	public Collection<ResourceLocation> getRequestedHandlers()
+	{
+		return Collections.emptyList();
+	}
+	@Override
+	public boolean isProxy()
 	{
 		return false;
 	}
 	@Override
-	public int outputEnergy(int amount, boolean simulate, int energyType)
+	public ChunkCoordinates getPosition()
 	{
-		return 0;
-	}
-	@Override
-	public boolean canConnectCable(WireType cableType, TargetingInfo target)
-	{
-		if(cableType==WireType.STEEL&&!canTakeHV())
-			return false;
-		if(cableType==WireType.ELECTRUM&&!canTakeMV())
-			return false;
-		if(cableType==WireType.COPPER&&!canTakeLV())
-			return false;
-		if(cableType==WireType.STRUCTURE_ROPE)
-			return false;
-		if(cableType==WireType.STRUCTURE_STEEL)
-			return false;
-		return limitType==null||limitType==cableType;
-	}
-	@Override
-	public void connectCable(WireType cableType, TargetingInfo target)
-	{
-		this.limitType = cableType;
-	}
-	@Override
-	public WireType getCableLimiter(TargetingInfo target)
-	{
-		return this.limitType;
-	}
-	@Override
-	public void removeCable(Connection connection)
-	{
-		WireType type = connection!=null?connection.cableType:null;
-		Set<Connection> outputs = ImmersiveNetHandler.INSTANCE.getConnections(worldObj,Utils.toCC(this));
-		if (outputs==null||outputs.size()==0)
-		{
-			if(type==limitType || type==null)
-				this.limitType = null;
-		}
-		this.markDirty();
-		worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-	}
-	@Override
-	public void onChunkUnload()
-	{
-		super.onChunkUnload();
-		if (!worldObj.isRemote)
-			ImmersiveNetHandler.INSTANCE.setProxy(new DimensionBlockPos(this), new IICProxy(this));
-	}
-	@Override
-	public void validate() {
-		super.validate();
-		ImmersiveNetHandler.INSTANCE.resetCachedIndirectConnections();
-	}
-	@Override
-	public Packet getDescriptionPacket()
-	{
-		NBTTagCompound nbttagcompound = new NBTTagCompound();
-		this.writeToNBT(nbttagcompound);
-		if(worldObj!=null && !worldObj.isRemote)
-		{
-			NBTTagList connectionList = new NBTTagList();
-			Set<Connection> conL = ImmersiveNetHandler.INSTANCE.getConnections(worldObj, Utils.toCC(this));
-			if(conL!=null)
-				for(Connection con : conL)
-					connectionList.appendTag(con.writeToNBT());
-			nbttagcompound.setTag("connectionList", connectionList);
-		}
-		return new S35PacketUpdateTileEntity(this.xCoord, this.yCoord, this.zCoord, 3, nbttagcompound);
-	}
-	@Override
-	public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt)
-	{
-		NBTTagCompound nbt = pkt.func_148857_g();
-		this.readFromNBT(nbt);
-		if(worldObj!=null && worldObj.isRemote && !Minecraft.getMinecraft().isSingleplayer())
-		{
-			NBTTagList connectionList = nbt.getTagList("connectionList", 10);
-			ImmersiveNetHandler.INSTANCE.clearConnectionsOriginatingFrom(Utils.toCC(this), worldObj);
-			for(int i=0; i<connectionList.tagCount(); i++)
-			{
-				NBTTagCompound conTag = connectionList.getCompoundTagAt(i);
-				Connection con = Connection.readFromNBT(conTag);
-				if(con!=null)
-				{
-					ImmersiveNetHandler.INSTANCE.addConnection(worldObj, Utils.toCC(this), con);
-				}
-				else
-					IELogger.error("CLIENT read connection as null");
-			}
-		}
+		return new ChunkCoordinates(xCoord, yCoord, zCoord);
 	}
 
 	@Override
 	public boolean receiveClientEvent(int id, int arg)
 	{
-		if(id==-1||id==255)
+		if(id==-1 || id>=254)
 		{
 			worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
 			return true;
 		}
 		return false;
 	}
-
 	@Override
 	public void readCustomNBT(NBTTagCompound nbt, boolean descPacket)
 	{
-		try{
-			if(nbt.hasKey("limitType"))
-				limitType = ApiUtils.getWireTypeFromNBT(nbt, "limitType");
-
-			//			int[] prevPos = nbt.getIntArray("prevPos");
-			//			if(prevPos!=null && prevPos.length>3 && FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER)
-			//			{
-			//				//				if(worldObj.provider.dimensionId!=prevPos[0])
-			//				//				{
-			//				//					ImmersiveNetHandler.clearAllConnectionsFor(Utils.toCC(this),worldObj);
-			//				//				}
-			//				//				else
-			//				World worldTest = FMLCommonHandler.instance().getMinecraftServerInstance().worldServerForDimension(prevPos[0]);
-			//				if(xCoord!=prevPos[1] || yCoord!=prevPos[2] || zCoord!=prevPos[3])
-			//				{
-			//					IELogger.info("Tile was moved! Attmpting to update connections...");
-			//					
-			//					if(worldTest.getTileEntity(prevPos[1],prevPos[2],prevPos[3]) instanceof IImmersiveConnectable)
-			//					{
-			//						IELogger.info("Someone else has taken my place");
-			//					}
-			//					
-			//					Iterator<Connection> it = ImmersiveNetHandler.getAllConnections(worldTest).iterator();
-			//					ChunkCoordinates node = new ChunkCoordinates(prevPos[1],prevPos[2],prevPos[3]);
-			//					while(it.hasNext())
-			//					{
-			//						Connection con = it.next();
-			//						if(node.equals(con.start))
-			//							con.start = Utils.toCC(this);
-			//						if(node.equals(con.end))
-			//							con.end = Utils.toCC(this);
-			//						//						if(node.equals(con.start) || node.equals(con.end))
-			//						//						{
-			//						////							it.remove();
-			//						//							//if(node.equals(con.start) && toIIC(con.end, world)!=null && getConnections(world,con.end).isEmpty())
-			//						////							iic = toIIC(con.end, worldObj);
-			//						////							if(iic!=null)
-			//						////								iic.removeCable(con.cableType);
-			//						//							//if(node.equals(con.end) && toIIC(con.start, world)!=null && getConnections(world,con.start).isEmpty())
-			//						////							iic = toIIC(con.start, worldObj);
-			//						////							if(iic!=null)
-			//						////								iic.removeCable(con.cableType);
-			//						//
-			//						//							if(node.equals(con.end))
-			//						//							{
-			//						//								double dx = node.posX+.5+Math.signum(con.start.posX-con.end.posX);
-			//						//								double dy = node.posY+.5+Math.signum(con.start.posY-con.end.posY);
-			//						//								double dz = node.posZ+.5+Math.signum(con.start.posZ-con.end.posZ);
-			//						//								worldObj.spawnEntityInWorld(new EntityItem(worldObj, dx,dy,dz, new ItemStack(IEContent.itemWireCoil,1,con.cableType.ordinal())));
-			//						//							}
-			//						//						}
-			//					}
-			//					IESaveData.setDirty(worldTest.provider.dimensionId);
-			//					//					ImmersiveNetHandler.indirectConnections.clear();
-			//				}
-			//			}
-		}catch(Exception e)
-		{
-			IELogger.error("TileEntityImmersiveConenctable encountered MASSIVE error reading NBT. You shoudl probably report this.");
-		}
 	}
 	@Override
 	public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket)
 	{
-		try{
-			if(limitType!=null)
-				nbt.setString("limitType", limitType.getUniqueName());
+	}
 
-			if(this.worldObj!=null)
-			{
-				nbt.setIntArray("prevPos", new int[]{this.worldObj.provider.dimensionId,xCoord,yCoord,zCoord});
-			}
-		}catch(Exception e)
-		{
-			IELogger.error("TileEntityImmersiveConenctable encountered MASSIVE error writing NBT. You should probably report this.");
-		}
+	@Override
+	@SideOnly(Side.CLIENT)
+	public AxisAlignedBB getRenderBoundingBox()
+	{
+		//The wires are drawn with their ends
+		int reach = Config.getBoolean("increasedRenderboxes")?33: 1;
+		return AxisAlignedBB.getBoundingBox(xCoord-reach, yCoord-reach, zCoord-reach, xCoord+1+reach, yCoord+1+reach, zCoord+1+reach);
+	}
+	@Override
+	@SideOnly(Side.CLIENT)
+	public double getMaxRenderDistanceSquared()
+	{
+		return 256*256;
 	}
 }

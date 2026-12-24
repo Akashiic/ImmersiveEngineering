@@ -1,0 +1,105 @@
+{
+	"size": [
+		3,
+		7,
+		8
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:storage_steel",
+			"tag": "c:storage_blocks/steel"
+		},
+		{
+			"block": "immersiveengineering:sheetmetal_steel",
+			"tag": "c:sheetmetals/steel"
+		},
+		{
+			"block": "immersiveengineering:radiator"
+		},
+		{
+			"block": "immersiveengineering:light_engineering"
+		},
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "immersiveengineering:heavy_engineering"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		}
+	],
+	"layers": [
+		[
+			"   ",
+			"   ",
+			"   ",
+			" a ",
+			"   ",
+			"   ",
+			"   ",
+			"   "
+		],
+		[
+			"   ",
+			" a ",
+			" g ",
+			" g ",
+			" g ",
+			" a ",
+			"   ",
+			"   "
+		],
+		[
+			"   ",
+			" g ",
+			"ggg",
+			"ggg",
+			"ggg",
+			"bgb",
+			"b d",
+			"cbb"
+		],
+		[
+			" a ",
+			" g ",
+			"dgf",
+			"daf",
+			"dgf",
+			"bgb",
+			"bad",
+			"efb"
+		],
+		[
+			"   ",
+			" g ",
+			"dgb",
+			"dgb",
+			"dgb",
+			"cgb",
+			"c d",
+			"bbb"
+		],
+		[
+			"   ",
+			" a ",
+			" g ",
+			" g ",
+			" g ",
+			" a ",
+			"   ",
+			"   "
+		],
+		[
+			"   ",
+			"   ",
+			"   ",
+			" a ",
+			"   ",
+			"   ",
+			"   ",
+			"   "
+		]
+	]
+}

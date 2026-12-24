@@ -1,0 +1,10 @@
+{
+"fermenter/apple": {"type":"immersiveengineering:fermenter","energy":6400,"fluid":{"amount":80,"id":"immersiveengineering:ethanol"},"input":{"item":"minecraft:apple"}},
+"fermenter/beetroot": {"type":"immersiveengineering:fermenter","energy":6400,"fluid":{"amount":40,"id":"immersiveengineering:ethanol"},"input":{"tag":"c:crops/beetroot"}},
+"fermenter/glow_berries": {"type":"immersiveengineering:fermenter","energy":6400,"fluid":{"amount":100,"id":"immersiveengineering:ethanol"},"input":{"item":"minecraft:glow_berries"}},
+"fermenter/honey": {"type":"immersiveengineering:fermenter","energy":6400,"fluid":{"amount":250,"id":"immersiveengineering:ethanol"},"input":{"item":"minecraft:honey_bottle"},"result":{"id":"minecraft:glass_bottle"}},
+"fermenter/melon_slice": {"type":"immersiveengineering:fermenter","energy":6400,"fluid":{"amount":20,"id":"immersiveengineering:ethanol"},"input":{"item":"minecraft:melon_slice"}},
+"fermenter/potato": {"type":"immersiveengineering:fermenter","energy":6400,"fluid":{"amount":80,"id":"immersiveengineering:ethanol"},"input":{"tag":"c:crops/potato"}},
+"fermenter/sugar_cane": {"type":"immersiveengineering:fermenter","energy":6400,"fluid":{"amount":80,"id":"immersiveengineering:ethanol"},"input":{"item":"minecraft:sugar_cane"}},
+"fermenter/sweet_berries": {"type":"immersiveengineering:fermenter","energy":6400,"fluid":{"amount":50,"id":"immersiveengineering:ethanol"},"input":{"item":"minecraft:sweet_berries"}}
+}

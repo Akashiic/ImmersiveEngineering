@@ -1,0 +1,46 @@
+{
+	"size": [
+		5,
+		3,
+		3
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:light_engineering"
+		},
+		{
+			"block": "immersiveengineering:heavy_engineering"
+		},
+		{
+			"block": "immersiveengineering:sheetmetal_iron",
+			"tag": "c:sheetmetals/iron"
+		},
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		},
+		{
+			"block": "immersiveengineering:fluid_pipe"
+		}
+	],
+	"layers": [
+		[
+			"eeaee",
+			"fffff",
+			"eebee"
+		],
+		[
+			"ccacc",
+			"cc cc",
+			"  b d"
+		],
+		[
+			"cc cc",
+			"cc cc",
+			"     "
+		]
+	]
+}

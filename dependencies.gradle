@@ -33,6 +33,14 @@
  *
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
+
+// Compile-only API signatures of optional mods that no Maven repository hosts. Never packaged in the jar.
+sourceSets {
+    stubs {
+        compileClasspath += sourceSets.patchedMc.output + sourceSets.patchedMc.compileClasspath
+    }
+}
+
 dependencies {
     compileOnly("com.github.GTNewHorizons:ForgeMultipart:1.7.10:dev")
     compileOnly("com.gregoriust.gregtech:gregtech_1.7.10:6.14.23:dev")
@@ -52,12 +60,14 @@ dependencies {
     implementation("curse.maven:mapwriter-2-231387:2258787")
     implementation("curse.maven:minefactory-reloaded-66672:2366150")
     implementation("net.industrial-craft:industrialcraft-2:2.2.828-experimental:dev")
+    testImplementation("junit:junit:4.13.2")
     implementation("thaumcraft:Thaumcraft:1.7.10-4.2.3.5:dev")
     // Compile and dev-run against the exact NEI binary deployed by Forbidden Series.
     // The production JAR is SRG/reobfuscated, so RFG must deobfuscate it for the workspace.
     devOnlyNonPublishable(rfg.deobf(project.files("libs/NotEnoughItems-2.8.125-GTNH.jar")))
-    implementation files("libs/HydCraft-1.7.10-2.1.253-universal.jar")
-    implementation files("libs/Railcraft-9.15.1.jar")
+    // HydCraft is on no Maven repository; src/stubs holds the few API signatures the compat module needs.
+    // Railcraft's API is already vendored in src/main/java/mods/railcraft.
+    compileOnly(sourceSets.stubs.output)
 
 }
 jar {

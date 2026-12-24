@@ -1,0 +1,47 @@
+{
+	"size": [
+		4,
+		4,
+		2
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:steel_fence",
+			"tag": "c:fences/steel"
+		},
+		{
+			"block": "immersiveengineering:steel_catwalk",
+			"sides": [
+				"west"
+			]
+		},
+		{
+			"block": "immersiveengineering:steel_catwalk",
+			"sides": []
+		},
+		{
+			"block": "immersiveengineering:steel_catwalk",
+			"sides": [
+				"east"
+			]
+		}
+	],
+	"layers": [
+		[
+			"a  a",
+			"a  a"
+		],
+		[
+			"bccd",
+			"bccd"
+		],
+		[
+			"bccd",
+			"bccd"
+		],
+		[
+			"cccc",
+			"cccc"
+		]
+	]
+}

@@ -1,0 +1,398 @@
+bullet	FireworkBullet	PRESENT	-	S	FireworkBullet.java, EntityFireworkShot.java: 1.7.10 has no rocket that hits, so a shot of its own flies and bursts
+bullet	FlareBullet	PRESENT	-	S	FlareBullet.java, EntityRevolvershotFlare.java; the canonical light position is set but never used, so it is left out
+bullet	HomingBullet	PRESENT	EntityRevolvershotHoming.java	S	HomingBullet.java, skips allies
+bullet	IEBullets	PRESENT	ItemBullet.java, EntityRevolvershot.java	M	BulletHandler registry with IBullet, IEBullets.java
+bullet	PotionBullet	PRESENT	EntityRevolvershot.java	S	PotionBullet.java; lingering with EtFuturum
+bullet	WolfpackBullet	PRESENT	EntityRevolvershot.java	S	WolfpackBullet.java, buffs the wolves of the shooter
+bullet	WolfpackPartBullet	PRESENT	EntityWolfpackShot.java	S	damage 8 equal
+damage	acid	PRESENT	IEDamageSources.causeAcidDamage	S	exists
+damage	crushed	PRESENT	IEDamageSources.causeCrusherDamage	S	same death message role
+damage	railgun	PRESENT	IEDamageSources.causeRailgunDamage	S	bypasses armour, projectile
+damage	railgun_turret	PRESENT	-	S	IEDamageSources: a shot without a shooter came from a turret
+damage	razor_shock	PRESENT	-	S	electric source; the Faraday suit follows in phase 8
+damage	razor_wire	PRESENT	-	S	like canon
+damage	revolver_armorpiercing	PRESENT	IEDamageSources	S	same key, projectile
+damage	revolver_armorpiercing_turret	PRESENT	-	S	IEDamageSources.java
+damage	revolver_buckshot	PRESENT	IEDamageSources	S	same key, projectile
+damage	revolver_buckshot_turret	PRESENT	-	S	IEDamageSources.java
+damage	revolver_casull	PRESENT	IEDamageSources	S	same key, projectile
+damage	revolver_casull_turret	PRESENT	-	S	IEDamageSources.java
+damage	revolver_dragonsbreath	PRESENT	IEDamageSources	S	same key, projectile
+damage	revolver_dragonsbreath_turret	PRESENT	-	S	IEDamageSources.java
+damage	revolver_homing	PRESENT	IEDamageSources	S	same key, projectile
+damage	revolver_homing_turret	PRESENT	-	S	IEDamageSources.java
+damage	revolver_potion	PRESENT	IEDamageSources	S	same key, projectile
+damage	revolver_potion_turret	PRESENT	-	S	IEDamageSources.java
+damage	revolver_silver	PRESENT	IEDamageSources.causeSilverDamage	S	projectile flag set; the undead bonus is in item bullet_silver
+damage	revolver_silver_turret	PRESENT	-	S	IEDamageSources.java
+damage	revolver_wolfpack	PRESENT	IEDamageSources	S	same key, projectile
+damage	revolver_wolfpack_turret	PRESENT	-	S	IEDamageSources.java
+damage	sawblade	PRESENT	-	S	IEDamageSources.causeSawbladeDamage
+damage	sawblade_turret	PRESENT	-	S	IEDamageSources: a shot without a shooter came from a turret
+damage	sawmill	PRESENT	-	S	with the sawmill
+damage	tesla	PRESENT	-	S	ElectricDamageSource
+damage	tesla_primary	PRESENT	-	S	ElectricDamageSource
+damage	wire_shock	PRESENT	-	S	electric source by wire level; the Faraday suit follows in phase 8
+effect	concrete_feet	PRESENT	-	S	IEPotions.concreteFeet; needs a block of concrete to stand in
+effect	conductive	PRESENT	IEPotions.conductive	S	flux, razor shock and electric damage
+effect	flammable	PRESENT	IEPotions.flammable	S	colour 8f3f1f, fire damage x(1.5+amp^2/2) both
+effect	flashed	PRESENT	-	S	IEPotions.flashed; from the shield
+effect	incognito	PRESENT	-	S	like canon
+effect	slippery	PRESENT	IEPotions.slippery	S	push .005 and 1/300 item drop both (canon random hand)
+effect	sticky	PRESENT	IEPotions.sticky	S	speed and jump -.2 per level
+effect	stunned	PRESENT	-	S	like canon
+entity	bulwark	PRESENT	EntityBulwark	M	EntityMob; comes in the raids of EngineerRaid, because vanilla sieges never start in 1.7.10
+entity	cart_metalbarrel	PRESENT	-	S	canonical size, contents and look
+entity	cart_reinforcedcrate	PRESENT	-	S	canonical size, contents and look
+entity	cart_woodenbarrel	PRESENT	-	S	canonical size, contents and look
+entity	cart_woodencrate	PRESENT	-	S	canonical size, contents and look
+entity	chemthrower_shot	PRESENT	EntityChemthrowerShot	M	ChemthrowerEffects.java has all canonical effects
+entity	commando	PRESENT	EntityCommando	M	EntityMob; comes in the raids of EngineerRaid, because vanilla sieges never start in 1.7.10
+entity	explosive	PRESENT	EntityGunpowderBarrel	S	GunpowderBarrelEntity: EntityTNTPrimed clone, fuse 80, size 8 (barrel), flaming and drop mode flags
+entity	fluorescentTube	PRESENT	-	S	EntityFluorescentTube.java; the tilt is saved too, which canonical forgets
+entity	fusilier	PRESENT	EntityFusilier	M	EntityMob; comes in the raids of EngineerRaid, because vanilla sieges never start in 1.7.10
+entity	railgun_shot	PRESENT	EntityRailgunShot	M	RailgunProjectiles.java; trident and breeze rod do not exist in 1.7.10
+entity	revolver_shot	PRESENT	EntityRevolvershot	S	same flight, cartridge and shooter as canon
+entity	revolver_shot_flare	PRESENT	-	S	same flight, cartridge and shooter as canon
+entity	revolver_shot_homing	PRESENT	EntityRevolvershotHoming	S	same flight, cartridge and shooter as canon
+entity	revolver_shot_wolfpack	PRESENT	EntityWolfpackShot	S	same flight, cartridge and shooter as canon
+entity	sawblade	PRESENT	-	S	EntitySawblade.java
+entity	skylineHook	PRESENT	EntitySkylineHook	M	catenary physics; motion y/z swap and doubled box offset of canon not copied
+item	acetaldehyde_bucket	PRESENT	fluidContainers:11	S	places and picks up the fluid
+item	armor_faraday_boots	PRESENT	-	M	ItemFaradaySuit; full suit stops wire and coil shocks, wears by them
+item	armor_faraday_chestplate	PRESENT	-	M	ItemFaradaySuit; full suit stops wire and coil shocks, wears by them
+item	armor_faraday_helmet	PRESENT	-	M	ItemFaradaySuit; full suit stops wire and coil shocks, wears by them
+item	armor_faraday_leggings	PRESENT	-	M	ItemFaradaySuit; full suit stops wire and coil shocks, wears by them
+item	armor_steel_boots	PRESENT	-	S	ItemIEArmor; same armour, durability and repair
+item	armor_steel_chestplate	PRESENT	-	S	ItemIEArmor; same armour, durability and repair
+item	armor_steel_helmet	PRESENT	-	S	ItemIEArmor; same armour, durability and repair
+item	armor_steel_leggings	PRESENT	-	S	ItemIEArmor; same armour, durability and repair
+item	axe_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
+item	bannerpattern_bevels	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_hammer	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_ornate	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_screwdriver	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_treated_wood	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_warning	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_windmill	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_wirecutter	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	bannerpattern_wolf	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+item	biodiesel_bucket	PRESENT	fluidContainers:7	S	1000 mB, stack 1, returns bucket
+item	blueprint	PRESENT	blueprint	S	
+item	bullet_armor_piercing	PRESENT	bullet:3	S	damage 10/10, ignores armour in both
+item	bullet_buckshot	PRESENT	bullet:4	S	IEBullets; disables shields through ShieldDisablingHandler
+item	bullet_casull	PRESENT	bullet:2	S	damage 10/10
+item	bullet_dragons_breath	PRESENT	bullet:6	S	30 pellets, 10 ticks, 3 s fire in both; pellet damage 1 equal
+item	bullet_firework	PRESENT	-	S	bullet item with the canonical behaviour
+item	bullet_flare	PRESENT	-	S	bullet item with the canonical behaviour
+item	bullet_he	PRESENT	bullet:5	S	bullet item with the canonical behaviour
+item	bullet_homing	PRESENT	bullet:7	S	bullet item with the canonical behaviour
+item	bullet_potion	PRESENT	bullet:10	S	bullet item with the canonical behaviour
+item	bullet_silver	PRESENT	bullet:9	S	damage 10/10; x1.5 against undead equal
+item	bullet_wolfpack	PRESENT	bullet:8	S	bullet item with the canonical behaviour
+item	bulwark_spawn_egg	PRESENT	ItemSpawnEgg	S	own egg item, also from dispensers
+item	buzzsaw	PRESENT	-	L	ItemBuzzsaw.java, TreeFeller.java; its shader is counted with the shader cases
+item	chemthrower	PRESENT	chemthrower	M	ItemChemthrower.java
+item	circuit_board	PRESENT	material:23	S	texture, ore dictionary name and use in the canonical recipes
+item	coal_coke	PRESENT	material:6	S	burn 3200 in both (IEFuelHandler / COKE_BURN_TIME)
+item	commando_spawn_egg	PRESENT	ItemSpawnEgg	S	own egg item, also from dispensers
+item	component_electronic	PRESENT	material:24	S	texture, ore dictionary name and use in the canonical recipes
+item	component_electronic_adv	PRESENT	material:25	S	texture, ore dictionary name and use in the canonical recipes
+item	component_iron	PRESENT	material:11	S	plain ingredient, stack 64
+item	component_steel	PRESENT	material:12	S	plain ingredient, stack 64
+item	concrete_bucket	PRESENT	fluidContainers:8	S	places and picks up the fluid
+item	creosote_bucket	PRESENT	fluidContainers:1	S	1000 mB, stack 1, returns bucket
+item	drill	PRESENT	drill:0	M	ItemDrill.java on ItemDieselTool.java
+item	drillhead_iron	PRESENT	drillhead:1	S	2x2, level 2, speed 9, damage 6 both; durability 6000 equal
+item	drillhead_steel	PRESENT	drillhead:0	S	3x3, level 3, speed 10, damage 7 both; durability 10000 equal
+item	dust_aluminum	PRESENT	metal:11	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_coke	PRESENT	metal:17	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_constantan	PRESENT	metal:15	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_copper	PRESENT	metal:10	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_electrum	PRESENT	metal:16	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_gold	PRESENT	metal:9	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_hop_graphite	PRESENT	metal:19	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_iron	PRESENT	metal:8	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_lead	PRESENT	metal:12	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_nickel	PRESENT	metal:14	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_saltpeter	PRESENT	material:17	S	texture, ore dictionary name and use in the canonical recipes
+item	dust_silver	PRESENT	metal:13	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	dust_steel	PRESENT	metal:39	S	texture, ore dictionary name and use in the canonical recipes
+item	dust_sulfur	PRESENT	material:18	S	texture, ore dictionary name and use in the canonical recipes
+item	dust_uranium	PRESENT	metal:42	S	texture, ore dictionary name and use in the canonical recipes
+item	dust_wood	PRESENT	material:19	S	texture, ore dictionary name and use in the canonical recipes
+item	earmuffs	PRESENT	-	M	ItemEarmuffs.java, EarmuffHandler.java; the slider sets the volume, not its opposite
+item	electron_tube	PRESENT	material:22	S	texture, ore dictionary name and use in the canonical recipes
+item	empty_casing	PRESENT	bullet:0	S	stack 64
+item	empty_shell	PRESENT	bullet:1	S	stack 64
+item	ersatz_leather	PRESENT	material:20	S	texture, ore dictionary name and use in the canonical recipes
+item	ethanol_bucket	PRESENT	fluidContainers:5	S	1000 mB, stack 1, returns bucket
+item	faraday_suit_chest	NA	-	S	leftover models with no registered item; the real items are armor_faraday_*
+item	faraday_suit_feet	NA	-	S	leftover models with no registered item; the real items are armor_faraday_*
+item	faraday_suit_head	NA	-	S	leftover models with no registered item; the real items are armor_faraday_*
+item	faraday_suit_legs	NA	-	S	leftover models with no registered item; the real items are armor_faraday_*
+item	fertilizer	PRESENT	fertilizer:0	S	bone meal behaviour, also from dispensers; 1.7.10 has no water plants to grow
+item	fluorescent_tube	PRESENT	-	M	ItemFluorescentTube.java
+item	fusilier_spawn_egg	PRESENT	ItemSpawnEgg	S	own egg item, also from dispensers
+item	glider	PRESENT	-	M	ItemGlider.java, GliderFlight.java with the physics of later versions; the hitbox stays as big as standing
+item	graphite_electrode	PRESENT	graphiteElectrode	S	stacks to 16, one wears at a time
+item	grindingdisk	PRESENT	-	S	ItemSawblade.java, works in sawmill, buzzsaw and railgun
+item	gunpart_barrel	PRESENT	material:7	M	ItemRevolverPart.java with random perks (RevolverPerk.java); 1.7.10 has no luck attribute, that perk is listed only
+item	gunpart_drum	PRESENT	material:8	M	ItemRevolverPart.java with random perks (RevolverPerk.java); 1.7.10 has no luck attribute, that perk is listed only
+item	gunpart_hammer	PRESENT	material:10	M	ItemRevolverPart.java with random perks (RevolverPerk.java); 1.7.10 has no luck attribute, that perk is listed only
+item	hammer	PRESENT	tool:0	S	own damageable item; lists of allowed and forbidden multiblocks, enchantments, rotates vanilla blocks
+item	hemp_fabric	PRESENT	material:4	S	plain ingredient, stack 64; ore fabricHemp
+item	hemp_fiber	PRESENT	material:3	S	plain ingredient, stack 64
+item	herbicide_bucket	PRESENT	fluidContainers:9	S	places and picks up the fluid
+item	high_power_biodiesel_bucket	PRESENT	fluidContainers:13	S	places and picks up the fluid
+item	hoe_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
+item	ingot_aluminum	PRESENT	metal:1	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_constantan	PRESENT	metal:5	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_electrum	PRESENT	metal:6	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_hop_graphite	PRESENT	metal:20	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_lead	PRESENT	metal:2	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_nickel	PRESENT	metal:4	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_silver	PRESENT	metal:3	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_steel	PRESENT	metal:7	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	ingot_uranium	PRESENT	metal:41	S	texture, ore dictionary name and use in the canonical recipes
+item	jerrycan	PRESENT	jerrycan	S	
+item	light_bulb	PRESENT	material:26	S	texture, ore dictionary name and use in the canonical recipes
+item	logic_circuit	PRESENT	-	S	like canon
+item	maintenance_kit	PRESENT	-	M	ItemMaintenanceKit.java
+item	maneuver_gear	NA	-	S	model and lang only, no Java class or registration in canon; not obtainable
+item	manual	PRESENT	tool:3	S	opens the manual; contents belong to the presentation ledger
+item	minecart_metalbarrel	PRESENT	-	S	keeps its contents, dispenser
+item	minecart_reinforcedcrate	PRESENT	-	S	keeps its contents, dispenser
+item	minecart_woodenbarrel	PRESENT	-	S	keeps its contents, dispenser
+item	minecart_woodencrate	PRESENT	-	S	keeps its contents, dispenser
+item	mold_bullet_casing	PRESENT	mold:7	S	stack 1, always listed, made from the molds blueprint
+item	mold_gear	PRESENT	mold:1	S	stack 1, always listed, made from the molds blueprint
+item	mold_packing_4	PRESENT	mold:3	S	stack 1, always listed, made from the molds blueprint
+item	mold_packing_9	PRESENT	mold:4	S	stack 1, always listed, made from the molds blueprint
+item	mold_plate	PRESENT	mold:0	S	stack 1 in both
+item	mold_rod	PRESENT	mold:2	S	stack 1 in both
+item	mold_unpacking	PRESENT	mold:5	S	stack 1, always listed, made from the molds blueprint
+item	mold_wire	PRESENT	mold:6	S	stack 1, always listed, made from the molds blueprint
+item	nugget_aluminum	PRESENT	metal:23	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_constantan	PRESENT	metal:27	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_copper	PRESENT	metal:22	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_electrum	PRESENT	metal:28	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_lead	PRESENT	metal:24	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_netherite	PRESENT	metal:51	S	no netherite in 1.7.10; register only when a mod provides ingotNetherite in the ore dictionary (EtFuturum), otherwise omit
+item	nugget_nickel	PRESENT	metal:26	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_silver	PRESENT	metal:25	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_steel	PRESENT	metal:29	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	nugget_uranium	PRESENT	metal:43	S	texture, ore dictionary name and use in the canonical recipes
+item	phenolic_resin_bucket	PRESENT	fluidContainers:12	S	places and picks up the fluid
+item	pickaxe_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
+item	plantoil_bucket	PRESENT	fluidContainers:3	S	1000 mB, stack 1, returns bucket
+item	plate_aluminum	PRESENT	metal:32	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	plate_constantan	PRESENT	metal:36	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	plate_copper	PRESENT	metal:31	S	texture, ore dictionary name and use in the canonical recipes
+item	plate_duroplast	PRESENT	material:21	S	texture, ore dictionary name and use in the canonical recipes
+item	plate_electrum	PRESENT	metal:37	S	texture, ore dictionary name and use in the canonical recipes
+item	plate_gold	PRESENT	metal:40	S	texture, ore dictionary name and use in the canonical recipes
+item	plate_hop_graphite	PRESENT	metal:50	S	texture, ore dictionary name and use in the canonical recipes
+item	plate_iron	PRESENT	metal:30	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	plate_lead	PRESENT	metal:33	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	plate_nickel	PRESENT	metal:35	S	texture, ore dictionary name and use in the canonical recipes
+item	plate_silver	PRESENT	metal:34	S	texture, ore dictionary name and use in the canonical recipes
+item	plate_steel	PRESENT	metal:38	S	plain ingredient, stack 64, ore dictionary name; meta fixed
+item	plate_uranium	PRESENT	metal:44	S	texture, ore dictionary name and use in the canonical recipes
+item	potion_bucket	PRESENT	-	S	ItemPotionBucket, any potion
+item	powerpack	PRESENT	-	L	ItemPowerpack.java; shaders as banner come with the shader cases
+item	railgun	PRESENT	railgun	M	ItemRailgun.java
+item	raw_aluminum	PRESENT	metal:45	S	texture, ore dictionary name and use in the canonical recipes
+item	raw_lead	PRESENT	metal:46	S	texture, ore dictionary name and use in the canonical recipes
+item	raw_nickel	PRESENT	metal:48	S	texture, ore dictionary name and use in the canonical recipes
+item	raw_silver	PRESENT	metal:47	S	texture, ore dictionary name and use in the canonical recipes
+item	raw_uranium	PRESENT	metal:49	S	texture, ore dictionary name and use in the canonical recipes
+item	redstone_acid_bucket	PRESENT	fluidContainers:10	S	places and picks up the fluid
+item	revolver	PRESENT	revolver:0	M	ItemRevolver.java with cooldown, reload, perks, noise, scope, canonical model and animations (RevolverRenderer.java)
+item	robot_wolf	PRESENT	-	M	ItemRobotWolf.java, EntityRobotWolf.java
+item	rockcutter	PRESENT	-	S	ItemSawblade.java, works in sawmill, buzzsaw and railgun
+item	sawblade	PRESENT	-	S	ItemSawblade.java, works in sawmill, buzzsaw and railgun
+item	screwdriver	PRESENT	-	S	tool:4
+item	seed	PRESENT	seed:0	S	hemp seed, stack 64; grass drop
+item	shader	PRESENT	-	M	IEShaders.java
+item	shader_acepride	PRESENT	-	S	IEShaders.java
+item	shader_ancient	PRESENT	-	S	IEShaders.java
+item	shader_angelsthesis	PRESENT	-	S	IEShaders.java
+item	shader_argo	PRESENT	-	S	IEShaders.java
+item	shader_astartes	PRESENT	-	S	IEShaders.java
+item	shader_bag	PRESENT	-	S	ItemShaderBag.java
+item	shader_bag_common	PRESENT	-	S	ItemShaderBag.java
+item	shader_bag_epic	PRESENT	-	S	ItemShaderBag.java
+item	shader_bag_immersiveengineering_masterwork	PRESENT	-	S	ItemShaderBag.java
+item	shader_bag_rare	PRESENT	-	S	ItemShaderBag.java
+item	shader_bag_uncommon	PRESENT	-	S	ItemShaderBag.java
+item	shader_bipride	PRESENT	-	S	IEShaders.java
+item	shader_chloris	PRESENT	-	S	IEShaders.java
+item	shader_crescentrose	PRESENT	-	S	IEShaders.java
+item	shader_crimsonlotus	PRESENT	-	S	IEShaders.java
+item	shader_darkfire	PRESENT	-	S	IEShaders.java
+item	shader_dominator	PRESENT	-	S	IEShaders.java
+item	shader_dragonsbreath	PRESENT	-	S	IEShaders.java
+item	shader_enbypride	PRESENT	-	S	IEShaders.java
+item	shader_erruption	PRESENT	-	S	IEShaders.java
+item	shader_exia	PRESENT	-	S	IEShaders.java
+item	shader_eyas	PRESENT	-	S	IEShaders.java
+item	shader_felix	PRESENT	-	S	IEShaders.java
+item	shader_fox	PRESENT	-	S	IEShaders.java
+item	shader_gaypride	PRESENT	-	S	IEShaders.java
+item	shader_glacis	PRESENT	-	S	IEShaders.java
+item	shader_harrowed	PRESENT	-	S	IEShaders.java
+item	shader_hawk	PRESENT	-	S	IEShaders.java
+item	shader_hollow	PRESENT	-	S	IEShaders.java
+item	shader_ikelos	PRESENT	-	S	IEShaders.java
+item	shader_kindled	PRESENT	-	S	IEShaders.java
+item	shader_lesbianpride	PRESENT	-	S	IEShaders.java
+item	shader_locus	PRESENT	-	S	IEShaders.java
+item	shader_lususnaturae	PRESENT	-	S	IEShaders.java
+item	shader_magnum	PRESENT	-	S	IEShaders.java
+item	shader_massfusion	PRESENT	-	S	IEShaders.java
+item	shader_matrix	PRESENT	-	S	IEShaders.java
+item	shader_microshark	PRESENT	-	S	IEShaders.java
+item	shader_milo	PRESENT	-	S	IEShaders.java
+item	shader_n7	PRESENT	-	S	IEShaders.java
+item	shader_netherforged	PRESENT	-	S	IEShaders.java
+item	shader_normandy	PRESENT	-	S	IEShaders.java
+item	shader_omnitool	PRESENT	-	S	IEShaders.java
+item	shader_phoenix	PRESENT	-	S	IEShaders.java
+item	shader_qrow	PRESENT	-	S	IEShaders.java
+item	shader_radiant	PRESENT	-	S	IEShaders.java
+item	shader_regal	PRESENT	-	S	IEShaders.java
+item	shader_rosequartz	PRESENT	-	S	IEShaders.java
+item	shader_sharkface	PRESENT	-	S	IEShaders.java
+item	shader_sponsor	PRESENT	-	S	IEShaders.java
+item	shader_stormflower	PRESENT	-	S	IEShaders.java
+item	shader_sunstrike	PRESENT	-	S	IEShaders.java
+item	shader_sutherland	PRESENT	-	S	IEShaders.java
+item	shader_taken	PRESENT	-	S	IEShaders.java
+item	shader_transpride	PRESENT	-	S	IEShaders.java
+item	shader_trident	PRESENT	-	S	IEShaders.java
+item	shader_twili	PRESENT	-	S	IEShaders.java
+item	shader_usurper	PRESENT	-	S	IEShaders.java
+item	shader_vanguard	PRESENT	-	S	IEShaders.java
+item	shader_vaulttec	PRESENT	-	S	IEShaders.java
+item	shader_waaagh	PRESENT	-	S	IEShaders.java
+item	shader_warbird	PRESENT	-	S	IEShaders.java
+item	shield	PRESENT	-	M	ItemShield.java blocks from the front half through LivingAttackEvent; iron ingots stand in for the vanilla shield of its recipe
+item	shovel_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
+item	skyhook	PRESENT	skyhook	M	ItemSkyhook.java with its three upgrades
+item	slag	PRESENT	material:13	S	plain ingredient, stack 64
+item	speedloader	PRESENT	revolver:1	S	ItemSpeedloader.java
+item	stick_aluminum	PRESENT	material:16	S	plain ingredient, stack 64
+item	stick_iron	PRESENT	material:14	S	plain ingredient, stack 64
+item	stick_netherite	PRESENT	material:32	S	no netherite in 1.7.10; register only when a mod provides ingotNetherite in the ore dictionary (EtFuturum), otherwise omit
+item	stick_steel	PRESENT	material:15	S	plain ingredient, stack 64
+item	stick_treated	PRESENT	material:0	S	plain ingredient, stack 64
+item	survey_tools	PRESENT	ItemSurveyTools	M	as canon
+item	sword_steel	PRESENT	-	S	ItemSteelTools; attack damage by the 1.7.10 formula of its class (no attack speed)
+item	toolbox	PRESENT	toolbox	M	clique direito com um item guarda na parte certa; a dica mostra o conteúdo
+item	toolupgrade_buzzsaw_spareblades	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_chemthrower_focus	PRESENT	toolupgrade:7	S	ItemToolUpgrade.java
+item	toolupgrade_chemthrower_multitank	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_drill_capacity	PRESENT	toolupgrade:3	S	ItemToolUpgrade.java
+item	toolupgrade_drill_damage	PRESENT	toolupgrade:2	S	ItemToolUpgrade.java
+item	toolupgrade_drill_fortune	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_drill_lube	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_drill_waterproof	PRESENT	toolupgrade:0	S	ItemToolUpgrade.java
+item	toolupgrade_powerpack_antenna	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_powerpack_induction	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_powerpack_magnet	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_powerpack_tesla	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_railgun_capacitors	PRESENT	toolupgrade:9	S	ItemToolUpgrade.java
+item	toolupgrade_railgun_scope	PRESENT	toolupgrade:8	S	fits railgun and revolver
+item	toolupgrade_revolver_bayonet	PRESENT	toolupgrade:4	S	+6 melee both
+item	toolupgrade_revolver_electro	PRESENT	toolupgrade:6	S	drains 15% divided by the pellets
+item	toolupgrade_revolver_magazine	PRESENT	toolupgrade:5	S	+6 rounds both
+item	toolupgrade_shield_flash	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_shield_magnet	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_shield_shock	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_skyhook_insulation	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_skyhook_mace	PRESENT	-	S	ItemToolUpgrade.java
+item	toolupgrade_skyhook_slope	PRESENT	-	S	ItemToolUpgrade.java
+item	voltmeter	PRESENT	tool:2	S	tool:2; reads energy and redstone, readout on screen
+item	waterwheel_segment	PRESENT	material:1	S	plain ingredient, stack 64
+item	windmill_blade	PRESENT	material:2	S	plain ingredient, stack 64
+item	windmill_sail	PRESENT	material:5	M	added to the one windmill, up to 8
+item	wire_aluminum	PRESENT	material:29	S	texture, ore dictionary name and use in the canonical recipes
+item	wire_copper	PRESENT	material:27	S	texture, ore dictionary name and use in the canonical recipes
+item	wire_electrum	PRESENT	material:28	S	texture, ore dictionary name and use in the canonical recipes
+item	wire_lead	PRESENT	material:31	S	texture, ore dictionary name and use in the canonical recipes
+item	wire_steel	PRESENT	material:30	S	texture, ore dictionary name and use in the canonical recipes
+item	wirecoil_copper	PRESENT	coil:0	S	length, loss, rate, shock and burning like canon
+item	wirecoil_copper_ins	PRESENT	-	S	length, loss, rate, shock and burning like canon
+item	wirecoil_electrum	PRESENT	coil:1	S	length, loss, rate, shock and burning like canon
+item	wirecoil_electrum_ins	PRESENT	-	S	length, loss, rate, shock and burning like canon
+item	wirecoil_redstone	PRESENT	-	M	length, loss, rate, shock and burning like canon
+item	wirecoil_steel	PRESENT	coil:2	S	length, loss, rate, shock and burning like canon
+item	wirecoil_structure_rope	PRESENT	coil:3	S	length 32 both
+item	wirecoil_structure_steel	PRESENT	coil:4	S	length 32 both
+item	wirecutter	PRESENT	tool:1	S	own damageable item, durability 250, enchantments, digs wires
+item	wooden_grip	PRESENT	material:9	S	gunpartGrip; plain ingredient in both
+key	chemthrowerSwitch	PRESENT	-	S	IEKeybinds.java
+key	magnetEquip	PRESENT	-	S	IEKeybinds.magnetEquip, double tap
+key	railgunZoom	PRESENT	ClientEventHandler.java	S	IEKeybinds.java, middle mouse
+menu	CartCrate	PRESENT	-	S	crate screen on the cart
+menu	MaintenanceKit	PRESENT	-	S	ContainerMaintenanceKit.java, GuiMaintenanceKit.java
+menu	Revolver	PRESENT	ContainerRevolver / GuiRevolver	S	ContainerRevolver / GuiRevolver through IBulletContainer; there is no second hand in 1.7.10
+menu	Toolbox	PRESENT	ContainerToolbox / GuiToolbox	S	23 slots, same layout
+mixin	AbstractArrowAccess	PRESENT	-	S	piercing in EntityIEProjectile
+mixin	AbstractBlockStateMixin	PRESENT	-	M	done on the living update, no mixin
+mixin	AdvancementToastAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	BETypeAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	BaseContainerBEAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	BipedModelMixin	PRESENT	-	S	ModelBipedMixin, BipedPoses.java
+mixin	BreezeDeflectionMixin	NA	-	S	no Breeze in 1.7.10
+mixin	ChatComponentAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	CompiledSectionAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	ConcretePowderBlockAccess	PRESENT	-	S	ChemthrowerHandler hardens concrete powder of other mods
+mixin	ContainerAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	CraftingContainerAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	CropBlockAccess	PRESENT	-	S	a estufa lê a planta sem mixin
+mixin	DamageSourcesAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	DataStorageAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	ExplosionAccess	NA	-	S	declared but unused in canon code
+mixin	FlowingFluidAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	FontResourceManagerAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	FurnaceTEAccess	PRESENT	-	S	campos públicos de TileEntityFurnace
+mixin	GuiSubtitleOverlayAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	HeroGiftsTaskAccess	NA	-	S	no Hero of the Village in 1.7.10
+mixin	ItemEntityAccess	PRESENT	-	S	EntityItem.age é público
+mixin	ItemModelGeneratorsAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	MinecartRendererAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	MinecartRendererMixin	PRESENT	-	S	ModelShaderMinecart.java, without a mixin
+mixin	MinecraftAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	PaletteAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	ParticleManagerAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	PlayerControllerAccess	PRESENT	-	S	BlockOverlays.drawDrilledBlocks
+mixin	PotionBrewingAccess	PRESENT	-	S	PotionRecipes asks PotionHelper for every brewing step
+mixin	PotionMixAccess	NA	-	S	declared but unused in canon code
+mixin	RenderTypeAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	ServerPlayNetHandlerAccess	PRESENT	-	S	ConveyorUtils.resetFloating
+mixin	ServerWorldMixin	PRESENT	-	M	done on the block update listener, no mixin
+mixin	ShapedPatternAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	ShapedRecipeAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	SimpleModelAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+mixin	SoundEngineMixin	PRESENT	-	S	SoundManagerMixin, EarmuffHandler.java
+mixin	TNTEntityAccess	PRESENT	-	S	entidade própria do barril de pólvora
+mixin	TemplateAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	TemplateMixin	NA	-	S	structure templates with wires; no template engine in 1.7.10
+mixin	TemplatePoolAccess	PRESENT	VillageEngineersHouse.java	L	VillageHousePiece: 5 profissões x biomas de vila
+mixin	TrimModelDataAccess	NA	-	S	accessor to modern-engine internals or datagen; no player effect
+mixin	WallMixin	PRESENT	-	S	BlockWallMixin
+mixin	WaterwheelBoundsMixin	PRESENT	-	S	BlockDynamicLiquidMixin, BlockFluidClassicMixin
+mixin	WorldRendererAccess	NA	-	S	client accessor to modern rendering or UI; 1.7.10 equivalents are public or already in our access transformer
+shadercase	ShaderCase	PRESENT	-	M	api/shader/impl
+shadercase	ShaderCaseBalloon	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseBanner	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseBuzzsaw	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseChemthrower	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseDrill	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseItem	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseMinecart	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseRailgun	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseRevolver	PRESENT	-	S	api/shader/impl
+shadercase	ShaderCaseShield	PRESENT	-	S	api/shader/impl

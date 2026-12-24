@@ -1,85 +1,57 @@
 package blusunrize.immersiveengineering.client.render;
 
-import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.entity.RenderItem;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.client.ForgeHooksClient;
-import net.minecraftforge.client.model.IModelCustom;
-
 import org.lwjgl.opengl.GL11;
-
+import org.lwjgl.opengl.GL12;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntitySilo;
-import blusunrize.immersiveengineering.common.util.Utils;
 
-public class TileRenderSilo extends TileEntitySpecialRenderer
+/** Shows on each side what is in it, and how much */
+public class TileRenderSilo extends MachineRenderer<TileEntitySilo>
 {
-	static IModelCustom model = ClientUtils.getModel("immersiveengineering:models/silo.obj");
+	/** An item is 16 of these wide */
+	private static final float ITEM_SCALE = .75f/16;
+	private static final float TEXT_SCALE = .375f;
+	private static final float FLAT = .001f;
 
 	@Override
-	public void renderTileEntityAt(TileEntity tile, double x, double y, double z, float f)
+	protected void render(TileEntitySilo silo, float partialTicks)
 	{
-		TileEntitySilo silo = (TileEntitySilo)tile;
-		if(!silo.formed || silo.pos!=4)
+		if(silo.identStack==null)
 			return;
-		GL11.glPushMatrix();
-
-		GL11.glTranslatef((float)x+.5f, (float)y, (float)z+.5f);
-
-		ClientUtils.bindTexture("immersiveengineering:textures/models/silo.png");
-
-		model.renderAll();
-
-		if(silo.identStack!=null)
+		GL11.glTranslatef(.5f, 5, .5f);
+		GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+		for(int side=0; side<4; side++)
 		{
-			GL11.glTranslatef(0,5,0);
-			float baseScale = .0625f;
-			float itemScale = .75f;
-			float flatScale = .001f;
-			baseScale *= itemScale;
-			float textScale = .375f;
-			GL11.glScalef(baseScale,-baseScale,baseScale);
-			ItemStack stack = Utils.copyStackWithAmount(silo.identStack, silo.storageAmount);
-			String s = ""+stack.stackSize;
-			float w = this.func_147498_b().getStringWidth(s);
-			RenderItem ri = RenderItem.getInstance();
-
-			float xx = -.5f*itemScale;
-			float zz = 1.501f;
-			xx/=baseScale;
-			zz/=baseScale;
-			w*=textScale;
-			for(int i=0; i<4; i++)
-			{
-				GL11.glTranslatef(xx,0,zz);
-				GL11.glScalef(1,1,flatScale);
-				if(!ForgeHooksClient.renderInventoryItem(RenderBlocks.getInstance(), ClientUtils.mc().getTextureManager(), stack, true, 0.0F, 0.0F, 0.0F))
-					ri.renderItemIntoGUI(ClientUtils.font(), ClientUtils.mc().getTextureManager(), stack, 0, 0);
-				GL11.glScalef(1,1,1/flatScale);
-				
-				GL11.glDisable(GL11.GL_LIGHTING);
-				GL11.glDepthMask(false);
-				GL11.glTranslatef(8-w/2,17,.001f);
-				GL11.glScalef(textScale,textScale,1);
-				ClientUtils.font().drawString(""+stack.stackSize, 0,0,0x888888, true);
-				GL11.glScalef(1/textScale,1/textScale,1);
-				GL11.glTranslatef(-(8-w/2),-17,-.001f);
-				GL11.glDepthMask(true);
-				GL11.glEnable(GL11.GL_LIGHTING);
-
-				GL11.glTranslatef(-xx,0,-zz);
-				GL11.glRotatef(90, 0,1,0);
-
-				GL11.glEnable(3008);
-				GL11.glAlphaFunc(516, 0.1F);
-				GL11.glEnable(3042);
-				OpenGlHelper.glBlendFunc(770, 771, 1, 0);
-			}
+			GL11.glPushMatrix();
+			GL11.glRotatef(90*side, 0, 1, 0);
+			GL11.glTranslatef(-.375f, 0, 1.501f);
+			GL11.glScalef(ITEM_SCALE, -ITEM_SCALE, ITEM_SCALE);
+			drawContent(silo.identStack, String.valueOf(silo.storageAmount));
+			GL11.glPopMatrix();
 		}
-		GL11.glPopMatrix();
+		GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+		GL11.glColor3f(1, 1, 1);
 	}
+	private static void drawContent(ItemStack stack, String amount)
+	{
+		TextureManager textures = ClientUtils.mc().getTextureManager();
+		GL11.glPushMatrix();
+		GL11.glScalef(1, 1, FLAT);
+		if(!ForgeHooksClient.renderInventoryItem(RenderBlocks.getInstance(), textures, stack, true, 0, 0, 0))
+			RenderItem.getInstance().renderItemIntoGUI(ClientUtils.font(), textures, stack, 0, 0);
+		GL11.glPopMatrix();
 
+		GL11.glDisable(GL11.GL_LIGHTING);
+		GL11.glDepthMask(false);
+		GL11.glTranslatef(8-ClientUtils.font().getStringWidth(amount)*TEXT_SCALE/2, 17, FLAT);
+		GL11.glScalef(TEXT_SCALE, TEXT_SCALE, 1);
+		ClientUtils.font().drawString(amount, 0, 0, 0x888888, true);
+		GL11.glDepthMask(true);
+		GL11.glEnable(GL11.GL_LIGHTING);
+	}
 }

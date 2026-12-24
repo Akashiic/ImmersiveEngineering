@@ -21,11 +21,10 @@ import com.google.common.collect.ArrayListMultimap;
  * These recipes are accessible in the Engineers Workbench, with a Engineers Blueprint item.<br>
  * For every "category" registered, a blueprint item will be added automatically.
  */
-public class BlueprintCraftingRecipe
+public class BlueprintCraftingRecipe extends MultiblockRecipe
 {
 	public static ArrayList<String> blueprintCategories = new ArrayList<String>();
 	public static ArrayListMultimap<String, BlueprintCraftingRecipe> recipeList = ArrayListMultimap.create();
-	public static HashMap<String, ItemStack> villagerPrices = new HashMap<String, ItemStack>();
 
 	public ItemStack output;
 	public Object[] inputs;
@@ -39,65 +38,29 @@ public class BlueprintCraftingRecipe
 			this.inputs[io] = ApiUtils.convertToValidRecipeInput(inputs[io]);
 	}
 
+	@Override
+	public int getBaseTime()
+	{
+		return 180;
+	}
+	@Override
+	public int getBaseEnergy()
+	{
+		return 23040;
+	}
+	@Override
+	public List<IngredientStack> getItemInputs()
+	{
+		return ingredients(inputs);
+	}
+	@Override
+	public List<ItemStack> getItemOutputs()
+	{
+		return stacks(output);
+	}
+
 	public boolean matchesRecipe(ItemStack[] query)
 	{
-		//		ArrayList<Object> inputList = new ArrayList();
-		//		for(Object i : inputs)
-		//			if(i!=null)
-		//				inputList.add(i instanceof ItemStack? ((ItemStack)i).copy(): i);
-		//		ArrayList<ItemStack> queryList = new ArrayList();
-		//		for(ItemStack q : query)
-		//			if(q!=null)
-		//				queryList.add(q.copy());
-		//
-		//		Iterator inputIt = inputList.iterator();
-		//		while(inputIt.hasNext())
-		//		{
-		//			boolean match = false;
-		//			Object o = inputIt.next();
-		//			Iterator<ItemStack> queryIt = queryList.iterator();
-		//			while(queryIt.hasNext())
-		//			{
-		//				ItemStack stack = queryIt.next();
-		//				if(ApiUtils.stackMatchesObject(stack, o))
-		//				{
-		//					if(o instanceof ItemStack)
-		//					{
-		//						int taken = Math.min(stack.stackSize, ((ItemStack)o).stackSize);
-		//						stack.stackSize-=taken;
-		//						if(stack.stackSize<=0)
-		//						{
-		//							queryIt.remove();
-		//						}
-		//
-		//						((ItemStack)o).stackSize-=taken;
-		//						if(((ItemStack)o).stackSize<=0)
-		//						{
-		//							match = true;
-		//							inputIt.remove();
-		//							break;
-		//						}
-		//					}
-		//					else
-		//					{
-		//						stack.stackSize--;
-		//						if(stack.stackSize<=0)
-		//							queryIt.remove();
-		//
-		//						match = true;
-		//						inputIt.remove();
-		//						break;
-		//					}
-		//
-		//				}
-		//			}
-		//			if(!match)
-		//			{
-		//				return false;
-		//			}
-		//		}
-		//		if(inputList.isEmpty())
-		//			return true;
 		return getMaxCrafted(query)>0;
 	}
 	public int getMaxCrafted(ItemStack[] query)
@@ -161,7 +124,7 @@ public class BlueprintCraftingRecipe
 		while(inputIt.hasNext())
 		{
 			Object o = inputIt.next();
-			int inputSize = (o instanceof ItemStack?((ItemStack)o).stackSize:1)*crafted;
+			int inputSize = ApiUtils.getInputSize(o)*crafted;
 
 			for(int i=0; i<query.length; i++)
 				if(query[i]!=null)
@@ -170,7 +133,7 @@ public class BlueprintCraftingRecipe
 						int taken = Math.min(query[i].stackSize, inputSize);
 						query[i].stackSize-=taken;
 						if(query[i].stackSize<=0)
-							query[i] = null;
+							query[i] = query[i].getItem().hasContainerItem(query[i])?query[i].getItem().getContainerItem(Utils.copyStackWithAmount(query[i], taken)): null;
 						inputSize-=taken;
 						if(inputSize<=0)
 						{
@@ -194,7 +157,7 @@ public class BlueprintCraftingRecipe
 		for(Object input : inputs)
 			if(input!=null)
 			{
-				int remaining = (input instanceof ItemStack?((ItemStack)input).stackSize:1)*crafted;
+				int remaining = ApiUtils.getInputSize(input)*crafted;
 				for(int i=0; i<query.length && remaining>0; i++)
 				{
 					ItemStack stack = query[i];
@@ -237,10 +200,10 @@ public class BlueprintCraftingRecipe
 					else if(ss.equals(o))
 					{
 						isNew = false;
-						sumMap.put(ss, sumMap.get(ss)+1);
+						sumMap.put(ss, sumMap.get(ss)+ApiUtils.getInputSize(o));
 					}
 				if(isNew)
-					sumMap.put(o, (o instanceof ItemStack)?((ItemStack)o).stackSize: 1);
+					sumMap.put(o, ApiUtils.getInputSize(o));
 			}
 		ArrayList<Object> formattedInputs = new ArrayList<Object>();  
 		for(Map.Entry<Object,Integer> e : sumMap.entrySet())
@@ -262,8 +225,17 @@ public class BlueprintCraftingRecipe
 	public static void addRecipe(String blueprintCategory, ItemStack output, Object... inputs)
 	{
 		recipeList.put(blueprintCategory, new BlueprintCraftingRecipe(output, inputs));
+		addCategory(blueprintCategory);
+	}
+	/** The place of a category in the list is the damage value of its blueprint item, so categories have to be added in a fixed order */
+	public static void addCategory(String blueprintCategory)
+	{
 		if(!blueprintCategories.contains(blueprintCategory))
 			blueprintCategories.add(blueprintCategory);
+	}
+	public static BlueprintCraftingRecipe findById(String id)
+	{
+		return MultiblockRecipe.findById(recipeList.values(), id);
 	}
 	public static BlueprintCraftingRecipe[] findRecipes(String blueprintCategory)
 	{
@@ -273,13 +245,5 @@ public class BlueprintCraftingRecipe
 			return list.toArray(new BlueprintCraftingRecipe[list.size()]);
 		}
 		return new BlueprintCraftingRecipe[0];
-	}
-
-	/**
-	 * registers a type of blueprint to be up for sale at the IE villager. Stacksize of the price will be slightly randomized (+- 2)
-	 */
-	public static void addVillagerTrade(String blueprintCategory, ItemStack villagerPrice)
-	{
-		villagerPrices.put(blueprintCategory, villagerPrice);
 	}
 }

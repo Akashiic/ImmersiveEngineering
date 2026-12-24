@@ -1,0 +1,291 @@
+{
+	"size": [
+		8,
+		10,
+		10
+	],
+	"entrance": [
+		0,
+		0,
+		7
+	],
+	"front": "west",
+	"palette": [
+		{
+			"blocks": [
+				"etfuturum:log_stripped:1",
+				"minecraft:planks:1"
+			],
+			"kind": "log",
+			"axis": "y"
+		},
+		{
+			"blocks": [
+				"minecraft:brick_block"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:planks:1"
+			]
+		},
+		{
+			"blocks": [
+				"etfuturum:wood_stripped:1",
+				"minecraft:planks:1"
+			],
+			"kind": "log",
+			"axis": "z"
+		},
+		{
+			"blocks": [
+				"etfuturum:log_stripped:1",
+				"minecraft:planks:1"
+			],
+			"kind": "log",
+			"axis": "z"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:treatedWood:1"
+			]
+		},
+		{
+			"blocks": [
+				"etfuturum:stone_wall:3",
+				"minecraft:cobblestone_wall"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:brick_stairs"
+			],
+			"kind": "stairs",
+			"facing": "east",
+			"half": "bottom"
+		},
+		{
+			"blocks": [
+				"etfuturum:door_spruce",
+				"minecraft:wooden_door"
+			],
+			"kind": "door",
+			"facing": "south",
+			"half": "lower"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:lantern:0"
+			],
+			"kind": "lantern",
+			"facing": "up"
+		},
+		{
+			"blocks": [
+				"etfuturum:door_spruce",
+				"minecraft:wooden_door"
+			],
+			"kind": "door",
+			"facing": "south",
+			"half": "upper"
+		},
+		{
+			"blocks": [
+				"minecraft:iron_bars"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:snow_layer"
+			]
+		},
+		{
+			"blocks": [
+				"minecraft:spruce_stairs"
+			],
+			"kind": "stairs",
+			"facing": "north",
+			"half": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:stone_slab:4"
+			],
+			"kind": "slab",
+			"type": "top"
+		},
+		{
+			"blocks": [
+				"minecraft:glass_pane"
+			]
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:lantern:0"
+			],
+			"kind": "lantern",
+			"facing": "down"
+		},
+		{
+			"blocks": [
+				"etfuturum:black_bed",
+				"minecraft:bed"
+			],
+			"kind": "bed",
+			"facing": "east",
+			"part": "foot"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:workbench:0"
+			],
+			"kind": "device",
+			"facing": "south",
+			"multiblockslave": true
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:crate:0"
+			],
+			"kind": "crate"
+		},
+		{
+			"blocks": [
+				"etfuturum:black_bed",
+				"minecraft:bed"
+			],
+			"kind": "bed",
+			"facing": "east",
+			"part": "head"
+		},
+		{
+			"blocks": [
+				"ImmersiveEngineering:workbench:0"
+			],
+			"kind": "device",
+			"facing": "south"
+		}
+	],
+	"layers": [
+		[
+			"        ",
+			" aaaaaa ",
+			" aaccaa ",
+			" accaca ",
+			" aaccaa ",
+			" aaaaaa ",
+			"gbbbbb  ",
+			"hbbbbb  ",
+			"hbbbbb  ",
+			"gbbbbb  "
+		],
+		[
+			"c      c",
+			"caeeeeac",
+			"ca  ruac",
+			"ca    ac",
+			"ca  svac",
+			"cdieeeac",
+			"cg bbb c",
+			"    tb  ",
+			"    fb  ",
+			" gbbbb  "
+		],
+		[
+			"c      c",
+			"caaaaaac",
+			"ca    ac",
+			"ca    ac",
+			"ca    ac",
+			"cakaaaac",
+			"c  bbb c",
+			"     b  ",
+			"    tb  ",
+			" jblbb  "
+		],
+		[
+			"mc    cm",
+			"mccccccm",
+			"mc    cm",
+			"mc    pm",
+			"mc    cm",
+			"mcnccccm",
+			"mcobbbcm",
+			"  ooob  ",
+			"  ooob  ",
+			"  bbbb  "
+		],
+		[
+			" c    c ",
+			" ceeeec ",
+			" c    c ",
+			" c   qc ",
+			" c    c ",
+			" ceeeec ",
+			" cmmmmc ",
+			"  mmmm  ",
+			"  mmmm  ",
+			"  mmmm  "
+		],
+		[
+			" mc  cm ",
+			" mcaacm ",
+			" mc  cm ",
+			" mc  cm ",
+			" mc  cm ",
+			" mcaacm ",
+			" mc  cm ",
+			"        ",
+			"        ",
+			"        "
+		],
+		[
+			"  c  c  ",
+			"  caac  ",
+			"  c  c  ",
+			"  c  c  ",
+			"  c  c  ",
+			"  caac  ",
+			"  c  c  ",
+			"        ",
+			"        ",
+			"        "
+		],
+		[
+			"  mccm  ",
+			"  mccm  ",
+			"  mccm  ",
+			"  mccm  ",
+			"  mccm  ",
+			"  mccm  ",
+			"  mccm  ",
+			"        ",
+			"        ",
+			"        "
+		],
+		[
+			"   cc   ",
+			"   cc   ",
+			"   cc   ",
+			"   cc   ",
+			"   cc   ",
+			"   cc   ",
+			"   cc   ",
+			"        ",
+			"        ",
+			"        "
+		],
+		[
+			"   mm   ",
+			"   mm   ",
+			"   mm   ",
+			"   mm   ",
+			"   mm   ",
+			"   mm   ",
+			"   mm   ",
+			"        ",
+			"        ",
+			"        "
+		]
+	]
+}

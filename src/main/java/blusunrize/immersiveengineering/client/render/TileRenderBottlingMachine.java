@@ -1,167 +1,109 @@
 package blusunrize.immersiveengineering.client.render;
 
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.entity.RenderItem;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.entity.item.EntityItem;
+import java.util.List;
+
+import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IIcon;
-import net.minecraft.world.World;
-import net.minecraftforge.client.IItemRenderer.ItemRenderType;
-import net.minecraftforge.client.MinecraftForgeClient;
-import net.minecraftforge.client.model.obj.Vertex;
-
 import org.lwjgl.opengl.GL11;
-
+import blusunrize.immersiveengineering.api.crafting.BottlingMachineRecipe;
 import blusunrize.immersiveengineering.client.ClientUtils;
-import blusunrize.immersiveengineering.client.models.ModelIEObj;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevices;
-import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalMultiblocks;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityBottlingMachine;
-import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.machine.process.ProcessInWorld;
 
-public class TileRenderBottlingMachine extends TileRenderIE
+public class TileRenderBottlingMachine extends MachineRenderer<TileEntityBottlingMachine>
 {
-	ModelIEObj model = new ModelIEObj("immersiveengineering:models/bottlingMachine.obj")
+	private static final float TANK_WIDTH = 7;
+
+	@Override
+	protected void render(TileEntityBottlingMachine machine, float partialTicks)
 	{
-		@Override
-		public IIcon getBlockIcon(String groupName)
+		if(machine.mirrored)
+			mirror();
+		List<ProcessInWorld<BottlingMachineRecipe>> queue = machine.processor.getQueue();
+		float[] x = new float[queue.size()], y = new float[queue.size()], fill = new float[queue.size()];
+		float lift = 0;
+		for(int i=0; i<queue.size(); i++)
 		{
-			if(groupName.equalsIgnoreCase("conveyors"))
-				return IEContent.blockMetalDevice.getIcon(0, BlockMetalDevices.META_conveyorBelt);
-			return IEContent.blockMetalMultiblocks.getIcon(0, BlockMetalMultiblocks.META_bottlingMachine);
-		}
-	};
-
-	@Override
-	public void renderStatic(TileEntity tile, Tessellator tes, Matrix4 translationMatrix, Matrix4 rotationMatrix)
-	{
-		TileEntityBottlingMachine bottler = (TileEntityBottlingMachine)tile;
-
-		translationMatrix.translate(.5, 0, .5);
-		rotationMatrix.rotate(Math.toRadians(bottler.facing==3?180: bottler.facing==4?90: bottler.facing==5?-90: 0), 0,1,0);
-		if(bottler.mirrored)
-			translationMatrix.scale(new Vertex(bottler.facing<4?-1:1,1,bottler.facing>3?-1:1));
-
-		model.render(tile, tes, translationMatrix, rotationMatrix, 0, bottler.mirrored, "conveyors","base");
-	}
-	@Override
-	public void renderDynamic(TileEntity tile, double x, double y, double z, float f)
-	{
-		TileEntityBottlingMachine bottler = (TileEntityBottlingMachine)tile;
-		if(!bottler.formed || bottler.pos!=4)
-			return;
-		GL11.glPushMatrix();
-		GL11.glTranslatef((float)x+.5f, (float)y, (float)z+.5f);
-		GL11.glRotatef(bottler.facing==3?180: bottler.facing==4?90: bottler.facing==5?-90: 0, 0,1,0);
-		double shift = .3358;
-
-		Matrix4 translationMatrix = new Matrix4();
-		Matrix4 rotationMatrix = new Matrix4();
-		if(bottler.mirrored)
-			GL11.glScalef(-1,1,1);
-
-		GL11.glTranslatef((float)(shift/2),0f,0f);
-
-		double d0 = .05867077;
-		double d1 = .08265846;
-		double tapShift = 0;
-
-		for(int i=0; i<bottler.inventory.length; i++)
-			if(bottler.inventory[i]!=null && bottler.process[i]!=-1)
+			float maxTicks = queue.get(i).maxTicks;
+			float transportTime = TileEntityBottlingMachine.getTransportTime(maxTicks);
+			float liftTime = TileEntityBottlingMachine.getLiftTime(maxTicks);
+			float tick = queue.get(i).processTick;
+			if(tick<transportTime)
+				x[i] = .5f*tick/transportTime;
+			else if(tick<maxTicks-transportTime)
 			{
-				float step = bottler.process[i]/120f;
-				double fill = step>=.4+d0+d1*1.5?1:0;
-				if(bottler.predictedOutput[i]!=null)
-					if(step>=.4+d0 && step<.4+d0+d1)
-						fill = tapShift = (step-.4-d0)/d1;
-					else if(step>=.4+d0+d1 && step<.4+d0+d1*1.5)
-						fill = tapShift = 1;
-					else if(step>=.4+d0+d1*1.5 && step<.4+d0+d1*2.5)
-						tapShift = 1-(step-.4-d0-d1*1.5)/d1;
-
-				GL11.glPushMatrix();
-				GL11.glTranslatef(1f,1.15625f,.5f);
-				double itemX = 0;
-				double itemY = 0;
-				double itemZ = 0;
-				itemX = -( step<.18?0: step<.4?((step-.18)/.22)*.75: step<.6?.75+((step-.40)/.2)*.8125: step<.82?1.5625+(step-.6)/.22*.75: 2.3125);
-				itemZ = -( step<.18?step/.18*.9: step<.4?.9+((step-.18)/.22)*.7875: step<.6? 1.6875: step<.82?1.6875-((step-.6)/.22)*.7875: (1-step)/.18 * .9);
-
-				GL11.glTranslatef((float)itemX,(float)itemY,(float)itemZ);
-
-				if(bottler.mirrored)
-					GL11.glScalef(-1,1,1);
-				renderItemToFill(bottler.inventory[i], bottler.predictedOutput[i], (float)fill, step>=.71, bottler.getWorldObj(), bottler.facing);
-				GL11.glPopMatrix();
+				x[i] = .5f;
+				if(tick<transportTime+liftTime)
+					lift = (tick-transportTime)/liftTime;
+				else if(tick<maxTicks-(transportTime+liftTime))
+				{
+					lift = 1;
+					fill[i] = (tick-(transportTime+liftTime))/(maxTicks-2*(transportTime+liftTime));
+				}
+				else
+				{
+					lift = 1-(tick-(maxTicks-transportTime-liftTime))/liftTime;
+					fill[i] = 1;
+				}
+				lift *= .125f;
+				y[i] = Math.max(0, lift-.0625f);
 			}
+			else
+			{
+				x[i] = .5f+.5f*(tick-(maxTicks-transportTime))/transportTime;
+				fill[i] = 1;
+			}
+		}
 
-		GL11.glTranslatef((float)(-shift*tapShift),0f,0f);
-		Tessellator tes = ClientUtils.tes();
-		ClientUtils.bindAtlas(0);
-		tes.startDrawingQuads();
-		model.render(tile, tes, translationMatrix,rotationMatrix, 0, bottler.mirrored, "tap");
-		tes.draw();
-		GL11.glTranslatef((float)(shift*tapShift),0f,0f);
-
+		GL11.glPushMatrix();
+		GL11.glTranslatef(0, lift, 0);
+		draw("dynamic_bottling_machine_dynamic", "lift");
 		GL11.glPopMatrix();
-	}
-
-	static void renderItemToFill(ItemStack empty, ItemStack full, float fill, boolean packaged, World world, int machineRotation)
-	{
-		if(empty==null)
-			return;
-		if(full!=null && MinecraftForgeClient.getItemRenderer(empty, ItemRenderType.ENTITY)==null && MinecraftForgeClient.getItemRenderer(full, ItemRenderType.ENTITY)==null && empty.getItemSpriteNumber()==1 && full.getItemSpriteNumber()==1)
+		GL11.glTranslatef(.5f, .5f, .5f);
+		for(int i=0; i<queue.size(); i++)
 		{
 			GL11.glPushMatrix();
-			ClientUtils.bindAtlas(1);
-			GL11.glTranslatef(.0f,-.0525f,.0625f/6f);
-			GL11.glScalef(.51f, .51f, .51f);
-
-			if(fill>0)
-				for(int pass=0; pass<full.getItem().getRenderPasses(full.getItemDamage()); pass++)
-				{
-					IIcon iconFull = full.getItem().getIcon(full, pass);
-					int h = Math.round(fill*iconFull.getIconHeight());
-					double pxFill = h/(double)iconFull.getIconHeight();
-					int col = full.getItem().getColorFromItemStack(full, pass);
-					GL11.glColor3f((col>>16&255)/255f, (col>>8&255)/255f, (col&255)/255f);
-					ClientUtils.renderItemIn2D(iconFull, new double[]{0,1,1-pxFill,1}, iconFull.getIconWidth(),h, .0625f);
-					GL11.glColor3f(1,1,1);
-				}
-			if(fill<1)
-				for(int pass=0; pass<empty.getItem().getRenderPasses(empty.getItemDamage()); pass++)
-				{
-					IIcon iconEmpty = empty.getItem().getIcon(empty, pass);
-					int h = Math.round((1-fill)*iconEmpty.getIconHeight());
-					double pxFill = h/(double)iconEmpty.getIconHeight();
-					GL11.glTranslatef(0f,1f-(float)pxFill,0f);
-					int col = empty.getItem().getColorFromItemStack(empty, pass);
-					GL11.glColor3f((col>>16&255)/255f, (col>>8&255)/255f, (col&255)/255f);
-					ClientUtils.renderItemIn2D(iconEmpty, new double[]{0,1,0,pxFill}, iconEmpty.getIconWidth(),h, .0625f);
-					GL11.glColor3f(1,1,1);
-					GL11.glTranslatef(0f,-1f-(float)pxFill,0f);
-				}
+			GL11.glTranslatef((x[i]-.5f)*TileEntityBottlingMachine.TRANSLATION_DISTANCE, y[i]-.15625f, 1);
+			GL11.glScalef(.4375f, .4375f, .4375f);
+			float height = fill[i]-.5f;
+			if(fill[i]<1)
+				for(ItemStack stack : queue.get(i).inputItems)
+					MachineItems.drawPart(stack, height, true);
+			if(fill[i]>0)
+				for(ItemStack stack : queue.get(i).getDisplayItems())
+					MachineItems.drawPart(stack, height, false);
 			GL11.glPopMatrix();
 		}
-		else
+		if(machine.tank.getFluidAmount()>0)
+			drawTank(machine);
+		if(machine.mirrored)
+			endMirror();
+	}
+	private static void drawTank(TileEntityBottlingMachine machine)
+	{
+		GL11.glPushAttrib(GL11.GL_ENABLE_BIT);
+		GL11.glEnable(GL11.GL_BLEND);
+		OpenGlHelper.glBlendFunc(770, 771, 1, 0);
+		GL11.glDisable(GL11.GL_LIGHTING);
+		GL11.glDisable(GL11.GL_CULL_FACE);
+		GL11.glTranslatef(-.21875f, .376f, 1.21875f);
+		GL11.glScalef(.0625f, .0625f, .0625f);
+		GL11.glTranslatef(TANK_WIDTH/2, 0, -TANK_WIDTH/2);
+		float height = machine.tank.getFluidAmount()/(float)machine.tank.getCapacity()*9;
+		for(int i=0; i<4; i++)
 		{
-			if(!RenderManager.instance.options.fancyGraphics)
-			{
-				float rot = machineRotation==2?180: machineRotation==4?90: machineRotation==5?-90: 0;
-				GL11.glRotatef(rot - RenderManager.instance.playerViewY, 0.0F, 1.0F, 0.0F);
-
-			}
-			EntityItem entityitem = new EntityItem(world, 0.0D, 0.0D, 0.0D, packaged&&full!=null?full:empty);
-			entityitem.getEntityItem().stackSize = 1;
-			entityitem.hoverStart = 0.0F;
-			RenderItem.renderInFrame = true;
-			RenderManager.instance.renderEntityWithPosYaw(entityitem, 0.0D, 0.0D, 0.0D, 0.0F, 0.0F);
-			RenderItem.renderInFrame = false;
+			GL11.glPushMatrix();
+			GL11.glTranslatef(0, 0, -TANK_WIDTH/2);
+			ClientUtils.drawRepeatedFluidIcon(machine.tank.getFluid(), -TANK_WIDTH/2, 0, TANK_WIDTH, height);
+			GL11.glPopMatrix();
+			GL11.glRotatef(90, 0, 1, 0);
 		}
-
-
+		GL11.glRotatef(-90, 1, 0, 0);
+		ClientUtils.drawRepeatedFluidIcon(machine.tank.getFluid(), -TANK_WIDTH/2, -TANK_WIDTH/2, TANK_WIDTH, TANK_WIDTH);
+		GL11.glRotatef(180, 1, 0, 0);
+		GL11.glTranslatef(0, 0, -height);
+		ClientUtils.drawRepeatedFluidIcon(machine.tank.getFluid(), -TANK_WIDTH/2, -TANK_WIDTH/2, TANK_WIDTH, TANK_WIDTH);
+		GL11.glPopAttrib();
+		GL11.glColor4f(1, 1, 1, 1);
 	}
 }

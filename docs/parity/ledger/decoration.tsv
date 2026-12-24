@@ -1,0 +1,306 @@
+banner	bevels	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	hammer	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	hammer_grip	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	hammer_head	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	ornate	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	screwdriver	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	screwdriver_grip	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	screwdriver_head	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	treated_wood	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_cat	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_cold	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_ear_defenders	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_electric	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_falling	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_fire	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_hot	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_magnet	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_sound	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_turret	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	warning_warden	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	windmill	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wirecutter	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wirecutter_grip	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wirecutter_head	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wolf	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wolf_l	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+banner	wolf_r	PRESENT	-	S	BannerPattern.java, ItemBannerPattern.java: with the banners of Et Futurum; sneak and right click changes the design
+block	alloybrick	PRESENT	stoneDecoration2:0	S	strength, texture, shape and drops as canon
+block	alu_catwalk	PRESENT	aluminumCatwalk:0	M	3/15, as treated_catwalk plus 16 dye colours; 16 dyes x 16 railings needs a TE
+block	alu_catwalk_stairs	PRESENT	aluminumCatwalkStairs:0	M	3/15, as treated_catwalk_stairs plus 16 dye colours; needs a TE
+block	alu_fence	PRESENT	metalDecoration:12	S	strength, texture, shape and drops as canon
+block	alu_fence_gate	PRESENT	aluminumFenceGate:0	S	3/15, vanilla gate shape, copper door sounds; own block (facing+open)
+block	alu_post	PRESENT	aluminumPost:0	M	3/15, 4 high with hammer arms, climbable; same logic as treated_post, metal variant of TileEntityWoodenPost needed
+block	alu_scaffolding_grate_top	PRESENT	scaffolding:1	S	3/15; third top texture, no free metalDecoration meta
+block	alu_scaffolding_standard	PRESENT	metalDecoration:13	S	strength, texture, shape and drops as canon
+block	alu_scaffolding_wooden_top	PRESENT	metalDecoration:14	S	strength, texture, shape and drops as canon
+block	alu_slope	PRESENT	metalDecoration:15	M	strength, texture, shape and drops as canon
+block	alu_wallmount	PRESENT	aluminumWallmount:0	S	3/15; TileEntityWallmountMetal reusable, but metalDecoration has no free meta
+block	alu_window	PRESENT	aluminumWindow:0	S	3/15, 2.5/16 thick pane on 3 axes, 6 facings, window_thin model, storage texture frame
+block	aluminum_hanging_sign	PRESENT	aluminumHangingSignStanding	M	as canon; one-sided text, no dye or wax on the text (vanilla 1.20 features)
+block	aluminum_sign	PRESENT	aluminumSign:0	S	3/3, no collision, editable text, 16 rotations; 1.7.10 text is one-sided, no dye/glow/wax
+block	aluminum_wall_hanging_sign	PRESENT	aluminumHangingSignWall	M	as canon; one-sided text, no dye or wax on the text (vanilla 1.20 features)
+block	aluminum_wall_sign	PRESENT	aluminumSignWall	S	3/3, wall half of the sign, 4 facings, drops the sign item
+block	basic_engineering	PRESENT	woodenEngineering:0	S	2/5, cube, axe; do not put in treatedWood, its wildcard oredict would make it plankTreatedWood
+block	blastbrick	PRESENT	stoneDecoration:2	S	strength, texture, shape and drops as canon
+block	blastbrick_reinforced	PRESENT	stoneDecoration:6	S	strength, texture, shape and drops as canon
+block	cagelamp	PRESENT	cagelamp:0	M	3/15, 6 facings, light 0-15 (default 14) when redstone active, screwdriver changes level, sneak inverts; cagelamp.obj; needs a TE
+block	clinker_brick	PRESENT	stoneBricks:1	S	2/8, cube, 8 random variants
+block	clinker_brick_quoin	PRESENT	clinkerBrick:2	S	2/8, full cube, 4 horizontal facings, overlay textures over 8 random clinker variants
+block	clinker_brick_sill	PRESENT	clinkerBrick:0	S	2/8, full cube, 2 facings (up/down) from clicked half; side_up/side_down/top textures
+block	coil_hv	PRESENT	coilBlock:2	S	strength, texture, shape and drops as canon
+block	coil_lv	PRESENT	coilBlock:0	S	strength, texture, shape and drops as canon
+block	coil_mv	PRESENT	coilBlock:1	S	strength, texture, shape and drops as canon
+block	coke	PRESENT	stoneDecoration:3	S	strength, texture, shape and drops as canon
+block	cokebrick	PRESENT	stoneDecoration:1	S	strength, texture, shape and drops as canon
+block	concrete	PRESENT	stoneDecoration:4	S	strength, texture, shape and drops as canon
+block	concrete_brick	PRESENT	stoneBricks:5	S	1.75/10, cube, 8 random variants
+block	concrete_brick_cracked	PRESENT	stoneBricks:6	S	1.75/10, cube
+block	concrete_chiseled	PRESENT	stoneBricks:7	S	2/10, cube
+block	concrete_leaded	PRESENT	stoneBricks:8	S	2/100, cube; in tag teleport_blocking, which canon only declares (IETags) for other mods, no behaviour in IE itself
+block	concrete_pillar	PRESENT	stonePillars:1	S	2/10, 3-axis pillar, separate end texture
+block	concrete_quarter	PRESENT	concreteQuarter:0	S	2/20, no tool needed, box height 4/16
+block	concrete_reinforced	PRESENT	stoneBricks:9	S	20/1200, cube, wither_immune (canEntityDestroy)
+block	concrete_reinforced_tile	PRESENT	stoneBricks:10	S	20/1200, cube, wither_immune (canEntityDestroy)
+block	concrete_sheet	PRESENT	concreteSheet:0	S	2/20, no tool needed, box height 1/16
+block	concrete_sprayed	PRESENT	concreteSprayed:0	S	0.2/1, no drops, no tool needed, OBJ sprayed_concrete.obj, non-occluding
+block	concrete_three_quarter	PRESENT	concreteThreeQuarter:0	S	2/20, no tool needed, box height 12/16
+block	concrete_tile	PRESENT	stoneDecoration:5	S	strength, texture, shape and drops as canon
+block	cushion	PRESENT	cushion:0	S	0.8/0.8, wool, cube, cancels fall damage; free slot clothDevice:1
+block	deepslate_ore_aluminum	PRESENT	deepslateOre	S	no deepslate in 1.7.10; 4.5/3, drops raw_aluminum. Register the block with canon art and hook Et Futurum DeepslateOreRegistry.addOre when present, never generate otherwise
+block	deepslate_ore_lead	PRESENT	deepslateOre	S	no deepslate in 1.7.10; 4.5/3, drops raw_lead. Register the block with canon art and hook Et Futurum DeepslateOreRegistry.addOre when present, never generate otherwise
+block	deepslate_ore_nickel	PRESENT	deepslateOre	S	no deepslate in 1.7.10; 4.5/3, drops raw_nickel. Register the block with canon art and hook Et Futurum DeepslateOreRegistry.addOre when present, never generate otherwise
+block	deepslate_ore_silver	PRESENT	deepslateOre	S	no deepslate in 1.7.10; 4.5/3, drops raw_silver. Register the block with canon art and hook Et Futurum DeepslateOreRegistry.addOre when present, never generate otherwise
+block	deepslate_ore_uranium	PRESENT	deepslateOre	S	no deepslate in 1.7.10; 4.5/3, drops raw_uranium. Register the block with canon art and hook Et Futurum DeepslateOreRegistry.addOre when present, never generate otherwise
+block	duroplast	PRESENT	stoneGlass:1	S	0.5/0.5, translucent
+block	fiberboard	PRESENT	woodenEngineering:1	S	1.25/1, cube, axe; do not put in treatedWood, its wildcard oredict would make it plankTreatedWood
+block	generator	PRESENT	metalDecoration:6	S	strength, texture, shape and drops as canon
+block	grit_sand	PRESENT	falling:1	S	0.6/0.6, falling, 8 random variants; same class and random tick as slag_gravel
+block	gunpowder_barrel	PRESENT	gunpowderBarrel:0	M	2/0, TNT behaviour, primes GunpowderBarrelEntity with power argument 8 (entity row is in the equipment ledger), chain-reaction fuse, flammability 100, bottom/top/side and festive textures
+block	heavy_engineering	PRESENT	metalDecoration:5	S	strength, texture, shape and drops as canon
+block	hemp	PRESENT	hemp:0-5	S	growth, light, bone meal and drops as canon
+block	hempcrete	PRESENT	stoneDecoration:0	S	strength, texture, shape and drops as canon
+block	hempcrete_brick	PRESENT	stoneBricks:2	S	1.75/10, cube, 8 random variants
+block	hempcrete_brick_cracked	PRESENT	stoneBricks:3	S	1.75/10, cube
+block	hempcrete_chiseled	PRESENT	stoneBricks:4	S	2/10, cube
+block	hempcrete_pillar	PRESENT	stonePillars:0	S	2/10, 3-axis pillar, separate end texture
+block	insulating_glass	PRESENT	stoneDevice:4	S	strength, texture, shape and drops as canon
+block	lantern	PRESENT	lantern:0	S	strength, texture, shape and drops as canon
+block	light_engineering	PRESENT	metalDecoration:7	S	strength, texture, shape and drops as canon
+block	metal_ladder_alu	PRESENT	metalLadderAluminum:0	S	3/15, caged ladder without support, 4 facings x open/closed (hammer+sneak), frame collision
+block	metal_ladder_none	PRESENT	metalLadder:0	S	3/15, ladder needing wall support, 4 facings
+block	metal_ladder_steel	PRESENT	metalLadderSteel:0	S	3/15, caged ladder without support, 4 facings x open/closed (hammer+sneak), frame collision
+block	ore_aluminum	PRESENT	ore:1	S	strength, texture, shape and drops as canon
+block	ore_lead	PRESENT	ore:2	S	strength, texture, shape and drops as canon
+block	ore_nickel	PRESENT	ore:4	S	strength, texture, shape and drops as canon
+block	ore_silver	PRESENT	ore:3	S	strength, texture, shape and drops as canon
+block	ore_uranium	PRESENT	ore:5	S	3/3, iron pickaxe, drops raw_uranium; free slot ore:5; oredict oreUranium
+block	potted_hemp	PRESENT	pottedHemp:0	S	0/0, flower pot shape, hemp/potted.png, drops pot + hemp seed; BlockFlowerPot whitelist is hardcoded, needs own block
+block	radiator	PRESENT	metalDecoration:4	S	strength, texture, shape and drops as canon
+block	raw_block_aluminum	PRESENT	rawStorage:0	S	5/6, stone pickaxe, cube, tag storage_blocks/raw_aluminum = oredict blockRawAluminum; needs the raw_aluminum item
+block	raw_block_lead	PRESENT	rawStorage:1	S	5/6, iron pickaxe, cube, tag storage_blocks/raw_lead = oredict blockRawLead; needs the raw_lead item
+block	raw_block_nickel	PRESENT	rawStorage:3	S	5/6, iron pickaxe, cube, tag storage_blocks/raw_nickel = oredict blockRawNickel; needs the raw_nickel item
+block	raw_block_silver	PRESENT	rawStorage:2	S	5/6, iron pickaxe, cube, tag storage_blocks/raw_silver = oredict blockRawSilver; needs the raw_silver item
+block	raw_block_uranium	PRESENT	rawStorage:4	S	5/6, iron pickaxe, cube, tag storage_blocks/raw_uranium = oredict blockRawUranium; needs the raw_uranium item
+block	reinforced_window	PRESENT	reinforcedWindow:0	S	20/1200, wither_immune, window_thick model with panzerglass; frame uses vanilla netherite texture, which 1.7.10 lacks and Mojang assets should not be bundled
+block	resonanz_engineering	PRESENT	metalEngineering:0	S	3/15, cube, animated texture (frametime 10, interpolated; 1.7.10 mcmeta cannot interpolate); free metalDecoration2 meta
+block	rs_engineering	PRESENT	metalDecoration2:3	S	strength, texture, shape and drops as canon
+block	sawdust	PRESENT	sawdust:0	S	0.5, 9 layers = metas 0-8, first layer no collision, passable, needs solid face or full layer below, flammability 60/60, drops one per layer
+block	shader_banner	PRESENT	-	M	BlockShaderBanner.java: from a banner of Et Futurum
+block	shader_banner_wall	PRESENT	-	M	BlockShaderBanner.java: from a banner of Et Futurum
+block	sheetmetal_aluminum	PRESENT	metalDecoration2:0	S	strength, texture, shape and drops as canon
+block	sheetmetal_colored_black	PRESENT	sheetmetalColored:15	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_blue	PRESENT	sheetmetalColored:11	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_brown	PRESENT	sheetmetalColored:12	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_cyan	PRESENT	sheetmetalColored:9	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_gray	PRESENT	sheetmetalColored:7	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_green	PRESENT	sheetmetalColored:13	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_light_blue	PRESENT	sheetmetalColored:3	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_light_gray	PRESENT	sheetmetalColored:8	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_lime	PRESENT	sheetmetalColored:5	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_magenta	PRESENT	sheetmetalColored:2	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_orange	PRESENT	sheetmetalColored:1	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_pink	PRESENT	sheetmetalColored:6	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_purple	PRESENT	sheetmetalColored:10	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_red	PRESENT	sheetmetalColored:14	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_white	PRESENT	sheetmetalColored:0	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_colored_yellow	PRESENT	sheetmetalColored:4	S	2/2, no tool needed, cube, own texture per dye; one 16-meta block
+block	sheetmetal_constantan	PRESENT	sheetmetal:1	S	2/2, no tool needed, cube; oredict blockSheetmetalConstantan for tag sheetmetals/constantan; fits free metalDecoration2 metas
+block	sheetmetal_copper	PRESENT	sheetmetal:0	S	2/2, no tool needed, cube; oredict blockSheetmetalCopper for tag sheetmetals/copper; fits free metalDecoration2 metas
+block	sheetmetal_electrum	PRESENT	sheetmetal:2	S	2/2, no tool needed, cube; oredict blockSheetmetalElectrum for tag sheetmetals/electrum; fits free metalDecoration2 metas
+block	sheetmetal_gold	PRESENT	sheetmetal:3	S	2/2, no tool needed, cube; oredict blockSheetmetalGold for tag sheetmetals/gold; fits free metalDecoration2 metas
+block	sheetmetal_iron	PRESENT	metalDecoration:10	S	strength, texture, shape and drops as canon
+block	sheetmetal_lead	PRESENT	metalDecoration2:1	S	strength, texture, shape and drops as canon
+block	sheetmetal_nickel	PRESENT	sheetmetal:4	S	2/2, no tool needed, cube; oredict blockSheetmetalNickel for tag sheetmetals/nickel; fits free metalDecoration2 metas
+block	sheetmetal_silver	PRESENT	sheetmetal:5	S	2/2, no tool needed, cube; oredict blockSheetmetalSilver for tag sheetmetals/silver; fits free metalDecoration2 metas
+block	sheetmetal_steel	PRESENT	metalDecoration2:2	S	strength, texture, shape and drops as canon
+block	sheetmetal_uranium	PRESENT	sheetmetal:6	S	2/2, no tool needed, cube; oredict blockSheetmetalUranium for tag sheetmetals/uranium; fits free metalDecoration2 metas
+block	slab_alloybrick	PRESENT	stoneSlab:14	S	2/8; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_alu_scaffolding_grate_top	PRESENT	scaffoldingSlab:5	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_alu_scaffolding_standard	PRESENT	scaffoldingSlab:3	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_alu_scaffolding_wooden_top	PRESENT	scaffoldingSlab:4	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_blastbrick	PRESENT	stoneSlab:11	S	2/8; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_blastbrick_reinforced	PRESENT	stoneSlab:12	S	2.5/12; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_clinker_brick	PRESENT	stoneSlab:4	S	2/8; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_coke	PRESENT	stoneSlab:13	S	5/6; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_cokebrick	PRESENT	stoneSlab:10	S	2/8; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_concrete	PRESENT	stoneSlab:1	S	strength, texture, shape and drops as canon
+block	slab_concrete_brick	PRESENT	stoneSlab:6	S	1.75/10; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_concrete_leaded	PRESENT	stoneSlab:7	S	2/100; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_concrete_reinforced	PRESENT	stoneSlab:8	S	20/1200, wither_immune; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_concrete_reinforced_tile	PRESENT	stoneSlab:9	S	20/1200, wither_immune; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_concrete_tile	PRESENT	stoneSlab:2	S	strength, texture, shape and drops as canon
+block	slab_hempcrete	PRESENT	stoneSlab:0	S	strength, texture, shape and drops as canon
+block	slab_hempcrete_brick	PRESENT	stoneSlab:5	S	1.75/10; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_insulating_glass	PRESENT	glassSlab:0	S	0.5/0.5, translucent; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_sheetmetal_aluminum	PRESENT	sheetmetalSlab:8	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_colored_black	PRESENT	sheetmetalColoredSlab:15	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_blue	PRESENT	sheetmetalColoredSlab:11	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_brown	PRESENT	sheetmetalColoredSlab:12	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_cyan	PRESENT	sheetmetalColoredSlab:9	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_gray	PRESENT	sheetmetalColoredSlab:7	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_green	PRESENT	sheetmetalColoredSlab:13	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_light_blue	PRESENT	sheetmetalColoredSlab:3	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_light_gray	PRESENT	sheetmetalColoredSlab:8	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_lime	PRESENT	sheetmetalColoredSlab:5	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_magenta	PRESENT	sheetmetalColoredSlab:2	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_orange	PRESENT	sheetmetalColoredSlab:1	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_pink	PRESENT	sheetmetalColoredSlab:6	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_purple	PRESENT	sheetmetalColoredSlab:10	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_red	PRESENT	sheetmetalColoredSlab:14	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_white	PRESENT	sheetmetalColoredSlab:0	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_colored_yellow	PRESENT	sheetmetalColoredSlab:4	S	2/2, no tool needed; one 16-meta BlockIESlabs
+block	slab_sheetmetal_constantan	PRESENT	sheetmetalSlab:1	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_copper	PRESENT	sheetmetalSlab:0	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_electrum	PRESENT	sheetmetalSlab:2	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_gold	PRESENT	sheetmetalSlab:3	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_iron	PRESENT	sheetmetalSlab:7	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_lead	PRESENT	sheetmetalSlab:9	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_nickel	PRESENT	sheetmetalSlab:4	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_silver	PRESENT	sheetmetalSlab:5	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_steel	PRESENT	sheetmetalSlab:10	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_sheetmetal_uranium	PRESENT	sheetmetalSlab:6	S	2/2, no tool needed; tag sheetmetal_slabs; one 16-meta BlockIESlabs for the 11 metals
+block	slab_slag_brick	PRESENT	stoneSlab:3	S	2/8; the 13 missing stone slabs fit the 13 free stoneSlab metas once hardness and icon are per-meta
+block	slab_steel_scaffolding_grate_top	PRESENT	scaffoldingSlab:2	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_steel_scaffolding_standard	PRESENT	scaffoldingSlab:0	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_steel_scaffolding_wooden_top	PRESENT	scaffoldingSlab:1	S	3/15, cutout, climbable within its half (BlockIESlab.isLadder); 6 variants fit one slab block
+block	slab_storage_aluminum	PRESENT	storageSlab:1	S	strength, texture, shape and drops as canon
+block	slab_storage_constantan	PRESENT	storageSlab:5	S	strength, texture, shape and drops as canon
+block	slab_storage_electrum	PRESENT	storageSlab:6	S	strength, texture, shape and drops as canon
+block	slab_storage_lead	PRESENT	storageSlab:2	S	strength, texture, shape and drops as canon
+block	slab_storage_nickel	PRESENT	storageSlab:4	S	strength, texture, shape and drops as canon
+block	slab_storage_silver	PRESENT	storageSlab:3	S	strength, texture, shape and drops as canon
+block	slab_storage_steel	PRESENT	storageSlab:7	S	strength, texture, shape and drops as canon
+block	slab_storage_uranium	PRESENT	storageSlab:8	S	5/10; free slot storageSlab:8; needs separate top/side icons, BlockIESlabs has one icon per meta
+block	slab_treated_wood_horizontal	PRESENT	treatedWoodSlab:0	S	strength, texture, shape and drops as canon
+block	slab_treated_wood_packaged	PRESENT	treatedWoodSlab:2	S	2/5; no free woodenDecoration layout (3 metas each), use a BlockIESlabs of Material.wood; oredict slabTreatedWood
+block	slab_treated_wood_vertical	PRESENT	treatedWoodSlab:1	S	2/5; no free woodenDecoration layout (3 metas each), use a BlockIESlabs of Material.wood; oredict slabTreatedWood
+block	slag_brick	PRESENT	stoneBricks:0	S	2/8, cube, 8 random variants
+block	slag_glass	PRESENT	stoneGlass:0	S	0.5/0.5, translucent, light opacity 8
+block	slag_gravel	PRESENT	falling:0	S	0.6/0.6, falling, 8 random variants; random tick also ticks the topmost underwater plant above (SlagGravelBlock.randomTick)
+block	stairs_alu_scaffolding_grate_top	PRESENT	scaffoldingStairs_aluminumGrate:0	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_alu_scaffolding_standard	PRESENT	scaffoldingStairs_aluminum:0	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_alu_scaffolding_wooden_top	PRESENT	scaffoldingStairs_aluminumWooden:0	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_clinker_brick	PRESENT	clinkerBrickStairs:0	S	2/8; BlockIEStairs, one block ID
+block	stairs_concrete	PRESENT	concreteStairs:0	S	strength, texture, shape and drops as canon
+block	stairs_concrete_brick	PRESENT	concreteBrickStairs:0	S	1.75/10; BlockIEStairs, one block ID
+block	stairs_concrete_leaded	PRESENT	concreteLeadedStairs:0	S	2/100; BlockIEStairs, one block ID
+block	stairs_concrete_tile	PRESENT	concreteTileStairs:0	S	strength, texture, shape and drops as canon
+block	stairs_hempcrete	PRESENT	hempcreteStairs:0	S	2/10; BlockIEStairs, one block ID
+block	stairs_hempcrete_brick	PRESENT	hempcreteBrickStairs:0	S	1.75/10; BlockIEStairs, one block ID
+block	stairs_slag_brick	PRESENT	slagBrickStairs:0	S	2/8; BlockIEStairs, one block ID
+block	stairs_steel_scaffolding_grate_top	PRESENT	scaffoldingStairs_steelGrate:0	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_steel_scaffolding_standard	PRESENT	scaffoldingStairs_steel:0	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_steel_scaffolding_wooden_top	PRESENT	scaffoldingStairs_steelWooden:0	S	3/15, cutout, separate top/side icons; one block ID
+block	stairs_treated_wood_horizontal	PRESENT	woodenStairs:0	S	strength, texture, shape and drops as canon
+block	stairs_treated_wood_packaged	PRESENT	woodenStairs2:0	S	strength, texture, shape and drops as canon
+block	stairs_treated_wood_vertical	PRESENT	woodenStairs1:0	S	strength, texture, shape and drops as canon
+block	steel_catwalk	PRESENT	steelCatwalk:0	M	3/15, as treated_catwalk plus 16 dye colours; 16 dyes x 16 railings needs a TE
+block	steel_catwalk_stairs	PRESENT	steelCatwalkStairs:0	M	3/15, as treated_catwalk_stairs plus 16 dye colours; needs a TE
+block	steel_door	PRESENT	steelDoor:0	M	3/15, opens by hand unless powered (locked by redstone), never places open, zombies cannot break it
+block	steel_fence	PRESENT	metalDecoration:0	S	strength, texture, shape and drops as canon
+block	steel_fence_gate	PRESENT	steelFenceGate:0	S	3/15, vanilla gate shape, copper door sounds; own block (facing+open)
+block	steel_hanging_sign	PRESENT	steelHangingSignStanding	M	as canon; one-sided text, no dye or wax on the text (vanilla 1.20 features)
+block	steel_post	PRESENT	steelPost:0	M	3/15, 4 high with hammer arms, climbable; same logic as treated_post, metal variant of TileEntityWoodenPost needed
+block	steel_scaffolding_grate_top	PRESENT	scaffolding:0	S	3/15; third top texture, no free metalDecoration meta
+block	steel_scaffolding_standard	PRESENT	metalDecoration:1	S	strength, texture, shape and drops as canon
+block	steel_scaffolding_wooden_top	PRESENT	metalDecoration:11	S	strength, texture, shape and drops as canon
+block	steel_sign	PRESENT	steelSign:0	S	3/3, no collision, editable text, 16 rotations; 1.7.10 text is one-sided, no dye/glow/wax
+block	steel_slope	PRESENT	metalDecoration:3	M	strength, texture, shape and drops as canon
+block	steel_trapdoor	PRESENT	steelTrapdoor:0	S	3/15, opens by hand unless powered (locked by redstone)
+block	steel_wall_hanging_sign	PRESENT	steelHangingSignWall	M	as canon; one-sided text, no dye or wax on the text (vanilla 1.20 features)
+block	steel_wall_sign	PRESENT	steelSignWall	S	3/3, wall half of the sign, 4 facings, drops the sign item
+block	steel_wallmount	PRESENT	steelWallmount:0	S	strength, texture, shape and drops as canon
+block	steel_window	PRESENT	steelWindow:0	S	3/15, 2.5/16 thick pane on 3 axes, 6 facings, window_thin model, storage texture frame
+block	storage_aluminum	PRESENT	storage:1	S	strength, texture, shape and drops as canon
+block	storage_constantan	PRESENT	storage:5	S	strength, texture, shape and drops as canon
+block	storage_electrum	PRESENT	storage:6	S	strength, texture, shape and drops as canon
+block	storage_lead	PRESENT	storage:2	S	strength, texture, shape and drops as canon
+block	storage_nickel	PRESENT	storage:4	S	strength, texture, shape and drops as canon
+block	storage_silver	PRESENT	storage:3	S	strength, texture, shape and drops as canon
+block	storage_steel	PRESENT	storage:7	S	strength, texture, shape and drops as canon
+block	storage_uranium	PRESENT	storage:8	S	5/10, iron pickaxe, separate top/side textures; free slot storage:11, but BlockStorage.isBeaconBase only accepts meta<8
+block	strip_curtain	PRESENT	stripCurtain:0	M	0.8/0.8, TE with colour, wall or ceiling, 4 facings, emits redstone 15 while an entity is inside, screwdriver toggles strong signal, item keeps colour
+block	treated_catwalk	PRESENT	treatedCatwalk:0	M	2/5, 2/16 floor, 4 hammer-toggled railings (sneak), collision 1.625 high, not dyeable; railings in meta or TE
+block	treated_catwalk_stairs	PRESENT	treatedCatwalkStairs:0	M	2/5, two half steps, 4 facings, left/right railings toggled with hammer (sneak), not dyeable
+block	treated_door	PRESENT	treatedDoor:0	S	2/5, normal wooden door, opens by hand and redstone; two-block, one ID plus item
+block	treated_door_framed	PRESENT	treatedDoorFramed:0	S	2/5, normal wooden door, opens by hand and redstone; two-block, one ID plus item
+block	treated_fence	PRESENT	woodenDecoration:1	S	strength, texture, shape and drops as canon
+block	treated_fence_gate	PRESENT	treatedFenceGate:0	S	2/5, vanilla gate behaviour and sounds; needs own block (facing+open)
+block	treated_post	PRESENT	treatedPost:0	M	strength, texture, shape and drops as canon
+block	treated_scaffold	PRESENT	woodenDecoration:5	S	strength, texture, shape and drops as canon
+block	treated_trapdoor	PRESENT	treatedTrapdoor:0	S	2/5, normal wooden trapdoor; one ID; vanilla 1.7.10 trapdoor needs a supporting block, canon does not
+block	treated_trapdoor_framed	PRESENT	treatedTrapdoorFramed:0	S	2/5, normal wooden trapdoor; one ID; vanilla 1.7.10 trapdoor needs a supporting block, canon does not
+block	treated_wallmount	PRESENT	treatedWallmount:0	S	strength, texture, shape and drops as canon
+block	treated_window	PRESENT	treatedWindow:0	S	2/5, 2.5/16 thick pane on 3 axes, 6 facings, window_thick model, light passes
+block	treated_wood_hanging_sign	PRESENT	treatedHangingSignStanding	M	as canon; one-sided text, no dye or wax on the text (vanilla 1.20 features)
+block	treated_wood_horizontal	PRESENT	treatedWood:0	S	strength, texture, shape and drops as canon
+block	treated_wood_packaged	PRESENT	treatedWood:2	S	strength, texture, shape and drops as canon
+block	treated_wood_sign	PRESENT	treatedSign:0	S	1/1, burnable, no collision, editable text, 16 rotations; 1.7.10 text is one-sided, no dye/glow/wax
+block	treated_wood_vertical	PRESENT	treatedWood:1	S	strength, texture, shape and drops as canon
+block	treated_wood_wall_hanging_sign	PRESENT	treatedHangingSignWall	M	as canon; one-sided text, no dye or wax on the text (vanilla 1.20 features)
+block	treated_wood_wall_sign	PRESENT	treatedSignWall	S	1/1, burnable, wall half of the sign, 4 facings, drops the sign item
+block	wall_clinker_brick	PRESENT	wall:1	S	2/8; no wall class here; 8 walls fit one BlockWall subclass; separate top/side textures
+block	wall_concrete	PRESENT	wall:4	S	2/10; no wall class here; 8 walls fit one BlockWall subclass
+block	wall_concrete_brick	PRESENT	wall:5	S	1.75/10; no wall class here; 8 walls fit one BlockWall subclass
+block	wall_concrete_leaded	PRESENT	wall:7	S	2/100; no wall class here; 8 walls fit one BlockWall subclass; separate top/side textures
+block	wall_concrete_tile	PRESENT	wall:6	S	2/10; no wall class here; 8 walls fit one BlockWall subclass
+block	wall_hempcrete	PRESENT	wall:2	S	2/10; no wall class here; 8 walls fit one BlockWall subclass
+block	wall_hempcrete_brick	PRESENT	wall:3	S	1.75/10; no wall class here; 8 walls fit one BlockWall subclass
+block	wall_slag_brick	PRESENT	wall:0	S	2/8; no wall class here; 8 walls fit one BlockWall subclass; separate top/side textures
+block	warning_sign_arrow_double_down	PRESENT	warningSign:20	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_double_left	PRESENT	warningSign:21	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_double_right	PRESENT	warningSign:22	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_double_up	PRESENT	warningSign:19	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_down	PRESENT	warningSign:16	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_left	PRESENT	warningSign:17	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_right	PRESENT	warningSign:18	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_arrow_up	PRESENT	warningSign:15	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_attention	PRESENT	warningSign:0	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_cat	PRESENT	warningSign:9	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_cold	PRESENT	warningSign:2	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_creeper	PRESENT	warningSign:12	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_ear_defenders	PRESENT	warningSign:8	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_electric	PRESENT	warningSign:3	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_falling	PRESENT	warningSign:6	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_fire	PRESENT	warningSign:5	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_hot	PRESENT	warningSign:4	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_magnet	PRESENT	warningSign:1	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_shrieker	PRESENT	warningSign:13	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_sound	PRESENT	warningSign:7	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_turret	PRESENT	warningSign:11	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_villager	PRESENT	warningSign:10	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+block	warning_sign_warden	PRESENT	warningSign:14	S	3/15, plate 14x14x1 px on the wall, 4 facings; glow ink sac sets light 9 (item absent in 1.7.10, use glowstone dust); icon needs a TE or per-icon meta
+worldgen	configured_feature/bauxite	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	configured_feature/deep_nickel	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	configured_feature/lead	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	configured_feature/nickel	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	configured_feature/silver	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	configured_feature/uranium	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	placed_feature/bauxite	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	placed_feature/deep_nickel	PRESENT	-	S	altura remapeada para 0-256, mesmas tentativas por chunk
+worldgen	placed_feature/lead	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	placed_feature/nickel	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	placed_feature/silver	PRESENT	OreVein	S	same size, count and shape; heights moved from -64..320 to 0..128 (see OreVein), no deepslate
+worldgen	placed_feature/uranium	PRESENT	-	S	altura remapeada para 0-256, mesmas tentativas por chunk

@@ -1,66 +1,49 @@
 package blusunrize.immersiveengineering.common.crafting;
 
-import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
-import blusunrize.immersiveengineering.common.IEContent;
-import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
+import blusunrize.immersiveengineering.common.IEContent;
 
+/** Turns a bag into two of the next lower rarity */
 public class RecipeShaderBags implements IRecipe
 {
 	@Override
 	public boolean matches(InventoryCrafting inv, World world)
 	{
-		ItemStack stack = null;
-		for(int i=0;i<inv.getSizeInventory();i++)
-		{
-			ItemStack stackInSlot = inv.getStackInSlot(i);
-			if(stackInSlot!=null)
-				if(stack==null)
-				{
-					if(IEContent.itemShaderBag.equals(stackInSlot.getItem()) && ItemNBTHelper.hasKey(stackInSlot, "rarity"))
-						stack = stackInSlot;
-					if(IEContent.itemShader.equals(stackInSlot.getItem()) && ItemNBTHelper.hasKey(stackInSlot, "shader_name"))
-						stack = stackInSlot;
-				}
-				else
-					return false;
-		}
-		return stack!=null;
+		return getCraftingResult(inv)!=null;
 	}
-
 	@Override
 	public ItemStack getCraftingResult(InventoryCrafting inv)
 	{
-		for(int i=0;i<inv.getSizeInventory();i++)
+		ItemStack bag = null;
+		for(int i = 0; i < inv.getSizeInventory(); i++)
 		{
-			ItemStack stackInSlot = inv.getStackInSlot(i);
-			if(stackInSlot!=null)
-			{
-				ItemStack output = new ItemStack(IEContent.itemShaderBag,IEContent.itemShaderBag.equals(stackInSlot.getItem())?2:1);
-				EnumRarity next = ShaderRegistry.getLowerRarity(stackInSlot.getRarity());
-				if(next!=null)
-				{
-					ItemNBTHelper.setString(output, "rarity", next.toString());
-					return output;
-				}
-			}
+			ItemStack stack = inv.getStackInSlot(i);
+			if(stack==null)
+				continue;
+			if(bag!=null||stack.getItem()!=IEContent.itemShaderBag)
+				return null;
+			bag = stack;
 		}
-		return null;
+		EnumRarity next = bag==null?null: ShaderRegistry.getLowerRarity(bag.getRarity());
+		if(next==null)
+			return null;
+		ItemStack result = ShaderRegistry.makeShaderBag(next);
+		result.stackSize = 2;
+		return result;
 	}
-
 	@Override
 	public int getRecipeSize()
 	{
-		return 10;
+		return 1;
 	}
 	@Override
 	public ItemStack getRecipeOutput()
 	{
-		return new ItemStack(IEContent.itemShaderBag,2);
+		return new ItemStack(IEContent.itemShaderBag, 2);
 	}
-
 }

@@ -1,0 +1,77 @@
+{
+	"size": [
+		5,
+		5,
+		5
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:sheetmetal_steel",
+			"tag": "c:sheetmetals/steel"
+		},
+		{
+			"block": "immersiveengineering:storage_steel",
+			"tag": "c:storage_blocks/steel"
+		},
+		{
+			"block": "immersiveengineering:heavy_engineering"
+		},
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "immersiveengineering:light_engineering"
+		},
+		{
+			"block": "immersiveengineering:blastbrick_reinforced"
+		},
+		{
+			"block": "immersiveengineering:slab_sheetmetal_steel",
+			"half": "bottom"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		},
+		{
+			"block": "minecraft:cauldron"
+		}
+	],
+	"layers": [
+		[
+			"aacaa",
+			"aggga",
+			"bgggb",
+			"ggggg",
+			"hgigg"
+		],
+		[
+			"ceeec",
+			"cfffc",
+			"bfffb",
+			"     ",
+			"d    "
+		],
+		[
+			"aeeea",
+			" fff ",
+			"bfffb",
+			" fff ",
+			" fff "
+		],
+		[
+			" heh ",
+			" fff ",
+			" fff ",
+			" fff ",
+			"     "
+		],
+		[
+			" heh ",
+			"  e  ",
+			"  e  ",
+			"     ",
+			"     "
+		]
+	]
+}

@@ -13,19 +13,13 @@ import org.lwjgl.opengl.GL11;
 
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDecoration;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConnectorStructural;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityLantern;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityStructuralArm;
-import blusunrize.immersiveengineering.common.blocks.metal.TileEntityWallmountMetal;
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 
 public class BlockRenderMetalDecoration implements ISimpleBlockRenderingHandler
 {
 	public static int renderID = RenderingRegistry.getNextAvailableRenderId();
-	private static final TileEntityLantern lantern = new TileEntityLantern();
-	private static final TileEntityConnectorStructural conn = new TileEntityConnectorStructural();
-	private static final TileEntityWallmountMetal wall = new TileEntityWallmountMetal();
 	@Override
 	public void renderInventoryBlock(Block block, int metadata, int modelId, RenderBlocks renderer)
 	{
@@ -48,12 +42,6 @@ public class BlockRenderMetalDecoration implements ISimpleBlockRenderingHandler
 				block.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
 				renderer.setRenderBoundsFromBlock(block);
 				ClientUtils.drawInventoryBlock(block, metadata, renderer);
-			}
-			else if(metadata==BlockMetalDecoration.META_lantern)
-			{
-				Tessellator.instance.startDrawingQuads();
-				ClientUtils.handleStaticTileRenderer(lantern);
-				Tessellator.instance.draw();
 			}
 			else if(metadata==BlockMetalDecoration.META_structuralArm||metadata==BlockMetalDecoration.META_aluminiumStructuralArm)
 			{
@@ -111,18 +99,6 @@ public class BlockRenderMetalDecoration implements ISimpleBlockRenderingHandler
 				tes.addVertexWithUV(1, 0, 0, iSide.getMinU(), iSide.getMinV());
 				tes.draw();
 			}
-			else if(metadata==BlockMetalDecoration.META_connectorStructural)
-			{
-				Tessellator.instance.startDrawingQuads();
-				ClientUtils.handleStaticTileRenderer(conn);
-				Tessellator.instance.draw();
-			}
-			else if(metadata==BlockMetalDecoration.META_wallMount)
-			{
-				Tessellator.instance.startDrawingQuads();
-				ClientUtils.handleStaticTileRenderer(wall);
-				Tessellator.instance.draw();
-			}
 			else
 			{
 				block.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
@@ -146,28 +122,28 @@ public class BlockRenderMetalDecoration implements ISimpleBlockRenderingHandler
 			renderer.renderStandardBlock(block, x, y, z);
 			BlockMetalDecoration md = (BlockMetalDecoration)block;
 
-			if(md.canConnectFenceTo(world, x+1, y, z))
+			if(md.canConnectFenceTo(world, x+1, y, z, 5))
 			{
 				renderer.setRenderBounds(.625,.375,.4375, 1,.5625,.5625);
 				renderer.renderStandardBlock(block, x, y, z);
 				renderer.setRenderBounds(.625,.75,.4375, 1,.9375,.5625);
 				renderer.renderStandardBlock(block, x, y, z);
 			}
-			if(md.canConnectFenceTo(world, x-1, y, z))
+			if(md.canConnectFenceTo(world, x-1, y, z, 4))
 			{
 				renderer.setRenderBounds(0,.375,.4375, .375,.5625,.5625);
 				renderer.renderStandardBlock(block, x, y, z);
 				renderer.setRenderBounds(0,.75,.4375, .375,.9375,.5625);
 				renderer.renderStandardBlock(block, x, y, z);
 			}
-			if(md.canConnectFenceTo(world, x, y, z+1))
+			if(md.canConnectFenceTo(world, x, y, z+1, 3))
 			{
 				renderer.setRenderBounds(.4375,.375,.625, .5625,.5625,1);
 				renderer.renderStandardBlock(block, x, y, z);
 				renderer.setRenderBounds(.4375,.75,.625, .5625,.9375,1);
 				renderer.renderStandardBlock(block, x, y, z);
 			}
-			if(md.canConnectFenceTo(world, x, y, z-1))
+			if(md.canConnectFenceTo(world, x, y, z-1, 2))
 			{
 				renderer.setRenderBounds(.4375,.375,0, .5625,.5625,.375);
 				renderer.renderStandardBlock(block, x, y, z);
@@ -198,12 +174,6 @@ public class BlockRenderMetalDecoration implements ISimpleBlockRenderingHandler
 			renderer.renderFromInside=false;
 			return renderer.renderStandardBlock(block, x, y, z);
 		}
-		else if(meta==BlockMetalDecoration.META_lantern)
-		{
-			TileEntityLantern tile = (TileEntityLantern)world.getTileEntity(x, y, z);
-			ClientUtils.handleStaticTileRenderer(tile);
-			return true;
-		}
 		else if(meta==BlockMetalDecoration.META_structuralArm||meta==BlockMetalDecoration.META_aluminiumStructuralArm)
 		{
 			Tessellator tes = ClientUtils.tes();
@@ -213,25 +183,8 @@ public class BlockRenderMetalDecoration implements ISimpleBlockRenderingHandler
 			
 			int f = (te instanceof TileEntityStructuralArm)? ((TileEntityStructuralArm)te).facing : 0;
 			boolean inv = (te instanceof TileEntityStructuralArm)? ((TileEntityStructuralArm)te).inverted : false;
-			ForgeDirection fd = ForgeDirection.getOrientation(f);
-			int rowTop = 0;
-			while(rowTop<8)
-			{
-				TileEntity te2 = world.getTileEntity(x-fd.offsetX*(rowTop+1),y,z-fd.offsetZ*(rowTop+1));
-				if(te2 instanceof TileEntityStructuralArm && ((TileEntityStructuralArm)te2).facing==f && ((TileEntityStructuralArm)te2).inverted==inv)
-					rowTop++;
-				else
-					break;
-			}
-			int rowBot = 0;
-			while(rowBot<8)
-			{
-				TileEntity te2 = world.getTileEntity(x+fd.offsetX*(rowBot+1),y,z+fd.offsetZ*(rowBot+1));
-				if(te2 instanceof TileEntityStructuralArm && ((TileEntityStructuralArm)te2).facing==f && ((TileEntityStructuralArm)te2).inverted==inv)
-					rowBot++;
-				else
-					break;
-			}
+			int rowTop = te instanceof TileEntityStructuralArm?((TileEntityStructuralArm)te).getBlocksTo(false): 0;
+			int rowBot = te instanceof TileEntityStructuralArm?((TileEntityStructuralArm)te).getBlocksTo(true): 0;
 			double rowTotal = rowTop+rowBot+1;
 			double yTop = 1-rowTop/rowTotal;
 			double yBot = rowBot/rowTotal;
@@ -422,19 +375,6 @@ public class BlockRenderMetalDecoration implements ISimpleBlockRenderingHandler
 			tes.setBrightness(info[4].brightnessBottomRight);
 			tes.addVertexWithUV(x+1-.0001, y+(inv?1-y10:y10), z+0, iSide.getMaxU(), iSide.getInterpolatedV(y10*16));
 
-			return true;
-		}
-		else if(meta==BlockMetalDecoration.META_connectorStructural)
-		{
-			TileEntityConnectorStructural tile = (TileEntityConnectorStructural)world.getTileEntity(x, y, z);
-			ClientUtils.handleStaticTileRenderer(tile);
-			ClientUtils.renderAttachedConnections(tile);
-			return true;
-		}
-		else if(meta==BlockMetalDecoration.META_wallMount)
-		{
-			TileEntityWallmountMetal tile = (TileEntityWallmountMetal)world.getTileEntity(x, y, z);
-			ClientUtils.handleStaticTileRenderer(tile);
 			return true;
 		}
 		else

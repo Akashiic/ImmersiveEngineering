@@ -1,0 +1,92 @@
+multiblock	AlloySmelter	PRESENT	stoneDevice2:0	S	Same structure, slots, times, fuel and GUI; no item ports, like canon. AlloySmelterLogic.java
+multiblock	ArcFurnace	PRESENT	metalMultiblock:8	M	Classe nova; estrutura, forma, processo, portas e sons do canônico.
+multiblock	Assembler	PRESENT	metalMultiblock:11	M	canonical logic, shapes, model, GUI
+multiblock	AutoWorkbench	PRESENT	metalMultiblock:14	S	canonical logic, shapes, model, GUI
+multiblock	BlastFurnace	PRESENT	stoneDevice:2	S	Same structure, slots, times and GUI; no item ports, like canon. BlastFurnaceLogic.java
+multiblock	BottlingMachine	PRESENT	metalMultiblock:12	L	canonical logic, shapes, model, GUI
+multiblock	BucketWheel	PRESENT	metalMultiblock:6	S	Classe nova; estrutura, forma, processo, portas e sons do canônico.
+multiblock	ChunkLoader	PRESENT	-	M	structure, power, paper, redstone, tickets; daylight detector in place of the calibrated sculk sensor; loading goes on at once when power is back (canon waits for the next paper)
+multiblock	CokeOven	PRESENT	stoneDevice:1	S	Same structure, tank, ports, batches and GUI. Canon counts the free item space wrong for part-filled outputs; ours uses the intended 64-current. CokeOvenLogic.java
+multiblock	Crusher	PRESENT	metalMultiblock:5	M	Same structure, energy, queue, ports, damage, comparator, invertible redstone, model and sound; computers come in phase 10. CrusherLogic.java
+multiblock	DieselGenerator	PRESENT	metalMultiblock:1	M	Classe nova; estrutura, forma, processo, portas e sons do canônico; testado no jogo normal e espelhado.
+multiblock	Excavator	PRESENT	metalMultiblock:7	M	Classe nova; estrutura, forma, processo, portas e sons do canônico.
+multiblock	Feedthrough	PRESENT	-	M	formed by hammer
+multiblock	Fermenter	PRESENT	metalMultiblock:3	L	Classe nova; estrutura, forma, processo, portas e sons do canônico; testado no jogo normal e espelhado.
+multiblock	ImprovedBlastfurnace	PRESENT	stoneDevice:5	S	Same structure, ports, output, smoke, GUI with the state of the heaters. AdvBlastFurnaceLogic.java
+multiblock	LightningRod	PRESENT	metalMultiblock:0	M	Classe nova; estrutura, forma, processo, portas e sons do canônico.
+multiblock	MetalPress	PRESENT	metalMultiblock:13	M	canonical logic, shapes, model, GUI
+multiblock	Mixer	PRESENT	-	L	structure, processes, tank with many fluids, agitator, potions
+multiblock	RadioTower	PRESENT	-	L	structure, frequencies, range; towers that go away are forgotten
+multiblock	Refinery	PRESENT	metalMultiblock:4	L	Classe nova; estrutura, forma, processo, portas e sons do canônico; testado no jogo normal e espelhado.
+multiblock	Sawmill	PRESENT	-	L	structure, processes, blade, secondary outputs, damage and sounds
+multiblock	SheetmetalTank	PRESENT	metalMultiblock:9	S	Classe nova; estrutura, forma, processo, portas e sons do canônico.
+multiblock	Shelf	PRESENT	-	M	24 crates, access from all sides, overlay; shulker boxes of Et Futurum
+multiblock	Silo	PRESENT	metalMultiblock:10	S	Classe nova; estrutura, forma, processo, portas e sons do canônico.
+multiblock	Squeezer	PRESENT	metalMultiblock:2	L	Classe nova; estrutura, forma, processo, portas e sons do canônico; testado no jogo normal e espelhado.
+multiblock	Union	PRESENT	common/blocks/multiblocks/MultiblockExcavatorDemo.java	S	ExcavatorMultiblock.WithWheel, com o layout do canônico.
+block	advanced_blast_furnace	PRESENT	stoneDevice:5	S	Block of its own (improved_blast_furnace) on the canonical machine base
+block	alloy_smelter	PRESENT	stoneDevice2:0	S	Block of its own (alloy_smelter) on the canonical machine base
+block	arc_furnace	PRESENT	metalMultiblock:8	S	Bloco próprio com o modelo do canônico.
+block	assembler	PRESENT	metalMultiblock:11	S	
+block	auto_workbench	PRESENT	metalMultiblock:14	S	
+block	blast_furnace	PRESENT	stoneDevice:2	S	Block of its own (blast_furnace) on the canonical machine base
+block	bottling_machine	PRESENT	metalMultiblock:12	S	
+block	bucket_wheel	PRESENT	metalMultiblock:6	S	Bloco próprio com o modelo do canônico.
+block	chunk_loader	PRESENT	-	S	formed block with the canonical model and shape
+block	coke_oven	PRESENT	stoneDevice:1	S	Block of its own (coke_oven) on the canonical machine base
+block	crusher	PRESENT	metalMultiblock:5	S	Block of its own (crusher) on the canonical machine base
+block	diesel_generator	PRESENT	metalMultiblock:1	S	Bloco próprio com o modelo do canônico.
+block	excavator	PRESENT	metalMultiblock:7	S	Bloco próprio com o modelo do canônico.
+block	fermenter	PRESENT	metalMultiblock:3	S	Bloco próprio com o modelo do canônico.
+block	lightning_rod	PRESENT	metalMultiblock:0	S	Bloco próprio com o modelo do canônico.
+block	metal_press	PRESENT	metalMultiblock:13	S	
+block	mixer	PRESENT	-	S	formed block with the canonical model and shape
+block	radio_tower	PRESENT	-	S	formed block with the canonical model and shape
+block	refinery	PRESENT	metalMultiblock:4	S	Bloco próprio com o modelo do canônico.
+block	sawmill	PRESENT	-	S	formed block with the canonical model and shape
+block	shelf	PRESENT	-	S	formed block with the canonical model and shape
+block	silo	PRESENT	metalMultiblock:10	S	Bloco próprio com o modelo do canônico.
+block	squeezer	PRESENT	metalMultiblock:2	S	Bloco próprio com o modelo do canônico.
+block	tank	PRESENT	metalMultiblock:9	S	Bloco próprio com o modelo do canônico.
+menu	AlloySmelter	PRESENT	client/gui/GuiAlloySmelter.java	S	Slots (38,17)(66,17)(52,53)(120,35), chama (51,36) e seta (74,35) conferidos. client/gui/AlloySmelterScreen.java
+menu	ArcFurnace	PRESENT	client/gui/GuiArcFurnace.java	S	Slots, botão distribuir, barras de progresso e textura do canônico.
+menu	Assembler	PRESENT	GuiAssembler	S	as canon
+menu	AutoWorkbench	PRESENT	client/gui/GuiAutoWorkbench.java	S	17 slots, altura 184, barra (80,36), grade de receitas em (121,68/59) conferidos. client/gui/AutoWorkbenchScreen.java
+menu	BlastFurnace	PRESENT	client/gui/GuiBlastFurnace.java	S	Slots (52,17)(52,53)(112,17)(112,53), chama (56,37) e seta (76,35) conferidos. client/gui/BlastFurnaceScreen.java
+menu	BlastFurnaceAdv	PRESENT	GuiBlastFurnace	S	210 wide with the preheater panel
+menu	ChunkLoader	PRESENT	-	M	canonical layout and texture
+menu	CokeOven	PRESENT	client/gui/GuiCokeOven.java	S	Slots (30,35)(85,35)(152,17)(152,53), tanque (129,20) e chama (59,37) conferidos. client/gui/CokeOvenScreen.java
+menu	Fermenter	PRESENT	client/gui/GuiFermenter.java	S	Slots, tanques e textura do canônico.
+menu	Mixer	PRESENT	-	M	canonical layout and texture
+menu	RadioTower	PRESENT	-	M	canonical layout and texture
+menu	Refinery	PRESENT	client/gui/GuiRefinery.java	S	Slots, tanques e textura do canônico.
+menu	Shelf	PRESENT	-	M	canonical layout and texture
+menu	Squeezer	PRESENT	client/gui/GuiSqueezer.java	S	Slots, tanques e textura do canônico.
+renderer	ArcFurnaceRenderer	PRESENT	client/render/TileRenderArcFurnace.java	S	Refeito com o modelo do canônico.
+renderer	AutoWorkbenchRenderer	PRESENT	client/render/TileRenderAutoWorkbench.java	S	Curvas de drill/lift/press e itens iguais; OBJ estatico 338 faces/548 vertices e animado 98/150 identicos em contagem. client/render/tile/AutoWorkbenchRenderer.java
+renderer	BERenderUtils	NA	-	S	Utilitario de PoseStack/espelho moderno.
+renderer	BlastFurnacePreheaterRenderer	PRESENT	client/render/TileRenderBlastFurnacePreheater.java	S	Ventoinha 20 graus/t no eixo Z igual; nosso ainda desenha preheater_active. client/render/tile/BlastFurnacePreheaterRenderer.java
+renderer	BlueprintRenderer	PRESENT	BlueprintRenderer	S	used by both workbenches
+renderer	BottlingMachineRenderer	PRESENT	client/render/TileRenderBottlingMachine.java	M	canonical model, lift, tank and filling with a clip plane
+renderer	BucketWheelRenderer	PRESENT	client/render/TileRenderBucketWheel.java	S	Refeito com o modelo do canônico.
+renderer	ChargingStationRenderer	PRESENT	client/render/TileRenderChargingStation.java	S	baked canonical model, same movement
+renderer	ClocheRenderer	PRESENT	client/render/TileRenderGardenCloche.java	S	baked canonical model, same movement
+renderer	CoresampleRenderer	PRESENT	-	S	baked canonical model, same movement
+renderer	CrusherRenderer	PRESENT	TileRenderCrusher	S	canonical model
+renderer	DieselGeneratorRenderer	PRESENT	client/render/TileRenderDieselGenerator.java	S	Ventoinha igual; OBJ 295 faces/474 vertices = canon 264+31/426+48. client/render/tile/DieselGeneratorRenderer.java
+renderer	DynamicModel	NA	-	S	Registro de BakedModel; equivalente ModelIEObj.
+renderer	IEBlockEntityRenderer	NA	-	S	Classe base; equivalente TileRenderIE.
+renderer	IEMultiblockRenderer	NA	-	S	Classe base; equivalente TileRenderIE.
+renderer	MetalPressRenderer	PRESENT	client/render/TileRenderMetalPress.java	S	canonical model and timing
+renderer	MixerRenderer	PRESENT	-	S	same movement
+renderer	ModWorkbenchRenderer	PRESENT	TileRenderWorkbench	S	as canon
+renderer	SampleDrillRenderer	PRESENT	client/render/TileRenderSampleDrill.java	S	baked canonical model, same movement
+renderer	SawmillRenderer	PRESENT	-	S	same movement
+renderer	ShaderBannerRenderer	PRESENT	-	S	TileRenderShaderBanner.java, ShaderTexture.java
+renderer	SheetmetalTankRenderer	PRESENT	client/render/TileRenderSheetmetalTank.java	S	Refeito com o modelo do canônico.
+renderer	SiloRenderer	PRESENT	client/render/TileRenderSilo.java	S	Refeito com o modelo do canônico.
+renderer	SqueezerRenderer	PRESENT	-	S	TileRenderSqueezer.
+renderer	TeslaCoilRenderer	PRESENT	-	S	baked canonical model, same movement
+renderer	TurretRenderer	PRESENT	-	M	baked canonical model, same movement
+renderer	WatermillRenderer	PRESENT	client/render/TileRenderWatermill.java	S	baked canonical model, same movement
+renderer	WindmillRenderer	PRESENT	client/render/TileRenderWindmill.java	S	baked canonical model, same movement

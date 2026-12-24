@@ -14,6 +14,10 @@ public class IEFuelHandler implements IFuelHandler
 			return 3200;
 		if(OreDictionary.itemMatches(new ItemStack(IEContent.blockStoneDecoration,1,3), fuel, true))
 			return 3200*10;
+		if(fuel.getItem()==IEContent.itemMaterial&&fuel.getItemDamage()==19)
+			return 100;
+		if(fuel.getItem()==IEContent.itemFluidContainers&&fuel.getItemDamage()==1)
+			return 800;
 		return 0;
 	}
 

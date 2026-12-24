@@ -1,17 +1,15 @@
 package blusunrize.immersiveengineering.common.items;
 
-import java.util.HashMap;
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
+import blusunrize.immersiveengineering.common.util.IEDamageSources.ElectricDamageSource;
+import blusunrize.immersiveengineering.api.tool.IElectricEquipment;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.DamageSource;
+import net.minecraft.nbt.NBTTagCompound;
+import java.util.Map;
 import java.util.List;
 
 import com.google.common.collect.Multimap;
-
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.api.tool.ITool;
-import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
-import blusunrize.immersiveengineering.common.gui.IESlot;
-import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
-import blusunrize.immersiveengineering.common.util.Lib;
-import blusunrize.immersiveengineering.common.util.SkylineHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
@@ -20,11 +18,20 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.api.tool.ITool;
+import blusunrize.immersiveengineering.api.wires.Connection;
+import blusunrize.immersiveengineering.common.entities.EntitySkylineHook;
+import blusunrize.immersiveengineering.common.entities.SkyhookUser;
+import blusunrize.immersiveengineering.common.gui.IESlot;
+import blusunrize.immersiveengineering.common.util.ItemCooldowns;
+import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
+import blusunrize.immersiveengineering.common.util.Lib;
+import blusunrize.immersiveengineering.common.util.SkylineHelper;
 
-public class ItemSkyhook extends ItemUpgradeableTool implements ITool
+public class ItemSkyhook extends ItemUpgradeableTool implements ITool, IElectricEquipment
 {
 	public ItemSkyhook()
 	{
@@ -35,66 +42,83 @@ public class ItemSkyhook extends ItemUpgradeableTool implements ITool
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv)
 	{
 		list.add(StatCollector.translateToLocal(Lib.DESC_FLAVOUR+"skyhook"));
+		list.add(StatCollector.translateToLocal(Lib.CANON_DESC+"flavour.skyhook."+(isSpeedLimited(stack)?"speedLimit": "noLimit")));
 	}
 
-	@Override
-	public void onUpdate(ItemStack stack, World world, Entity ent, int slot, boolean inHand)
-	{
-		if(getUpgrades(stack).getBoolean("fallBoost"))
-		{
-			float dmg = (float)Math.ceil(ent.fallDistance/5);
-			ItemNBTHelper.setFloat(stack, "fallDamageBoost", dmg);
-		}
-	}
 	@Override
 	public Multimap getAttributeModifiers(ItemStack stack)
 	{
-		float dmg = 5+ItemNBTHelper.getFloat(stack, "fallDamageBoost");
 		Multimap multimap = super.getAttributeModifiers(stack);
-		multimap.put(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(field_111210_e, "Weapon modifier", dmg, 0));
+		multimap.put(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(field_111210_e, "Weapon modifier", 5, 0));
 		return multimap;
 	}
+	/**
+	 * With a certain upgrade, the skyhook hits harder the further its owner has fallen. That breaks their fall.
+	 *
+	 * @return the additional damage
+	 */
+	public static float getFallDamage(EntityLivingBase attacker)
+	{
+		ItemStack held = attacker.getHeldItem();
+		float distance = attacker.fallDistance;
+		if(distance <= 1.5f || held==null || !(held.getItem() instanceof ItemSkyhook) || !((ItemSkyhook)held.getItem()).getUpgrades(held).getBoolean("mace"))
+			return 0;
+		attacker.fallDistance = 0;
+		return distance <= 3?4*distance: distance <= 8?12+2*(distance-3): 14+distance;
+	}
 
-	public static HashMap<String, EntitySkylineHook> existingHooks = new HashMap<String, EntitySkylineHook>();
+	@Override
+	public void onStrike(ItemStack equipped, int slot, EntityLivingBase owner, Map<String, Object> cache, DamageSource dmg, ElectricSource desc)
+	{
+		if(slot==0 && dmg instanceof ElectricDamageSource && dmg.getDamageType().equals(Lib.DMG_WireShock) && getUpgrades(equipped).getBoolean("insulated")
+				&& (owner.ridingEntity instanceof EntitySkylineHook || owner instanceof EntityPlayer&&((EntityPlayer)owner).isUsingItem()))
+			((ElectricDamageSource)dmg).dmg = 0;
+	}
+
+	private static boolean isSpeedLimited(ItemStack stack)
+	{
+		return ItemNBTHelper.getBoolean(stack, "limitSpeed");
+	}
+	private float getSlopeModifier(ItemStack stack)
+	{
+		NBTTagCompound upgrades = getUpgrades(stack);
+		return upgrades.hasKey("slope")?Math.max(upgrades.getFloat("slope"), .5f): 1;
+	}
 
 	@Override
 	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player)
 	{
-		TileEntity connector = null;
-		double lastDist = 0;
-		Connection line = null;
-		double py = player.posY+player.getEyeHeight();
-		for(int xx=-2; xx<=2; xx++)
-			for(int zz=-2; zz<=2; zz++)
-				for(int yy=0; yy<=3; yy++)
-				{
-					TileEntity tile = world.getTileEntity((int)player.posX+xx, (int)py+yy, (int)player.posZ+zz);
-					if(tile!=null)
-					{
-						Connection con = SkylineHelper.getTargetConnection(world, tile.xCoord,tile.yCoord,tile.zCoord, player, null);
-						if(con!=null)
-						{
-							double d = tile.getDistanceFrom(player.posX,py,player.posZ);
-							if(connector==null || d<lastDist)
-							{
-								connector=tile;
-								lastDist=d;
-								line=con;
-							}
-						}
-					}
-				}
-		if(line!=null&&connector!=null)
+		SkyhookUser user = SkyhookUser.get(player);
+		if(ItemCooldowns.isActive(player, this))
+			return stack;
+		if(player.isSneaking())
 		{
-			SkylineHelper.spawnHook(player, connector, line);
+			if(world.isRemote)
+				return stack;
+			boolean limit = !isSpeedLimited(stack);
+			ItemNBTHelper.setBoolean(stack, "limitSpeed", limit);
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CANON_CHAT_INFO+(limit?"skyhookLimited": "skyhookUnlimited")));
+		}
+		else if(player.ridingEntity instanceof EntitySkylineHook)
+		{
+			if(!world.isRemote)
+				user.dismount();
+		}
+		else
+		{
+			user.startHolding(player);
 			player.setItemInUse(stack, this.getMaxItemUseDuration(stack));
 		}
 		return stack;
 	}
-
-	public float getSkylineSpeed(ItemStack stack)
+	@Override
+	public void onUsingTick(ItemStack stack, EntityPlayer player, int count)
 	{
-		return 3f+this.getUpgrades(stack).getFloat("speed");
+		if(player.worldObj.isRemote)
+			return;
+		Connection wire = SkyhookUser.get(player).findWire(player);
+		if(wire!=null)
+			SkylineHelper.spawnHook(player, wire, isSpeedLimited(stack), getSlopeModifier(stack));
 	}
 
 	@Override
@@ -106,16 +130,8 @@ public class ItemSkyhook extends ItemUpgradeableTool implements ITool
 	@Override
 	public void onPlayerStoppedUsing(ItemStack stack, World world, EntityPlayer player, int ticks)
 	{
-		if(existingHooks.containsKey(player.getCommandSenderName()))
-		{
-			EntitySkylineHook hook = existingHooks.get(player.getCommandSenderName());
-			//			player.motionX = hook.motionX;
-			//			player.motionY = hook.motionY;
-			//			player.motionZ = hook.motionZ;
-			//			IELogger.debug("player motion: "+player.motionX+","+player.motionY+","+player.motionZ);
-			hook.setDead();
-			existingHooks.remove(player.getCommandSenderName());
-		}
+		if(!world.isRemote)
+			SkyhookUser.get(player).release();
 	}
 
 	@Override

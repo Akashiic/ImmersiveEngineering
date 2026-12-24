@@ -1,0 +1,50 @@
+{
+	"size": [
+		3,
+		3,
+		3
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:light_engineering"
+		},
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "minecraft:piston",
+			"facing": "down"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		},
+		{
+			"block": "immersiveengineering:steel_fence",
+			"tag": "c:fences/steel"
+		},
+		{
+			"block": "immersiveengineering:fluid_pipe"
+		},
+		{
+			"block": "immersiveengineering:wooden_barrel"
+		}
+	],
+	"layers": [
+		[
+			"ddd",
+			"dff",
+			"add"
+		],
+		[
+			"gg ",
+			"gg ",
+			"a b"
+		],
+		[
+			"ee ",
+			"ec ",
+			"   "
+		]
+	]
+}

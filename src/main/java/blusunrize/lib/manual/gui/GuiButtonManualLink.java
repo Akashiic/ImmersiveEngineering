@@ -1,48 +1,36 @@
 package blusunrize.lib.manual.gui;
 
-import java.util.Arrays;
+import blusunrize.lib.manual.ManualInstance.ManualLink;
+import com.google.common.collect.ImmutableList;
+import net.minecraft.util.EnumChatFormatting;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiButton;
+import java.util.List;
 
-public class GuiButtonManualLink extends GuiButton
+/** A word of a link in the text. The words of one link light up together */
+public class GuiButtonManualLink extends ManualButton
 {
-	public String key;
-	public String localized;
-	public int pageLinked;
-	GuiManual gui;
-	public GuiButtonManualLink(GuiManual gui, int id, int x, int y, int w, int h, String key, String localized, int pageLinked)
+	private final ManualScreen gui;
+	private final ManualLink link;
+	public List<GuiButtonManualLink> otherParts = ImmutableList.of();
+
+	/** @param link null if the link leads nowhere */
+	public GuiButtonManualLink(ManualScreen gui, int x, int y, int w, int h, ManualLink link, String text)
 	{
-		super(id, x,y, w,h, "");
+		super(x, y, w, h, gui.getManual().improveReadability()?EnumChatFormatting.BOLD+text: text, () -> {
+			if(link!=null)
+				link.changePage(gui, true);
+		});
 		this.gui = gui;
-		this.key = key;
-		this.localized = localized;
-		this.pageLinked = pageLinked;
+		this.link = link;
 	}
 
 	@Override
-    public boolean mousePressed(Minecraft mc, int mx, int my)
-    {
-        return super.mousePressed(mc, mx, my) && gui.manual.showEntryInList(gui.manual.getEntry(key));
-    }
-
-	@Override
-	public void drawButton(Minecraft mc, int mx, int my)
+	protected void draw(boolean hovered, int mouseX, int mouseY)
 	{
-		if(!gui.manual.showEntryInList(gui.manual.getEntry(key)))
+		if(!hovered)
 			return;
-		this.field_146123_n = mx >= this.xPosition && my >= this.yPosition && mx < this.xPosition + this.width && my < this.yPosition + this.height;
-		if(field_146123_n)
-		{
-			FontRenderer font = gui.manual.fontRenderer;
-			boolean uni = font.getUnicodeFlag();
-			font.setUnicodeFlag(true);
-			font.drawString(localized, xPosition, yPosition, gui.manual.getHighlightColour());
-			font.setUnicodeFlag(false);
-			gui.drawHoveringText(Arrays.asList(gui.manual.formatEntryName(key)+", "+(pageLinked+1)), mx+8,my+4, font);
-			font.setUnicodeFlag(uni);
-		}
-		
+		for(GuiButtonManualLink part : otherParts)
+			gui.getManual().fontRenderer.drawString(part.displayString, part.xPosition, part.yPosition, gui.getManual().getHighlightColour());
+		gui.showTooltip(ImmutableList.of(link!=null?gui.getManual().formatLink(link): "Invalid link"));
 	}
 }

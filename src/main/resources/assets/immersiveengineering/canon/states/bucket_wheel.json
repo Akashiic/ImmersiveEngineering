@@ -1,0 +1,1 @@
+{"item":"item_bucket_wheel","parts":[{"when":[{}],"models":[{"name":"bucket_wheel"}]}],"display":{"gui":{"translation":[0.0,0.0,0.0],"rotation":[20.0,-45.0,0.0],"scale":[0.1562,0.1563,0.1563]},"ground":0.1562,"third_person":0.1562,"first_person":0.1562}}

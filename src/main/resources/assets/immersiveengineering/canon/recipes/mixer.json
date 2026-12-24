@@ -1,0 +1,5 @@
+{
+"mixer/concrete": {"type":"immersiveengineering:mixer","energy":3200,"fluid":{"amount":500,"tag":"minecraft:water"},"inputs":[{"basePredicate":{"tag":"c:sands"},"count":2},{"tag":"c:gravels"},{"tag":"c:clay"}],"result":{"amount":500,"id":"immersiveengineering:concrete"}},
+"mixer/herbicide": {"type":"immersiveengineering:mixer","energy":3200,"fluid":{"amount":500,"tag":"c:ethanol"},"inputs":[{"tag":"c:dusts/sulfur"},{"tag":"c:dusts/copper"}],"result":{"amount":500,"id":"immersiveengineering:herbicide"}},
+"mixer/redstone_acid": {"type":"immersiveengineering:mixer","energy":1600,"fluid":{"amount":250,"tag":"minecraft:water"},"inputs":[{"tag":"c:dusts/redstone"}],"result":{"amount":250,"id":"immersiveengineering:redstone_acid"}}
+}

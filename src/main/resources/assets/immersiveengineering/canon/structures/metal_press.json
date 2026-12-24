@@ -1,0 +1,38 @@
+{
+	"size": [
+		3,
+		3,
+		1
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "minecraft:piston",
+			"facing": "down"
+		},
+		{
+			"block": "immersiveengineering:heavy_engineering"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		},
+		{
+			"block": "immersiveengineering:conveyor_basic",
+			"facing": "east"
+		}
+	],
+	"layers": [
+		[
+			"dad"
+		],
+		[
+			"ebe"
+		],
+		[
+			" c "
+		]
+	]
+}

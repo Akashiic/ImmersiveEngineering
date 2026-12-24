@@ -1,24 +1,17 @@
 package blusunrize.immersiveengineering.common;
 
-import java.util.Map;
-import java.util.Map.Entry;
-
-import blusunrize.immersiveengineering.api.DimensionBlockPos;
-import blusunrize.immersiveengineering.api.DimensionChunkCoords;
-import blusunrize.immersiveengineering.api.energy.IICProxy;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler;
-import blusunrize.immersiveengineering.api.tool.ExcavatorHandler.MineralWorldInfo;
+import net.minecraft.util.ResourceLocation;
+import java.util.UUID;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
+import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
+import blusunrize.immersiveengineering.api.excavator.MineralVein;
+import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 
 public class IESaveData extends WorldSavedData
 {
@@ -34,116 +27,82 @@ public class IESaveData extends WorldSavedData
 	@Override
 	public void readFromNBT(NBTTagCompound nbt)
 	{
-		int[] savedDimensions = nbt.getIntArray("savedDimensions");
-		for(int dim: savedDimensions)
+		ExcavatorHandler.clear();
+		NBTTagList dimensions = nbt.getTagList("mineralVeins", 10);
+		for(int i=0; i<dimensions.tagCount(); i++)
 		{
-			NBTTagList connectionList = nbt.getTagList("connectionList"+dim, 10);
-			ImmersiveNetHandler.INSTANCE.clearAllConnections(dim);
-			for(int i=0; i<connectionList.tagCount(); i++)
-			{
-				NBTTagCompound conTag = connectionList.getCompoundTagAt(i);
-				Connection con = Connection.readFromNBT(conTag);
-				if(con!=null)
-				{
-					ImmersiveNetHandler.INSTANCE.addConnection(dim, con.start, con);
-				}
-			}
-		}
-		NBTTagList l = nbt.getTagList("iicProxies", 10);
-		int max = l.tagCount();
-		for (int i = 0;i<max;i++)
-			ImmersiveNetHandler.INSTANCE.addProxy(IICProxy.readFromNBT(l.getCompoundTagAt(i)));
-		
-		EventHandler.validateConnsNextTick = true;
-
-		NBTTagList mineralList = nbt.getTagList("mineralDepletion", 10);
-		ExcavatorHandler.mineralCache.clear();		
-		for(int i=0; i<mineralList.tagCount(); i++)
-		{
-			NBTTagCompound tag = mineralList.getCompoundTagAt(i);
-			DimensionChunkCoords coords = DimensionChunkCoords.readFromNBT(tag);
-			if(coords!=null)
-			{
-				MineralWorldInfo info = MineralWorldInfo.readFromNBT(tag.getCompoundTag("info"));
-				ExcavatorHandler.mineralCache.put(coords, info);
-			}
+			NBTTagCompound dimension = dimensions.getCompoundTagAt(i);
+			NBTTagList veins = dimension.getTagList("veins", 10);
+			for(int j=0; j<veins.tagCount(); j++)
+				ExcavatorHandler.addVein(dimension.getInteger("dimension"), MineralVein.readFromNBT(veins.getCompoundTagAt(j)));
 		}
 
-
+		ShaderRegistry.receivedShaders.clear();
+		ShaderRegistry.playerTotalWeight.clear();
 		NBTTagList receivedShaderList = nbt.getTagList("receivedShaderList", 10);
 		for(int i=0; i<receivedShaderList.tagCount(); i++)
 		{
 			NBTTagCompound tag = receivedShaderList.getCompoundTagAt(i);
-			String player = tag.getString("player"); 
-			ShaderRegistry.receivedShaders.get(player).clear();
-
+			UUID player;
+			try{
+				player = UUID.fromString(tag.getString("player"));
+			}catch(IllegalArgumentException e){
+				//Old saves have the names of players
+				continue;
+			}
 			NBTTagList playerReceived = tag.getTagList("received", 8);
 			for(int j=0; j<playerReceived.tagCount(); j++)
-			{
-				String s = playerReceived.getStringTagAt(j);
-				if(s!=null && !s.isEmpty())
-					ShaderRegistry.receivedShaders.put(player, s);
-			}
+				ShaderRegistry.receivedShaders.put(player, new ResourceLocation(playerReceived.getStringTagAt(j)));
+			ShaderRegistry.recalculatePlayerTotalWeight(player);
 		}
 	}
 
 	@Override
 	public void writeToNBT(NBTTagCompound nbt)
 	{
-		Integer[] relDim = ImmersiveNetHandler.INSTANCE.getRelevantDimensions().toArray(new Integer[0]);
-		int[] savedDimensions = new int[relDim.length];
-		for(int ii=0; ii<relDim.length; ii++)
-			savedDimensions[ii] = relDim[ii];
-
-		nbt.setIntArray("savedDimensions", savedDimensions);
-		for(int dim: savedDimensions)
+		NBTTagList dimensions = new NBTTagList();
+		for(int dimension : ExcavatorHandler.getDimensions())
 		{
-			NBTTagList connectionList = new NBTTagList();
-			for(Connection con : ImmersiveNetHandler.INSTANCE.getAllConnections(dim))
-			{
-				connectionList.appendTag(con.writeToNBT());
-			}
-			nbt.setTag("connectionList"+dim, connectionList);
+			NBTTagList veins = new NBTTagList();
+			for(MineralVein vein : ExcavatorHandler.getVeins(dimension))
+				veins.appendTag(vein.writeToNBT());
+			NBTTagCompound tag = new NBTTagCompound();
+			tag.setInteger("dimension", dimension);
+			tag.setTag("veins", veins);
+			dimensions.appendTag(tag);
 		}
-
-		NBTTagList mineralList = new NBTTagList();
-		for(Map.Entry<DimensionChunkCoords,MineralWorldInfo> e: ExcavatorHandler.mineralCache.entrySet())
-			if(e.getKey()!=null && e.getValue()!=null)
-			{
-				NBTTagCompound tag = e.getKey().writeToNBT();
-				tag.setTag("info", e.getValue().writeToNBT());
-				mineralList.appendTag(tag);
-			}
-		nbt.setTag("mineralDepletion", mineralList);
-
+		nbt.setTag("mineralVeins", dimensions);
 
 		NBTTagList receivedShaderList = new NBTTagList();
-		for(String player : ShaderRegistry.receivedShaders.keySet())
+		for(UUID player : ShaderRegistry.receivedShaders.keySet())
 		{
-			//just to be safe
-			if (player==null||player.isEmpty())
-				continue;
 			NBTTagCompound tag = new NBTTagCompound();
-			tag.setString("player", player);
+			tag.setString("player", player.toString());
 			NBTTagList playerReceived = new NBTTagList();
-			for(String shader : ShaderRegistry.receivedShaders.get(player))
-				if(shader!=null && !shader.isEmpty())
-					playerReceived.appendTag(new NBTTagString(shader));
+			for(ResourceLocation shader : ShaderRegistry.receivedShaders.get(player))
+				playerReceived.appendTag(new NBTTagString(shader.toString()));
 			tag.setTag("received", playerReceived);
 			receivedShaderList.appendTag(tag);
 		}
 		nbt.setTag("receivedShaderList", receivedShaderList);
-		
-		NBTTagList iicProxies = new NBTTagList();
-		for (Entry<DimensionBlockPos, IICProxy> prox:ImmersiveNetHandler.INSTANCE.proxies.entrySet())
-		{
-			NBTTagCompound c = prox.getValue().writeToNBT();
-			iicProxies.appendTag(c);
-		}
-		nbt.setTag("iicProxies", iicProxies);
 	}
 
 
+	/** Before any chunk of a new world is made, because those come with veins */
+	public static void load(World world)
+	{
+		ExcavatorHandler.clear();
+		ShaderRegistry.receivedShaders.clear();
+		ShaderRegistry.playerTotalWeight.clear();
+		IESaveData data = (IESaveData)world.loadItemData(IESaveData.class, dataName);
+		if(data==null)
+		{
+			data = new IESaveData(dataName);
+			world.setItemData(dataName, data);
+		}
+		INSTANCE = data;
+		ExcavatorHandler.markDirty = () -> setDirty(0);
+	}
 	public static void setDirty(int dimension)
 	{
 		//		if(FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER && INSTANCE.get(dimension)!=null)
@@ -152,13 +111,6 @@ public class IESaveData extends WorldSavedData
 		//		}
 		if(FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER && INSTANCE!=null)
 			INSTANCE.markDirty();
-	}
-	public static void setInstance(int dimension, IESaveData in)
-	{
-		//		if(FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER)
-		//			INSTANCE.put(dimension, in);
-		if(FMLCommonHandler.instance().getEffectiveSide()==Side.SERVER)
-			INSTANCE=in;
 	}
 
 }

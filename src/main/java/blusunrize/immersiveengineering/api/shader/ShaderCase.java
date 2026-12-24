@@ -1,95 +1,61 @@
 package blusunrize.immersiveengineering.api.shader;
 
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.IIcon;
+import java.util.Collection;
 
-/**
- * @author BluSunrize - 29.10.2015
- *
- * To be implemented into new ShaderCases for new items<br>
- * Pre-configured ones exist (ShaderCaseRevolver.class) but when a new, shader-ready item is implemented, it'll need a shadercase.
- */
+import net.minecraft.util.ResourceLocation;
+
+/** How a shader looks on one kind of thing */
 public abstract class ShaderCase
 {
-	protected final int[] colourUnderlying;
-	protected final int[] colourPrimary;
-	protected final int[] colourSecondary;
-	protected int[] colourOverlay;
-	protected final static int[] defaultWhite = {255,255,255,255};
-	protected String overlayType="0";
-	protected String baseTexturePath="";
-	
-	public ShaderCase(String overlayType, int[] colourUnderlying, int[] colourPrimary, int[] colourSecondary, String baseTexturePath)
-	{
-		this.overlayType = overlayType;
-		this.colourUnderlying = colourUnderlying;
-		this.colourPrimary = colourPrimary;
-		this.colourSecondary = colourSecondary;
-		this.colourOverlay = defaultWhite;
-		this.baseTexturePath = baseTexturePath;
-	}
-	
-	public int[] getUnderlyingColour()
-	{
-		return colourUnderlying;
-	}
-	public int[] getPrimaryColour()
-	{
-		return colourPrimary;
-	}
-	public int[] getSecondaryColour()
-	{
-		return colourSecondary;
-	}
-	public String getOverlayType()
-	{
-		return overlayType;
-	}
-	public String getBaseTexturePath()
-	{
-		return baseTexturePath;
-	}
-	public ShaderCase setBaseTexturePath(String path)
-	{
-		baseTexturePath = path;
-		return this;
-	}
-	public ShaderCase setOverlayColour(int... col)
-	{
-		colourOverlay = col;
-		return this;
-	}
-	
-	/**
-	 * @return A string representing which item this shader case applies to. e.g.: "revolver"
-	 */
-	public abstract String getShaderType();
-	
-	/**
-	 * @return how many renderpasses are required for the part of the model
-	 */
-	public abstract int getPasses(ItemStack shader, ItemStack item, String modelPart);
-	
-	/**
-	 * @return which icon is to be used for the given pass and model part. These obviously need to be stitched on the given sheet (mind the revolvers!)
-	 */
-	public abstract IIcon getReplacementIcon(ItemStack shader, ItemStack item, String modelPart, int pass);
-	
-	/**
-	 * Called upon texutre stitching. Replacement icons are stitched from this method.<br>
-	 * Make sure to compare against the sheetID, the revolver sheet ID can be found in IEApi.class
-	 */
-	public abstract void stichTextures(IIconRegister ir, int sheetID);
-	
-	/**
-	 * @return the RGBA values to be appleid to the given part in the given pass
-	 */
-	public abstract int[] getRGBAColourModifier(ItemStack shader, ItemStack item, String modelPart, int pass);
+	protected ShaderLayer[] layers;
 
-	/**
-	 * @param pre indicates whether this is before or after the part was rendered
-	 * @return make specific changes to the render, like GL calls
-	 */
-	public abstract void modifyRender(ItemStack shader, ItemStack item, String modelPart, int pass, boolean pre, boolean inventory);
+	protected ShaderCase(ShaderLayer... layers)
+	{
+		this.layers = layers;
+	}
+	protected ShaderCase(Collection<ShaderLayer> layers)
+	{
+		this(layers.toArray(new ShaderLayer[0]));
+	}
+
+	public ShaderLayer[] getLayers()
+	{
+		return layers;
+	}
+	/** Adds layers below the uncoloured one */
+	public ShaderCase addLayers(ShaderLayer... addedLayers)
+	{
+		return addLayers(getLayerInsertionIndex(), addedLayers);
+	}
+	public ShaderCase addLayers(int index, ShaderLayer... addedLayers)
+	{
+		ShaderLayer[] newLayers = new ShaderLayer[layers.length+addedLayers.length];
+		System.arraycopy(layers, 0, newLayers, 0, index);
+		System.arraycopy(addedLayers, 0, newLayers, index, addedLayers.length);
+		System.arraycopy(layers, index, newLayers, index+addedLayers.length, layers.length-index);
+		layers = newLayers;
+		return this;
+	}
+	public int getLayerInsertionIndex()
+	{
+		return layers.length-1;
+	}
+
+	/** Whether a part of the model has the layer */
+	public abstract boolean shouldRenderGroupForPass(String modelPart, int pass);
+	public abstract ResourceLocation getShaderType();
+	/** Whether the textures go to the sheet of the blocks */
+	public boolean stitchIntoSheet()
+	{
+		return true;
+	}
+	public ResourceLocation getTextureReplacement(String modelPart, int pass)
+	{
+		return layers[pass].getTexture();
+	}
+	/** @return ARGB */
+	public int getRenderColour(String modelPart, int pass, int original)
+	{
+		return layers[pass].getColour();
+	}
 }

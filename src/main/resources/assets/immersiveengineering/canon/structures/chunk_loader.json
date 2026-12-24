@@ -1,0 +1,79 @@
+{
+	"size": [
+		3,
+		5,
+		3
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:concrete"
+		},
+		{
+			"block": "immersiveengineering:light_engineering"
+		},
+		{
+			"block": "immersiveengineering:resonanz_engineering"
+		},
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "immersiveengineering:steel_fence",
+			"tag": "c:fences/steel"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		},
+		{
+			"block": "immersiveengineering:steel_window",
+			"facing": "east"
+		},
+		{
+			"block": "immersiveengineering:steel_window",
+			"facing": "south"
+		},
+		{
+			"block": "immersiveengineering:steel_window",
+			"facing": "north"
+		},
+		{
+			"block": "immersiveengineering:steel_window",
+			"facing": "west"
+		},
+		{
+			"block": "immersiveengineering:steel_window",
+			"facing": "down"
+		},
+		{
+			"block": "minecraft:calibrated_sculk_sensor"
+		}
+	],
+	"layers": [
+		[
+			"aaa",
+			"aaa",
+			"aaa"
+		],
+		[
+			"ebe",
+			"bcb",
+			"ede"
+		],
+		[
+			"fff",
+			"fcf",
+			"fff"
+		],
+		[
+			"fhf",
+			"glj",
+			"fif"
+		],
+		[
+			"fff",
+			"fkf",
+			"fff"
+		]
+	]
+}

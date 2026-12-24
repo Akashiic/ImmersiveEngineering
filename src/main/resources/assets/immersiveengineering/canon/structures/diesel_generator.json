@@ -1,0 +1,51 @@
+{
+	"size": [
+		3,
+		3,
+		5
+	],
+	"palette": [
+		{
+			"block": "immersiveengineering:radiator"
+		},
+		{
+			"block": "immersiveengineering:generator"
+		},
+		{
+			"block": "immersiveengineering:heavy_engineering"
+		},
+		{
+			"block": "immersiveengineering:rs_engineering"
+		},
+		{
+			"block": "immersiveengineering:steel_scaffolding_standard",
+			"tag": "immersiveengineering:scaffoldings/steel"
+		},
+		{
+			"block": "immersiveengineering:fluid_pipe"
+		}
+	],
+	"layers": [
+		[
+			"aaa",
+			"efe",
+			"efe",
+			"efe",
+			"fbf"
+		],
+		[
+			"aaa",
+			"ccc",
+			"ccd",
+			"ccc",
+			"bbb"
+		],
+		[
+			"aaa",
+			" c ",
+			"ccc",
+			" c ",
+			"   "
+		]
+	]
+}

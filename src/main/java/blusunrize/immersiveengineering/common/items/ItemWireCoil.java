@@ -1,33 +1,39 @@
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.common.util.network.MessageStatus;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.StatCollector;
-import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.TargetingInfo;
-import blusunrize.immersiveengineering.api.energy.IImmersiveConnectable;
-import blusunrize.immersiveengineering.api.energy.IWireCoil;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler;
-import blusunrize.immersiveengineering.api.energy.ImmersiveNetHandler.Connection;
-import blusunrize.immersiveengineering.api.energy.WireType;
-import blusunrize.immersiveengineering.common.IESaveData;
+import blusunrize.immersiveengineering.api.wires.Connection;
+import blusunrize.immersiveengineering.api.wires.ConnectionPoint;
+import blusunrize.immersiveengineering.api.wires.GlobalWireNetwork;
+import blusunrize.immersiveengineering.api.wires.IImmersiveConnectable;
+import blusunrize.immersiveengineering.api.wires.IWireCoil;
+import blusunrize.immersiveengineering.api.wires.WireType;
+import blusunrize.immersiveengineering.api.wires.utils.WireUtils;
 import blusunrize.immersiveengineering.common.util.IEAchievements;
-import blusunrize.immersiveengineering.common.util.ItemNBTHelper;
 import blusunrize.immersiveengineering.common.util.Lib;
-import blusunrize.immersiveengineering.common.util.Utils;
+import blusunrize.immersiveengineering.common.util.network.MessageObstructedConnection;
+import blusunrize.immersiveengineering.common.wires.IEWireTypes;
+import blusunrize.immersiveengineering.common.wires.WireLink;
 
-
+/** The metadata is the wire, in the order of {@link IEWireTypes} */
 public class ItemWireCoil extends ItemIEBase implements IWireCoil
 {
 	public ItemWireCoil()
 	{
-		super("coil", 64, "copper","electrum","HV","rope","structural");
+		super("coil", 64, "copper", "electrum", "HV", "rope", "structural", "redstone", "copper_ins", "electrum_ins");
 	}
 
 	@Override
@@ -35,120 +41,132 @@ public class ItemWireCoil extends ItemIEBase implements IWireCoil
 	{
 		switch(stack.getItemDamage())
 		{
-		case 0:
-		default:
-			return WireType.COPPER;
-		case 1:
-			return WireType.ELECTRUM;
-		case 2:
-			return WireType.STEEL;
-		case 3:
-			return WireType.STRUCTURE_ROPE;
-		case 4:
-			return WireType.STRUCTURE_STEEL;
+			case 1:
+				return WireType.ELECTRUM;
+			case 2:
+				return WireType.STEEL;
+			case 3:
+				return WireType.STRUCTURE_ROPE;
+			case 4:
+				return WireType.STRUCTURE_STEEL;
+			case 5:
+				return WireType.REDSTONE;
+			case 6:
+				return WireType.COPPER_INSULATED;
+			case 7:
+				return WireType.ELECTRUM_INSULATED;
+			default:
+				return WireType.COPPER;
 		}
+	}
+	@Override
+	public boolean canConnectCable(ItemStack stack, TileEntity target)
+	{
+		return true;
+	}
+	@Override
+	public int getMaxLength(ItemStack stack)
+	{
+		return getWireType(stack).getMaxLength();
+	}
+	@Override
+	public void consumeWire(ItemStack stack, int length)
+	{
+		stack.stackSize--;
 	}
 
 	@Override
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv)
 	{
-		if(stack.getItemDamage()>2)
+		String category = getWireType(stack).getCategory();
+		boolean redstone = WireType.REDSTONE_CATEGORY.equals(category);
+		if(redstone || WireType.STRUCTURE_CATEGORY.equals(category))
 		{
-			list.add(StatCollector.translateToLocal(Lib.DESC_FLAVOUR+"coil.construction0"));
+			list.add(StatCollector.translateToLocal(Lib.DESC_FLAVOUR+"coil."+(redstone?"redstone": "construction0")));
 			list.add(StatCollector.translateToLocal(Lib.DESC_FLAVOUR+"coil.construction1"));
 		}
-		if(stack.getTagCompound()!=null && stack.getTagCompound().hasKey("linkingPos"))
-		{
-			int[] link = stack.getTagCompound().getIntArray("linkingPos");
-			if(link!=null&&link.length>3)
-				list.add(StatCollector.translateToLocalFormatted(Lib.DESC_INFO+"attachedToDim", link[1],link[2],link[3],link[0]));
-		}
+		WireLink.addInformation(stack, list);
 	}
 
+	/** Only the server does something, and only hears of it if the client doesn't stop here */
 	@Override
 	public boolean onItemUseFirst(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ)
 	{
-		if(!world.isRemote)
+		return !world.isRemote && use(this, stack, player, world, x, y, z, new TargetingInfo(side, hitX, hitY, hitZ));
+	}
+
+	/** What all coils do, also those of other mods */
+	public static boolean use(IWireCoil coil, ItemStack stack, EntityPlayer player, World world, int x, int y, int z, TargetingInfo target)
+	{
+		TileEntity tile = world.getTileEntity(x, y, z);
+		if(!(tile instanceof IImmersiveConnectable) || !((IImmersiveConnectable)tile).canConnect())
+			return false;
+		WireType type = coil.getWireType(stack);
+		ChunkCoordinates master = ((IImmersiveConnectable)tile).getConnectionMaster(type, target);
+		ChunkCoordinates offset = new ChunkCoordinates(x-master.posX, y-master.posY, z-master.posZ);
+		tile = world.getTileEntity(master.posX, master.posY, master.posZ);
+		if(!(tile instanceof IImmersiveConnectable) || !((IImmersiveConnectable)tile).canConnect())
+			return false;
+		IImmersiveConnectable here = (IImmersiveConnectable)tile;
+		ConnectionPoint point = here.getTargetedPoint(target, offset);
+		if(point==null || !here.canConnectCable(type, point, offset) || !coil.canConnectCable(stack, tile))
 		{
-			TileEntity tileEntity = world.getTileEntity(x, y, z);
-			if(tileEntity instanceof IImmersiveConnectable && ((IImmersiveConnectable)tileEntity).canConnect())
-			{
-				TargetingInfo target = new TargetingInfo(side, hitX,hitY,hitZ);
-				if( !((IImmersiveConnectable)tileEntity).canConnectCable(getWireType(stack), target))
-				{
-					player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_WARN+"wrongCable"));
-					return false;
-				}
-	
-				if(!ItemNBTHelper.hasKey(stack, "linkingPos"))
-				{
-					ItemNBTHelper.setIntArray(stack, "linkingPos", new int[]{world.provider.dimensionId,x,y,z});
-					target.writeToNBT(stack.getTagCompound());
-				}
-				else
-				{
-					WireType type = getWireType(stack);
-					int[] pos = ItemNBTHelper.getIntArray(stack, "linkingPos");
-					TileEntity tileEntityLinkingPos = world.getTileEntity(pos[1], pos[2], pos[3]);
-					int distance = (int) Math.ceil(Math.sqrt( (pos[1]-x)*(pos[1]-x) + (pos[2]-y)*(pos[2]-y) + (pos[3]-z)*(pos[3]-z) ));
-					if(pos[0]!=world.provider.dimensionId)
-						player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_WARN+"wrongDimension"));
-					else if(pos[1]==x&&pos[2]==y&&pos[3]==z)
-						player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_WARN+"sameConnection"));
-					else if( distance > type.getMaxLength())
-						player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_WARN+"tooFar"));
-					else if(!(tileEntityLinkingPos instanceof IImmersiveConnectable)||!((IImmersiveConnectable)tileEntityLinkingPos).canConnectCable(getWireType(stack), target))
-						player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_WARN+"invalidPoint"));
-					else
-					{
-						IImmersiveConnectable nodeHere = (IImmersiveConnectable)tileEntity;
-						IImmersiveConnectable nodeLink = (IImmersiveConnectable)tileEntityLinkingPos;
-						boolean connectionExists = false;
-						Set<Connection> outputs = ImmersiveNetHandler.INSTANCE.getConnections(world, Utils.toCC(nodeHere));
-						if(outputs!=null)
-							for(Connection con : outputs)
-							{
-								if(con.end.equals(Utils.toCC(nodeLink)))
-									connectionExists = true;
-							}
-						if(connectionExists)
-							player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_WARN+"connectionExists"));
-						else
-						{
-							Vec3 rtOff0 = nodeHere.getRaytraceOffset(nodeLink).addVector(x, y, z);
-							Vec3 rtOff1 = nodeLink.getRaytraceOffset(nodeHere).addVector(pos[1], pos[2], pos[3]);
-							boolean canSee = Utils.canBlocksSeeOther(world, new ChunkCoordinates(x,y,z), new ChunkCoordinates(pos[1], pos[2], pos[3]), rtOff0,rtOff1);
-							if(canSee)
-							{
-								TargetingInfo targetLink = TargetingInfo.readFromNBT(stack.getTagCompound());
-								ImmersiveNetHandler.INSTANCE.addConnection(world, Utils.toCC(nodeHere), Utils.toCC(nodeLink), distance, type);
-								nodeHere.connectCable(type, target);
-								nodeLink.connectCable(type, targetLink);
-								IESaveData.setDirty(world.provider.dimensionId);
-								player.triggerAchievement(IEAchievements.connectWire);
-								
-								if(!player.capabilities.isCreativeMode)
-									stack.stackSize--;
-								((TileEntity)nodeHere).markDirty();
-								world.addBlockEvent(x, y, z, ((TileEntity) nodeHere).getBlockType(), -1, 0);
-								world.markBlockForUpdate(x, y, z);
-								((TileEntity)nodeLink).markDirty();
-								world.addBlockEvent(pos[1], pos[2], pos[3], ((TileEntity) nodeLink).getBlockType(), -1, 0);
-								world.markBlockForUpdate(pos[1], pos[2], pos[3]);
-							}
-							else
-								player.addChatMessage(new ChatComponentTranslation(Lib.CHAT_WARN+"cantSee"));
-						}
-					}
-					ItemNBTHelper.remove(stack, "linkingPos");
-					ItemNBTHelper.remove(stack, "side");
-					ItemNBTHelper.remove(stack, "hitX");
-					ItemNBTHelper.remove(stack, "hitY");
-					ItemNBTHelper.remove(stack, "hitZ");
-				}
-				return true;
-			}
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CHAT_WARN+"wrongCable"));
+			return true;
 		}
-		return false;
+		WireLink link = WireLink.take(stack);
+		if(link==null)
+		{
+			new WireLink(point, world.provider.dimensionId, offset, target).writeTo(stack);
+			return true;
+		}
+		String problem = connect(coil, stack, player, world, type, tile, point, link);
+		if(problem!=null)
+			MessageStatus.show(player, new ChatComponentTranslation(Lib.CHAT_WARN+problem));
+		return true;
+	}
+	/** @return the name of what is wrong, or null */
+	private static String connect(IWireCoil coil, ItemStack stack, EntityPlayer player, World world, WireType type, TileEntity tileHere, ConnectionPoint point, WireLink link)
+	{
+		int dx = point.getX()-link.point.getX(), dy = point.getY()-link.point.getY(), dz = point.getZ()-link.point.getZ();
+		int distanceSq = dx*dx+dy*dy+dz*dz, maxLength = coil.getMaxLength(stack);
+		if(link.dimension!=world.provider.dimensionId)
+			return "wrongDimension";
+		if(distanceSq==0)
+			return "sameConnection";
+		if(distanceSq>maxLength*maxLength)
+			return "tooFar";
+		TileEntity tileThere = world.getTileEntity(link.point.getX(), link.point.getY(), link.point.getZ());
+		if(!(tileThere instanceof IImmersiveConnectable))
+			return "invalidPoint";
+		IImmersiveConnectable here = (IImmersiveConnectable)tileHere, there = (IImmersiveConnectable)tileThere;
+		if(!there.canConnectCable(type, link.point, link.offset) || !coil.canConnectCable(stack, tileThere))
+			return "invalidPoint";
+		GlobalWireNetwork net = GlobalWireNetwork.getNetwork(world);
+		for(Connection wire : net.getLocalNet(point).getConnections(point))
+			if(!wire.isInternal() && wire.getOtherEnd(point).equals(link.point))
+				return "connectionExists";
+		Set<ChunkCoordinates> ignored = new HashSet<ChunkCoordinates>(here.getIgnored(there));
+		ignored.addAll(there.getIgnored(here));
+		Connection wire = new Connection(type, point, link.point, net);
+		Set<ChunkCoordinates> blocking = WireUtils.findObstructingBlocks(world, wire, ignored);
+		if(!blocking.isEmpty())
+		{
+			if(player instanceof EntityPlayerMP)
+				ImmersiveEngineering.packetHandler.sendTo(new MessageObstructedConnection(wire, blocking), (EntityPlayerMP)player);
+			return "cantSee";
+		}
+		net.addConnection(wire);
+		here.connectCable(type, point, there, link.point);
+		there.connectCable(type, link.point, here, point);
+		IEAchievements.unlock(player, "main/connect_wire");
+		if(!player.capabilities.isCreativeMode)
+			coil.consumeWire(stack, (int)Math.sqrt(distanceSq));
+		for(TileEntity tile : new TileEntity[]{tileHere, tileThere})
+		{
+			tile.markDirty();
+			world.markBlockForUpdate(tile.xCoord, tile.yCoord, tile.zCoord);
+		}
+		return null;
 	}
 }
