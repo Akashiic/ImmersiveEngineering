@@ -56,6 +56,8 @@ public class TileEntityCloche extends TileEntityInventoryDevice implements IFlui
 	private float shownGrowth = 0;
 	/** Whether it is growing something, for the client */
 	private boolean working = false;
+	/** Whether the client has got anything from the server yet */
+	private boolean known = false;
 	private float guiProgress = 0;
 	private ClocheRecipe recipe;
 
@@ -225,14 +227,19 @@ public class TileEntityCloche extends TileEntityInventoryDevice implements IFlui
 			super.markDirty();
 		}
 	}
-	/** Only the soil is part of the block, so nothing else needs the chunk to be drawn again */
+	/**
+	 * Only the soil is part of the block, so nothing else needs the chunk to be drawn again. The first packet always does:
+	 * renderers that work on a copy of the chunk can not draw a tile that was not there yet.
+	 */
 	@Override
 	public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity packet)
 	{
 		String look = getLook("");
 		int tint = getTint("farmland");
 		readCustomNBT(packet.func_148857_g(), true);
-		if(!look.equals(getLook("")) || tint!=getTint("farmland"))
+		boolean first = !known;
+		known = true;
+		if(first || !look.equals(getLook("")) || tint!=getTint("farmland"))
 			worldObj.markBlockRangeForRenderUpdate(xCoord, yCoord, zCoord, xCoord, yCoord+1, zCoord);
 	}
 	/** Soil and seed can be seen */
