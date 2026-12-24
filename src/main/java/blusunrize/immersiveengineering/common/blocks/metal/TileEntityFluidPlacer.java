@@ -113,7 +113,7 @@ public class TileEntityFluidPlacer extends TileEntityDevice implements IFluidHan
 	}
 	private void addPlace(ChunkCoordinates pos)
 	{
-		if(pos.posY<0 || pos.posY>=worldObj.getHeight() || !checked.add(pos) || pos.getDistanceSquared(xCoord, yCoord, zCoord)>=RANGE*RANGE)
+		if(!worldObj.blockExists(pos.posX, pos.posY, pos.posZ) || !checked.add(pos) || pos.getDistanceSquared(xCoord, yCoord, zCoord)>=RANGE*RANGE)
 			return;
 		if(tank.getFluid()!=null && isLoaded(pos) && isSource(pos) && getFluidAt(pos)==tank.getFluid().getFluid())
 			filled.add(pos);
