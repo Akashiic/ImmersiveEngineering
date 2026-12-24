@@ -74,7 +74,12 @@ public class BotaniaHelper extends IECompatModule
 				e.printStackTrace();
 			}
 			for(String uuid : ItemRevolver.specialRevolvers.keySet())
-				nameToSpecial.putAll(ImmersiveEngineering.proxy.getNameFromUUID(uuid).toLowerCase(), ItemRevolver.specialRevolvers.get(uuid));
+			{
+				// Without a connection to the session server the profile has no name
+				String name = ImmersiveEngineering.proxy.getNameFromUUID(uuid);
+				if(name!=null)
+					nameToSpecial.putAll(name.toLowerCase(), ItemRevolver.specialRevolvers.get(uuid));
+			}
 		}
 	}
 
