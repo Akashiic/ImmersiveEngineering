@@ -1,6 +1,7 @@
 package blusunrize.immersiveengineering.api.crafting;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -83,6 +84,11 @@ public class ClocheRecipe
 			if(handler.isDirt(soil))
 				return handler.getGrowthModifier(seed, soil);
 		return 1;
+	}
+	/** @return what recipe viewers show for this */
+	public List<ClocheRecipe> getShownRecipes()
+	{
+		return Collections.singletonList(this);
 	}
 	public boolean matches(ItemStack seed, ItemStack soil, FluidStack fluid)
 	{

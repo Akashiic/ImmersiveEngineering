@@ -1,5 +1,8 @@
 package blusunrize.immersiveengineering.client.render;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.Tessellator;
@@ -8,7 +11,9 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.util.ForgeDirection;
+import blusunrize.immersiveengineering.api.crafting.ClocheRenderFunction.DrawnPlant;
 import blusunrize.immersiveengineering.api.crafting.ClocheRenderFunction.Plant;
+import blusunrize.immersiveengineering.common.util.IELogger;
 
 /** A world with nothing but a plant, to draw it like the game would */
 class PlantView implements IBlockAccess
@@ -37,6 +42,7 @@ class PlantView implements IBlockAccess
 	}
 
 	private final RenderBlocks renderer = new RenderBlocks(this);
+	private final Set<Block> broken = new HashSet<Block>();
 	private Plant plant;
 	private BiomeGenBase biome;
 	private int light;
@@ -44,15 +50,32 @@ class PlantView implements IBlockAccess
 	/** Draws the plant with its corner at the origin */
 	public void draw(Plant plant, BiomeGenBase biome, int light)
 	{
+		if(broken.contains(plant.block))
+			return;
 		this.plant = plant;
 		this.biome = biome;
 		this.light = light;
 		Tessellator tes = Tessellator.instance;
 		tes.startDrawingQuads();
 		tes.setTranslation(-X, 0, -Z);
-		renderer.renderBlockByRenderType(plant.block, X, 0, Z);
-		tes.setTranslation(0, 0, 0);
-		tes.draw();
+		try
+		{
+			if(plant instanceof DrawnPlant)
+				((DrawnPlant)plant).draw(renderer, X, 0, Z);
+			else
+				renderer.renderBlockByRenderType(plant.block, X, 0, Z);
+		}
+		catch(RuntimeException e)
+		{
+			//Renderers of other mods may need a real world. A missing plant is better than a crash.
+			broken.add(plant.block);
+			IELogger.error("The garden cloche can not show "+Block.blockRegistry.getNameForObject(plant.block)+": "+e);
+		}
+		finally
+		{
+			tes.setTranslation(0, 0, 0);
+			tes.draw();
+		}
 	}
 	/** @return -1 for the plant itself, the side of a neighbour, or -2 */
 	private static int getPlace(int x, int y, int z)

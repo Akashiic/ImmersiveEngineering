@@ -7,6 +7,7 @@ import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.block.BlockNetherWart;
+import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.item.ItemStack;
 
 /** How a plant looks while it grows in the garden cloche */
@@ -48,6 +49,17 @@ public abstract class ClocheRenderFunction
 			neighbourMetas[side] = meta;
 			return this;
 		}
+	}
+
+	/** A plant that its own mod draws. Only made on the client. */
+	public static abstract class DrawnPlant extends Plant
+	{
+		public DrawnPlant(Block block, int meta)
+		{
+			super(block, meta);
+		}
+		/** Adds the plant to the tessellator, which is drawing already. The world of the renderer has nothing but this plant. */
+		public abstract void draw(RenderBlocks renderer, int x, int y, int z);
 	}
 
 	private static int getMaxAge(Block block)
