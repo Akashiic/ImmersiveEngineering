@@ -19,7 +19,10 @@ public class NEIClocheHandler extends NEIMachineHandler<ClocheRecipe>
 	@Override
 	protected Iterable<ClocheRecipe> getRecipes()
 	{
-		return ClocheRecipe.recipeList;
+		List<ClocheRecipe> shown = new ArrayList<ClocheRecipe>();
+		for(ClocheRecipe recipe : ClocheRecipe.recipeList)
+			shown.addAll(recipe.getShownRecipes());
+		return shown;
 	}
 	@Override
 	protected void addSlots(ClocheRecipe recipe, Layout layout)

@@ -12,6 +12,8 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
@@ -222,6 +224,16 @@ public class TileEntityCloche extends TileEntityInventoryDevice implements IFlui
 				inventory.stacks[slot] = null;
 			super.markDirty();
 		}
+	}
+	/** Only the soil is part of the block, so nothing else needs the chunk to be drawn again */
+	@Override
+	public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity packet)
+	{
+		String look = getLook("");
+		int tint = getTint("farmland");
+		readCustomNBT(packet.func_148857_g(), true);
+		if(!look.equals(getLook("")) || tint!=getTint("farmland"))
+			worldObj.markBlockRangeForRenderUpdate(xCoord, yCoord, zCoord, xCoord, yCoord+1, zCoord);
 	}
 	/** Soil and seed can be seen */
 	@Override
