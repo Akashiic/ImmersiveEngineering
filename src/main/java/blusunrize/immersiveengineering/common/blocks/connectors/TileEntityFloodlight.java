@@ -235,7 +235,7 @@ public class TileEntityFloodlight extends TileEntityWired implements EnergyConne
 			double dist = (vec.xCoord*i*vec.xCoord*i)+(vec.yCoord*i*vec.yCoord*i)+(vec.zCoord*i*vec.zCoord*i);
 			if(dist>maxDistance)
 				break;
-			if (yy>255||yy<0)
+			if(!worldObj.blockExists(xx, yy, zz))
 				continue;
 			//&&worldObj.getBlockLightValue(xx,yy,zz)<12 using this makes it not work in daylight .-.
 			if((xx!=xCoord||yy!=yCoord||zz!=zCoord)&&worldObj.isAirBlock(xx,yy,zz))

@@ -28,7 +28,7 @@ public class VoltmeterOverlay
 		if(target==null || target.typeOfHit==MovingObjectType.MISS)
 			return null;
 		boolean entity = target.typeOfHit==MovingObjectType.ENTITY;
-		int x = entity?target.entityHit.getEntityId(): target.blockX, y = entity?-1: target.blockY, z = entity?-1: target.blockZ;
+		int x = entity?target.entityHit.getEntityId(): target.blockX, y = entity?VoltmeterReading.ENTITY: target.blockY, z = entity?-1: target.blockZ;
 		VoltmeterReading latest = VoltmeterReading.latest;
 		boolean matches = latest.isAt(x, y, z);
 		long now = player.worldObj.getTotalWorldTime();

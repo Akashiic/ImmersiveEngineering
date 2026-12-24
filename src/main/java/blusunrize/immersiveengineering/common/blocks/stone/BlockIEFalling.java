@@ -49,9 +49,13 @@ public class BlockIEFalling extends BlockIECubes
 			world.getBlock(x, plant, z).updateTick(world, x, plant, z, rand);
 	}
 
+	private static boolean canFallTo(World world, int x, int y, int z)
+	{
+		return world.blockExists(x, y, z) && BlockFalling.func_149831_e(world, x, y, z);
+	}
 	private boolean fall(World world, int x, int y, int z)
 	{
-		if(y<=0 || !BlockFalling.func_149831_e(world, x, y-1, z))
+		if(!canFallTo(world, x, y-1, z))
 			return false;
 		int meta = world.getBlockMetadata(x, y, z);
 		if(!BlockFalling.fallInstantly && world.checkChunksExist(x-32, y-32, z-32, x+32, y+32, z+32))
@@ -59,9 +63,9 @@ public class BlockIEFalling extends BlockIECubes
 		else
 		{
 			world.setBlockToAir(x, y, z);
-			while(y>0 && BlockFalling.func_149831_e(world, x, y-1, z))
+			while(canFallTo(world, x, y-1, z))
 				y--;
-			if(y>0)
+			if(world.blockExists(x, y-1, z))
 				world.setBlock(x, y, z, this, meta, 3);
 		}
 		return true;
