@@ -67,7 +67,8 @@ public class ItemBlockDevice extends ItemBlockIEBase
 		{
 			int[] offset = block.getPartOffset(facing, i);
 			int[] p = parts[i] = new int[]{origin[0]+offset[0], origin[1]+offset[1], origin[2]+offset[2]};
-			if(p[1]<0 || p[1]>=world.getHeight())
+			//The floor of the world is not always at 0, and only the world knows where it is
+			if(!world.blockExists(p[0], p[1], p[2]))
 				return false;
 			if((p[0]!=x || p[1]!=y || p[2]!=z) && (!block.canPlacePart(world, p[0], p[1], p[2]) || !player.canPlayerEdit(p[0], p[1], p[2], side, stack)))
 				return false;

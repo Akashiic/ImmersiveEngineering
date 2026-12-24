@@ -17,8 +17,11 @@ public class VoltmeterReading
 	/** Client side */
 	public static VoltmeterReading latest = new VoltmeterReading();
 
-	/** Of a block; or the id of an entity and -1, -1 */
-	public int x, y = -2, z;
+	/** Stands for the height of an entity; worlds can have blocks below 0 */
+	public static final int ENTITY = Integer.MIN_VALUE;
+
+	/** Of a block; or the id of an entity and {@link #ENTITY}, -1 */
+	public int x, y = ENTITY+1, z;
 	/** World time on the client when it arrived */
 	public long time;
 	/** Null if there is none */
@@ -37,7 +40,7 @@ public class VoltmeterReading
 		reading.x = x;
 		reading.y = y;
 		reading.z = z;
-		if(y<0)
+		if(y==ENTITY)
 		{
 			reading.energy = readEnergy(world.getEntityByID(x), -1);
 			return reading;
