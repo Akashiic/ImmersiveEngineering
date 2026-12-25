@@ -1,5 +1,6 @@
 package blusunrize.immersiveengineering.common;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -936,6 +937,7 @@ public class IEContent
 
 	public static void init()
 	{
+		registerLateOres();
 		IEShaders.init();
 		/**TILEENTITIES*/
 		registerTile(TileEntityIESlab.class);
@@ -1150,23 +1152,45 @@ public class IEContent
 			((BlockIEFluidLegacy)fluid.getBlock()).setPotionEffects(new PotionEffect(potion.id, duration, amplifier));
 	}
 
+	/** Names waiting for {@link #registerLateOres()}; null once it ran */
+	private static List<Object[]> lateOres = new ArrayList<Object[]>();
+
+	/**
+	 * Uranium came to IE long after IC2 and others had it, and mods that take the first stack of an ore name write that choice
+	 * into the save. IE loads before IC2, so its uranium is registered in init, behind what the others registered in preInit.
+	 */
+	private static void registerOreName(String name, ItemStack stack)
+	{
+		if(lateOres!=null && name.endsWith("Uranium"))
+			lateOres.add(new Object[]{name, stack});
+		else
+			OreDictionary.registerOre(name, stack);
+	}
+	private static void registerLateOres()
+	{
+		List<Object[]> ores = lateOres;
+		lateOres = null;
+		for(Object[] ore : ores)
+			OreDictionary.registerOre((String)ore[0], (ItemStack)ore[1]);
+	}
+
 	public static void registerToOreDict(String type, ItemIEBase item, int... metas)
 	{
 		if(metas==null||metas.length<1)
 			for(int meta=0; meta<item.subNames.length; meta++)
-				OreDictionary.registerOre(type+item.subNames[meta], new ItemStack(item,1,meta));
+				registerOreName(type+item.subNames[meta], new ItemStack(item,1,meta));
 		else
 			for(int meta: metas)
-				OreDictionary.registerOre(type+item.subNames[meta], new ItemStack(item,1,meta));
+				registerOreName(type+item.subNames[meta], new ItemStack(item,1,meta));
 	}
 	public static void registerToOreDict(String type, BlockIEBase item, int... metas)
 	{
 		if(metas==null||metas.length<1)
 			for(int meta=0; meta<item.subNames.length; meta++)
-				OreDictionary.registerOre(type+item.subNames[meta], new ItemStack(item,1,meta));
+				registerOreName(type+item.subNames[meta], new ItemStack(item,1,meta));
 		else
 			for(int meta: metas)
-				OreDictionary.registerOre(type+item.subNames[meta], new ItemStack(item,1,meta));
+				registerOreName(type+item.subNames[meta], new ItemStack(item,1,meta));
 	}
 	public static void registerOre(String type, ItemStack ore, ItemStack ingot, ItemStack dust, ItemStack block, ItemStack nugget)
 	{
